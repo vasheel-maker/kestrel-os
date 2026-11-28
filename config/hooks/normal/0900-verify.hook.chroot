@@ -21,6 +21,9 @@ set +f
 
 # 1b. Required kernel options for this hardware (from hardware-profile.env).
 kcfg=$(ls /boot/config-* | tail -n1)
+echo "I: verify: kernel config $kcfg - audio options present:"
+grep -E '^CONFIG_SND_(SST|SOC_SOF_(TOPLEVEL|ACPI|INTEL_ATOM|BAYTRAIL|INTEL_TOPLEVEL)|SOC_INTEL_CHT_BSW_MAX98090|INTEL_DSP_CONFIG)' "$kcfg" | sed 's/^/I:   /' || true
+grep -E '^# CONFIG_SND_(SST|SOC_SOF_BAYTRAIL|SOC_SOF_ACPI)' "$kcfg" | sed 's/^/I:   /' || true
 for opt in $REQUIRED_KERNEL_CONFIG; do
     grep -qE "^CONFIG_${opt}=(y|m)$" "$kcfg" || err "kernel lacks CONFIG_${opt} (needed by this Chromebook)"
 done
@@ -51,7 +54,11 @@ done
 [ ! -s /etc/machine-id ] || err "/etc/machine-id not empty (would be shared by all installs)"
 ls /etc/ssh/ssh_host_*_key >/dev/null 2>&1 && err "SSH host keys baked into image"
 [ ! -s /root/.bash_history ] || err "root bash history present"
-if grep -rqsE 'PRIVATE KEY-----' /etc /root 2>/dev/null; then
+keyfiles=$(grep -rlsE 'BEGIN ([A-Z]+ )?PRIVATE KEY-----' /etc /root 2>/dev/null || true)
+if [ -n "$keyfiles" ]; then
+    for k in $keyfiles; do
+        echo "E: verify: private key file: $k ($(dpkg -S "$k" 2>/dev/null | cut -d: -f1 || echo 'no owning package'))" >&2
+    done
     err "private key material found"
 fi
 

@@ -5,6 +5,13 @@
 name: build-iso
 on:
   workflow_dispatch:
+    inputs:
+      kernel:
+        description: "Kernel: stock (Debian 13) or backports (newer)"
+        required: true
+        default: stock
+        type: choice
+        options: [stock, backports]
   push:
     branches: [main]
     paths-ignore: ['docs/**', '*.md']
@@ -30,7 +37,7 @@ jobs:
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache && df -h /
 
       - name: Build ISO (debian:trixie container)
-        run: sudo ./build.sh --clean
+        run: sudo KESTREL_KERNEL="${{ inputs.kernel || 'stock' }}" ./build.sh --clean
 
       - name: Enable KVM
         run: |
@@ -46,7 +53,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: kestrel-os-${{ github.sha }}
+          name: kestrel-os-${{ inputs.kernel || 'stock' }}-${{ github.sha }}
           path: |
             out/*.iso
             out/*.sha256
