@@ -31,6 +31,14 @@ libpam-gnome-keyring
 lightdm
 lightdm-gtk-greeter
 lightdm-gtk-greeter-settings
+# Convertible / tablet use (D-21): orientation sensor service, on-screen
+# keyboard, touch mapping; helpers in /usr/local/bin/kestrel-*
+iio-sensor-proxy
+onboard
+xinput
+libnotify-bin
+dbus-bin
+procps
 # Audio stack
 pipewire
 pipewire-pulse

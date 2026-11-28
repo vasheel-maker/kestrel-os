@@ -14,3 +14,10 @@ for app in thunar Thunar firefox-esr libreoffice-writer libreoffice-calc \
 done
 [ -n "$pinned" ] || { echo "E: no dock launchers found" >&2; exit 1; }
 printf '[user]\npinned=%s\n' "$pinned" > "$d/docklike-20.rc"
+
+# Top-bar launchers for tablet use: on-screen keyboard (10), rotation lock (11).
+for pair in 10:kestrel-keyboard-toggle 11:kestrel-rotation-lock; do
+    id=${pair%%:*}; app=${pair#*:}
+    mkdir -p "$d/launcher-$id"
+    cp "/usr/share/applications/$app.desktop" "$d/launcher-$id/$app.desktop"
+done

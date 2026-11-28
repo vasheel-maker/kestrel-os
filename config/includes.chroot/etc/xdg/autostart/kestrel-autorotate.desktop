@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Automatic screen rotation
+Name[fr]=Rotation automatique de l'écran
+Comment=Rotates the screen and touch input when the device is turned
+Exec=/usr/local/bin/kestrel-autorotate
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-XFCE-Autostart-Override=true

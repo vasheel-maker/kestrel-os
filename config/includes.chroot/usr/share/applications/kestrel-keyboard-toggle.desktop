@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=On-screen keyboard
+Name[fr]=Clavier à l'écran
+Comment=Show or hide the on-screen keyboard
+Exec=/usr/local/bin/kestrel-keyboard-toggle
+Icon=input-keyboard
+Categories=Utility;Accessibility;

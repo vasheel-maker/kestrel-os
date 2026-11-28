@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Show or hide the on-screen keyboard (Onboard). Starts it if not running.
+set -u
+if pgrep -u "$(id -u)" -x onboard >/dev/null 2>&1; then
+    dbus-send --type=method_call --dest=org.onboard.Onboard \
+        /org/onboard/Onboard/Keyboard org.onboard.Onboard.Keyboard.ToggleVisible \
+        2>/dev/null || pkill -u "$(id -u)" -x onboard
+else
+    setsid onboard >/dev/null 2>&1 &
+fi

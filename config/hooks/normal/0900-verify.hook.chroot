@@ -28,7 +28,9 @@ done
 # 2. Required executables.
 for b in calamares xfce4-session xfwm4 xfce4-panel NetworkManager nm-applet \
          bluetoothctl blueman-manager pipewire wireplumber flatpak \
-         gnome-software firefox-esr lowriter localc ufw; do
+         gnome-software firefox-esr lowriter localc ufw \
+         monitor-sensor onboard xinput notify-send \
+         kestrel-autorotate kestrel-rotation-lock kestrel-keyboard-toggle; do
     command -v "$b" >/dev/null 2>&1 || err "missing executable: $b"
 done
 

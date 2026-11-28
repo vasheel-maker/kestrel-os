@@ -24,8 +24,8 @@ is too small (16 GB eMMC) to build on.
 ## Hardware diagnostic: done
 
 The owner ran `tools/hw-diagnose.sh` on 2026-11-28. Results are in `docs/HARDWARE-PROFILE.md`.
-Still open: whether the internal speakers, microphone, top-row keys and suspend work on the current
-system, and whether tablet mode matters.
+Owner confirmed that speakers, microphone, keys and suspend work on the current system, and that tablet
+use must be kept. Tablet support is in D-21.
 
 ## Building the ISO
 
@@ -62,7 +62,7 @@ docs/                       decision log, hardware profile, traceability matrix,
 
 ## Roadmap
 
-1. ~~**Hardware confirmation**~~ done (session 2). Remaining owner answers: speakers, keys, suspend, tablet use.
+1. ~~**Hardware confirmation**~~ done (sessions 2–3), including tablet support design.
 2. **First build:** iterate until `iso-check.sh` passes; record footprint and package manifest.
 3. **VM stage:** live boot, Calamares install to a disposable disk, independent boot, reboot persistence, package-ecosystem tests (APT, Flatpak, AppImage, Snap).
 4. **Desktop finish:** Calamares branding, boot splash, light/dark toggle, AppImage integration, screenshots review at 1366×768.

@@ -162,11 +162,24 @@ go into `out/build-info.txt`. No bit-for-bit reproducibility is claimed.
 **D-20 Name: "Kestrel OS" (provisional).** Not checked for trademark conflicts. Do that before any public
 distribution.
 
-**D-21 (new) Convertible and touchscreen.** *Assessment.* Touch input works through libinput with no extra
-packages. Xfce is not designed for tablet use: it has no automatic rotation, and on-screen keyboards for it
-are basic. **Default:** touchscreen enabled; no rotation daemon or on-screen keyboard until the owner says
-tablet mode matters. If it does, the plan is `iio-sensor-proxy` plus a small rotation helper (the
-accelerometers are exposed through the ChromeOS EC) and an on-screen keyboard, measured for memory cost.
+**D-21 (revised, session 3) Tablet use is mandatory: owner requirement.** Xfce has no tablet support of its
+own, so Kestrel adds four small pieces, all from Debian main except two short project scripts:
+1. **Automatic rotation:** `iio-sensor-proxy` 3.7 reads the ChromeOS EC accelerometers. `kestrel-autorotate`
+   (about 100 lines of shell, unit-tested with a recorded sensor transcript) rotates the built-in display with
+   xrandr and re-aligns the touchscreen.
+2. **Touchpad off when rotated:** the touchpad is disabled in tent/portrait/upside-down positions and
+   re-enabled when upright. The keyboard is left alone. On ChromeOS convertibles the embedded controller
+   usually disables the keyboard when folded; that is to be confirmed physically.
+3. **On-screen keyboard:** Onboard 1.4.1, toggled from a top-bar button. It is also available at the login
+   screen (accessibility menu) and configured on the unlock dialog, so the machine can be unlocked while folded.
+4. **Rotation lock:** a top-bar button, as on phones and tablets.
+
+**Known limits:** in landscape tablet position the screen is "upright", so the touchpad stays on. A true
+tablet-mode signal would need the hinge angle from both accelerometers; that is a later improvement if
+needed. Long-press for right-click is not provided by Xfce/GTK on X11. The unlock-dialog keyboard property
+names are not verified yet. **Alternative considered:** GNOME, which has native rotation and an on-screen
+keyboard, but costs several hundred MB more RAM at idle and breaks the brief's lightweight Xfce direction.
+It remains the fallback if the Xfce approach proves inadequate in physical testing.
 
 **D-22 (new) Revised resource targets.** *From S14.* With 4 GB RAM and 29 GB eMMC, the brief's 2 GB/16 GB
 targets become stretch goals rather than limits. Targets kept: idle RAM ≤ 450 MB, installed size ≤ 6 GB, boot

@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# Kestrel OS - automatic screen rotation for convertible use (X11/Xfce).
+#
+# Listens to the orientation reported by iio-sensor-proxy (monitor-sensor),
+# rotates the built-in display with xrandr, keeps the touchscreen aligned
+# with the picture, and turns the touchpad off while the screen is rotated
+# (folded tent/tablet positions), back on when upright.
+#
+# Rotation lock: if ~/.config/kestrel/rotation-lock exists, orientation
+# changes are ignored (toggle with kestrel-rotation-lock).
+set -u
+
+LOCK_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/kestrel/rotation-lock"
+RUN_DIR="${XDG_RUNTIME_DIR:-/tmp}"
+SENSOR_CMD="${KESTREL_SENSOR_CMD:-monitor-sensor --accel}"
+
+# Single instance per session.
+exec 9>"$RUN_DIR/kestrel-autorotate.lock"
+flock -n 9 || exit 0
+
+log() { logger -t kestrel-autorotate -- "$*" 2>/dev/null || true; }
+
+internal_output() {
+    xrandr --query 2>/dev/null | awk '/ connected/ && $1 ~ /^(eDP|LVDS|DSI)/ {print $1; exit}'
+}
+
+# All touchscreen devices (libinput tags them; name match is the fallback).
+touchscreens() {
+    xinput list --name-only 2>/dev/null | grep -iE 'touch ?screen' || true
+}
+
+touchpads() {
+    xinput list --name-only 2>/dev/null | grep -iE 'touchpad' || true
+}
+
+matrix_for() {
+    case "$1" in
+        normal)   echo "1 0 0 0 1 0 0 0 1" ;;
+        inverted) echo "-1 0 1 0 -1 1 0 0 1" ;;
+        left)     echo "0 -1 1 1 0 0 0 0 1" ;;
+        right)    echo "0 1 0 -1 0 1 0 0 1" ;;
+    esac
+}
+
+apply() {
+    local rot="$1" out ts tp
+    out="$(internal_output)"
+    [ -n "$out" ] || { log "no internal display found"; return; }
+    xrandr --output "$out" --rotate "$rot" || { log "xrandr failed for $rot"; return; }
+    while IFS= read -r ts; do
+        [ -n "$ts" ] || continue
+        # shellcheck disable=SC2046
+        xinput set-prop "$ts" "Coordinate Transformation Matrix" $(matrix_for "$rot") \
+            || log "could not set touch matrix on '$ts'"
+    done < <(touchscreens)
+    while IFS= read -r tp; do
+        [ -n "$tp" ] || continue
+        if [ "$rot" = normal ]; then xinput enable "$tp"; else xinput disable "$tp"; fi
+    done < <(touchpads)
+    log "rotation=$rot output=$out"
+}
+
+# monitor-sensor orientation names -> xrandr rotations.
+to_rotation() {
+    case "$1" in
+        normal)    echo normal ;;
+        bottom-up) echo inverted ;;
+        left-up)   echo left ;;
+        right-up)  echo right ;;
+        *)         echo "" ;;
+    esac
+}
+
+watch_once() {
+    local current="" line o rot
+    # shellcheck disable=SC2086
+    $SENSOR_CMD 2>/dev/null | while IFS= read -r line; do
+        o="$(printf '%s\n' "$line" | grep -oE '(normal|bottom-up|left-up|right-up)' | tail -n1)"
+        [ -n "$o" ] || continue
+        rot="$(to_rotation "$o")"
+        [ -n "$rot" ] || continue
+        [ -e "$LOCK_FILE" ] && continue
+        [ "$rot" = "$current" ] && continue
+        apply "$rot"
+        current="$rot"
+    done
+}
+
+# Restart the sensor listener if it exits (e.g. sensor service restarted),
+# with a growing pause; give up after repeated immediate failures.
+tries=0
+while :; do
+    start=$(date +%s)
+    watch_once
+    [ "${KESTREL_ONESHOT:-0}" = 1 ] && exit 0
+    if [ $(( $(date +%s) - start )) -lt 10 ]; then tries=$((tries + 1)); else tries=0; fi
+    [ "$tries" -ge 5 ] && { log "sensor listener keeps failing; stopping"; exit 1; }
+    sleep $(( tries * 5 + 2 ))
+done

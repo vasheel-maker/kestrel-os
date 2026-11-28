@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2-pre (2026-11-28), session 3. Not built.
+- Tablet use made mandatory (owner requirement): automatic rotation with touch alignment and touchpad
+  disabling (kestrel-autorotate + iio-sensor-proxy), Onboard on-screen keyboard (top bar, login, unlock),
+  rotation lock button. Rotation logic unit-tested (tests/test_autorotate.sh).
+
 ## 0.1.1-pre (2026-11-28), session 2. Not built.
 - Hardware report received: target corrected to Acer R11 CB5-132T (CYAN, Braswell N3060, 4 GB, 29 GB eMMC, touchscreen convertible).
 - Audio path switched from SST to SOF (sof-cht.ri + sof-cht-max98090.tplg), matching the working Ubuntu install.

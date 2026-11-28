@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Toggle the screen rotation lock used by kestrel-autorotate.
+set -u
+LOCK_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/kestrel/rotation-lock"
+mkdir -p "$(dirname "$LOCK_FILE")"
+if [ -e "$LOCK_FILE" ]; then
+    rm -f "$LOCK_FILE"
+    msg="Screen rotation unlocked"
+else
+    : > "$LOCK_FILE"
+    msg="Screen rotation locked"
+fi
+notify-send -i rotation-allowed-symbolic -t 2000 "Kestrel" "$msg" 2>/dev/null || echo "$msg"

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Rotation lock
+Name[fr]=Verrouiller la rotation
+Comment=Lock or unlock automatic screen rotation
+Exec=/usr/local/bin/kestrel-rotation-lock
+Icon=rotation-locked-symbolic
+Categories=Utility;Settings;

@@ -39,6 +39,7 @@ depends on the image is NOT TESTED.
 | 28 | No unresolved critical security issue | D-16 | Security review (to do) | NOT TESTED | |
 | 29 | No unresolved major defect | — | Defect register | NOT TESTED | |
 | 30 | ISO matches published checksum | `build.sh` | `sha256sum -c` | NOT TESTED | |
+| 31 | **Tablet use kept** (owner requirement): auto-rotation, touch aligned when rotated, touchpad off when rotated, on-screen keyboard (desktop, login, unlock), rotation lock | `kestrel-autorotate`, `kestrel-rotation-lock`, `kestrel-keyboard-toggle`, iio-sensor-proxy, Onboard, greeter and screensaver config | `tests/test_autorotate.sh` (logic); physical fold/rotate test | NOT TESTED (physical) | Logic unit-tested 9/9 with stubs; sensors and touch only testable on the device |
 
 ## Supporting component tests already run (with evidence)
 
@@ -48,5 +49,6 @@ depends on the image is NOT TESTED.
 | `tools/hw-diagnose.sh` end-to-end | Ran as root in a sandbox VM with many tools missing | PASS: exit 0, 874-line report, archive created, no MAC addresses in output | Sandbox is not the Chromebook; this shows robustness, not hardware coverage |
 | Repository static checks | `tests/lint.sh` | PASS (ShellCheck not available in session; runs in CI) | Session 1 |
 | Package names | All entries checked against trixie with madison (session 1); package removed/added in session 2: firmware-intel-sound removed, thermald added (in trixie) | PASS | S11 |
+| Rotation helper logic | `tests/test_autorotate.sh`: rotation sequence, duplicate suppression, touch matrices for 3 orientations, touchpad off/on, keyboard untouched, rotation lock | PASS (9/9) | Session 3 |
 | Hardware discovery (§5) | Owner ran `hw-diagnose.sh` 1.1.0 as root on the target | PASS | `report.txt` 2026-11-28; profile in `HARDWARE-PROFILE.md` |
 | Branding assets | Rendered with rsvg-convert, inspected visually | PASS | Session 1 |

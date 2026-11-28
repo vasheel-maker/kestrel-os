@@ -16,7 +16,7 @@
 | R10 | One-off distribution creates a maintenance burden (the owner must keep it updated) | Certain | Moderate | Stay on stock Debian packages and kernel so ordinary `apt` updates keep it secure; no custom kernel | Accept |
 
 | R11 | Debian kernel/firmware contents could not be inspected in advance (sites blocked) | Medium | Low (build fails loudly, then fix) | `REQUIRED_KERNEL_CONFIG`, `REQUIRED_FIRMWARE_GLOBS` enforced by the verify hook | — |
-| R12 | Tablet use poorly served by Xfce (no auto-rotation, basic on-screen keyboard) | Depends on use | Moderate | D-21 | Say whether tablet mode matters |
+| R12 | Tablet experience on Xfce falls short of the owner's current experience (rotation helper and Onboard are untested on the device; no hinge-angle tablet detection) | Medium | Major (owner requirement) | D-21 components; physical fold/rotate test; GNOME as fallback desktop | Physical test |
 
 ## Defect register
 
@@ -37,5 +37,6 @@
 - The hardware profile is unconfirmed. Audio and keyboard configuration are deliberately not finalised.
 - Not yet written: VM installation test, physical test checklist and results form, AppImage integration
   helper, boot splash, Calamares branding, light/dark toggle, French UI review, security assessment, SBOM.
+- Tablet: no hinge-angle detection (touchpad stays on in landscape tablet position); no long-press right-click; unlock-dialog keyboard settings unverified.
 - Network printer discovery is off by design (D-14) and awaits the owner's decision.
 - Checksums are integrity-only. Nothing is signed (no signing identity exists).
