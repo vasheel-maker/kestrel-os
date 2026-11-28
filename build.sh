@@ -112,7 +112,8 @@ fi
 rm -rf "$BUILD_DIR/auto" "$BUILD_DIR/config"
 cp -a auto "$BUILD_DIR/"
 mkdir -p "$BUILD_DIR/config"
-cp -a config/package-lists config/hooks config/includes.chroot config/archives "$BUILD_DIR/config/"
+cp -a config/package-lists config/hooks config/includes.chroot "$BUILD_DIR/config/"
+[ -d config/archives ] && cp -a config/archives "$BUILD_DIR/config/"
 
 # Kernel selection (see config/hardware-profile.env).
 KESTREL_KERNEL="${KESTREL_KERNEL:-$KESTREL_KERNEL_DEFAULT}"

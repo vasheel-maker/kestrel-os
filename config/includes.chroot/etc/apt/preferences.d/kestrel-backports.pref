@@ -1,4 +1,0 @@
-# Newer ALSA UCM profiles (1.2.16.1) from trixie-backports; data-only package.
-Package: alsa-ucm-conf
-Pin: release n=trixie-backports
-Pin-Priority: 990

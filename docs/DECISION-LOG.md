@@ -44,8 +44,11 @@ alternative.** The report shows everything working on Ubuntu 26.04 with kernel 7
 support is best-effort). The decisive question is whether audio works on 6.12 with the same SOF firmware and
 topology. The configuration could not be read in advance, so the build fails unless every driver the Ubuntu
 install uses is present (`REQUIRED_KERNEL_CONFIG`). If 6.12 fails the live-USB audio test,
-`KESTREL_KERNEL=backports` switches kernels without other changes. ALSA UCM profiles are taken from
-backports (1.2.16.1, newer than Ubuntu's 1.2.15.3) because they are data-only and low-risk.
+`KESTREL_KERNEL=backports` switches kernels without other changes. ALSA UCM profiles come from Debian 13's
+stock alsa-ucm-conf 1.2.14. *Session 3 correction:* session 2 pinned the backports version (1.2.16.1),
+calling it "data-only and low-risk". The first CI build showed that was wrong: it requires the backports ALSA
+library (libasound2t64 ≥ 1.2.15), so it is not data-only. The pin was removed. The `chtmax98090` profile has
+been in alsa-ucm-conf for years, well before 1.2.14; audio behaviour is to be confirmed by the live-USB test.
 **Ubuntu 26.04 LTS as the base** was reconsidered and remains the strongest compatibility fallback: it is the
 exact working stack, with Calamares already used by Lubuntu. It is not chosen as the default because (a)
 Firefox on Ubuntu is snap-only, which needs a third-party APT repository to avoid; (b) Ubuntu's own image

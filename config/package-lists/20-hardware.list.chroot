@@ -10,8 +10,8 @@ rfkill
 # USB Ethernet adapters for recovery (r8152 needs rtl_nic firmware)
 firmware-realtek
 # Audio: SOF on the Braswell DSP (sof-cht.ri, sof-cht-max98090.tplg),
-# MAX98090 codec, UCM profile chtmax98090. alsa-ucm-conf is pinned to
-# trixie-backports (config/archives). The SST firmware is not used.
+# MAX98090 codec, UCM profile chtmax98090 (Debian 13's stock alsa-ucm-conf).
+# The SST firmware is not used.
 firmware-sof-signed
 alsa-ucm-conf
 alsa-utils
