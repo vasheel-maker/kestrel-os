@@ -46,6 +46,19 @@ PY
 fi
 okm "xml"
 
+# 4b. ALSA UCM override files: balanced braces/brackets and quotes
+python3 - <<'PY' || err "UCM syntax"
+import glob, sys
+bad = 0
+for f in glob.glob("config/includes.chroot/usr/share/alsa/ucm2/**/*.conf", recursive=True) + \
+         glob.glob("config/includes.chroot/usr/share/kestrel/ucm2/*.conf"):
+    t = "".join(l for l in open(f) if not l.lstrip().startswith("#"))
+    if t.count("{") != t.count("}") or t.count("[") != t.count("]") or t.count('"') % 2:
+        print("unbalanced:", f); bad = 1
+sys.exit(bad)
+PY
+okm "ucm syntax (balance)"
+
 # 5. Package lists: no duplicates, no blank-with-spaces, plausible names
 all="$(cat config/package-lists/*.list.chroot | sed 's/#.*//' | awk 'NF{print $1}')"
 dups="$(echo "$all" | sort | uniq -d)"

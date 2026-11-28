@@ -44,6 +44,17 @@ OTHER='evdev:atkbd:dmi:bvnDell:bvr1.0:bd01/01/2020:svnDell Inc.:pnXPS 13:pvr1:'
 systemd-hwdb query "$CYAN" | grep -q 'KEYBOARD_KEY_44=volumeup' || err "Chromebook keyboard mapping not active for CYAN"
 systemd-hwdb query "$OTHER" | grep -q 'KEYBOARD_KEY_44' && err "keyboard mapping wrongly applies to other machines"
 
+# 2c. Audio jack-fallback profile in place (DEF-022).
+u=/usr/share/alsa/ucm2
+dpkg-divert --list | grep -qF "$u/Intel/chtmax98090/HiFi.conf" || err "chtmax98090 HiFi.conf not diverted"
+grep -q '/Kestrel/max98090/Headphones.conf' "$u/Intel/chtmax98090/HiFi.conf" || err "Kestrel HiFi.conf not installed"
+for d in Headphones HeadsetMic; do
+    grep -q 'False.Value.JackControl "Headset Jack"' "$u/Kestrel/max98090/$d.conf" || err "jack fallback missing in $d.conf"
+done
+for d in Speaker InternalMic; do
+    [ -f "$u/codecs/max98090/$d.conf" ] || err "upstream $d.conf missing"
+done
+
 # 2b. Live session can create its user and log in automatically.
 dpkg -s user-setup >/dev/null 2>&1 || err "user-setup missing: live session would have no user"
 dpkg -s live-config >/dev/null 2>&1 || err "live-config missing"

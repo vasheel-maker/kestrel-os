@@ -1,0 +1,10 @@
+#!/bin/sh
+# DEF-022: use the Chromebook's combined "Headset Jack" sensor when the
+# separate headphone/headset-mic sensors the profile expects don't exist.
+# The Debian file is diverted (kept as HiFi.conf.debian) so package upgrades
+# never overwrite the Kestrel version silently.
+set -e
+f=/usr/share/alsa/ucm2/Intel/chtmax98090/HiFi.conf
+[ -e "$f" ] || { echo "E: $f not found (alsa-ucm-conf layout changed?)" >&2; exit 1; }
+dpkg-divert --local --rename --divert "$f.debian" --add "$f"
+install -m 0644 /usr/share/kestrel/ucm2/chtmax98090-HiFi.conf "$f"
