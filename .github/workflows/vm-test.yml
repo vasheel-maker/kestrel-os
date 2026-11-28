@@ -36,7 +36,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq qemu-system-x86 ovmf socat python3-pil
-          bash tests/qemu-boot.sh rel/*.iso 240
+          bash tests/qemu-boot.sh rel/*.iso 300
 
       - name: Attach screenshots to the release
         if: always()

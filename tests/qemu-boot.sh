@@ -8,7 +8,8 @@
 # Usage: bash tests/qemu-boot.sh image.iso [seconds-to-wait]
 # Needs: qemu-system-x86_64, ovmf (for UEFI); KVM strongly recommended.
 #
-# What this proves: the ISO boots to a graphical screen in a VM.
+# What this proves: the ISO boots past its menu to a full-resolution
+# graphical screen in a VM (screenshots must still be reviewed by a person).
 # What it does NOT prove: installation, installed-system boot, or anything
 # about the Chromebook's real hardware. Those are separate stages.
 # =============================================================================
@@ -26,6 +27,12 @@ for f in /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd /usr/share
 done
 
 rc_all=0
+
+qmp() { # qmp SOCKET JSON-COMMAND
+    printf '{"execute":"qmp_capabilities"}%s' "$2" | timeout 5 socat - "UNIX-CONNECT:$1" >/dev/null 2>&1 || true
+}
+shot() { qmp "$1" "{\"execute\":\"screendump\",\"arguments\":{\"filename\":\"$2\"}}"; }
+
 boot_one() {
     local mode="$1" sock="$SOCK_DIR/qmp-$1.sock" extra=()
     [ "$mode" = uefi ] && { [ -n "$OVMF" ] || { echo "SKIP uefi: OVMF not found"; return 0; }; extra=(-drive "if=pflash,format=raw,readonly=on,file=$OVMF"); }
@@ -34,26 +41,37 @@ boot_one() {
         -cdrom "$ISO" -boot d -vga std -display none \
         -qmp "unix:$sock,server,nowait" -no-reboot "${extra[@]}" &
     local pid=$!
-    local t
-    for t in 60 120 "$WAIT"; do
-        sleep $(( t == 60 ? 60 : (t == 120 ? 60 : WAIT - 120) ))
-        kill -0 "$pid" 2>/dev/null || { echo "FAIL $mode: QEMU exited before ${t}s"; rc_all=1; return; }
-        printf '{"execute":"qmp_capabilities"}{"execute":"screendump","arguments":{"filename":"%s"}}' \
-            "$OUT/$mode-${t}s.ppm" | timeout 5 socat - "UNIX-CONNECT:$sock" >/dev/null 2>&1 || true
-    done
+    sleep 15
+    kill -0 "$pid" 2>/dev/null || { echo "FAIL $mode: QEMU exited during start-up"; rc_all=1; return; }
+    shot "$sock" "$OUT/$mode-0-menu.ppm"
+    # Choose the default "Live system" entry, as a person would.
+    qmp "$sock" '{"execute":"send-key","arguments":{"keys":[{"type":"qcode","data":"ret"}]}}'
+    sleep 45;  shot "$sock" "$OUT/$mode-1-60s.ppm"
+    sleep 60;  shot "$sock" "$OUT/$mode-2-120s.ppm"
+    sleep $(( WAIT > 120 ? WAIT - 120 : 0 ))
+    kill -0 "$pid" 2>/dev/null || { echo "FAIL $mode: QEMU exited before ${WAIT}s"; rc_all=1; return; }
+    shot "$sock" "$OUT/$mode-3-final.ppm"
     kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null
-    # A black or uniform final frame means no desktop was drawn.
-    python3 - "$OUT/$mode-${WAIT}s.ppm" "$mode" <<'PY' || rc_all=1
+    # Pass only if the final screen differs from the boot menu, is not blank,
+    # and is at least 1024 px wide (the menus are 640x480 / 800x600).
+    python3 - "$OUT/$mode-0-menu.ppm" "$OUT/$mode-3-final.ppm" "$mode" <<'PY' || rc_all=1
 import sys
+from PIL import Image, ImageChops, ImageStat
+menu_p, final_p, mode = sys.argv[1:4]
 try:
-    from PIL import Image, ImageStat
-    im = Image.open(sys.argv[1]).convert("L")
-    sd = ImageStat.Stat(im).stddev[0]
-    im.convert("RGB").save(sys.argv[1].replace(".ppm", ".png"))
-    print(f"{'PASS' if sd > 8 else 'FAIL'} {sys.argv[2]}: final screen stddev={sd:.1f} (needs > 8)")
-    sys.exit(0 if sd > 8 else 1)
+    final = Image.open(final_p).convert("RGB")
 except FileNotFoundError:
-    print(f"FAIL {sys.argv[2]}: no screenshot captured"); sys.exit(1)
+    print(f"FAIL {mode}: no final screenshot"); sys.exit(1)
+try:
+    menu = Image.open(menu_p).convert("RGB")
+    same = menu.size == final.size and ImageChops.difference(menu, final).getbbox() is None
+except FileNotFoundError:
+    same = False
+sd = ImageStat.Stat(final.convert("L")).stddev[0]
+w, h = final.size
+ok = (not same) and sd > 8 and w >= 1024
+print(f"{'PASS' if ok else 'FAIL'} {mode}: final {w}x{h}, stddev={sd:.1f}, changed_from_menu={not same}")
+sys.exit(0 if ok else 1)
 PY
 }
 
