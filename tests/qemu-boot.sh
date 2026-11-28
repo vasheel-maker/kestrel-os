@@ -15,7 +15,10 @@
 set -uo pipefail
 ISO="${1:?usage: qemu-boot.sh image.iso [seconds]}"
 WAIT="${2:-240}"
-OUT="$(dirname "$ISO")/vm-tests"; mkdir -p "$OUT"
+OUT="$(dirname "$ISO")/vm-tests"
+mkdir -p "$OUT" 2>/dev/null && [ -w "$OUT" ] || OUT="$(mktemp -d)/vm-tests"
+mkdir -p "$OUT" || { echo "FAIL: cannot create output folder"; exit 1; }
+SOCK_DIR="$(mktemp -d)"   # short path: UNIX socket paths are length-limited
 ACCEL="tcg"; [ -w /dev/kvm ] && ACCEL="kvm"
 OVMF=""
 for f in /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd /usr/share/ovmf/OVMF.fd; do
@@ -24,7 +27,7 @@ done
 
 rc_all=0
 boot_one() {
-    local mode="$1" sock="$OUT/qmp-$1.sock" extra=()
+    local mode="$1" sock="$SOCK_DIR/qmp-$1.sock" extra=()
     [ "$mode" = uefi ] && { [ -n "$OVMF" ] || { echo "SKIP uefi: OVMF not found"; return 0; }; extra=(-drive "if=pflash,format=raw,readonly=on,file=$OVMF"); }
     rm -f "$sock"
     qemu-system-x86_64 -accel "$ACCEL" -m 4096 -smp 2 -cpu Westmere \

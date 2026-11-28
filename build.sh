@@ -50,7 +50,8 @@ die() { printf '[build] ERROR: %s\n' "$*" >&2; exit 1; }
 [ "$(id -u)" -eq 0 ] || die "run as root (sudo ./build.sh)"
 
 is_trixie_host() {
-    [ -r /etc/os-release ] && . /etc/os-release && [ "${ID:-}" = debian ] && [ "${VERSION_CODENAME:-}" = trixie ]
+    # Subshell: sourcing os-release must not overwrite this script's VERSION.
+    ( [ -r /etc/os-release ] && . /etc/os-release && [ "${ID:-}" = debian ] && [ "${VERSION_CODENAME:-}" = trixie ] )
 }
 
 # ---------------------------------------------------------------------------
@@ -183,10 +184,10 @@ cd "$ROOT"
 # 6. Structural verification, then checksums of the verified file.
 # ---------------------------------------------------------------------------
 log "running ISO structural checks"
-if ! bash tests/iso-check.sh "$OUT/$ISO_NAME" > "$OUT/iso-check-report.md"; then
-    cat "$OUT/iso-check-report.md"
-    die "ISO structural checks FAILED - release blocker (see out/iso-check-report.md)"
-fi
+ISO_CHECK_RC=0
+bash tests/iso-check.sh "$OUT/$ISO_NAME" > "$OUT/iso-check-report.md" || ISO_CHECK_RC=$?
+cat "$OUT/iso-check-report.md"
+[ "$ISO_CHECK_RC" -eq 0 ] || die "ISO structural checks FAILED - release blocker (see out/iso-check-report.md)"
 
 (
     cd "$OUT"
@@ -206,4 +207,6 @@ fi
     sha256sum -c "$ISO_NAME.sha256"
 )
 
+# Hand the outputs to the invoking user (the build runs as root).
+[ -n "${SUDO_USER:-}" ] && chown -R "$SUDO_USER": "$OUT" 2>/dev/null || true
 log "done: out/$ISO_NAME"

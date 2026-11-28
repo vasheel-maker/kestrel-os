@@ -47,6 +47,7 @@ jobs:
       - name: VM boot test (BIOS + UEFI, 4 GiB RAM)
         run: |
           sudo apt-get install -y -qq qemu-system-x86 ovmf socat python3-pil
+          sudo chown -R "$USER": out
           bash tests/qemu-boot.sh out/*.iso 240
 
       - name: Upload artefacts
