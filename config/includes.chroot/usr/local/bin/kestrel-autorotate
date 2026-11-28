@@ -25,12 +25,19 @@ internal_output() {
 }
 
 # All touchscreen devices (libinput tags them; name match is the fallback).
+# Device names as xinput accepts them. A disabled ("floating") device is
+# listed with a leading "∼ " that is not part of its name, so strip any
+# leading non-alphanumeric characters (DEF-020, found on the real device).
+device_names() {
+    xinput list --name-only 2>/dev/null | sed -E 's/^[^[:alnum:]]+//'
+}
+
 touchscreens() {
-    xinput list --name-only 2>/dev/null | grep -iE 'touch ?screen' || true
+    device_names | grep -iE 'touch ?screen' || true
 }
 
 touchpads() {
-    xinput list --name-only 2>/dev/null | grep -iE 'touchpad' || true
+    device_names | grep -iE 'touchpad' || true
 }
 
 matrix_for() {

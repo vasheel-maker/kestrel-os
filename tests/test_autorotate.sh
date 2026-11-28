@@ -16,10 +16,23 @@ if [ "\$1" = "--query" ]; then
   echo "HDMI-1 disconnected (normal left inverted right x axis y axis)"
 else echo "xrandr \$*" >> "$CALLS"; fi
 STUB
+# Stateful stub: like real xinput, a disabled ("floating") device is listed
+# with a "∼ " prefix by --name-only. Found on the real Chromebook (DEF-020).
 cat > "$T/bin/xinput" <<STUB
 #!/usr/bin/env bash
-if [ "\$1" = "list" ]; then printf 'Virtual core pointer\nElan Touchscreen\nElan Touchpad\nAT Translated Set 2 keyboard\n'
-else echo "xinput \$*" >> "$CALLS"; fi
+state="$T/disabled"
+if [ "\$1" = "list" ]; then
+  echo "Virtual core pointer"; echo "Elan Touchscreen"
+  if [ -e "\$state" ]; then echo "∼ Elan Touchpad"; else echo "Elan Touchpad"; fi
+  echo "AT Translated Set 2 keyboard"
+else
+  echo "xinput \$*" >> "$CALLS"
+  case "\$1:\$2" in
+    "disable:Elan Touchpad") : > "\$state" ;;
+    "enable:Elan Touchpad")  rm -f "\$state" ;;
+    enable:*|disable:*) echo "unable to find device \$2" >&2; exit 1 ;;
+  esac
+fi
 STUB
 printf '#!/bin/sh\nexit 0\n' > "$T/bin/logger"
 chmod +x "$T/bin/"*
@@ -54,7 +67,16 @@ expect "touch matrix right"    "xinput set-prop Elan Touchscreen Coordinate Tran
 expect "touchpad off rotated"  "xinput disable Elan Touchpad"
 expect "touchpad on upright"   "xinput enable Elan Touchpad"
 if grep -q "AT Translated" "$CALLS"; then echo "FAIL: keyboard touched"; fail=$((fail+1)); else pass=$((pass+1)); fi
+if grep -q "∼" "$CALLS"; then echo "FAIL: used a '∼'-prefixed (floating) device name"; fail=$((fail+1)); else pass=$((pass+1)); fi
+if [ ! -e "$T/disabled" ] || [ "$(grep '^xrandr' "$CALLS" | tail -n1 | awk '{print $NF}')" != normal ]; then pass=$((pass+1)); else echo "FAIL: touchpad left disabled after returning upright"; fail=$((fail+1)); fi
 if [ "$(tail -n1 "$CALLS" | cut -c1-12)" = "xinput disab" ]; then pass=$((pass+1)); else echo "FAIL: final state should leave touchpad off when rotated right: $(tail -n1 "$CALLS")"; fail=$((fail+1)); fi
+
+# Scenario 2: the owner's real sequence (from the Chromebook log): normal, left,
+# normal, left, normal. The touchpad must end up enabled.
+rm -f "$T/disabled"
+printf '=== Has accelerometer (orientation: normal)\n    Accelerometer orientation changed: left-up\n    Accelerometer orientation changed: normal\n    Accelerometer orientation changed: left-up\n    Accelerometer orientation changed: normal\n' > "$T/sensor.txt"
+run
+if [ ! -e "$T/disabled" ]; then pass=$((pass+1)); else echo "FAIL: real-device sequence left the touchpad disabled"; fail=$((fail+1)); fi
 
 mkdir -p "$T/cfg/kestrel"; : > "$T/cfg/kestrel/rotation-lock"
 run
