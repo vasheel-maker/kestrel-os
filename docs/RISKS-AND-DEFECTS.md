@@ -25,6 +25,7 @@
 | DEF-004 | Session 1 | Moderate | Firmware glob list in the verify hook was subject to pathname expansion | Fixed: `set -f` around list splitting | `sh -n` only |
 | DEF-005 | Session 1 | Minor | Two test scripts not executable (caught by `lint.sh`) | Fixed | Lint PASS |
 | DEF-006 | Session 1 | Minor | `auto/build` relied on an unconfirmed live-build success message | Fixed: success judged by the ISO's existence | Unexecuted |
+| DEF-007 | Owner report | Major (usability) | Launched via "Run in Terminal" without sudo, the window closed on exit so the owner never saw where the report was saved; the report was also incomplete without root | Fixed in v1.1.0: script asks for the password itself (`sudo -v`, then re-runs as root), falls back gracefully, and waits for Enter before closing | Simulated non-root terminal run: prompt shown, fallback works, archive in Home, pause shown |
 
 ## Known limitations (current)
 

@@ -40,7 +40,7 @@ set -o pipefail
 export LC_ALL=C
 export LANG=C
 
-SCRIPT_VERSION="1.0.0"
+SCRIPT_VERSION="1.1.0"
 CMD_TIMEOUT=25
 
 # Identity used by the sanitiser (who ran the script, which machine).
@@ -85,6 +85,34 @@ sanitise() {
 # Allow the test suite to load sanitise() without running the collection.
 if [ "${HW_SOURCE_ONLY:-0}" = "1" ]; then
     return 0 2>/dev/null || exit 0
+fi
+
+# ----------------------------------------------------------------------------
+# Friendly start when double-clicked / "Run in Terminal":
+#  - ask for administrator access ourselves instead of failing quietly;
+#  - keep the window open at the end so the result can be read.
+# ----------------------------------------------------------------------------
+pause_end() {
+    if [ -t 0 ] && [ -t 1 ]; then
+        echo
+        read -r -p "Press Enter to close this window... " _ || true
+    fi
+}
+trap pause_end EXIT
+
+if [ "$(id -u)" -ne 0 ] && [ -t 0 ] && command -v sudo >/dev/null 2>&1; then
+    echo "This check needs administrator access to read the firmware and kernel logs."
+    echo "It changes nothing on your computer."
+    echo "Please type your Lubuntu password and press Enter."
+    echo "(Nothing appears on screen while you type the password - that is normal.)"
+    echo
+    if sudo -v; then
+        trap - EXIT
+        exec sudo bash "$(readlink -f "$0")" "$@"
+    fi
+    echo
+    echo "Administrator access was not given. Continuing with a less complete report."
+    echo
 fi
 
 # ----------------------------------------------------------------------------
@@ -396,10 +424,13 @@ fi
 chmod 0644 "$ARCHIVE" "$REPORT" 2>/dev/null || true
 
 echo
-echo "Done."
-echo "Report : $REPORT"
-echo "Archive: $ARCHIVE"
+echo "=============================================================="
+echo " DONE. The report was saved in your Home folder:"
 echo
-echo "Next step: open report.txt and skim it, then send the .tar.gz file"
-echo "(or report.txt) back in the chat."
+echo "   $(basename "$ARCHIVE")"
+echo
+echo " Full path: $ARCHIVE"
+echo
+echo " Send that file back in the chat."
+echo "=============================================================="
 exit 0
