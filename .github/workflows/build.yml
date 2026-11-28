@@ -69,7 +69,8 @@ jobs:
           ISO=$(ls out/*.iso)
           SHORT=${GITHUB_SHA::7}
           TAG="v$(cat VERSION)-pre-${SHORT}"
-          gh release create "$TAG" "$ISO" out/CHECKSUMS.txt out/*.sha256 \
+          for f in out/vm-tests/*.png; do cp "$f" "out/vm-$(basename "$f")"; done
+          gh release create "$TAG" "$ISO" out/CHECKSUMS.txt out/*.sha256 out/vm-*.png \
             out/iso-check-report.md out/build-info.txt out/*.manifest \
             --target "$GITHUB_SHA" --prerelease \
             --title "Kestrel OS $(cat VERSION) test build ${SHORT} - for live-USB testing only" \

@@ -3,6 +3,9 @@
 live-boot
 live-config
 live-config-systemd
+# Creates the live session's user and autologin (a live-config recommend,
+# needed explicitly because --apt-recommends is false). DEF-017.
+user-setup
 systemd-sysv
 systemd-timesyncd
 dbus-user-session
