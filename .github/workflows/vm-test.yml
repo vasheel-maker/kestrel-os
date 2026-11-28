@@ -1,0 +1,48 @@
+# Boot-tests the exact ISO published on a release (what the owner downloads),
+# after verifying its checksum, and attaches the screenshots to that release.
+name: vm-test-release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to test (e.g. v0.1.2-pre-fd7f120)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  vm-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the published ISO and verify its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p rel
+          gh release download "${{ inputs.tag }}" -D rel -p '*.iso' -p '*.sha256'
+          (cd rel && sha256sum -c ./*.sha256)
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: Boot test (BIOS + UEFI, 4 GiB RAM)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qemu-system-x86 ovmf socat python3-pil
+          bash tests/qemu-boot.sh rel/*.iso 240
+
+      - name: Attach screenshots to the release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls rel/vm-tests/
+          for f in rel/vm-tests/*.png; do cp "$f" "vm-$(basename "$f")"; done
+          gh release upload "${{ inputs.tag }}" vm-*.png --clobber

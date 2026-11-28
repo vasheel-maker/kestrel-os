@@ -14,7 +14,7 @@ on:
         options: [stock, backports]
   push:
     branches: [main]
-    paths-ignore: ['docs/**', '*.md']
+    paths-ignore: ['docs/**', '*.md', '.github/workflows/vm-test.yml']
 
 permissions:
   contents: write   # to publish the pre-release download
