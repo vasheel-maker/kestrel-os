@@ -1,0 +1,51 @@
+#!/bin/sh
+# Build-time verification. Fails the build (non-zero exit) if anything the
+# project treats as mandatory is missing from the image.
+set -e
+fail=0
+err() { echo "E: verify: $*" >&2; fail=1; }
+
+# 1. Required firmware (from hardware-profile.env, copied in by build.sh).
+. /etc/kestrel/hardware-profile.env
+set -f                      # split the list without expanding globs here
+for g in $REQUIRED_FIRMWARE_GLOBS; do
+    set +f
+    found=0
+    for f in /lib/firmware/$g /usr/lib/firmware/$g; do
+        [ -e "$f" ] && found=1
+    done
+    [ "$found" -eq 1 ] || err "firmware not found: $g"
+    set -f
+done
+set +f
+
+# 2. Required executables.
+for b in calamares xfce4-session xfwm4 xfce4-panel NetworkManager nm-applet \
+         bluetoothctl blueman-manager pipewire wireplumber flatpak \
+         gnome-software firefox-esr lowriter localc ufw; do
+    command -v "$b" >/dev/null 2>&1 || err "missing executable: $b"
+done
+
+# 3. Flathub configured, no Flatpak apps pre-installed.
+flatpak remotes --system | grep -q flathub || err "flathub remote missing"
+[ -z "$(flatpak list --system --app --columns=application 2>/dev/null)" ] \
+    || err "unexpected pre-installed Flatpak apps"
+
+# 4. Kernel infrastructure needed by Flatpak/Snap/AppImage sandboxes.
+k=$(ls /boot/config-* | tail -n1)
+for opt in CONFIG_USER_NS=y CONFIG_SECCOMP=y CONFIG_SQUASHFS= CONFIG_FUSE_FS= \
+           CONFIG_SECURITY_APPARMOR=y CONFIG_OVERLAY_FS= CONFIG_ZRAM=; do
+    grep -q "^$opt" "$k" || err "kernel option not enabled: $opt"
+done
+
+# 5. No credentials, shared identities or build leftovers.
+[ ! -e /etc/ssl/private/ssl-cert-snakeoil.key ] || err "snakeoil key baked into image"
+[ ! -s /etc/machine-id ] || err "/etc/machine-id not empty (would be shared by all installs)"
+ls /etc/ssh/ssh_host_*_key >/dev/null 2>&1 && err "SSH host keys baked into image"
+[ ! -s /root/.bash_history ] || err "root bash history present"
+if grep -rqsE 'PRIVATE KEY-----' /etc /root 2>/dev/null; then
+    err "private key material found"
+fi
+
+[ "$fail" -eq 0 ] || exit 1
+echo "I: verify: all mandatory checks passed"

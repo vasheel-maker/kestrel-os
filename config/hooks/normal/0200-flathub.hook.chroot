@@ -1,0 +1,8 @@
+#!/bin/sh
+# Pre-configure the Flathub remote system-wide (no apps or runtimes are
+# pre-installed; they download on first install). Uses the official
+# .flatpakrepo, which embeds Flathub's signing key; fetched over HTTPS.
+set -e
+flatpak remote-add --system --if-not-exists flathub \
+    https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remotes --system --columns=name,url | grep -q '^flathub'

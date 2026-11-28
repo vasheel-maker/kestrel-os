@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 768" width="1366" height="768" preserveAspectRatio="xMidYMid slice">
+  <!-- Kestrel OS wallpaper (light). Original artwork, CC0. Sized for the
+       target's 1366x768 panel; scales to other resolutions. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4EDE4"/>
+      <stop offset="1" stop-color="#E3D3C2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1366" height="768" fill="url(#g)"/>
+  <path d="M-40 560 C260 470 520 430 760 460 C1000 490 1180 430 1420 330 L1420 800 L-40 800 Z" fill="#D9683A" fill-opacity="0.18"/>
+  <path d="M-40 640 C300 580 600 560 880 600 C1120 634 1260 600 1420 540 L1420 800 L-40 800 Z" fill="#D9683A" fill-opacity="0.18"/>
+</svg>

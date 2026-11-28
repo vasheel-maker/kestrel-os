@@ -1,0 +1,51 @@
+# Requirements traceability matrix: release acceptance criteria (brief §40)
+
+Status key: **PASS** = backed by test evidence · **FAIL** · **BLOCKED** · **NOT TESTED** ·
+**N/A**. "Implemented" means configuration exists in the repository. It is not evidence that the
+feature works.
+
+Snapshot: 2026-11-28, commit at time of writing. **No ISO has been built yet**, so every criterion that
+depends on the image is NOT TESTED.
+
+| # | Criterion | Implementation | Test | Status | Evidence / blocker |
+|---|---|---|---|---|---|
+| 1 | ISO generated | `build.sh`, `auto/config` | CI build | NOT TESTED | Session environment has no Debian mirror access, live-build or loop tooling |
+| 2 | ISO structurally valid | — | `tests/iso-check.sh` | NOT TESTED | Needs an ISO; the check script is also unexecuted |
+| 3 | Integrity verification | `build.sh` checksums | `sha256sum -c` | NOT TESTED | |
+| 4 | ISO bootable | isolinux + GRUB EFI | `tests/qemu-boot.sh` | NOT TESTED | |
+| 5 | Live desktop works | Xfce config in `includes.chroot` | VM screenshots + manual | NOT TESTED | |
+| 6 | Graphical installer works | Calamares | VM install test (to write) | NOT TESTED | |
+| 7 | Installs successfully | Calamares | VM install test (to write) | NOT TESTED | |
+| 8 | Installed system boots alone | — | VM, ISO detached, 3 reboots | NOT TESTED | |
+| 9 | Boots on target Chromebook | BIOS + UEFI boot paths | Physical | NOT TESTED | Needs owner |
+| 10 | Internal storage | stock kernel (sdhci-acpi) | Physical | NOT TESTED | |
+| 11 | Wi-Fi | firmware-iwlwifi, NM | Physical | NOT TESTED | Chipset unconfirmed |
+| 12 | Bluetooth | BlueZ, Blueman | Physical | NOT TESTED | Chipset unconfirmed |
+| 13 | Internal speakers, safely | PipeWire/UCM; config **pending report** | Physical, low volume first | NOT TESTED | Highest risk (D-09) |
+| 14 | Internal microphone | as 13 | Physical | NOT TESTED | |
+| 15 | Headphone jack | as 13 | Physical | NOT TESTED | |
+| 16 | Keyboard | stock; top-row mapping **pending report** | Physical | NOT TESTED | |
+| 17 | Touchpad | libinput defaults (`40-kestrel-touchpad.conf`) | VM partial + physical | NOT TESTED | |
+| 18 | Graphics | i915 + Mesa | VM partial + physical | NOT TESTED | |
+| 19 | Brightness controls | xfce4-power-manager | Physical | NOT TESTED | |
+| 20 | Power management | xfce4-power-manager, logind | Physical | NOT TESTED | |
+| 21 | Native packages (APT) | Debian repos, GNOME Software | VM | NOT TESTED | |
+| 22 | Flatpak + Flathub | hook `0200-flathub` | VM: install an app | NOT TESTED | |
+| 23 | AppImage | libfuse2t64, fuse3 | VM: run an AppImage | NOT TESTED | Integration helper not implemented |
+| 24 | Snap on demand | documented | VM | NOT TESTED | |
+| 25 | System updates | unattended-upgrades | VM | NOT TESTED | |
+| 26 | Default apps work | `40-apps.list.chroot` | VM | NOT TESTED | |
+| 27 | macOS-inspired desktop | panel/xfwm4/xsettings XML | Screenshots | NOT TESTED | Branding renders verified as images only |
+| 28 | No unresolved critical security issue | D-16 | Security review (to do) | NOT TESTED | |
+| 29 | No unresolved major defect | — | Defect register | NOT TESTED | |
+| 30 | ISO matches published checksum | `build.sh` | `sha256sum -c` | NOT TESTED | |
+
+## Supporting component tests already run (with evidence)
+
+| Component | Test | Result | Evidence |
+|---|---|---|---|
+| `tools/hw-diagnose.sh` sanitiser | `tests/test_sanitise.sh`: 21 cases (MACs, serials, UUIDs, SSIDs, hostname, user name, machine-id; no corruption of versions or PCI IDs) | PASS (21/21) | Session 1 run log |
+| `tools/hw-diagnose.sh` end-to-end | Ran as root in a sandbox VM with many tools missing | PASS: exit 0, 874-line report, archive created, no MAC addresses in output | Sandbox is not the Chromebook; this shows robustness, not hardware coverage |
+| Repository static checks | `tests/lint.sh` | PASS (ShellCheck not available in session; runs in CI) | Session 1 |
+| Package names | All 137 entries checked against trixie with madison | PASS | S11 in decision log |
+| Branding assets | Rendered with rsvg-convert, inspected visually | PASS | Session 1 |

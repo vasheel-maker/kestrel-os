@@ -1,0 +1,10 @@
+#!/bin/sh
+# Invoked by `lb build`. POSIX sh has no pipefail, so success is judged by
+# the presence of the ISO rather than the pipeline's exit status.
+set -e
+rm -f ./*.iso
+lb build noauto "${@}" 2>&1 | tee build.log
+if ! ls ./*.iso >/dev/null 2>&1; then
+    echo "E: live-build finished without producing an ISO; see build.log" >&2
+    exit 1
+fi

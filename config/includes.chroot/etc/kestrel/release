@@ -1,0 +1,5 @@
+NAME="Kestrel OS"
+VERSION="0.1.0 (pre-alpha, unbuilt)"
+BASE="Debian 13 (trixie)"
+TARGET="Acer Chromebook N15Q8"
+HOME_URL=""

@@ -1,0 +1,35 @@
+#!/bin/sh
+# System policy: firewall on, security updates automatic, lean services.
+set -e
+
+# Firewall: ufw ships with DEFAULT_INPUT_POLICY="DROP"; enable it at boot.
+sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf
+
+# Automatic installation of Debian security updates (default origin
+# pattern in Debian's 50unattended-upgrades is security-only).
+cat > /etc/apt/apt.conf.d/20auto-upgrades <<'CONF'
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+APT::Periodic::AutocleanInterval "7";
+CONF
+
+# Services that are installed but should not run by default.
+# - cups: socket-activated on demand rather than always running.
+systemctl disable cups.service 2>/dev/null || true
+systemctl enable cups.socket 2>/dev/null || true
+
+# TRIM for eMMC/SSD, weekly.
+systemctl enable fstrim.timer 2>/dev/null || true
+
+# Do not autostart GNOME Software's background update service in Xfce;
+# unattended-upgrades handles security updates, and the app still works
+# when opened. Saves resident memory on a 2 GB machine.
+if [ -f /etc/xdg/autostart/org.gnome.Software.desktop ]; then
+    echo "Hidden=true" >> /etc/xdg/autostart/org.gnome.Software.desktop
+fi
+
+# Never ship per-machine identities in the image. Each boot/installation
+# must generate its own (live-config and Calamares' machineid module do).
+rm -f /etc/ssl/private/ssl-cert-snakeoil.key /etc/ssl/certs/ssl-cert-snakeoil.pem
+: > /etc/machine-id
+rm -f /var/lib/dbus/machine-id

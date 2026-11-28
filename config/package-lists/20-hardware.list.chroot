@@ -1,0 +1,29 @@
+# Hardware support. PROVISIONAL until the hardware report confirms the
+# chipset list (see config/hardware-profile.env and docs/HARDWARE-PROFILE.md).
+intel-microcode
+# Wi-Fi + Bluetooth: Intel 7260 assumed (iwlwifi + btintel firmware)
+firmware-iwlwifi
+wireless-regdb
+wpasupplicant
+iw
+rfkill
+# USB Ethernet adapters for recovery (r8152 needs rtl_nic firmware)
+firmware-realtek
+# Bay Trail audio: SST DSP firmware, SOF alternative, UCM profiles
+firmware-intel-sound
+firmware-sof-signed
+alsa-ucm-conf
+alsa-utils
+# Graphics: Bay Trail = Intel Gen7. Mesa crocus (OpenGL) + legacy i965 VA-API
+xserver-xorg-core
+xserver-xorg-input-libinput
+xserver-xorg-video-fbdev
+xserver-xorg-video-vesa
+x11-xkb-utils
+x11-xserver-utils
+xauth
+libgl1-mesa-dri
+mesa-utils
+i965-va-driver
+# Memory: compressed swap in RAM
+systemd-zram-generator

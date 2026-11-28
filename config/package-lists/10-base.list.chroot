@@ -1,0 +1,35 @@
+# Base system. --apt-recommends is false, so required "recommends" are listed
+# explicitly. Rationale per package group: docs/DECISION-LOG.md (D-07).
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+systemd-timesyncd
+dbus-user-session
+sudo
+locales
+console-setup
+keyboard-configuration
+tzdata
+bash-completion
+less
+nano
+ca-certificates
+curl
+gnupg
+# Archive and filesystem support for external media
+xz-utils
+zstd
+unzip
+7zip
+dosfstools
+exfatprogs
+ntfs-3g
+gvfs
+gvfs-backends
+gvfs-fuse
+udisks2
+# Security
+ufw
+apparmor
+unattended-upgrades

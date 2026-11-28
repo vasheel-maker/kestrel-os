@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Kestrel OS logo. Original artwork, CC0. Two stylised wing strokes
+       forming a rising "K" inside a rounded square. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9683A"/>
+      <stop offset="1" stop-color="#A9431F"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <path d="M84 60 L84 196" stroke="#FFF7EE" stroke-width="22" stroke-linecap="round"/>
+  <path d="M96 140 C130 112 158 86 188 62" stroke="#FFF7EE" stroke-width="22" stroke-linecap="round" fill="none"/>
+  <path d="M124 136 C148 156 168 176 186 196" stroke="#FFF7EE" stroke-opacity="0.78" stroke-width="18" stroke-linecap="round" fill="none"/>
+</svg>

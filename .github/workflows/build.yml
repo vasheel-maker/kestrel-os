@@ -1,0 +1,58 @@
+# Builds the ISO, verifies its structure, boot-tests it in QEMU and uploads
+# the artefacts. GitHub-hosted Ubuntu runners provide Docker (privileged
+# containers) and /dev/kvm. Artefact storage counts against the account's
+# quota for private repositories (about 2 GB per run).
+name: build-iso
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '*.md']
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Static checks
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck libxml2-utils
+          bash tests/test_sanitise.sh
+          bash tests/lint.sh
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache && df -h /
+
+      - name: Build ISO (debian:trixie container)
+        run: sudo ./build.sh --clean
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: VM boot test (BIOS + UEFI, 2 GiB RAM)
+        run: |
+          sudo apt-get install -y -qq qemu-system-x86 ovmf socat python3-pil
+          bash tests/qemu-boot.sh out/*.iso 240
+
+      - name: Upload artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kestrel-os-${{ github.sha }}
+          path: |
+            out/*.iso
+            out/*.sha256
+            out/*.manifest
+            out/CHECKSUMS.txt
+            out/build-info.txt
+            out/iso-check-report.md
+            out/build.log
+            out/vm-tests/*.png
+          retention-days: 14

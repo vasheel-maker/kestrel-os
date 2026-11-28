@@ -1,0 +1,16 @@
+#!/bin/sh
+# Pin default applications in the bottom dock (xfce4-docklike-plugin)
+# for new users. The plugin reads ~/.config/xfce4/panel/docklike-<id>.rc.
+set -e
+d=/etc/skel/.config/xfce4/panel
+mkdir -p "$d"
+pinned=""
+for app in thunar Thunar firefox-esr libreoffice-writer libreoffice-calc \
+           org.gnome.Software xfce4-terminal xfce-settings-manager; do
+    f=/usr/share/applications/$app.desktop
+    if [ -f "$f" ]; then
+        pinned="${pinned}${f};"
+    fi
+done
+[ -n "$pinned" ] || { echo "E: no dock launchers found" >&2; exit 1; }
+printf '[user]\npinned=%s\n' "$pinned" > "$d/docklike-20.rc"

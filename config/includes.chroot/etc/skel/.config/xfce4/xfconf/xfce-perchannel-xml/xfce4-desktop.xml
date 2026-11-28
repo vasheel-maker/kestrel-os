@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Wallpaper for the likely connector names: eDP-1 (Chromebook panel),
+     LVDS-1, HDMI-1, Virtual-1 (QEMU test VM). -->
+<channel name="xfce4-desktop" version="1.0">
+  <property name="backdrop" type="empty">
+    <property name="screen0" type="empty">
+      <property name="monitoreDP-1" type="empty"><property name="workspace0" type="empty">
+        <property name="last-image" type="string" value="/usr/share/kestrel/branding/wallpaper-light.svg"/>
+        <property name="image-style" type="int" value="5"/></property></property>
+      <property name="monitorLVDS-1" type="empty"><property name="workspace0" type="empty">
+        <property name="last-image" type="string" value="/usr/share/kestrel/branding/wallpaper-light.svg"/>
+        <property name="image-style" type="int" value="5"/></property></property>
+      <property name="monitorHDMI-1" type="empty"><property name="workspace0" type="empty">
+        <property name="last-image" type="string" value="/usr/share/kestrel/branding/wallpaper-light.svg"/>
+        <property name="image-style" type="int" value="5"/></property></property>
+      <property name="monitorVirtual-1" type="empty"><property name="workspace0" type="empty">
+        <property name="last-image" type="string" value="/usr/share/kestrel/branding/wallpaper-light.svg"/>
+        <property name="image-style" type="int" value="5"/></property></property>
+    </property>
+  </property>
+  <property name="desktop-icons" type="empty">
+    <property name="style" type="int" value="0"/>
+  </property>
+</channel>

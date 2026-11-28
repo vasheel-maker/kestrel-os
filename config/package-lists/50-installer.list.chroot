@@ -1,0 +1,4 @@
+# Live-session installer. Removed from the installed system by
+# calamares-settings-debian's post-install step.
+calamares
+calamares-settings-debian

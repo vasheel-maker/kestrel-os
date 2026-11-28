@@ -1,0 +1,35 @@
+# Default applications - D-12. Provisional pending RAM/size benchmarks.
+firefox-esr
+firefox-esr-l10n-fr
+libreoffice-writer
+libreoffice-calc
+libreoffice-gtk3
+libreoffice-l10n-fr
+hunspell-en-gb
+hunspell-en-us
+hunspell-fr
+hyphen-fr
+atril
+mousepad
+ristretto
+xarchiver
+galculator
+celluloid
+gnome-disk-utility
+gparted
+deja-dup
+# Software ecosystem - D-13
+gnome-software
+gnome-software-plugin-flatpak
+flatpak
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+fuse3
+libfuse2t64
+# Printing (USB/driverless). Network discovery deliberately not enabled - D-14
+cups
+cups-filters
+ipp-usb
+system-config-printer
+# Firewall front-end
+gufw

@@ -1,0 +1,56 @@
+# Xfce desktop, assembled from components (no xfce4 metapackage) - D-08.
+xfce4-session
+xfwm4
+xfdesktop4
+xfce4-panel
+xfce4-settings
+xfconf
+xfce4-appfinder
+xfce4-notifyd
+xfce4-power-manager
+xfce4-power-manager-plugins
+xfce4-pulseaudio-plugin
+xfce4-whiskermenu-plugin
+xfce4-docklike-plugin
+xfce4-screensaver
+xfce4-screenshooter
+xfce4-terminal
+xfce4-taskmanager
+thunar
+thunar-volman
+thunar-archive-plugin
+tumbler
+xdg-user-dirs
+xdg-utils
+at-spi2-core
+librsvg2-common
+dbus-x11
+mate-polkit
+gnome-keyring
+libpam-gnome-keyring
+lightdm
+lightdm-gtk-greeter
+lightdm-gtk-greeter-settings
+# Audio stack
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+libspa-0.2-bluetooth
+pavucontrol
+# Networking and Bluetooth UI
+network-manager
+network-manager-applet
+bluez
+blueman
+# Look and feel (all Debian main, free licences) - D-11
+arc-theme
+elementary-xfce-icon-theme
+adwaita-icon-theme
+fonts-inter
+fonts-dejavu-core
+fonts-noto-color-emoji
+# Metric-compatible fonts for DOCX/XLSX layout fidelity (Arial/Times/Calibri/Cambria)
+fonts-liberation2
+fonts-crosextra-carlito
+fonts-crosextra-caladea
