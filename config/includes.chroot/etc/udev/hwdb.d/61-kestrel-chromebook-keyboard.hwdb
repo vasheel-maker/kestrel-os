@@ -1,0 +1,14 @@
+# Kestrel OS - Acer Chromebook R11 (board CYAN) internal keyboard.
+#
+# The top-row keys arrive as plain F1-F10. Verified on the device: the
+# "volume up" key opened a terminal's menu, which is the F10 action. This maps
+# the brightness, mute and volume keys to their printed functions. F1-F5
+# (back, forward, refresh, full screen, overview) are left as F-keys for now.
+# Applies only to the built-in keyboard (atkbd) on this model; external
+# keyboards are unaffected. AT scancodes: F6=40 F7=41 F8=42 F9=43 F10=44.
+evdev:atkbd:dmi:bvn*:bvr*:bd*:svnGOOGLE:pnCyan:*
+ KEYBOARD_KEY_40=brightnessdown
+ KEYBOARD_KEY_41=brightnessup
+ KEYBOARD_KEY_42=mute
+ KEYBOARD_KEY_43=volumedown
+ KEYBOARD_KEY_44=volumeup

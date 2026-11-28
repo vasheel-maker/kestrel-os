@@ -37,6 +37,13 @@ for b in calamares xfce4-session xfwm4 xfce4-panel NetworkManager nm-applet \
     command -v "$b" >/dev/null 2>&1 || err "missing executable: $b"
 done
 
+# 2a. Chromebook keyboard mapping matches this model (identity taken from the
+#     owner's hardware report) and does not touch other machines.
+CYAN='evdev:atkbd:dmi:bvncoreboot:bvrMrChromebox-2606.1:bd07/14/2026:br0.0:svnGOOGLE:pnCyan:pvr1.0:rvnGOOGLE:rnCyan:rvr1.0:cvnGOOGLE:ct9:cvr:'
+OTHER='evdev:atkbd:dmi:bvnDell:bvr1.0:bd01/01/2020:svnDell Inc.:pnXPS 13:pvr1:'
+systemd-hwdb query "$CYAN" | grep -q 'KEYBOARD_KEY_44=volumeup' || err "Chromebook keyboard mapping not active for CYAN"
+systemd-hwdb query "$OTHER" | grep -q 'KEYBOARD_KEY_44' && err "keyboard mapping wrongly applies to other machines"
+
 # 2b. Live session can create its user and log in automatically.
 dpkg -s user-setup >/dev/null 2>&1 || err "user-setup missing: live session would have no user"
 dpkg -s live-config >/dev/null 2>&1 || err "live-config missing"

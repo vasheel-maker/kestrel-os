@@ -33,3 +33,7 @@ fi
 rm -f /etc/ssl/private/ssl-cert-snakeoil.key /etc/ssl/certs/ssl-cert-snakeoil.pem
 : > /etc/machine-id
 rm -f /var/lib/dbus/machine-id
+
+# Compile udev hwdb so the Chromebook keyboard mapping (61-kestrel-*.hwdb)
+# is active from the first boot.
+systemd-hwdb update
