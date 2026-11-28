@@ -19,6 +19,12 @@ for g in $REQUIRED_FIRMWARE_GLOBS; do
 done
 set +f
 
+# 1b. Required kernel options for this hardware (from hardware-profile.env).
+kcfg=$(ls /boot/config-* | tail -n1)
+for opt in $REQUIRED_KERNEL_CONFIG; do
+    grep -qE "^CONFIG_${opt}=(y|m)$" "$kcfg" || err "kernel lacks CONFIG_${opt} (needed by this Chromebook)"
+done
+
 # 2. Required executables.
 for b in calamares xfce4-session xfwm4 xfce4-panel NetworkManager nm-applet \
          bluetoothctl blueman-manager pipewire wireplumber flatpak \

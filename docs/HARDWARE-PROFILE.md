@@ -1,36 +1,52 @@
-# Hardware profile: Acer Chromebook N15Q8
+# Hardware profile: Acer Chromebook R11 (CB5-132T, model N15Q8, board CYAN)
 
-**Status: PROVISIONAL.** Nothing in the "Expected" column is confirmed for *this* machine. The
-"Confirmed" column is filled in from the report produced by `tools/hw-diagnose.sh`. When every
-mandatory row is confirmed, set `PROFILE_STATUS=confirmed` in `config/hardware-profile.env`.
+**Status: CONFIRMED** from the owner's hardware report (2026-11-28, script v1.1.0, run as root on
+Ubuntu 26.04.1 LTS with the Lubuntu desktop, kernel 7.0.0-44). Session 1 assumed a CB3-531 "BANJO"
+(Bay Trail). That was wrong: N15Q8 is the R11, as replacement-part listings confirm.
 
-| Component | Expected (source) | Driver / firmware expected | Confirmed |
+"Driver / firmware" is what the **working Ubuntu install** binds and loads, read from its kernel log
+and sysfs. That is the configuration Kestrel reproduces.
+
+| Component | Confirmed hardware | Driver / firmware in use on Ubuntu | Status on Ubuntu |
 |---|---|---|---|
-| Model / board | Acer Chromebook 15 CB3-531, board BANJO (S1; N15Q8 link unverified) | n/a | ☐ |
-| Firmware | MrChromebox RW_LEGACY or UEFI Full ROM (inferred, S2/S4); board EOL | n/a | ☐ |
-| CPU | Celeron N2830 (S12) or N2840; Silvermont, 2C/2T, x86_64, SSE4.2, no AVX | `intel_idle`, `intel_pstate`; `intel-microcode` | ☐ |
-| RAM | 2 GB (typical for this model; unconfirmed) | n/a | ☐ |
-| Storage | 16 GB eMMC (typical; unconfirmed) | `sdhci-acpi`, `mmc_block` | ☐ |
-| Graphics | Intel HD (Bay Trail, Gen7) | `i915`; Mesa `crocus`; VA-API `i965` | ☐ |
-| Display | 15.6" 1366×768 (S12) | eDP via i915 | ☐ |
-| Wi-Fi | Intel Wireless 7260 (assumption) | `iwlwifi`; `iwlwifi-7260-*.ucode` | ☐ |
-| Bluetooth | Intel 7260 combo (assumption) | `btusb`/`btintel`; `intel/ibt-*` | ☐ |
-| Audio | SST DSP + Maxim MAX98090 codec + TI TS3A227E headset switch (typical for Bay Trail Chromebooks; S6, S8) | SST Atom platform or SOF BYT; machine driver `cht-bsw-max98090` / `byt-max98090`; `intel/fw_sst_0f28.bin`; UCM `chtmax98090` | ☐ |
-| Speaker amplifier | Integrated in codec (assumption; no smart-amp evidence found) | none extra | ☐ |
-| Keyboard | i8042 AT keyboard, Chromebook top row | `atkbd`; mapping TBD (hwdb or keyd) | ☐ |
-| Touchpad | I²C (Elan or Cypress, typical) | `elan_i2c` or `cyapa`; libinput | ☐ |
-| Webcam | USB UVC | `uvcvideo` | ☐ |
-| SD reader | SDHCI (ACPI) | `sdhci-acpi` | ☐ |
-| EC / battery | ChromeOS EC (LPC) | `cros_ec_lpcs`, ACPI battery | ☐ |
-| HDMI out | Present on CB3-531 | i915; HDMI audio via `hdmi_lpe_audio` | ☐ |
+| Model / board | GOOGLE Cyan 1.0 (Acer R11 CB5-132T) | — | — |
+| Firmware | coreboot **MrChromebox-2606.1** (14 Jul 2026), **UEFI Full ROM**, 64-bit UEFI boot, 8 MB ROM | GRUB via shim | Works |
+| CPU | Celeron **N3060**, Airmont (Braswell), 2C/2T, 0.48–2.48 GHz; SSE4.2, AES-NI, no AVX (x86-64-v2) | `intel_cpufreq` (passive) + schedutil; `intel_idle` (C1–C7S) | Works |
+| RAM | **4 GB** DDR3-1600 (2 × 2 GB Hynix HMT425S6CFR6A-PB, reported by DMI as SODIMM) | — | — |
+| Storage | **29 GB eMMC** SK Hynix HBG4a2; wear indicators good (pre-EOL 0x01, life 0–10%) | `sdhci-pci`, `mmc_block`; mq-deadline; fstrim weekly | Works; **99% full** |
+| SD reader | Braswell SD controller 8086:2296 (a 233 GB exFAT card is inserted) | `sdhci-pci` | Works |
+| Graphics | Intel HD Graphics 400 (Braswell, Gen8) 8086:22b1 | `i915`; Xorg modesetting; Mesa **crocus**, OpenGL 4.6 | Works |
+| Display | 11.6" **1366×768** eDP (AU Optronics 0x405c), backlight `intel_backlight` (0–921) | i915 | Works |
+| Touchscreen | Elan, I²C (ELAN0001) | `elants_i2c` | Detected |
+| Touchpad | Elan, I²C (ELAN0000), 103 × 57 mm | `elan_i2c` | Detected |
+| Keyboard | AT (i8042); Chromebook top row | `atkbd`; no custom mapping installed | **Top-row behaviour unknown** |
+| Tablet hardware | 360° hinge; 2 accelerometers via ChromeOS EC; Intel Virtual Buttons | `cros-ec-sensors`, `intel-vbtn` | Detected |
+| Wi-Fi | **Intel Dual Band Wireless-AC 7265** 8086:095a (sub 5010), WPA3/SAE capable | `iwlwifi`/`iwlmvm`; `iwlwifi-7265D-29.ucode` | Works (connected) |
+| Bluetooth | Intel 8087:0a2a, BT 4.2 | `btusb`/`btintel`; `intel/ibt-hw-37.8.10-fw-1.10.3.11.e.bseq` | Works (controller up) |
+| Audio DSP | Braswell LPE 808622A8 | **SOF** (`sof-audio-acpi-intel-byt`), firmware `intel/sof/sof-cht.ri` v2.2.0, topology `intel/sof-tplg/sof-cht-max98090.tplg` | Card created |
+| Audio codec | **Maxim MAX98090** (REVID 0x43), I²C 193C9890; speaker amplifier is inside the codec | `snd_soc_max98090`; machine driver `cht-bsw-max98090_ti` | — |
+| Headset detect | TI TS3A227E (104C227E) | `snd_soc_ts3a227e` | Jack input present |
+| UCM profile | `chtmax98090` → verb HiFi: Speaker, Headphones, Internal Mic, Headset Mic | alsa-ucm-conf 1.2.15.3; PipeWire 1.6.2 + WirePlumber 0.5.13 | **Speakers not confirmed** (only "Headphones" sink visible at report time) |
+| HDMI audio | Braswell HDMI codec on HDA 8086:2284 | `snd_hda_intel` | Present |
+| Webcam | Chicony HD WebCam 04f2:b490 | `uvcvideo` | Detected |
+| USB | xHCI 8086:22b5 (USB 2.0 + 3.0 root hubs) | `xhci_pci` | Works |
+| EC / battery | ChromeOS EC (LPC); SANYO AC15A3J 3-cell, **69% health**, 305 cycles | `cros_ec_lpcs`, `acpi-battery`, `cros-charge-control` | Works |
+| Thermal | coretemp, ChromeOS EC sensors (TMP432); fanless | `thermald` running | Works |
+| Suspend | S3 available (`mem_sleep` = deep) | — | **No suspend recorded in last 5 boots: untested** |
 
-## What the report must answer before the configuration is finalised
+## Differences from session 1's assumptions that change the build
 
-1. Exact DMI identity, and whether the BIOS version string shows MrChromebox, plus boot mode (UEFI or legacy).
-2. The real Wi-Fi and Bluetooth PCI/USB IDs. This decides the firmware package list.
-3. For audio: the sound card name, which kernel modules are bound, which UCM profile Lubuntu uses, whether
-   a Chromebook audio script was ever installed, the kernel config symbols, and whether the speakers
-   currently work.
-4. Whether Lubuntu uses any kernel command-line workaround (for example a C-state limit).
-5. Touchpad driver, and how Lubuntu currently maps the top-row keys.
-6. RAM, storage size and eMMC wear indicators (`pre_eol_info`, `life_time`).
+1. **Audio uses SOF, not the SST driver.** The Bay Trail SST firmware (`firmware-intel-sound`) was dropped.
+   The build now requires `sof-cht.ri`, `sof-cht-max98090.tplg` and the matching kernel options.
+2. **Wi-Fi is the 7265, not the 7260.** The required firmware changed to `iwlwifi-7265D-*` and `ibt-hw-37.8*`.
+3. **4 GB RAM, 29 GB storage.** Memory pressure is much less severe than planned; storage is roomier.
+4. **UEFI Full ROM, current firmware.** No legacy-BIOS path is needed for this machine. It is kept only for VM tests.
+5. **It is a convertible with a touchscreen.** That brings new questions (rotation, on-screen keyboard); see D-21.
+
+## Still unknown (needs the owner)
+
+- Do the **internal speakers** produce sound in Ubuntu today? Does the **internal microphone** work?
+- Were headphones plugged in when the report ran? (This would explain the "Headphones" sink.)
+- Do the **brightness/volume keys** on the top row work?
+- Does closing the lid **suspend and resume** correctly?
+- Is the machine used folded as a **tablet**?

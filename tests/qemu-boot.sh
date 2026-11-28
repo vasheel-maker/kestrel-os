@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # =============================================================================
 # Kestrel OS - virtual machine boot smoke test (brief section 29, stage 1)
-# Boots the exact ISO in QEMU with the target's constraints (2 GiB RAM,
-# 2 CPUs, a Nehalem CPU model: SSE4.2, no AVX/AES, close to Bay Trail's
-# Silvermont cores), in BIOS and UEFI mode, and captures screenshots.
+# Boots the exact ISO in QEMU with the target's constraints (4 GiB RAM,
+# 2 CPUs, a Westmere CPU model: SSE4.2 + AES-NI, no AVX, matching the
+# target's Celeron N3060), in BIOS and UEFI mode, and captures screenshots.
 #
 # Usage: bash tests/qemu-boot.sh image.iso [seconds-to-wait]
 # Needs: qemu-system-x86_64, ovmf (for UEFI); KVM strongly recommended.
@@ -27,7 +27,7 @@ boot_one() {
     local mode="$1" sock="$OUT/qmp-$1.sock" extra=()
     [ "$mode" = uefi ] && { [ -n "$OVMF" ] || { echo "SKIP uefi: OVMF not found"; return 0; }; extra=(-drive "if=pflash,format=raw,readonly=on,file=$OVMF"); }
     rm -f "$sock"
-    qemu-system-x86_64 -accel "$ACCEL" -m 2048 -smp 2 -cpu Nehalem \
+    qemu-system-x86_64 -accel "$ACCEL" -m 4096 -smp 2 -cpu Westmere \
         -cdrom "$ISO" -boot d -vga std -display none \
         -qmp "unix:$sock,server,nowait" -no-reboot "${extra[@]}" &
     local pid=$!

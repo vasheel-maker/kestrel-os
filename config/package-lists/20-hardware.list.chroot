@@ -1,7 +1,7 @@
-# Hardware support. PROVISIONAL until the hardware report confirms the
-# chipset list (see config/hardware-profile.env and docs/HARDWARE-PROFILE.md).
+# Hardware support for the Acer Chromebook R11 (CYAN, Braswell), matched to
+# the drivers and firmware the working Ubuntu install uses (hardware report).
 intel-microcode
-# Wi-Fi + Bluetooth: Intel 7260 assumed (iwlwifi + btintel firmware)
+# Wi-Fi + Bluetooth: Intel Dual Band Wireless-AC 7265 (iwlwifi 7265D) + 8087:0a2a
 firmware-iwlwifi
 wireless-regdb
 wpasupplicant
@@ -9,12 +9,13 @@ iw
 rfkill
 # USB Ethernet adapters for recovery (r8152 needs rtl_nic firmware)
 firmware-realtek
-# Bay Trail audio: SST DSP firmware, SOF alternative, UCM profiles
-firmware-intel-sound
+# Audio: SOF on the Braswell DSP (sof-cht.ri, sof-cht-max98090.tplg),
+# MAX98090 codec, UCM profile chtmax98090. alsa-ucm-conf is pinned to
+# trixie-backports (config/archives). The SST firmware is not used.
 firmware-sof-signed
 alsa-ucm-conf
 alsa-utils
-# Graphics: Bay Trail = Intel Gen7. Mesa crocus (OpenGL) + legacy i965 VA-API
+# Graphics: Braswell = Intel HD 400 (Gen8). Mesa crocus (OpenGL 4.6), i965 VA-API
 xserver-xorg-core
 xserver-xorg-input-libinput
 xserver-xorg-video-fbdev
@@ -25,5 +26,7 @@ xauth
 libgl1-mesa-dri
 mesa-utils
 i965-va-driver
+# Thermal: thermald runs without errors on the working install
+thermald
 # Memory: compressed swap in RAM
 systemd-zram-generator

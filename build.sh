@@ -6,6 +6,9 @@
 #   sudo ./build.sh                 build in a debian:trixie container (podman
 #                                   or docker), or natively on Debian 13
 #   sudo ./build.sh --clean         purge caches first (use for release builds)
+#   KESTREL_KERNEL=backports sudo ./build.sh
+#                                   use the trixie-backports kernel instead
+#                                   of Debian 13's stock kernel
 #   SNAPSHOT=20261128T000000Z sudo ./build.sh
 #                                   pin every package to snapshot.debian.org at
 #                                   that timestamp (reproducible inputs; NO
@@ -61,7 +64,7 @@ if [ "$IN_CONTAINER" -eq 0 ] && ! is_trixie_host; then
     "$ENGINE" pull "$IMAGE"
     DIGEST="$("$ENGINE" image inspect --format '{{index .RepoDigests 0}}' "$IMAGE" 2>/dev/null || echo unknown)"
     exec "$ENGINE" run --rm --privileged \
-        -e SNAPSHOT="${SNAPSHOT:-}" -e CONTAINER_DIGEST="$DIGEST" \
+        -e SNAPSHOT="${SNAPSHOT:-}" -e KESTREL_KERNEL="${KESTREL_KERNEL:-}" -e CONTAINER_DIGEST="$DIGEST" \
         -v "$ROOT":/src -w /src "$IMAGE" \
         bash -c "apt-get update -qq && apt-get install -y -qq live-build xorriso squashfs-tools mtools dosfstools git file fdisk >/dev/null && ./build.sh --in-container $([ $CLEAN -eq 1 ] && echo --clean)"
 fi
@@ -109,7 +112,22 @@ fi
 rm -rf "$BUILD_DIR/auto" "$BUILD_DIR/config"
 cp -a auto "$BUILD_DIR/"
 mkdir -p "$BUILD_DIR/config"
-cp -a config/package-lists config/hooks config/includes.chroot "$BUILD_DIR/config/"
+cp -a config/package-lists config/hooks config/includes.chroot config/archives "$BUILD_DIR/config/"
+
+# Kernel selection (see config/hardware-profile.env).
+KESTREL_KERNEL="${KESTREL_KERNEL:-$KESTREL_KERNEL_DEFAULT}"
+case "$KESTREL_KERNEL" in
+    stock) log "kernel: Debian 13 stock (security-team supported)" ;;
+    backports)
+        log "kernel: trixie-backports (newer; best-effort security support)"
+        for dest in "$BUILD_DIR/config/archives/kestrel-kernel.pref.chroot" \
+                    "$BUILD_DIR/config/includes.chroot/etc/apt/preferences.d/kestrel-kernel.pref"; do
+            mkdir -p "$(dirname "$dest")"
+            printf 'Package: linux-image-* linux-headers-* linux-kbuild-* linux-base firmware-iwlwifi\nPin: release n=trixie-backports\nPin-Priority: 990\n' > "$dest"
+        done
+        SUFFIX="${SUFFIX}-bpokernel" ;;
+    *) die "KESTREL_KERNEL must be 'stock' or 'backports'" ;;
+esac
 install -D -m 0644 config/hardware-profile.env "$BUILD_DIR/config/includes.chroot/etc/kestrel/hardware-profile.env"
 
 # ---------------------------------------------------------------------------
@@ -144,7 +162,8 @@ cd "$ROOT"
     echo "build date (UTC)   : $(date -u '+%Y-%m-%d %H:%M:%S')"
     echo "git commit         : $COMMIT$DIRTY"
     echo "SOURCE_DATE_EPOCH  : $SOURCE_DATE_EPOCH"
-    echo "hardware profile   : $PROFILE_STATUS"
+    echo "hardware profile   : $PROFILE_STATUS ($BOARD_CODENAME)"
+    echo "kernel choice      : $KESTREL_KERNEL"
     echo "mirror             : ${KESTREL_MIRROR:-http://deb.debian.org/debian/ (current)}"
     echo "security mirror    : ${KESTREL_SECURITY_MIRROR:-http://security.debian.org/debian-security/ (current)}"
     echo "live-build         : $(dpkg-query -W -f='${Version}' live-build)"

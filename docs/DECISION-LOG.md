@@ -5,7 +5,7 @@ Classification key: **Official** (vendor/project docs), **Verified** (independen
 **Community** (forum/bug-tracker reports), **Assessment** (engineering judgement, untested),
 **Unverified** (assumption awaiting the hardware report).
 
-Last updated: 2026-11-28 (session 1).
+Last updated: 2026-11-28 (session 2: hardware report received; D-01, D-02, D-03, D-09 revised; D-21, D-22 added).
 
 ## Sources consulted (session 1)
 
@@ -23,7 +23,14 @@ Last updated: 2026-11-28 (session 1).
 | S10 | debian.org release info + 13.3–13.7 point-release notes | Debian 13 supported to 2028-08-09, LTS to 2030-06-30; 13.7 kernel ABI 6.12.107+deb13 |
 | S11 | qa.debian.org *madison* | Every package in `config/package-lists/` confirmed present in trixie (incl. live-build 1:20250505+deb13u1, Xfce 4.20, GNOME Software 48.3) |
 | S12 | notebookcheck.net, CB3-531 spec page | Celeron N2830, 1366×768 15.6" panel |
-| S13 | deviwiki / Intel ark | Intel 7260: iwlwifi driver, needs `iwlwifi-7260-*.ucode` |
+| S13 | deviwiki / Intel ark | Intel 7260: iwlwifi driver, needs `iwlwifi-7260-*.ucode` (superseded: the machine has a 7265) |
+| S14 | **Owner's hardware report**, 2026-11-28 (`hw-diagnose.sh` 1.1.0, root) and Ubuntu 7.0.14 kernel config | Primary evidence for every hardware fact in `HARDWARE-PROFILE.md` |
+| S15 | Replacement-part listings (Newegg, gotlaptopparts) | "Acer Chromebook R11 CB5-132T **N15Q8**" |
+| S16 | qa.debian.org madison, trixie + trixie-backports | trixie: linux 6.12.117, firmware-sof-signed 2025.01, alsa-ucm-conf 1.2.14, firmware-iwlwifi 20250410. Backports: linux 7.3.4, alsa-ucm-conf 1.2.16.1, firmware-iwlwifi 20260916 |
+
+Attempted but blocked in session 2: sources.debian.org (file list of firmware-sof 2025.01) and
+salsa.debian.org (Debian kernel x86 config). Both refused automated access. Their questions are now
+enforced at build time instead (`REQUIRED_FIRMWARE_GLOBS`, `REQUIRED_KERNEL_CONFIG`).
 
 Not yet consulted in depth (planned once the hardware report arrives): chrultrabook per-device Linux notes for
 BANJO (the page's table did not render for automated reading), WeirdTreeThing `chromebook-linux-audio`
@@ -31,17 +38,40 @@ source for BYT, Debian kernel config for `SND_SST_ATOM_HIFI2_PLATFORM` / `SND_SO
 
 ## Decisions
 
-**D-01 Foundation: Debian 13 "trixie", amd64.** *Official (S10).* Five-year life cycle, signed repositories,
+**D-01 (revised, session 2) Foundation: Debian 13, stock kernel by default; backports kernel as a one-flag
+alternative.** The report shows everything working on Ubuntu 26.04 with kernel 7.0. Debian 13 ships 6.12 LTS
+(security-team supported) and offers 7.3 in backports (newer and closer to the proven 7.0, but security
+support is best-effort). The decisive question is whether audio works on 6.12 with the same SOF firmware and
+topology. The configuration could not be read in advance, so the build fails unless every driver the Ubuntu
+install uses is present (`REQUIRED_KERNEL_CONFIG`). If 6.12 fails the live-USB audio test,
+`KESTREL_KERNEL=backports` switches kernels without other changes. ALSA UCM profiles are taken from
+backports (1.2.16.1, newer than Ubuntu's 1.2.15.3) because they are data-only and low-risk.
+**Ubuntu 26.04 LTS as the base** was reconsidered and remains the strongest compatibility fallback: it is the
+exact working stack, with Calamares already used by Lubuntu. It is not chosen as the default because (a)
+Firefox on Ubuntu is snap-only, which needs a third-party APT repository to avoid; (b) Ubuntu's own image
+tooling (livecd-rootfs) is not designed for third-party reproducible builds; (c) the brief prefers Debian
+Stable unless an alternative is *demonstrably* better, and that is not yet demonstrated for Debian 13 either
+way. **Reverse if:** neither Debian kernel gives working internal audio in live testing.
+
+*Superseded session 1 text:* **D-01 Foundation: Debian 13 "trixie", amd64.** *Official (S10).* Five-year life cycle, signed repositories,
 current point release 13.7. **Alternative:** Ubuntu 24.04 base, which is closest to the working Lubuntu
 install. **Reverse if:** the hardware report shows audio or Wi-Fi working on Lubuntu only because of an
 Ubuntu-specific kernel option or patch that Debian lacks. Fallback in that case is Debian's backports kernel
 or an Ubuntu LTS base.
 
-**D-02 Target identity: N15Q8 is probably the CB3-531 (BANJO, Bay Trail).** *Unverified.* The CB3-531 → Banjo
+**D-02 (corrected, session 2) Target identity: Acer Chromebook R11 CB5-132T, board CYAN, Braswell
+Celeron N3060.** *Verified (S14, S15).* Session 1's identification below was **wrong** and is kept only as
+a record. Every Bay Trail-specific choice it led to has been replaced.
+
+*Superseded:* **D-02 Target identity: N15Q8 is probably the CB3-531 (BANJO, Bay Trail).** *Unverified.* The CB3-531 → Banjo
 mapping is official (S1). The link between N15Q8 and CB3-531 is my inference from Acer's regulatory model
 numbering; I found no source confirming it. The diagnostic script settles it from DMI data.
 
-**D-03 Firmware: no changes; boot both BIOS and UEFI.** *Official (S2) + Community (S4).* Lubuntu already boots,
+**D-03 (confirmed, session 2):** MrChromebox **UEFI Full ROM 2606.1** (July 2026), booting in UEFI mode.
+No firmware change is needed or planned. The ISO's legacy-BIOS loader is kept only so VM tests can run in
+both modes.
+
+*Session 1 text:* **D-03 Firmware: no changes; boot both BIOS and UEFI.** *Official (S2) + Community (S4).* Lubuntu already boots,
 and S4 says Bay Trail factory firmware cannot boot other OSes. So MrChromebox firmware (RW_LEGACY or UEFI
 Full ROM) is very likely already installed. That is an inference; the report will confirm it. BANJO is EOL at
 MrChromebox, so no further firmware fixes should be expected. The ISO includes isolinux (BIOS) and GRUB EFI
@@ -68,7 +98,16 @@ Its panel can provide both the top bar and the dock without a separate dock proc
 alternative. No RAM comparison has been measured here, and I am not citing third-party figures as if they
 applied to this machine.
 
-**D-09 Audio: PipeWire + WirePlumber + ALSA UCM; reproduce Lubuntu's working setup.** *Community (S6–S9).*
+**D-09 (revised, session 2) Audio: reproduce the Ubuntu stack exactly.** SOF driver on the Braswell DSP;
+firmware `sof-cht.ri` (SOF v2.2.0, an older platform frozen at that release); topology
+`sof-cht-max98090.tplg`; machine driver `cht-bsw-max98090_ti`; codec MAX98090 with its built-in speaker
+amplifier; TS3A227E headset switch; UCM `chtmax98090`; PipeWire + WirePlumber. Ubuntu needs **no custom
+audio configuration, scripts or module options**: the report found none. The SST driver and its firmware
+are not used and were removed. **Safety:** the speaker amplifier is internal to the MAX98090 codec, so there
+is no separate smart amplifier that needs protection firmware. UCM sets levels; physical tests still start at
+low volume. **Open:** speaker output is not yet confirmed on the Ubuntu install itself.
+
+*Session 1 text:* **D-09 Audio: PipeWire + WirePlumber + ALSA UCM; reproduce Lubuntu's working setup.** *Community (S6–S9).*
 This is the highest-risk requirement. Bay Trail Chromebook audio (MAX98090 codec on the SST DSP) has a record
 of failing out of the box (S6) and of kernel regressions (S7). **Plan:** compare the Lubuntu report (modules,
 UCM files, any custom scripts, kernel config) with Debian 13 and add only the missing pieces, with each
@@ -122,3 +161,14 @@ go into `out/build-info.txt`. No bit-for-bit reproducibility is claimed.
 
 **D-20 Name: "Kestrel OS" (provisional).** Not checked for trademark conflicts. Do that before any public
 distribution.
+
+**D-21 (new) Convertible and touchscreen.** *Assessment.* Touch input works through libinput with no extra
+packages. Xfce is not designed for tablet use: it has no automatic rotation, and on-screen keyboards for it
+are basic. **Default:** touchscreen enabled; no rotation daemon or on-screen keyboard until the owner says
+tablet mode matters. If it does, the plan is `iio-sensor-proxy` plus a small rotation helper (the
+accelerometers are exposed through the ChromeOS EC) and an on-screen keyboard, measured for memory cost.
+
+**D-22 (new) Revised resource targets.** *From S14.* With 4 GB RAM and 29 GB eMMC, the brief's 2 GB/16 GB
+targets become stretch goals rather than limits. Targets kept: idle RAM ≤ 450 MB, installed size ≤ 6 GB, boot
+≤ 30 s. **Baseline to beat (measured on the current Ubuntu/Lubuntu install):** 33.1 s to graphical target
+(27.2 s in userspace, including cloud-init, snapd and ModemManager, none of which a laptop needs).

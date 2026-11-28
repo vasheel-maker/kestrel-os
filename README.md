@@ -1,14 +1,15 @@
 # Kestrel OS
 
 A lightweight, macOS-inspired Linux system built on Debian 13, for one machine: the
-**Acer Chromebook N15Q8** (most likely the CB3-531 "BANJO", Intel Bay Trail; to be confirmed).
+**Acer Chromebook R11** (CB5-132T, model N15Q8, board CYAN; Intel Braswell Celeron N3060, 4 GB RAM,
+29 GB eMMC, 11.6" touchscreen convertible), confirmed from the owner's hardware report.
 
 ## Status
 
 | | |
 |---|---|
 | Release classification | **Pre-alpha. No ISO has been built.** |
-| Hardware profile | Provisional (awaiting the hardware report) |
+| Hardware profile | **Confirmed** (hardware report, 2026-11-28) |
 | Build configuration | Written, linted and package names verified; **never executed** |
 | Hardware diagnostic | Complete; unit-tested and run end-to-end in a sandbox |
 
@@ -20,24 +21,11 @@ these. Everything that does not depend on them has been done. Building needs any
 with about 25 GB free and internet access, or the included GitHub Actions workflow. The Chromebook itself
 is too small (16 GB eMMC) to build on.
 
-## Step 1 for the owner: run the hardware diagnostic (5 minutes, read-only)
+## Hardware diagnostic: done
 
-The configuration for audio, Wi-Fi, Bluetooth and keyboard depends on what is actually inside your
-machine. This script reads it. It installs nothing, changes nothing and never touches firmware.
-
-1. On the Chromebook, in Lubuntu, download `hw-diagnose.sh` (for example to your Downloads folder).
-2. Open a terminal: **Ctrl + Alt + T**.
-3. Type `cd ~/Downloads` and press Enter.
-4. Type `sudo bash hw-diagnose.sh` and press Enter, then your password. (Typed characters stay hidden.)
-5. It finishes in under a minute and prints the location of a file named like
-   `kestrel-hw-report-20261128-141500.tar.gz` in your home folder.
-6. Optionally open `report.txt` in the same folder to see what it contains. MAC addresses, serial
-   numbers, Wi-Fi network names, your user name and hostname are replaced with placeholders.
-7. Send the `.tar.gz` file back in the chat. If that is awkward, `report.txt` alone is enough.
-
-Also say, in a sentence each: do the **speakers** work in Lubuntu today? The **microphone**? The
-**headphone jack**? Have you ever run a Chromebook audio fix script? Do the **brightness and volume keys**
-work? Does **suspend** (closing the lid) resume properly?
+The owner ran `tools/hw-diagnose.sh` on 2026-11-28. Results are in `docs/HARDWARE-PROFILE.md`.
+Still open: whether the internal speakers, microphone, top-row keys and suspend work on the current
+system, and whether tablet mode matters.
 
 ## Building the ISO
 
@@ -74,7 +62,7 @@ docs/                       decision log, hardware profile, traceability matrix,
 
 ## Roadmap
 
-1. **Hardware confirmation:** owner runs the diagnostic; the profile is finalised and the audio and keyboard configuration written.
+1. ~~**Hardware confirmation**~~ done (session 2). Remaining owner answers: speakers, keys, suspend, tablet use.
 2. **First build:** iterate until `iso-check.sh` passes; record footprint and package manifest.
 3. **VM stage:** live boot, Calamares install to a disposable disk, independent boot, reboot persistence, package-ecosystem tests (APT, Flatpak, AppImage, Snap).
 4. **Desktop finish:** Calamares branding, boot splash, light/dark toggle, AppImage integration, screenshots review at 1366×768.

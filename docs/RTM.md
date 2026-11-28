@@ -4,7 +4,7 @@ Status key: **PASS** = backed by test evidence · **FAIL** · **BLOCKED** · **N
 **N/A**. "Implemented" means configuration exists in the repository. It is not evidence that the
 feature works.
 
-Snapshot: 2026-11-28, commit at time of writing. **No ISO has been built yet**, so every criterion that
+Snapshot: 2026-11-28, session 2 (hardware report received). **No ISO has been built yet**, so every criterion that
 depends on the image is NOT TESTED.
 
 | # | Criterion | Implementation | Test | Status | Evidence / blocker |
@@ -19,12 +19,12 @@ depends on the image is NOT TESTED.
 | 8 | Installed system boots alone | — | VM, ISO detached, 3 reboots | NOT TESTED | |
 | 9 | Boots on target Chromebook | BIOS + UEFI boot paths | Physical | NOT TESTED | Needs owner |
 | 10 | Internal storage | stock kernel (sdhci-acpi) | Physical | NOT TESTED | |
-| 11 | Wi-Fi | firmware-iwlwifi, NM | Physical | NOT TESTED | Chipset unconfirmed |
-| 12 | Bluetooth | BlueZ, Blueman | Physical | NOT TESTED | Chipset unconfirmed |
-| 13 | Internal speakers, safely | PipeWire/UCM; config **pending report** | Physical, low volume first | NOT TESTED | Highest risk (D-09) |
+| 11 | Wi-Fi | firmware-iwlwifi (7265D), NM | Physical | NOT TESTED | Chipset confirmed: Intel 7265; works on current Ubuntu |
+| 12 | Bluetooth | BlueZ, Blueman; ibt-hw-37.8 firmware | Physical | NOT TESTED | Chipset confirmed: Intel 8087:0a2a; works on current Ubuntu |
+| 13 | Internal speakers, safely | SOF + chtmax98090 UCM (D-09); kernel/firmware enforced by verify hook | Physical, low volume first | NOT TESTED | Highest risk. Not yet confirmed working even on Ubuntu |
 | 14 | Internal microphone | as 13 | Physical | NOT TESTED | |
 | 15 | Headphone jack | as 13 | Physical | NOT TESTED | |
-| 16 | Keyboard | stock; top-row mapping **pending report** | Physical | NOT TESTED | |
+| 16 | Keyboard | stock atkbd; top-row mapping pending owner's answer | Physical | NOT TESTED | |
 | 17 | Touchpad | libinput defaults (`40-kestrel-touchpad.conf`) | VM partial + physical | NOT TESTED | |
 | 18 | Graphics | i915 + Mesa | VM partial + physical | NOT TESTED | |
 | 19 | Brightness controls | xfce4-power-manager | Physical | NOT TESTED | |
@@ -47,5 +47,6 @@ depends on the image is NOT TESTED.
 | `tools/hw-diagnose.sh` sanitiser | `tests/test_sanitise.sh`: 21 cases (MACs, serials, UUIDs, SSIDs, hostname, user name, machine-id; no corruption of versions or PCI IDs) | PASS (21/21) | Session 1 run log |
 | `tools/hw-diagnose.sh` end-to-end | Ran as root in a sandbox VM with many tools missing | PASS: exit 0, 874-line report, archive created, no MAC addresses in output | Sandbox is not the Chromebook; this shows robustness, not hardware coverage |
 | Repository static checks | `tests/lint.sh` | PASS (ShellCheck not available in session; runs in CI) | Session 1 |
-| Package names | All 137 entries checked against trixie with madison | PASS | S11 in decision log |
+| Package names | All entries checked against trixie with madison (session 1); package removed/added in session 2: firmware-intel-sound removed, thermald added (in trixie) | PASS | S11 |
+| Hardware discovery (§5) | Owner ran `hw-diagnose.sh` 1.1.0 as root on the target | PASS | `report.txt` 2026-11-28; profile in `HARDWARE-PROFILE.md` |
 | Branding assets | Rendered with rsvg-convert, inspected visually | PASS | Session 1 |

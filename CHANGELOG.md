@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1-pre (2026-11-28), session 2. Not built.
+- Hardware report received: target corrected to Acer R11 CB5-132T (CYAN, Braswell N3060, 4 GB, 29 GB eMMC, touchscreen convertible).
+- Audio path switched from SST to SOF (sof-cht.ri + sof-cht-max98090.tplg), matching the working Ubuntu install.
+- Wi-Fi/BT firmware requirements set to Intel 7265D / ibt-hw-37.8. Kernel options required by the hardware now enforced at build time.
+- alsa-ucm-conf from trixie-backports; optional backports kernel (KESTREL_KERNEL=backports).
+- VM test: 4 GiB RAM, Westmere CPU model (AES-NI, no AVX), like the N3060.
+- hw-diagnose 1.1.0: asks for the password itself and keeps the window open.
+
 ## 0.1.0-pre (2026-11-28), session 1. Not built.
 - Read-only hardware diagnostic with sanitiser and tests.
 - Debian 13 live-build reference configuration (Xfce 4.20, PipeWire, NetworkManager, BlueZ, Calamares, Flatpak/Flathub).

@@ -4,16 +4,19 @@
 
 | ID | Risk | Likelihood | Impact | Mitigation | Owner action |
 |---|---|---|---|---|---|
-| R1 | Internal audio does not work out of the box on Debian 13 (Bay Trail + MAX98090 history: S6, S7) | Medium–High | Critical (mandatory criterion) | Reproduce Lubuntu's working configuration from the report; compare kernel configs; fall back to an Ubuntu-lineage kernel if needed | Run diagnostic; say whether speakers work today |
-| R2 | Wi-Fi/BT chipset differs from the Intel 7260 assumption | Medium | High until corrected; cheap to fix | Firmware list driven by `hardware-profile.env`; build fails if expected firmware is missing | Run diagnostic |
-| R3 | 2 GB RAM is too little for Firefox plus LibreOffice in real use | High under load | Major (responsiveness) | zram, no background indexers, GNOME Software autostart disabled; measure before promising | Accept realistic targets |
-| R4 | Firmware type unknown; legacy SeaBIOS payloads can fail on newer ISOs | Low–Medium | High (no boot) | ISO carries both BIOS and UEFI loaders; no firmware changes without explicit consent | Run diagnostic |
-| R5 | MrChromebox lists BANJO as EOL: no future firmware fixes | Certain | Low (accepted) | None needed unless a firmware bug appears | — |
+| R1 | Internal audio fails on Debian 13's 6.12 kernel even though it works (card created) on Ubuntu's 7.0 | Medium | Critical (mandatory criterion) | Build-time gate on every driver and firmware Ubuntu uses; one-flag switch to the backports 7.3 kernel; Ubuntu 26.04 base as last resort | Confirm whether speakers work on Ubuntu today |
+| R2 | ~~Wi-Fi/BT chipset differs from assumption~~ **Closed**: confirmed Intel 7265 + 8087:0a2a; profile updated | — | — | — | — |
+| R3 | RAM pressure under heavy browsing (4 GB confirmed; Falkon alone used ~1.6 GB at report time) | Low–Medium | Moderate | zram, lean services; measure | — |
+| R4 | ~~Firmware type unknown~~ **Closed**: MrChromebox UEFI Full ROM 2606.1 | — | — | — | — |
+| R5 | ~~BANJO EOL~~ **Not applicable** (wrong board). CYAN firmware was released July 2026 | — | — | — | — |
 | R6 | First live-build run fails (configuration never executed) | High | Low (iteration cost) | Verify hook and lint; CI log; iterate | Provide a build environment (see README) |
 | R7 | Debian's Calamares settings show Debian branding and remove live packages differently than expected | Medium | Minor | Override branding in a later phase; VM install test | — |
-| R8 | Bay Trail idle-state freezes. This is a historical issue I know of from memory, not re-verified for kernel 6.12 | Low–Medium | Major if present | Report shows whether Lubuntu uses a C-state workaround; stress test | — |
-| R9 | 16 GB eMMC: installed footprint plus updates leaves too little user space | Medium | Moderate | Footprint measured at first build; journal capped; apt cache cleaned | — |
+| R8 | Idle-state freezes on Atom-class CPUs. **Reduced**: the Ubuntu install runs all C-states (C1–C7S) with no workaround on the kernel command line | Low | Major if present | Stress test on Debian kernel | — |
+| R9 | The *current* Ubuntu install is 99% full (274 MB free of 29 GB): updates may fail now | High | Major for the existing system | Advised clean-up (old kernels, old snap revisions) | Owner's choice |
 | R10 | One-off distribution creates a maintenance burden (the owner must keep it updated) | Certain | Moderate | Stay on stock Debian packages and kernel so ordinary `apt` updates keep it secure; no custom kernel | Accept |
+
+| R11 | Debian kernel/firmware contents could not be inspected in advance (sites blocked) | Medium | Low (build fails loudly, then fix) | `REQUIRED_KERNEL_CONFIG`, `REQUIRED_FIRMWARE_GLOBS` enforced by the verify hook | — |
+| R12 | Tablet use poorly served by Xfce (no auto-rotation, basic on-screen keyboard) | Depends on use | Moderate | D-21 | Say whether tablet mode matters |
 
 ## Defect register
 
@@ -25,6 +28,7 @@
 | DEF-004 | Session 1 | Moderate | Firmware glob list in the verify hook was subject to pathname expansion | Fixed: `set -f` around list splitting | `sh -n` only |
 | DEF-005 | Session 1 | Minor | Two test scripts not executable (caught by `lint.sh`) | Fixed | Lint PASS |
 | DEF-006 | Session 1 | Minor | `auto/build` relied on an unconfirmed live-build success message | Fixed: success judged by the ISO's existence | Unexecuted |
+| DEF-008 | Session 2 | Critical (wrong target) | Session 1 identified N15Q8 as the CB3-531 (Bay Trail). It is the R11 CB5-132T (Braswell). The firmware list, audio driver path, CPU model in VM tests and RAM targets were wrong | Fixed: profile, packages, verify hook, iso-check, VM CPU (Westmere) and RAM (4 GiB) updated from the report | Lint and unit tests re-run; build-time checks still to execute |
 | DEF-007 | Owner report | Major (usability) | Launched via "Run in Terminal" without sudo, the window closed on exit so the owner never saw where the report was saved; the report was also incomplete without root | Fixed in v1.1.0: script asks for the password itself (`sudo -v`, then re-runs as root), falls back gracefully, and waits for Enter before closing | Simulated non-root terminal run: prompt shown, fallback works, archive in Home, pause shown |
 
 ## Known limitations (current)
