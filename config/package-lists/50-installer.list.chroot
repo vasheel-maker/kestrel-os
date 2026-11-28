@@ -2,3 +2,9 @@
 # calamares-settings-debian's post-install step.
 calamares
 calamares-settings-debian
+# Bootloader tools the installer needs on the live system to make the
+# installed system bootable (UEFI target). live-build installs and then removes
+# its own copies during image assembly, so they are listed explicitly here.
+grub-efi-amd64-bin
+grub2-common
+efibootmgr

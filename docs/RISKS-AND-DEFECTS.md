@@ -28,6 +28,7 @@
 | DEF-004 | Session 1 | Moderate | Firmware glob list in the verify hook was subject to pathname expansion | Fixed: `set -f` around list splitting | `sh -n` only |
 | DEF-005 | Session 1 | Minor | Two test scripts not executable (caught by `lint.sh`) | Fixed | Lint PASS |
 | DEF-006 | Session 1 | Minor | `auto/build` relied on an unconfirmed live-build success message | Fixed: success judged by the ISO's existence | Unexecuted |
+| DEF-015 | CI run 7 review | Major (would break installation) | live-build removes the GRUB EFI packages it installs for image assembly; Calamares needs them on the live system to install a bootloader | Fixed: grub-efi-amd64-bin, grub2-common, efibootmgr listed explicitly | Installer test (pending) |
 | DEF-014 | CI run 6 | Moderate (test harness) | VM test could not create its output folder (out/ owned by root) so QEMU never started: the ISO was not tested, not failed | Fixed: chown in workflow and build.sh; temp-dir fallback; sockets in a short temp path | CI run 7 |
 | DEF-013 | CI run 6 | Moderate | `is_trixie_host` sourced /etc/os-release in the main shell, overwriting VERSION, so the ISO was named `kestrel-os-13 (trixie)-…` | Fixed: subshell | CI run 7 |
 | DEF-012 | CI run 3 | Minor (check quality) | Private-key check matched text that was not a key (pattern `PRIVATE KEY-----` too loose); the narrower `BEGIN … PRIVATE KEY` check finds no key files in the image | Fixed: narrower pattern; offending files now printed with owning package | CI runs 4–5 |

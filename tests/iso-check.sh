@@ -101,7 +101,8 @@ must_contain "Desktop defaults in /etc/skel"   'etc/skel/\.config/xfce4/xfconf/x
 grep -qE 'etc/ssl/private/ssl-cert-snakeoil\.key' "$WORK/sq.list" && bad "No baked-in TLS private key" || ok "No baked-in TLS private key"
 grep -qE 'etc/ssh/ssh_host_.*_key$' "$WORK/sq.list" && bad "No baked-in SSH host keys" || ok "No baked-in SSH host keys"
 grep -qE 'root/\.bash_history' "$WORK/sq.list" && bad "No root shell history" || ok "No root shell history"
-grep -qE '(nvidia|amdgpu-pro|broadcom-sta)' "$WORK/sq.list" && warn "No drivers for absent GPUs/Wi-Fi" "matches found - review" || ok "No drivers for absent GPUs/Wi-Fi"
+ABSENT="$(grep -oE '[^ ]*(nvidia|amdgpu-pro|broadcom-sta)[^ ]*' "$WORK/sq.list" | grep -vE '^usr/lib/modules/|^lib/modules/' | head -3 | tr '\n' ' ')"
+if [ -n "$ABSENT" ]; then warn "No userspace drivers for absent GPUs/Wi-Fi" "e.g. $ABSENT"; else ok "No userspace drivers for absent GPUs/Wi-Fi (kernel modules ignored: they cost disk, not RAM - D-05)"; fi
 SNAPD=$(grep -cE 'usr/lib/snapd/snapd$' "$WORK/sq.list"); [ "$SNAPD" -eq 0 ] && ok "snapd not pre-installed (on-demand by design)" || warn "snapd not pre-installed" "present"
 
 # --- 7. initramfs can boot from USB ------------------------------------------

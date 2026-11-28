@@ -60,5 +60,12 @@ PY
 echo "Accelerator: $ACCEL (tcg is ~10x slower; increase wait time)"
 boot_one bios
 boot_one uefi
+# Convert every captured frame to PNG for human review.
+python3 - "$OUT" <<'PY' || true
+import glob, os, sys
+from PIL import Image
+for p in glob.glob(os.path.join(sys.argv[1], "*.ppm")):
+    Image.open(p).convert("RGB").save(p[:-4] + ".png"); os.remove(p)
+PY
 echo "Screenshots: $OUT  (review them - a passing pixel test is not a usability check)"
 exit $rc_all

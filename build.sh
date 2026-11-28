@@ -67,7 +67,7 @@ if [ "$IN_CONTAINER" -eq 0 ] && ! is_trixie_host; then
     exec "$ENGINE" run --rm --privileged \
         -e SNAPSHOT="${SNAPSHOT:-}" -e KESTREL_KERNEL="${KESTREL_KERNEL:-}" -e CONTAINER_DIGEST="$DIGEST" \
         -v "$ROOT":/src -w /src "$IMAGE" \
-        bash -c "apt-get update -qq && apt-get install -y -qq live-build xorriso squashfs-tools mtools dosfstools git file fdisk >/dev/null && ./build.sh --in-container $([ $CLEAN -eq 1 ] && echo --clean)"
+        bash -c "apt-get update -qq && apt-get install -y -qq live-build xorriso squashfs-tools mtools dosfstools git file fdisk initramfs-tools-core >/dev/null && ./build.sh --in-container $([ $CLEAN -eq 1 ] && echo --clean)"
 fi
 
 is_trixie_host || die "the build environment must be Debian 13 (trixie)"

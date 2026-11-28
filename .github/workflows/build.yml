@@ -16,6 +16,9 @@ on:
     branches: [main]
     paths-ignore: ['docs/**', '*.md']
 
+permissions:
+  contents: write   # to publish the pre-release download
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -49,6 +52,28 @@ jobs:
           sudo apt-get install -y -qq qemu-system-x86 ovmf socat python3-pil
           sudo chown -R "$USER": out
           bash tests/qemu-boot.sh out/*.iso 240
+
+      - name: Upload screenshots (small, separate)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ inputs.kernel || 'stock' }}-${{ github.sha }}
+          path: out/vm-tests/*.png
+          retention-days: 30
+
+      - name: Publish pre-release download
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ISO=$(ls out/*.iso)
+          SHORT=${GITHUB_SHA::7}
+          TAG="v$(cat VERSION)-pre-${SHORT}"
+          gh release create "$TAG" "$ISO" out/CHECKSUMS.txt out/*.sha256 \
+            out/iso-check-report.md out/build-info.txt out/*.manifest \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "Kestrel OS $(cat VERSION) test build ${SHORT} - for live-USB testing only" \
+            --notes-file docs/PRERELEASE-NOTES.md
 
       - name: Upload artefacts
         if: always()
