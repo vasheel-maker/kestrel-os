@@ -80,8 +80,7 @@ unsquashfs -lls "$SQ" > "$WORK/sq.list" 2>/dev/null && ok "SquashFS directory li
 must_contain() { grep -qE "$2" "$WORK/sq.list" && ok "Live FS contains: $1" || bad "Live FS contains: $1"; }
 must_contain "Wi-Fi firmware (iwlwifi-7265D)"  'lib/firmware/iwlwifi-7265D-[0-9]+\.ucode'
 must_contain "Bluetooth firmware (ibt-hw-37.8)" 'lib/firmware/intel/ibt-hw-37\.8'
-must_contain "SOF audio firmware (sof-cht.ri)" 'lib/firmware/intel/sof[^ ]*/sof-cht\.ri'
-must_contain "SOF topology (cht-max98090)"     'lib/firmware/intel/sof-tplg/sof-cht-max98090\.tplg'
+must_contain "SST audio firmware (22a8)"       'lib/firmware/intel/fw_sst_22a8\.bin'
 must_contain "wireless regulatory database"    'lib/firmware/regulatory\.db'
 must_contain "Calamares installer"             'usr/bin/calamares$'
 must_contain "Xfce session"                    'usr/bin/xfce4-session$'

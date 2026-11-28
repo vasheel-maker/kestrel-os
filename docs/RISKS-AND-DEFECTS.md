@@ -4,7 +4,7 @@
 
 | ID | Risk | Likelihood | Impact | Mitigation | Owner action |
 |---|---|---|---|---|---|
-| R1 | Internal audio fails on Debian 13's 6.12 kernel even though it works (card created) on Ubuntu's 7.0 | Medium | Critical (mandatory criterion) | Build-time gate on every driver and firmware Ubuntu uses; one-flag switch to the backports 7.3 kernel; Ubuntu 26.04 base as last resort | Confirm whether speakers work on Ubuntu today |
+| R1 | Internal audio fails on Debian's SST route (Debian builds no SOF driver for this chip; Ubuntu's working route is SOF) | Medium | Critical (mandatory criterion) | Live-USB test before any installation; Ubuntu 26.04 base as the proven fallback | Test sound from the live USB |
 | R2 | ~~Wi-Fi/BT chipset differs from assumption~~ **Closed**: confirmed Intel 7265 + 8087:0a2a; profile updated | — | — | — | — |
 | R3 | RAM pressure under heavy browsing (4 GB confirmed; Falkon alone used ~1.6 GB at report time) | Low–Medium | Moderate | zram, lean services; measure | — |
 | R4 | ~~Firmware type unknown~~ **Closed**: MrChromebox UEFI Full ROM 2606.1 | — | — | — | — |
@@ -28,6 +28,8 @@
 | DEF-004 | Session 1 | Moderate | Firmware glob list in the verify hook was subject to pathname expansion | Fixed: `set -f` around list splitting | `sh -n` only |
 | DEF-005 | Session 1 | Minor | Two test scripts not executable (caught by `lint.sh`) | Fixed | Lint PASS |
 | DEF-006 | Session 1 | Minor | `auto/build` relied on an unconfirmed live-build success message | Fixed: success judged by the ISO's existence | Unexecuted |
+| DEF-012 | CI run 3 | Minor (check quality) | Private-key check matched text that was not a key (pattern `PRIVATE KEY-----` too loose); the narrower `BEGIN … PRIVATE KEY` check finds no key files in the image | Fixed: narrower pattern; offending files now printed with owning package | CI runs 4–5 |
+| DEF-011 | CI run 3 | Critical (would have shipped without the needed audio driver) | Debian kernels lack the SOF driver Ubuntu uses; caught by the verify hook before an ISO was produced | Switched to Debian's SST route (D-09a); physical test decides | Pending |
 | DEF-010 | CI run 2 | Major (build blocker) | alsa-ucm-conf pinned to backports needs backports libasound2t64; apt could not resolve | Fixed: pin removed, stock trixie package used | CI run 3 |
 | DEF-009 | CI run 1 | Moderate | ShellCheck SC2144 in build.sh: `[ -f ./*.packages ]` misbehaves with globs; 5 style warnings | Fixed | CI run 2: static checks PASS |
 | DEF-008 | Session 2 | Critical (wrong target) | Session 1 identified N15Q8 as the CB3-531 (Bay Trail). It is the R11 CB5-132T (Braswell). The firmware list, audio driver path, CPU model in VM tests and RAM targets were wrong | Fixed: profile, packages, verify hook, iso-check, VM CPU (Westmere) and RAM (4 GiB) updated from the report | Lint and unit tests re-run; build-time checks still to execute |

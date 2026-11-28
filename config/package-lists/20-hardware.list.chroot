@@ -9,10 +9,11 @@ iw
 rfkill
 # USB Ethernet adapters for recovery (r8152 needs rtl_nic firmware)
 firmware-realtek
-# Audio: SOF on the Braswell DSP (sof-cht.ri, sof-cht-max98090.tplg),
-# MAX98090 codec, UCM profile chtmax98090 (Debian 13's stock alsa-ucm-conf).
-# The SST firmware is not used.
-firmware-sof-signed
+# Audio: Debian builds the Intel Atom SST driver (not SOF) for this DSP, so
+# the SST firmware fw_sst_22a8.bin is needed (firmware-intel-sound). Same
+# machine driver (cht-bsw-max98090_ti), codec and UCM profile (chtmax98090)
+# as the working Ubuntu install, which uses SOF instead. See D-09.
+firmware-intel-sound
 alsa-ucm-conf
 alsa-utils
 # Graphics: Braswell = Intel HD 400 (Gen8). Mesa crocus (OpenGL 4.6), i965 VA-API

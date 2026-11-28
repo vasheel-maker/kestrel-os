@@ -165,6 +165,17 @@ go into `out/build-info.txt`. No bit-for-bit reproducibility is claimed.
 **D-20 Name: "Kestrel OS" (provisional).** Not checked for trademark conflicts. Do that before any public
 distribution.
 
+**D-09a (session 3, from CI evidence) Audio route on Debian: SST, not SOF.** The CI verify hook printed
+Debian's kernel configuration: in both 6.12.118 (stock) and 7.3.4 (backports), `SND_SST_ATOM_HIFI2_PLATFORM_ACPI=m`
+and `SND_SOC_INTEL_CHT_BSW_MAX98090_TI_MACH=m` are built, but `SND_SOC_SOF_ACPI` is not set and
+`SND_SOC_SOF_BAYTRAIL` is absent. The SOF route the Ubuntu install uses is therefore **not available in any
+Debian kernel**, and a backports kernel does not change that. **Options:** (A) Debian's SST route: same
+machine driver, codec and UCM profile, plus SST firmware `fw_sst_22a8.bin`. It is unproven on this unit.
+(B) Ubuntu 26.04 base: the proven SOF route. (C) A custom Debian kernel with SOF enabled: rejected under
+D-05 (a kernel maintenance burden on the owner). **Chosen:** A, because it costs one package change and
+yields a non-destructive live USB that settles the question on the real machine. **Reverse if:** internal
+speakers or microphone fail in the live session. Then switch to B.
+
 **D-21 (revised, session 3) Tablet use is mandatory: owner requirement.** Xfce has no tablet support of its
 own, so Kestrel adds four small pieces, all from Debian main except two short project scripts:
 1. **Automatic rotation:** `iio-sensor-proxy` 3.7 reads the ChromeOS EC accelerometers. `kestrel-autorotate`
