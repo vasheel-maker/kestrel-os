@@ -25,9 +25,11 @@ that are no longer used. Your files are not touched.
 ## Part 2: Download the system
 
 1. In the web browser, go to **github.com/vasheel-maker/kestrel-os/releases**.
-2. Under the newest entry, click the file ending in **.iso** (about 1.1 GB).
-3. When the browser asks where to save it, choose the **KODAK** SD card.
-4. Also download the file ending in **.sha256** to the same place.
+2. Find the entry named **Kestrel OS 0.1.4 test build 4c8c956** (or newer). Ignore the older entries
+   0.1.2 and 0.1.3: they cannot log in.
+3. Click the file **kestrel-os-0.1.4-202611281403-4c8c9563e3f4-amd64.iso** (1.1 GB).
+4. When the browser asks where to save it, choose the **KODAK** SD card.
+5. Also download the file ending in **.sha256** to the same place.
 
 **Check the download is complete** (optional but recommended). In the terminal, type `cd ` (with a space
 after it), drag the KODAK folder from the file manager into the terminal window, and press Enter. Then type:
@@ -63,7 +65,8 @@ above.
 2. Switch it on, and as soon as the logo appears, tap **Esc** repeatedly.
 3. A boot menu appears. Choose the entry that mentions **USB** and press Enter.
 4. In the Kestrel OS menu, choose the first entry (**Live system**) and press Enter.
-5. After about a minute the desktop appears. No password is needed.
+5. After about a minute the desktop appears. No password is needed. (If the screen locks while you
+   test, the password is **live**.)
 
 If the Chromebook starts your normal system instead, repeat step 2 and tap Esc sooner.
 

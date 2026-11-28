@@ -8,18 +8,17 @@ A lightweight, macOS-inspired Linux system built on Debian 13, for one machine: 
 
 | | |
 |---|---|
-| Release classification | **Pre-alpha. No ISO has been built.** |
+| Release classification | **Alpha test build** (v0.1.4-pre-4c8c956): builds, passes structural checks, boots to the desktop in a VM. Not yet tested on the Chromebook; installer not tested |
 | Hardware profile | **Confirmed** (hardware report, 2026-11-28) |
-| Build configuration | Written, linted and package names verified; **never executed** |
+| Build configuration | Built by GitHub Actions; 10 CI runs, defects found and fixed are in `docs/RISKS-AND-DEFECTS.md` |
 | Hardware diagnostic | Complete; unit-tested and run end-to-end in a sandbox |
 
-### Why no ISO yet
+### Downloads
 
-The session that created this repository had no network route to Debian mirrors, no live-build,
-no loop-device or QEMU tooling, and no KVM. A Debian live ISO cannot be built or boot-tested without
-these. Everything that does not depend on them has been done. Building needs any x86_64 Linux machine
-with about 25 GB free and internet access, or the included GitHub Actions workflow. The Chromebook itself
-is too small (16 GB eMMC) to build on.
+Test builds are published at **github.com/vasheel-maker/kestrel-os/releases**. How to try one from a USB
+stick without installing: `docs/LIVE-USB-GUIDE.md`.
+
+![Kestrel OS live desktop in a VM](docs/screenshots/live-desktop-vm-uefi-0.1.4.png)
 
 ## Hardware diagnostic: done
 

@@ -4,16 +4,15 @@ Status key: **PASS** = backed by test evidence · **FAIL** · **BLOCKED** · **N
 **N/A**. "Implemented" means configuration exists in the repository. It is not evidence that the
 feature works.
 
-Snapshot: 2026-11-28, session 2 (hardware report received). **No ISO has been built yet**, so every criterion that
-depends on the image is NOT TESTED.
+Snapshot: 2026-11-28, session 3. First usable test build: **v0.1.4-pre-4c8c956** (sha256 b3991cdf…a14254). Rows 1–5 now have CI evidence. Everything that needs the real Chromebook or the installer is still NOT TESTED.
 
 | # | Criterion | Implementation | Test | Status | Evidence / blocker |
 |---|---|---|---|---|---|
-| 1 | ISO generated | `build.sh`, `auto/config` | CI build | NOT TESTED | Session environment has no Debian mirror access, live-build or loop tooling |
-| 2 | ISO structurally valid | — | `tests/iso-check.sh` | NOT TESTED | Needs an ISO; the check script is also unexecuted |
-| 3 | Integrity verification | `build.sh` checksums | `sha256sum -c` | NOT TESTED | |
-| 4 | ISO bootable | isolinux + GRUB EFI | `tests/qemu-boot.sh` | NOT TESTED | |
-| 5 | Live desktop works | Xfce config in `includes.chroot` | VM screenshots + manual | NOT TESTED | |
+| 1 | ISO generated | `build.sh`, `auto/config` | CI build | **PASS** | GitHub Actions run 46152426885; 1,161,789,440 bytes |
+| 2 | ISO structurally valid | — | `tests/iso-check.sh` | **PASS** | 44 passed, 0 failed, 2 warnings (kernel-module name match; lsinitramfs) |
+| 3 | Integrity verification | `build.sh` checksums | `sha256sum -c` | **PASS** | Checked in CI after build; the published copy of build 0.1.2 was re-downloaded and verified OK by the release VM test |
+| 4 | ISO bootable | isolinux + GRUB EFI | `tests/qemu-boot.sh` | **PASS (VM)** | BIOS and UEFI, 4 GiB, Westmere CPU; boot menu and desktop screenshots in `docs/screenshots/` |
+| 5 | Live desktop works | Xfce config in `includes.chroot` | VM screenshots + manual | **PASS (VM, visual)** | Autologin to the Kestrel desktop: top bar, dock, tablet buttons, wallpaper. Interaction not yet tested |
 | 6 | Graphical installer works | Calamares | VM install test (to write) | NOT TESTED | |
 | 7 | Installs successfully | Calamares | VM install test (to write) | NOT TESTED | |
 | 8 | Installed system boots alone | — | VM, ISO detached, 3 reboots | NOT TESTED | |
