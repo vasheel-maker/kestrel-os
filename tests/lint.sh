@@ -2,7 +2,7 @@
 # Static checks for the repository (brief section 27).
 # Usage: bash tests/lint.sh    Exit 0 = clean.
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 fail=0
 err() { echo "FAIL: $*"; fail=1; }
 okm() { echo "ok:   $*"; }
@@ -30,7 +30,9 @@ okm "shebangs and permissions"
 
 # 4. XML validity (xfconf, SVG)
 if command -v xmllint >/dev/null; then
-    for f in $(find config -name '*.xml' -o -name '*.svg'); do xmllint --noout "$f" || err "xml: $f"; done
+    while IFS= read -r -d '' f; do
+        xmllint --noout "$f" || err "xml: $f"
+    done < <(find config \( -name '*.xml' -o -name '*.svg' \) -print0)
 else
     python3 - <<'PY' || err "xml validation"
 import glob, xml.dom.minidom, sys

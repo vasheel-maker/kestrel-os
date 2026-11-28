@@ -147,9 +147,15 @@ cp -f build.log "$OUT/build.log" 2>/dev/null || true
 SRC_ISO="$(ls ./*.iso | head -n1)"
 ISO_NAME="kestrel-os-${VERSION}-${BUILD_ID}-amd64${SUFFIX}.iso"
 mv "$SRC_ISO" "$OUT/$ISO_NAME"
-[ -f ./*.packages ] && cp ./*.packages "$OUT/$ISO_NAME.manifest" || \
-    cp chroot.packages.live "$OUT/$ISO_NAME.manifest" 2>/dev/null || \
+MANIFEST=""
+for m in ./*.packages chroot.packages.live; do
+    if [ -f "$m" ]; then MANIFEST="$m"; break; fi
+done
+if [ -n "$MANIFEST" ]; then
+    cp "$MANIFEST" "$OUT/$ISO_NAME.manifest"
+else
     log "WARNING: package manifest not found"
+fi
 cd "$ROOT"
 
 # ---------------------------------------------------------------------------

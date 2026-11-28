@@ -4,10 +4,13 @@
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
 
+# Variables below are read by sanitise() in the sourced script.
+# shellcheck disable=SC2034
 HW_SOURCE_ONLY=1
 # shellcheck source=../tools/hw-diagnose.sh
 . "$here/../tools/hw-diagnose.sh"
 HOST_NAME="examplehost-cb15"
+# shellcheck disable=SC2034
 REAL_USER="jdoe42"
 
 pass=0; fail=0
@@ -44,6 +47,7 @@ check "keep serial8250" "serial8250: ttyS0 at I/O 0x3f8" "" "serial8250: ttyS0"
 check "keep codec"     "max98090 i2c-193C9890:00: MAX98091 REVID=0x51" "" "MAX98091 REVID=0x51"
 
 # Generic hostnames must not be replaced (would corrupt package names).
+# shellcheck disable=SC2034
 HOST_NAME="lubuntu"
 check "generic host kept" "ii lubuntu-desktop 24.04" "<HOSTNAME>" "lubuntu-desktop"
 
