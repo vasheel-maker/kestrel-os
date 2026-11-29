@@ -14,9 +14,10 @@ okm "shell syntax"
 
 # 2. ShellCheck (if installed; CI installs it)
 if command -v shellcheck >/dev/null; then
-    shellcheck -S warning build.sh tools/*.sh tests/*.sh config/includes.chroot/usr/local/bin/* config/includes.chroot/usr/local/sbin/* || err "shellcheck (bash scripts)"
-    shellcheck -S warning -s sh auto/* config/hooks/normal/*.hook.chroot || err "shellcheck (sh scripts)"
-    okm "shellcheck"
+    sc_ok=1
+    shellcheck -S warning build.sh tools/*.sh tests/*.sh config/includes.chroot/usr/local/bin/* config/includes.chroot/usr/local/sbin/* || { err "shellcheck (bash scripts)"; sc_ok=0; }
+    shellcheck -S warning -s sh auto/* config/hooks/normal/*.hook.chroot || { err "shellcheck (sh scripts)"; sc_ok=0; }
+    [ "$sc_ok" = 1 ] && okm "shellcheck"
 else
     echo "skip: shellcheck not installed"
 fi

@@ -1,0 +1,28 @@
+# Installer test, driven like a person would. Coordinates are for 1280x800.
+# --- live session -----------------------------------------------------------
+wait 12
+shot boot-menu
+key ret
+wait 110
+shot live-desktop
+expect-alive
+# Open the application finder (Alt+F2) and start the installer by name.
+key alt-f2
+wait 4
+type install
+wait 3
+shot appfinder
+key ret
+wait 25
+shot installer-launched
+# --- explore the installer pages (exploration run) --------------------------
+key alt-n
+wait 4
+shot page-2
+key alt-n
+wait 4
+shot page-3
+key alt-n
+wait 4
+shot page-4
+expect-alive

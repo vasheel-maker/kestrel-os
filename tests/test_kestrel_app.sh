@@ -1,9 +1,9 @@
 #!/bin/bash
+# shellcheck disable=SC2034  # variables are used inside eval'd test expressions
 # Unit tests for kestrel-app / kestrel-install-app using stub commands.
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
 app="$here/config/includes.chroot/usr/local/bin/kestrel-app"
-# shellcheck disable=SC2034  # used inside the eval'd test expressions below
 inst="$here/config/includes.chroot/usr/local/sbin/kestrel-install-app"
 pass=0; fail=0
 t() { if eval "$2"; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL: $1"; fi; }
