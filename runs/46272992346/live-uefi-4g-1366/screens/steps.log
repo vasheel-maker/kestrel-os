@@ -1,0 +1,53 @@
+14:31:45 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device VGA,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/live-uefi-4g-1366/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/live-uefi-4g-1366/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -object filter-dump,id=f0,netdev=n0,file=evidence/live-uefi-4g-1366/screens/network.pcap -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d -drive file=work/qa.img,if=virtio,format=raw,cache=directsync
+14:31:46 step: wait 12
+14:31:58 step: shot boot-menu
+14:31:58 step: key ret
+14:31:58 step: wait 130
+14:34:08 step: shot live-desktop
+14:34:08 step: expect-alive boot
+14:34:08 step: click 12 12
+14:34:08 step: wait 3
+14:34:11 step: shot app-menu
+14:34:12 step: key esc
+14:34:12 step: wait 2
+14:34:14 step: click 900 400 right
+14:34:14 step: wait 2
+14:34:16 step: shot desktop-context-menu
+14:34:16 step: key esc
+14:34:16 step: wait 1
+14:34:17 step: key alt-f2
+14:34:17 step: wait 4
+14:34:21 step: type 'calamares-install-debian'
+14:34:23 step: key ret
+14:34:23 step: wait 35
+14:34:58 step: shot installer-welcome
+14:34:58 step: key alt-n
+14:34:58 step: wait 5
+14:35:03 step: shot installer-location
+14:35:03 step: key alt-n
+14:35:03 step: wait 5
+14:35:08 step: shot installer-keyboard
+14:35:09 step: key alt-n
+14:35:09 step: wait 8
+14:35:17 step: shot installer-partitions
+14:35:17 step: key alt-n
+14:35:17 step: wait 5
+14:35:22 step: shot installer-after-partitions-next
+14:35:22 step: key alt-n
+14:35:22 step: wait 5
+14:35:27 step: shot installer-users
+14:35:27 step: key alt-c
+14:35:27 step: wait 3
+14:35:30 step: shot installer-cancel-dialog
+14:35:30 step: key ret
+14:35:30 step: wait 5
+14:35:35 step: shot after-cancel
+14:35:36 step: key ctrl-alt-t
+14:35:36 step: wait 8
+14:35:44 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh live'
+14:35:47 step: key ret
+14:35:48 step: wait 20
+14:36:08 step: shot probe-started
+14:36:08 step: waitqa out/live-uefi-4g-1366/live/DONE 5400
+16:06:09 FAIL: QA marker out/live-uefi-4g-1366/live/DONE not written within 5400s
+16:06:09 step: shot probe-finished

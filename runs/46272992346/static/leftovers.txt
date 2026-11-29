@@ -1,0 +1,20 @@
+== /tmp /var/tmp
+== /root
+/tmp/qa-static/sq/root/.bashrc
+/tmp/qa-static/sq/root/.profile
+/tmp/qa-static/sq/root/.ssh
+/tmp/qa-static/sq/root/.cache
+== editor/patch leftovers
+== apt caches
+8.0K	/tmp/qa-static/sq/var/lib/apt/lists
+== machine-id
+0 /tmp/qa-static/sq/etc/machine-id
+wc: /tmp/qa-static/sq/var/lib/dbus/machine-id: No such file or directory
+0 total
+== ssh host keys
+ls: cannot access '/tmp/qa-static/sq/etc/ssh/ssh_host_*': No such file or directory
+== NetworkManager connections
+== shell histories
+== hostname
+localhost.localdomain
+== log files

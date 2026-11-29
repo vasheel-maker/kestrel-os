@@ -1,0 +1,10 @@
+{
+ "failures": [
+  "no power-off within 120s of the power button"
+ ],
+ "metrics": {
+  "shutdown_seconds": [
+   120.0
+  ]
+ }
+}

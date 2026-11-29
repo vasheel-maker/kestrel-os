@@ -1,0 +1,21 @@
+14:32:36 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device VGA,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/live-bios-4g-1366/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d -drive file=work/qa.img,if=virtio,format=raw,cache=directsync
+14:32:37 step: wait 12
+14:32:49 step: shot boot-menu
+14:32:49 step: key ret
+14:32:50 step: wait 25
+14:33:15 step: shot boot-25s
+14:33:15 step: wait 50
+14:34:05 step: shot boot-75s
+14:34:05 step: wait 60
+14:35:05 step: shot live-desktop
+14:35:05 step: expect-alive boot
+14:35:05 step: key ctrl-alt-t
+14:35:05 step: wait 8
+14:35:13 step: shot terminal
+14:35:13 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh live'
+14:35:17 step: key ret
+14:35:17 step: wait 20
+14:35:37 step: shot probe-started
+14:35:37 step: waitqa out/live-bios-4g-1366/live/DONE 5400
+16:05:38 FAIL: QA marker out/live-bios-4g-1366/live/DONE not written within 5400s
+16:05:38 step: shot probe-finished
