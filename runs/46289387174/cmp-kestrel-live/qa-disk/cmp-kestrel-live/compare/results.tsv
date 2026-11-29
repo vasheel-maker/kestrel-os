@@ -1,0 +1,9 @@
+ENV-RES	display	INFO	active mode 1366x768
+PERF-IDLE-WRITES	performance	INFO	idle disk writes over 120 s: 0 KiB
+PERF-BOOT	performance	INFO	Startup finished in 3.226s (kernel) + 9.699s (userspace) = 12.926s 
+PERF-IDLE-RAM	performance	INFO	used 841 MiB of 3915, available 3073
+PERF-IDLE-CPU	performance	INFO	vmstat idle%: 100
+PERF-PROCS	performance	INFO	147 processes, 18 running services
+LOG-FAILED	services	PASS	no failed systemd units
+LOG-ERR	logs	INFO	2 priority<=3 journal lines; kernel: 0
+INV-PKGS	inventory	INFO	1190 packages

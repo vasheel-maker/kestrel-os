@@ -1,0 +1,17 @@
+17:33:38 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/cmp-kestrel-live/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/cmp-kestrel-live/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d -drive file=work/qa.img,if=virtio,format=raw,cache=directsync
+17:33:39 step: wait 12
+17:33:51 step: shot boot-menu
+17:33:51 step: key ret
+17:33:52 step: wait 140
+17:36:12 step: shot live-desktop
+17:36:12 step: expect-alive live boot
+17:36:12 step: key ctrl-alt-t
+17:36:12 step: wait 10
+17:36:22 step: shot terminal
+17:36:22 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh compare || { lsblk; sudo blkid; }'
+17:36:28 step: key ret
+17:36:28 step: waitqa out/cmp-kestrel-live/compare/progress.txt 300
+17:36:28 qa marker out/cmp-kestrel-live/compare/progress.txt after 0s
+17:36:28 step: waitqa out/cmp-kestrel-live/compare/DONE 1800
+17:43:58 qa marker out/cmp-kestrel-live/compare/DONE after 450s
+17:43:58 step: shot compare-finished
