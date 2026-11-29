@@ -1,4 +1,5 @@
 #!/bin/bash
+# shellcheck disable=SC2034  # variables are used inside eval'd test expressions
 # Update-channel VM test (D-27): read the logs the test left on the installed
 # disk (read-only) and decide pass/fail. Usage: check-update-results.sh DISK
 set -uo pipefail
