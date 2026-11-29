@@ -63,6 +63,7 @@ jobs:
       - name: Inspect the installed disk (read-only)
         if: always()
         run: |
+          case "${{ inputs.steps }}" in *pill*) echo "no install in this test"; exit 0 ;; esac
           case "${{ inputs.steps }}" in *encrypted*) export KESTREL_LUKS_KEY=kestrelcrypt26 ;; esac
           set -o pipefail
           bash tests/inspect-installed.sh out/disk.qcow2 | tee out/inspection.txt
@@ -77,6 +78,7 @@ jobs:
           case "${{ inputs.steps }}" in
             *encrypted*) pfx=install-enc-; pat='^install-enc-' ;;
             *addon*) pfx=install-addon-; pat='^install-addon-' ;;
+            *pill*) pfx=install-pill-; pat='^install-pill-' ;;
           esac
           for a in $(gh release view "$tag" --json assets -q '.assets[].name' | grep -E "$pat" || true); do
             gh release delete-asset "$tag" "$a" -y

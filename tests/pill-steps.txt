@@ -1,0 +1,17 @@
+# Launch-animation look test (D-26), live session, no install. Shows the pill
+# on its own (no window will open), so it stays up until its 30 s timeout.
+wait 12
+key ret
+wait 110
+key ctrl-alt-t
+wait 6
+type python3 /usr/local/lib/kestrel/launch-feedback.py --name Chrome --icon google-chrome
+key ret
+wait 0.3
+shot pill-0.3s-should-be-hidden
+wait 1.2
+shot pill-1.5s
+wait 1
+shot pill-2.5s
+wait 32
+shot pill-35s-gone
