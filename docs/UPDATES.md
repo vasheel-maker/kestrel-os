@@ -5,12 +5,13 @@ Kestrel keeps itself up to date without any typing:
 | What | How it updates | Where you see it |
 |---|---|---|
 | Debian system (security fixes, kernel, LibreOffice…) | Automatically, daily | **Software** app → **Updates** |
-| Kestrel's own improvements (fixes, launch animation, tools) | Automatically, daily, from the signed Kestrel channel | **Software** → **Updates** (shown as "kestrel-core") |
+| Kestrel's own improvements (fixes, launch animation, tools) | Automatically, daily, from the signed Kestrel channel | **Software** → **Updates**, inside **System Updates** (package "kestrel-core") |
 | Chrome | Automatically, from Google's channel | **Software** → **Updates** |
 | Zoom and other Flatpak apps | Automatically, daily | **Software** → **Updates** |
 
 To update straight away instead of waiting for the daily run, open **Software**, click **Updates**,
-then **Download** / **Restart & Update** if anything is listed.
+then **Restart & Update…** if anything is listed. Automatic updates skip their run while the laptop is
+on battery and catch up once it is plugged in.
 
 ---
 

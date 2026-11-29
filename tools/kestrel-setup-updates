@@ -34,10 +34,10 @@ export GNUPGHOME="$work/gnupg"; mkdir -m 700 "$GNUPGHOME"
 echo "1/4 Creating the signing key..."
 gpg --batch --quiet --passphrase '' \
     --quick-gen-key "Kestrel OS updates <kestrel@localhost>" ed25519 sign never 2>/dev/null
-fpr=$(gpg --batch --with-colons --list-keys | awk -F: '/^fpr/{print $10; exit}')
-gpg --batch --export "$fpr" > "$work/kestrel-archive-keyring.gpg"
-gpg --batch --armor --export "$fpr" > "$HOME/kestrel-archive-keyring.asc"
-keydata=$(gpg --batch --export-secret-keys "$fpr" | base64 -w0)
+fpr=$(gpg --batch --quiet --with-colons --list-keys 2>/dev/null | awk -F: '/^fpr/{print $10; exit}')
+gpg --batch --quiet --export "$fpr" > "$work/kestrel-archive-keyring.gpg"
+gpg --batch --quiet --armor --export "$fpr" > "$HOME/kestrel-archive-keyring.asc"
+keydata=$(gpg --batch --quiet --export-secret-keys "$fpr" | base64 -w0)
 
 echo "2/4 Opening GitHub. Follow the small window's instructions."
 if [ "${KESTREL_NO_BROWSER:-0}" != 1 ]; then
@@ -49,6 +49,7 @@ KESTREL_KEYDATA="$keydata" KESTREL_FPR="$fpr" python3 - <<'PY'
 import os
 import gi
 gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, Gtk
 
 keydata, fpr = os.environ["KESTREL_KEYDATA"], os.environ["KESTREL_FPR"]
@@ -135,7 +136,7 @@ RandomizedDelaySec=2min
 WantedBy=timers.target
 UNIT
 sudo systemctl daemon-reload
-sudo systemctl enable --now kestrel-core-bootstrap.timer >/dev/null
+sudo systemctl enable --now kestrel-core-bootstrap.timer >/dev/null 2>&1
 
 echo "4/4 Removing the private key from this laptop..."
 cleanup; trap - EXIT

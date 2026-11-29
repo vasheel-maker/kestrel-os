@@ -36,3 +36,5 @@ udisks2
 ufw
 apparmor
 unattended-upgrades
+# lets unattended-upgrades skip installing while on battery (DEF-037)
+powermgmt-base

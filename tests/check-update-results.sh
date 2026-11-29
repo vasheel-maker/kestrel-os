@@ -14,7 +14,8 @@ section() { awk -v s="===== $1" '$0==s{f=1;next} /^===== /{f=0} f' <<< "$out"; }
 
 pass=0; fail=0
 t() { if eval "$2"; then pass=$((pass+1)); echo "PASS: $1"; else fail=$((fail+1)); echo "FAIL: $1"; fi; }
-sigerr='NO_PUBKEY|is not signed|signatures couldn.t be verified|BADSIG|invalid signature'
+# Older apt says NO_PUBKEY / not signed; Debian 13's apt (sqv) says "signature verification failed".
+sigerr='NO_PUBKEY|is not signed|signatures couldn.t be verified|BADSIG|invalid signature|OpenPGP signature verification failed'
 t "channel signed by a key the laptop does not trust is refused" 'section apt-foreignkey | grep -qE "$sigerr"'
 t "one-time job installed kestrel-core 0.1.9+t1" 'section core1 | grep -qE "^ii +kestrel-core +0\.1\.9\+t1 "'
 t "one-time job switched itself off" 'section core1 | grep -qx disabled'

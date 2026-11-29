@@ -55,7 +55,7 @@ Version: $version
 Architecture: all
 Maintainer: Kestrel OS <kestrel@localhost>
 Installed-Size: $size
-Depends: python3, python3-gi, gir1.2-gtk-3.0, gir1.2-wnck-3.0, zenity, curl, pkexec, flatpak, util-linux
+Depends: python3, python3-gi, gir1.2-gtk-3.0, gir1.2-wnck-3.0, zenity, curl, pkexec, flatpak, util-linux, powermgmt-base
 Section: misc
 Priority: optional
 Homepage: https://github.com/vasheel-maker/kestrel-os
