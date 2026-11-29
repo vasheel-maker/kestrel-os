@@ -46,11 +46,13 @@ choice=$(zenity --list --radiolist --title="$TITLE" --width=560 --height=300 \
 
 verified=""
 if [[ "$choice" == Download* ]]; then
-    meta=$(curl -fsSL --max-time 20 "https://api.github.com/repos/$REPO/releases?per_page=10" 2>/dev/null) || {
+    meta=$(curl -fsSL --max-time 20 "https://api.github.com/repos/$REPO/releases?per_page=30" 2>/dev/null) || {
         error "Could not reach GitHub to find the latest Kestrel OS.\n\nCheck your internet connection (network icon, top right)."; exit 1; }
     read -r iso_name iso_url iso_size sum_url < <(python3 -c '
 import json, sys
-for r in json.load(sys.stdin):
+# GitHub does not reliably list releases newest-first: sort by publish date.
+rels = [r for r in json.load(sys.stdin) if not r.get("draft") and r.get("published_at")]
+for r in sorted(rels, key=lambda r: r["published_at"], reverse=True):
     a = {x["name"]: x for x in r.get("assets", [])}
     isos = [n for n in a if n.endswith(".iso")]
     if isos and isos[0] + ".sha256" in a:

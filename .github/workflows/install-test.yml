@@ -9,6 +9,11 @@ on:
         description: "Release tag to test (e.g. v0.1.8-pre-abc1234)"
         required: true
         type: string
+      steps:
+        description: "Steps file (tests/install-steps.txt or tests/install-steps-encrypted.txt)"
+        required: false
+        default: tests/install-steps.txt
+        type: string
 
 permissions:
   contents: write
@@ -53,11 +58,14 @@ jobs:
           sudo rm -rf sq fs.sq
 
       - name: Install and boot test
-        run: bash tests/qemu-install.sh rel/*.iso tests/install-steps.txt out
+        run: bash tests/qemu-install.sh rel/*.iso "${{ inputs.steps }}" out
 
       - name: Inspect the installed disk (read-only)
         if: always()
-        run: bash tests/inspect-installed.sh out/disk.qcow2 | tee out/inspection.txt
+        run: |
+          case "${{ inputs.steps }}" in *encrypted*) export KESTREL_LUKS_KEY=kestrelcrypt26 ;; esac
+          set -o pipefail
+          bash tests/inspect-installed.sh out/disk.qcow2 | tee out/inspection.txt
 
       - name: Attach screenshots and inspection to the release
         if: always()
@@ -65,17 +73,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="${{ inputs.tag }}"
-          for a in $(gh release view "$tag" --json assets -q '.assets[].name' | grep '^install-' || true); do
+          pfx=install-; pat='^install-([0-9]|inspection)'
+          case "${{ inputs.steps }}" in *encrypted*) pfx=install-enc-; pat='^install-enc-' ;; esac
+          for a in $(gh release view "$tag" --json assets -q '.assets[].name' | grep -E "$pat" || true); do
             gh release delete-asset "$tag" "$a" -y
           done
-          for f in out/*.png out/inspection.txt; do [ -f "$f" ] && cp "$f" "install-$(basename "$f")"; done
-          ls install-* && gh release upload "$tag" install-* --clobber
+          mkdir -p up
+          for f in out/*.png out/inspection.txt; do [ -f "$f" ] && cp "$f" "up/$pfx$(basename "$f")"; done
+          ls up && gh release upload "$tag" up/* --clobber
 
       - name: Keep screenshots and inspection
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: install-test-${{ inputs.tag }}
+          name: install-test-${{ inputs.tag }}-${{ strategy.job-index }}-${{ github.run_id }}
           path: |
             out/*.png
             out/inspection.txt

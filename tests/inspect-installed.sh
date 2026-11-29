@@ -11,6 +11,8 @@ else
 DISK="${1:?usage: inspect-installed.sh disk.qcow2}"
 [ -f "$DISK" ] || { echo "FAIL: no disk image"; exit 1; }
 G=(sudo guestfish --ro -a "$DISK" -i)
+# Encrypted installs: the test passphrase (VM only) unlocks every LUKS volume.
+[ -n "${KESTREL_LUKS_KEY:-}" ] && G+=(--key "all:key:$KESTREL_LUKS_KEY")
 dump=$(mktemp)
 "${G[@]}" > "$dump" 2>&1 <<'GF'
 echo "== filesystems"

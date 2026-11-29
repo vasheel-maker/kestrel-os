@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.1.8-pre (2026-11-29)
+## 0.1.9-pre (2026-11-29)
+- **Installer fixed** (found by the new end-to-end installer test; neither 0.1.8 build can install):
+  every password was rejected (DEF-025); the copy step failed for lack of unsquashfs (DEF-028);
+  encrypted installs could not have started (DEF-028).
+- Installer: Kestrel branding, Mauritius time zone, US keyboard kept, no 8 GB swap partition, own
+  icon first in the live dock; screen stays on during the live session (D-25).
+- USB Creator downloads the newest release reliably (DEF-030). Release file stamped (DEF-027).
+- QA: installer end-to-end VM tests (plain and encrypted), installed-disk inspection with its own
+  tests, release checklist, security review, install guide.
+
+## 0.1.8-pre (2026-11-29) — superseded, do not install
 - VLC is the video and audio player (replaces Celluloid).
 - Google Chrome replaces Firefox, and Zoom is in the dock: both install with one click on first use, from
   Google and Flathub respectively (their licences don't allow including them on the ISO). D-23.

@@ -18,4 +18,4 @@ grep -q -- '- dictcheck=0' "$u" || { echo "E: could not set dictcheck=0 in $u" >
 # Launcher name and icon in the live session.
 d=/usr/share/applications/calamares-install-debian.desktop
 [ -f "$d" ] || { echo "E: $d missing" >&2; exit 1; }
-sed -i 's/^Name=.*/Name=Install Kestrel OS/; s/^Icon=.*/Icon=system-software-install/; s/^Comment=.*/Comment=Install Kestrel OS on this computer/' "$d"
+sed -i 's/^Name=.*/Name=Install Kestrel OS/; s#^Icon=.*#Icon=/etc/calamares/branding/kestrel/kestrel-logo.png#; s/^Comment=.*/Comment=Install Kestrel OS on this computer/' "$d"
