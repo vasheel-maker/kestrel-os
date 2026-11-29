@@ -1,0 +1,56 @@
+# Live session at the target resolution: desktop, panel menus, installer pages
+# (no installation), then the probe.
+wait 12
+shot boot-menu
+key ret
+wait 130
+shot live-desktop
+expect-alive boot
+# Whisker/app menu at top-left, then close it.
+click 12 12
+wait 3
+shot app-menu
+key esc
+wait 2
+# Right-click desktop menu.
+click 900 400 right
+wait 2
+shot desktop-context-menu
+key esc
+wait 1
+# Installer pages (no install).
+key alt-f2
+wait 4
+type calamares-install-debian
+key ret
+wait 35
+shot installer-welcome
+key alt-n
+wait 5
+shot installer-location
+key alt-n
+wait 5
+shot installer-keyboard
+key alt-n
+wait 8
+shot installer-partitions
+key alt-n
+wait 5
+shot installer-after-partitions-next
+key alt-n
+wait 5
+shot installer-users
+key alt-c
+wait 3
+shot installer-cancel-dialog
+key ret
+wait 5
+shot after-cancel
+key ctrl-alt-t
+wait 8
+type sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh live
+key ret
+wait 20
+shot probe-started
+waitqa out/{{CFG}}/live/DONE 5400
+shot probe-finished

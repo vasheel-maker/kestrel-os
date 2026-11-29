@@ -1,0 +1,20 @@
+# Live session: boot, desktop, run the in-guest probe (live mode).
+wait 12
+shot boot-menu
+key ret
+wait 25
+shot boot-25s
+wait 50
+shot boot-75s
+wait 60
+shot live-desktop
+expect-alive boot
+key ctrl-alt-t
+wait 8
+shot terminal
+type sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh live
+key ret
+wait 20
+shot probe-started
+waitqa out/{{CFG}}/live/DONE 5400
+shot probe-finished

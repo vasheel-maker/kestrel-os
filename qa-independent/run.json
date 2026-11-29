@@ -1,0 +1,13 @@
+{
+  "iso_tag": "v0.1.9-pre-9d69356",
+  "static": true,
+  "vms": [
+    {"name": "live-uefi-4g-1366", "steps": "live-explore.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "none", "gb": 0, "pcap": true, "minutes": 200},
+    {"name": "live-bios-4g-1366", "steps": "live-probe.txt", "mem": 4096, "firmware": "bios", "res": "1366x768", "net": "on", "disk": "none", "gb": 0, "minutes": 200},
+    {"name": "live-uefi-2g-1366", "steps": "live-probe.txt", "mem": 2048, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "none", "gb": 0, "minutes": 200},
+    {"name": "live-uefi-8g-1920", "steps": "live-probe.txt", "mem": 8192, "firmware": "uefi", "res": "1920x1080", "net": "on", "disk": "none", "gb": 0, "minutes": 200},
+    {"name": "live-uefi-4g-offline", "steps": "live-probe.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "off", "disk": "none", "gb": 0, "minutes": 200},
+    {"name": "boot-uefi-4g-1024", "steps": "boot-only.txt", "mem": 4096, "firmware": "uefi", "res": "1024x768", "net": "on", "disk": "none", "gb": 0, "minutes": 40},
+    {"name": "boot-bios-4g-1280", "steps": "boot-only.txt", "mem": 4096, "firmware": "bios", "res": "1280x800", "net": "on", "disk": "none", "gb": 0, "minutes": 40}
+  ]
+}

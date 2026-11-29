@@ -1,0 +1,160 @@
+# Independent QA of a PUBLISHED Kestrel OS ISO (audit framework, qa-independent/).
+# Runs only from the qa-independent branch; never builds, publishes or edits
+# releases. Which ISO and which VM configurations: qa-independent/run.json.
+# Evidence (results, logs, screenshots as JPEG) is committed to the separate
+# branch "qa-evidence" under runs/<run id>/.
+name: independent-iso-qa
+on:
+  push:
+    branches: [qa-independent]
+    paths: ['qa-independent/**', '.github/workflows/independent-iso-qa.yml']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: independent-iso-qa
+  cancel-in-progress: true
+
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.c.outputs.tag }}
+      static: ${{ steps.c.outputs.static }}
+      matrix: ${{ steps.c.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          c = json.load(open("qa-independent/run.json"))
+          print("tag=" + c["iso_tag"])
+          print("static=" + str(c.get("static", False)).lower())
+          print("matrix=" + json.dumps({"include": c.get("vms", [])} if c.get("vms") else {"include": [{"name": "none"}]}, separators=(",", ":")))
+          PY
+
+  static:
+    needs: setup
+    if: needs.setup.outputs.static == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xorriso squashfs-tools mtools fdisk initramfs-tools-core debsecan dpkg-dev >/dev/null
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
+          # syft/grype: latest release binaries, verified against the release checksums file.
+          for t in syft grype; do
+            v=$(curl -fsSL "https://api.github.com/repos/anchore/$t/releases/latest" | python3 -c 'import json,sys;print(json.load(sys.stdin)["tag_name"])')
+            n=${v#v}; base="https://github.com/anchore/$t/releases/download/$v"
+            curl -fsSLO "$base/${t}_${n}_linux_amd64.tar.gz"; curl -fsSLO "$base/${t}_${n}_checksums.txt"
+            grep " ${t}_${n}_linux_amd64.tar.gz$" "${t}_${n}_checksums.txt" | sha256sum -c -
+            tar xzf "${t}_${n}_linux_amd64.tar.gz" "$t"; sudo install "$t" /usr/local/bin/; echo "$t $v"
+          done
+      - name: Download the published ISO (read-only use)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir iso && gh release download "${{ needs.setup.outputs.tag }}" -R "$GITHUB_REPOSITORY" -D iso \
+            -p '*.iso' -p '*.sha256' -p 'CHECKSUMS.txt' -p '*.manifest' -p 'build-info.txt' -p '*.asc' -p '*.sig' || true
+          ls -la iso
+      - name: Static analysis
+        run: sudo bash qa-independent/host/iso_static.sh iso evidence/static && sudo chown -R "$USER" evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: qa-static, path: evidence, retention-days: 30 }
+
+  vm:
+    needs: setup
+    if: needs.setup.outputs.matrix != '{"include":[{"name":"none"}]}'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools and KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf mtools dosfstools ffmpeg python3-pil parted ntfs-3g libguestfs-tools >/dev/null
+          sudo chmod 0644 /boot/vmlinuz-* || true
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+      - name: Download and verify the published ISO
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir iso && gh release download "${{ needs.setup.outputs.tag }}" -R "$GITHUB_REPOSITORY" -D iso -p '*.iso' -p '*.sha256'
+          (cd iso && sha256sum -c ./*.sha256) | tee iso-verify.txt
+      - name: Prepare disks and test media
+        run: bash qa-independent/host/prep.sh "${{ matrix.name }}" "${{ matrix.disk }}" "${{ matrix.gb }}" work
+      - name: Run the VM
+        timeout-minutes: ${{ matrix.minutes }}
+        env: { QA_CFG: "${{ matrix.name }}" }
+        run: |
+          a=(--iso iso/*.iso --qa-disk work/qa.img --usb work/stick.img --mem "${{ matrix.mem }}" \
+             --firmware "${{ matrix.firmware }}" --res "${{ matrix.res }}" --net "${{ matrix.net }}" \
+             --steps "qa-independent/steps/${{ matrix.steps }}" --out "evidence/${{ matrix.name }}/screens")
+          [ "${{ matrix.disk }}" = none ] && a+=(--qa-live) || a+=(--disk work/disk.qcow2)
+          [ "${{ matrix.pcap }}" = true ] && a+=(--pcap network.pcap)
+          python3 qa-independent/lib/vm.py "${a[@]}"
+      - name: Collect evidence from the QA disk and the installed disk (read-only)
+        if: always()
+        run: |
+          mkdir -p "evidence/${{ matrix.name }}"
+          cp iso-verify.txt "evidence/${{ matrix.name }}/" 2>/dev/null || true
+          mcopy -s -n -i work/qa.img ::/out "evidence/${{ matrix.name }}/qa-disk" 2>/dev/null || true
+          if [ -f work/disk.qcow2 ]; then
+            qemu-img info work/disk.qcow2 > "evidence/${{ matrix.name }}/disk-info.txt" || true
+            sudo virt-filesystems -a work/disk.qcow2 --all --long -h > "evidence/${{ matrix.name }}/disk-layout.txt" 2>&1 || true
+            sudo guestfish --ro -a work/disk.qcow2 -i <<'EOF' > "evidence/${{ matrix.name }}/installed-logs.txt" 2>&1 || true
+          -glob ls /var/log/installer/
+          -cat /var/log/installer/debug
+          -glob cat /home/*/.cache/calamares/session.log
+          -cat /etc/fstab
+          -cat /etc/default/grub
+          EOF
+          fi
+          sudo chown -R "$USER" evidence; du -sh evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "qa-vm-${{ matrix.name }}", path: evidence, retention-days: 30 }
+
+  publish:
+    needs: [setup, static, vm]
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write          # only to push the qa-evidence branch
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: arts, pattern: qa-* }
+      - name: Commit evidence to the qa-evidence branch
+        run: |
+          sudo apt-get install -y -qq python3-pil >/dev/null 2>&1 || true
+          git clone -q --depth 1 --branch qa-evidence "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ev \
+            || { git init -q ev && git -C ev checkout -q --orphan qa-evidence && git -C ev remote add origin "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git"; }
+          d="ev/runs/${GITHUB_RUN_ID}"; mkdir -p "$d"
+          for a in arts/*; do cp -r "$a"/* "$d/" 2>/dev/null || true; done
+          rm -f "$d"/*/screens/network.pcap.gz; find "$d" -name '*.pcap' -exec gzip -9 {} \;
+          python3 - "$d" <<'PY'
+          import os, sys
+          from PIL import Image
+          for dp, _, fs in os.walk(sys.argv[1]):
+              for f in fs:
+                  if f.endswith(".png"):
+                      p = os.path.join(dp, f)
+                      try:
+                          Image.open(p).convert("RGB").save(p[:-4] + ".jpg", quality=80); os.remove(p)
+                      except Exception as e:
+                          print("keep", p, e)
+          PY
+          { echo "run ${GITHUB_RUN_ID} of ${GITHUB_SHA} on $(date -u +%FT%TZ)"; echo "ISO tag: ${{ needs.setup.outputs.tag }}"
+            echo "jobs: static=${{ needs.static.result }} vm=${{ needs.vm.result }}"; } > "$d/RUN.txt"
+          cd ev && git add -A && git -c user.name="kestrel-qa" -c user.email="qa@localhost" commit -q -m "QA evidence run ${GITHUB_RUN_ID}" \
+            && git push -q origin qa-evidence && echo "pushed runs/${GITHUB_RUN_ID}"
