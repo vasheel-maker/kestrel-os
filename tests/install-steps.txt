@@ -43,23 +43,35 @@ shot users-filled
 key alt-n
 wait 4
 shot summary
-# "Install" button on the summary page.
-key alt-i
+# The Next button becomes "Install" on the summary page (same place).
+click 1011 714
 wait 10
 shot installing-start
 expect-alive
+# Wake the screen before each photo in case power saving blanked it.
 wait 240
+key shift
+wait 2
 shot installing-4min
 wait 240
+key shift
+wait 2
 shot installing-8min
 wait 240
+key shift
+wait 2
 shot installing-12min
 wait 240
+key shift
+wait 2
 shot installing-16min
-expect-alive
+wait 300
+key shift
+wait 2
 shot finished
-# Finish page: "Restart now" is ticked by default; press Done.
-key alt-d
+expect-alive
+# Finish page: "Restart now" is ticked by default; the button says Done.
+click 1011 714
 wait 20
 # --- installed system, with its firmware boot entry -------------------------
 boot-disk

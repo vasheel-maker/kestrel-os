@@ -1,6 +1,8 @@
 # Live-session installer. Removed from the installed system by
 # calamares-settings-debian's post-install step.
 calamares
+# Password dictionary for the installer's password check (DEF-025)
+cracklib-runtime
 calamares-settings-debian
 # Bootloader tools the installer needs on the live system to make the
 # installed system bootable (UEFI target). live-build installs and then removes

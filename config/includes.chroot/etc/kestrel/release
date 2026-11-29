@@ -1,5 +1,4 @@
+# Placeholder: build.sh replaces this file with the real version, build ID
+# and commit. The build's verify hook fails if this placeholder is shipped.
 NAME="Kestrel OS"
-VERSION="0.1.0 (pre-alpha, unbuilt)"
-BASE="Debian 13 (trixie)"
-TARGET="Acer Chromebook N15Q8"
-HOME_URL=""
+VERSION="unbuilt"

@@ -8,6 +8,13 @@ sed -i 's/^branding: .*/branding: kestrel/' "$c/settings.conf"
 # tooling expects); only the menu and installer text say Kestrel.
 grep -q '^efiBootloaderId:' "$c/modules/bootloader.conf" || \
     printf '\nefiBootloaderId: "debian"\n' >> "$c/modules/bootloader.conf"
+# Password check (DEF-025): Debian's settings ask only for a non-empty password,
+# but libpwquality's dictionary check stays on by default and fails outright
+# when no dictionary is installed ("error loading dictionary"), so no password
+# is accepted. Turn the dictionary check off, in line with Debian's intent.
+u="$c/modules/users.conf"
+grep -q 'dictcheck=' "$u" || sed -i 's/^\( *\)- minclass=0$/&\n\1- dictcheck=0/' "$u"
+grep -q -- '- dictcheck=0' "$u" || { echo "E: could not set dictcheck=0 in $u" >&2; exit 1; }
 # Launcher name and icon in the live session.
 d=/usr/share/applications/calamares-install-debian.desktop
 [ -f "$d" ] || { echo "E: $d missing" >&2; exit 1; }

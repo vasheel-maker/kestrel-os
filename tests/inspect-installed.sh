@@ -2,7 +2,12 @@
 # Read-only inspection of a disk image produced by tests/qemu-install.sh.
 # Prints what the installer left behind, then a PASS/FAIL list of checks.
 # Usage: bash tests/inspect-installed.sh disk.qcow2
+#        bash tests/inspect-installed.sh --from-dump FILE   (check logic only;
+#        used by tests/test_inspect.sh)
 set -uo pipefail
+if [ "${1:-}" = --from-dump ]; then
+    dump="${2:?dump file}"
+else
 DISK="${1:?usage: inspect-installed.sh disk.qcow2}"
 [ -f "$DISK" ] || { echo "FAIL: no disk image"; exit 1; }
 G=(sudo guestfish --ro -a "$DISK" -i)
@@ -47,27 +52,40 @@ echo "snakeoil-key:"
 echo "== ufw"
 -grep-lines ^ENABLED /etc/ufw/ufw.conf
 GF
+if grep -q "no operating system was found" "$dump"; then
+    cat "$dump"; echo "FAIL: no installed system on the disk (did the installation run?)"; exit 1
+fi
+fi
 cat "$dump"
 echo
 echo "== checks"
 fail=0
-after() { grep -A1 -- "^$1:" "$dump" | tail -n1; }
-chk() { if grep -qiE -- "$2" "$dump"; then echo "PASS: $1"; else echo "FAIL: $1"; fail=1; fi; }
-nafter() { grep -A1 -- "^$1:" "$dump" | tail -n1; }
-chk() { if grep -qiE -- "$2" "$dump"; then echo "FAIL: $1"; fail=1; else echo "PASS: $1"; fi; }
-chk  "root filesystem in fstab"            '[[:space:]]/[[:space:]]+ext4'
-chk  "EFI partition in fstab"              '/boot/efi[[:space:]]+vfat'
-chk  "Kestrel release file"                'KESTREL|Kestrel'
-chk  "GRUB EFI binary installed"           '/[a-zA-Z]+/grubx64\.efi|/[a-zA-Z]+/shimx64\.efi'
-chk  "EFI fallback loader (survives lost NVRAM)" '/BOOT/BOOTX64\.EFI'
-chk  "audio jack fallback diversion kept"  'chtmax98090/HiFi\.conf'
-chk  "flatpak update timer enabled"        'kestrel-flatpak-update\.timer'
-chk  "kestrel-install-app present"         'kestrel-install-app'
-chk  "ufw enabled"                         '^ENABLED=yes'
-nchk "no live sudoers file"                '^live$'
-nchk "no installer left installed"         '^Package: calamares$'
-nchk "no live-boot left installed"         '^Package: live-boot$'
-[ "$(after snakeoil-key)" = false ] && echo "PASS: no snakeoil TLS key" || { echo "FAIL: no snakeoil TLS key"; fail=1; }
-[ "$(after hwdb-bin)" = true ] && echo "PASS: keyboard hwdb compiled" || { echo "FAIL: keyboard hwdb compiled"; fail=1; }
-nchk "no SSH host keys"                    'ssh_host_'
+pass() { echo "PASS: $1"; }
+bad()  { echo "FAIL: $1"; fail=1; }
+# has LABEL REGEX: the dump must contain REGEX
+has()  { if grep -qE -- "$2" "$dump"; then pass "$1"; else bad "$1"; fi; }
+# lacks LABEL REGEX: the dump must not contain REGEX
+lacks() { if grep -qE -- "$2" "$dump"; then bad "$1"; else pass "$1"; fi; }
+# value after a "name:" marker line (guestfish prints true/false on the next line)
+after() { grep -A1 -- "^$1:\$" "$dump" | sed -n 2p; }
+# Sanity: the dump must come from a real inspection, or every check is void.
+grep -q '^== /etc/fstab$' "$dump" || { echo "FAIL: inspection output incomplete"; exit 1; }
+has   "root filesystem in fstab"                 '[[:space:]]/[[:space:]]+ext4'
+has   "EFI partition in fstab"                   '/boot/efi[[:space:]]+vfat'
+has   "Kestrel release file"                     '^KESTREL_|^NAME="?Kestrel'
+has   "GRUB EFI binary installed"                '^/[Dd]ebian/grubx64\.efi$'
+has   "EFI fallback loader (survives lost NVRAM)" '^/(BOOT|boot)/(BOOTX64|bootx64)\.(EFI|efi)$'
+has   "audio jack fallback diversion kept"       'chtmax98090/HiFi\.conf\.debian'
+has   "flatpak update timer enabled"             '^kestrel-flatpak-update\.timer$'
+has   "kestrel-install-app present"              '^kestrel-install-app$'
+has   "USB Creator present"                      '^kestrel-usb-creator$'
+has   "ufw enabled"                              '^ENABLED=yes'
+lacks "no live sudo rule"                        '^live$'
+lacks "installer settings removed"               '^Package: calamares-settings-debian$'
+lacks "live-boot removed"                        '^Package: live-boot$'
+lacks "live-config removed"                      '^Package: live-config$'
+lacks "no SSH host keys"                         'ssh_host_'
+lacks "no automatic login"                       '^autologin-user=[^[:space:]]'
+[ "$(after snakeoil-key)" = false ] && pass "no snakeoil TLS key" || bad "no snakeoil TLS key"
+[ "$(after hwdb-bin)" = true ] && pass "keyboard hwdb compiled" || bad "keyboard hwdb compiled"
 exit $fail

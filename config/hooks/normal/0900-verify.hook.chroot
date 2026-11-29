@@ -68,6 +68,10 @@ apt-config dump | grep -q 'label=Debian-Security' || err "Debian security origin
 echo "I: verify: unattended-upgrades origins:"; apt-config dump | grep -A0 'Origins-Pattern::' | sed 's/^/I:   /'
 [ -f /usr/share/xfce4/helpers/google-chrome.desktop ] && echo "I: verify: Xfce has a google-chrome helper" || echo "W: verify: no Xfce google-chrome helper (mimeapps/x-www-browser still apply)"
 
+# 2f. Release identity written by build.sh.
+grep -q '^BUILD_ID=' /etc/kestrel/release && ! grep -q unbuilt /etc/kestrel/release || err "/etc/kestrel/release not stamped by build.sh"
+sed 's/^/I: release: /' /etc/kestrel/release
+
 # 2e. Installer branding and defaults (D-25).
 grep -q '^branding: kestrel' /etc/calamares/settings.conf || err "Calamares branding not set to kestrel"
 for f in branding.desc show.qml kestrel-logo.png welcome.png slide1.png; do
@@ -76,6 +80,8 @@ done
 grep -q 'zone: *"Mauritius"' /etc/calamares/modules/locale.conf || err "installer time zone default not set"
 grep -q '^efiBootloaderId: "debian"' /etc/calamares/modules/bootloader.conf || err "EFI bootloader id not pinned"
 grep -q '^installEFIFallback: true' /etc/calamares/modules/bootloader.conf || err "EFI fallback loader not enabled"
+grep -q -- '- dictcheck=0' /etc/calamares/modules/users.conf || err "installer dictionary check not disabled (DEF-025)"
+ls /var/cache/cracklib/cracklib_dict.pwd* >/dev/null 2>&1 || err "cracklib dictionary missing (DEF-025)"
 grep -q '^Name=Install Kestrel OS' /usr/share/applications/calamares-install-debian.desktop || err "installer launcher not renamed"
 [ -x /usr/lib/live/config/9000-kestrel-live ] || err "live dock script missing"
 

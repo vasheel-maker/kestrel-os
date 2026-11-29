@@ -7,5 +7,19 @@ user=$(getent passwd 1000 | cut -d: -f1)
 [ -n "$user" ] || exit 0
 rc="/home/$user/.config/xfce4/panel/docklike-20.rc"
 inst=/usr/share/applications/calamares-install-debian.desktop
-[ -f "$rc" ] && [ -f "$inst" ] || exit 0
-grep -q "$inst" "$rc" || sed -i "s#^pinned=#pinned=$inst;#" "$rc"
+if [ -f "$rc" ] && [ -f "$inst" ] && ! grep -q "$inst" "$rc"; then
+    sed -i "s#^pinned=#pinned=$inst;#" "$rc"
+fi
+
+# Keep the screen on in the live session: an install takes a while, and a
+# blank screen mid-install looks like a failure. Installed systems keep
+# normal power saving.
+mkdir -p "/home/$user/.config/autostart"
+cat > "/home/$user/.config/autostart/kestrel-live-awake.desktop" <<'DESK'
+[Desktop Entry]
+Type=Application
+Name=Keep screen on (live session)
+Exec=sh -c "sleep 5; xset s off -dpms; xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/presentation-mode -n -t bool -s true; xfconf-query -c xfce4-screensaver -p /saver/enabled -n -t bool -s false"
+NoDisplay=true
+DESK
+chown -R "$user:$user" "/home/$user/.config/autostart"

@@ -131,6 +131,16 @@ case "$KESTREL_KERNEL" in
     *) die "KESTREL_KERNEL must be 'stock' or 'backports'" ;;
 esac
 install -D -m 0644 config/hardware-profile.env "$BUILD_DIR/config/includes.chroot/etc/kestrel/hardware-profile.env"
+# Identify exactly which build this system came from.
+cat > "$BUILD_DIR/config/includes.chroot/etc/kestrel/release" <<EOF
+NAME="Kestrel OS"
+VERSION="$VERSION"
+BUILD_ID="$BUILD_ID"
+COMMIT="$COMMIT$DIRTY"
+BASE="Debian 13 (trixie)"
+TARGET="Acer Chromebook R11 (CB5-132T, board CYAN)"
+HOME_URL="https://github.com/vasheel-maker/kestrel-os"
+EOF
 
 # ---------------------------------------------------------------------------
 # 4. Build.
