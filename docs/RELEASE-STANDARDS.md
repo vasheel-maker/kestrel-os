@@ -10,13 +10,13 @@ machine.
 
 | # | Requirement | Evidence | Status |
 |---|---|---|---|
-| Q1 *Gate* | Requirements traced to tests | `RTM.md` | Partly: being updated with 0.1.9 evidence (installer, USB Creator, apps, updates) |
+| Q1 *Gate* | Requirements traced to tests | `RTM.md` (35 criteria, evidence per row) | Met |
 | Q2 *Gate* | Static analysis on every build | ShellCheck + lint in CI; build stops on any warning | Met |
 | Q3 *Gate* | Automated unit tests in CI | 6 suites: sanitiser 21, rotation 12, app installer 16, USB writer 29 (mutation-checked), USB Creator 15, inspection logic 21 | Met |
 | Q4 *Gate* | Build-time verification of the image | `0900-verify` hook (drivers, firmware, keyboard, audio, installer config and dependencies, updates, identity) | Met |
 | Q5 *Gate* | Image structure checks | `iso-check.sh`, 49 checks incl. offline package pool | Met |
 | Q6 *Gate* | Boot test | VM, BIOS + UEFI, 4 GB, N3060-class CPU, screenshots reviewed | Met |
-| Q7 *Gate* | **End-to-end installer test, plain and encrypted** | `install-test` workflow: install, restart, log in, blank-NVRAM restart, read-only disk inspection | Partly: four installer blockers found and fixed (DEF-025, 028, 032, 034); needs a fully passing run |
+| Q7 *Gate* | **End-to-end installer test, plain and encrypted** | `install-test` workflow: install, restart, log in, blank-NVRAM restart, read-only disk inspection | Met: v0.1.9-pre-588e8ba passed plain (18/18) and encrypted (20/20); four installer blockers found and fixed on the way (DEF-025, 028, 032, 034) |
 | Q8 *Gate* | Defect tracking with severity and verification | `RISKS-AND-DEFECTS.md` (DEF-001 to DEF-034) | Met |
 | Q9 | Independent code review | Self-review only | Open (project): a second reviewer before commercial release |
 | Q10 | Upgrade path tested (release N to N+1) | None: no Kestrel package channel yet | Open (project), see M2 |
@@ -37,7 +37,7 @@ machine.
 | S2 *Gate* | No default passwords, keys or identities baked in | verify hook + installed-disk inspection | Met (re-confirmed by each installer test) |
 | S3 *Gate* | Firewall on, minimal network services | ufw enabled; no SSH/mail/sharing | Met |
 | S4 *Gate* | Automatic security updates | unattended-upgrades, Flatpak timer, Chrome repo | Met |
-| S5 *Gate* | Encrypted install protects its key (CVE-2019-13179) | inspection checks initramfs and key file are root-only | Partly: check in place; awaiting a passing encrypted run |
+| S5 *Gate* | Encrypted install protects its key (CVE-2019-13179) | inspection checks initramfs and key file are root-only | Met (encrypted run on 588e8ba: both 0600) |
 | S6 | Signed release artefacts | SHA-256 only (integrity, not authenticity) | Open (owner + project): needs a signing key the owner controls |
 | S7 | Vulnerability-reporting route | `SECURITY.md` | Partly: owner must enable private vulnerability reporting on GitHub |
 | S8 | Software bill of materials | `.manifest` per release (name + version) | Partly: not in a standard format (SPDX/CycloneDX) |
@@ -80,5 +80,6 @@ machine.
 
 ## Current verdict
 
-**Not approved for install.** Remaining *Gate* items: Q7 and S5 (one fully passing installer run, plain and
-encrypted), then H1 and H2 (owner's hardware checks on that build).
+**v0.1.9-pre-588e8ba is the release candidate.** Every engineering *Gate* item is Met. Approval for installing
+on the Chromebook now depends only on H1 (owner's live-USB checks on this build). H2 follows the install.
+Before any commercial distribution, the non-gate Open items (Q9, Q10, S6–S8, R3, L2, L3, M2, M3) must also be closed.

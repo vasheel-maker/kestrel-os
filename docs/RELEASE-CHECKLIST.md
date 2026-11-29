@@ -71,3 +71,6 @@ Use the ISO from the release that passed section A. Start at **low volume**.
 | Release | A (automated) | B (live USB) | C | D | Decision |
 |---|---|---|---|---|---|
 | 0.1.4 | partial (A11–A12 did not exist) | B1–B3, B7, B9 pass; B4–B6 failed → fixed in 0.1.7 | — | — | Not for install |
+| 0.1.8 (both builds) | A11 failed: installer rejected every password; copy step failed | — | — | — | **Do not use** |
+| 0.1.9-pre-dbef8e2, -e9fc14f | A11 failed: bootloader step, then package step | — | — | — | **Do not use** |
+| **0.1.9-pre-588e8ba** | **All pass** (A11 plain 18/18, encrypted 20/20) | Owner to do | Owner to do | — | **Release candidate**: install after section B passes |

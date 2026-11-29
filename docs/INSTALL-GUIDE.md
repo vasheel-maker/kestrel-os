@@ -55,9 +55,11 @@ sleep, battery. Install only if they all pass.
 
 ## 4. First start
 
-1. The Chromebook's start-up screen appears (if you chose encryption, type your passphrase and
-   press Enter), then Kestrel's login screen.
-2. Type your password and press Enter.
+1. The Chromebook's start-up screen appears. If you chose encryption, a plain text line says
+   *Enter passphrase for hd0,gpt2 (…)*: type your passphrase — **nothing appears as you type**, that
+   is normal — and press Enter. It can take up to a minute to unlock.
+   Then Kestrel's login screen appears, with your name already selected.
+2. Type your password and press Enter (no need to type your name).
 3. Connect to Wi-Fi, then work through section D of `RELEASE-CHECKLIST.md`.
 4. Optional: open **Terminal** and type `systemd-analyze` to record the start-up time.
 

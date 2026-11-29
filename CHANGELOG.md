@@ -1,9 +1,11 @@
 # Changelog
 
-## 0.1.9-pre (2026-11-29)
-- **Installer fixed** (found by the new end-to-end installer test; neither 0.1.8 build can install):
+## 0.1.9-pre (2026-11-29) — release candidate: v0.1.9-pre-588e8ba
+- **Installer fixed** (found by the new end-to-end installer test; no earlier build can install):
   every password was rejected (DEF-025); the copy step failed for lack of unsquashfs (DEF-028);
-  encrypted installs could not have started (DEF-028).
+  encrypted installs could not have started (DEF-028); the bootloader step failed offline (DEF-032);
+  the package step failed and skipped the rest (DEF-034). Earlier 0.1.9 builds (dbef8e2, e9fc14f) are affected.
+- Login screen lists the user.
 - Installer: Kestrel branding, Mauritius time zone, US keyboard kept, no 8 GB swap partition, own
   icon first in the live dock; screen stays on during the live session (D-25).
 - USB Creator downloads the newest release reliably (DEF-030). Release file stamped (DEF-027).
