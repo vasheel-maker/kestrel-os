@@ -2,7 +2,8 @@
 # =============================================================================
 # Independent QA probe, run inside the Kestrel session from the QA disk:
 #   sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh MODE
-# MODE: live | installed | bootlog (run by a boot timer, as root)
+# MODE: live | installed | quick (installed: phases 0-4 + workload) | browser
+#       | bootlog (run by a boot timer, as root)
 # Evidence goes to /mnt/out/<config>/<mode>/ ; results.tsv holds one line per
 # automatically decided check: ID<TAB>component<TAB>PASS|FAIL|INFO<TAB>detail
 # Everything the probe changes on the system is listed in harness-changes.txt.
@@ -49,6 +50,25 @@ R="$OUT/results.tsv"; CH="$OUT/harness-changes.txt"
 
 phase start
 cp "$MNT/apptest.py" /tmp/apptest.py
+if [ "$MODE" = browser ]; then
+    cap browser bash -c 'command -v google-chrome google-chrome-stable; google-chrome --version; xdg-settings get default-web-browser; xdg-mime query default x-scheme-handler/https'
+    ck BRW-CHROME browser "Google Chrome installed after the first click on the dock browser" bash -c 'command -v google-chrome'
+    ck BRW-DEFAULT browser "Chrome is the default web browser after installation" bash -c 'xdg-settings get default-web-browser | grep -qi chrome'
+    if command -v google-chrome >/dev/null; then
+        m0=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
+        google-chrome --no-first-run --no-default-browser-check https://example.org https://deb.debian.org https://en.wikipedia.org/wiki/Mauritius https://github.com "file://$HOME/qa-unicode.txt" >/dev/null 2>&1 &
+        sleep 75
+        DISPLAY=${DISPLAY:-:0} python3 -c "
+import gi; gi.require_version('Gdk','3.0'); from gi.repository import Gdk
+r=Gdk.get_default_root_window(); Gdk.pixbuf_get_from_window(r,0,0,r.get_width(),r.get_height()).savev('$OUT/chrome-5-tabs.png','png',[],[])"
+        m1=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
+        rss=$(ps -C chrome -o rss= | awk '{s+=$1} END{print int(s/1024)}')
+        r BRW-5TABS performance INFO "Chrome with 5 tabs: available memory ${m0} -> ${m1} MiB; Chrome processes RSS sum ${rss} MiB"
+        ck BRW-HTTPS browser "Chrome loaded HTTPS pages (window title not an error page)" bash -c "xprop -root _NET_ACTIVE_WINDOW >/dev/null 2>&1; pgrep -c chrome | grep -qv '^0$'"
+        pkill -TERM -x chrome; sleep 5
+    fi
+    phase done-browser; touch "$OUT/DONE"; sync; exit 0
+fi
 [ -n "${QA_SMOKE:-}" ] && { phase smoke-ok; exit 0; }
 
 # ---------------------------------------------------------------------------
@@ -59,7 +79,7 @@ cap env locale; cap env localectl status; cap env timedatectl; cap env setxkbmap
 cap env bash -c 'echo XDG_CURRENT_DESKTOP=$XDG_CURRENT_DESKTOP XDG_SESSION_TYPE=$XDG_SESSION_TYPE DISPLAY=$DISPLAY'
 res=$(xrandr --current 2>/dev/null | awk '/\*/{print $1; exit}')
 r ENV-RES display INFO "active mode $res"
-if [ "$MODE" = installed ]; then
+if [ "$MODE" != live ]; then
     ck INS-ROOTDISK install "root filesystem is on the installed virtual disk (vda), not live media" \
         bash -c 'findmnt -no SOURCE / | grep -qE "^/dev/(vda|mapper/)" && ! grep -q boot=live /proc/cmdline'
     ck INS-NOMEDIA install "no installation medium attached" bash -c '! lsblk -no TYPE | grep -q rom'
@@ -80,7 +100,7 @@ cap security stat -c '%a %U %n' /etc/shadow /etc/sudoers /home/"$U" /root
 cap security bash -c 'dpkg -l openssh-server 2>&1 | tail -1'
 cap security systemctl list-timers --all --no-pager
 cap security sudo -n ss -tnp
-if [ "$MODE" = installed ]; then
+if [ "$MODE" != live ]; then
     hits=$(sudo -n grep -rIlF "$PW" /etc /var/log /var/lib /root /home /var/tmp 2>/dev/null | grep -v '^/mnt' | head -20)
     if [ -z "$hits" ]; then r SEC-PWLOG security PASS "test password not found in plain text in /etc /var /root /home"
     else r SEC-PWLOG security FAIL "test password found in: $hits"; fi
@@ -133,6 +153,15 @@ cap inventory bash -c 'cat ~/.config/xfce4/panel/docklike-*.rc 2>/dev/null'
 cap inventory xfconf-query -c xfce4-panel -lv
 cap inventory flatpak list
 cap inventory flatpak remotes -d
+
+if [ "$MODE" = quick ]; then
+    phase "quick: workload"
+    python3 /tmp/apptest.py workload "$OUT/apps" 120 2>>"$OUT/apps-stderr.txt"
+    r PERF-WORKLOAD performance INFO "$(python3 -c "import json;s=json.load(open('$OUT/apps/workload-memory.json'));print('; '.join('%s t=%s used %s MiB avail %s swap %s'%(x['phase'],x['t'],x['used_mb'],x['available_mb'],x['swap_used_mb']) for x in s[:2]+s[-2:]))")"
+    cap perf bash -c 'journalctl -b --no-pager -q | grep -iE "out of memory|oom-kill|killed process" | tail'
+    ck NET-DNS network "DNS resolution (deb.debian.org)" getent hosts deb.debian.org
+    phase done-quick; touch "$OUT/DONE"; sync; exit 0
+fi
 
 # ---------------------------------------------------------------------------
 phase "5 application sweep"

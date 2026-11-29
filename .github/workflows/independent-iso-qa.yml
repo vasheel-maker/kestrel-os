@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: independent-iso-qa
+  group: independent-iso-qa-${{ github.sha }}   # runs from different pushes run side by side
   cancel-in-progress: true
 
 jobs:

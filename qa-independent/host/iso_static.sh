@@ -42,7 +42,7 @@ cat "$W"/iso/isolinux/*.cfg "$W"/iso/boot/grub/*.cfg 2>/dev/null | grep -oE '(bo
 r BOOT-ENTRIES boot INFO "menu entries: $(grep -hE '^\s*(menuentry|label)' "$W"/iso/boot/grub/*.cfg "$W"/iso/isolinux/*.cfg 2>/dev/null | sed 's/{.*//' | tr -s ' ' | tr '\n' '|' | cut -c1-400)"
 efi=$(find "$W/iso" -name 'efi.img' | head -1)
 [ -n "$efi" ] && cap layout mdir -/ -i "$efi" ::
-ls "$W"/iso/EFI/boot/bootx64.efi "$W"/iso/EFI/BOOT/BOOTX64.EFI >/dev/null 2>&1 && r BOOT-EFIFALLBACK boot PASS "EFI/BOOT/BOOTX64.EFI present on the ISO" || r BOOT-EFIFALLBACK boot FAIL "no EFI/BOOT/BOOTX64.EFI"
+find "$W/iso/EFI" -iname bootx64.efi 2>/dev/null | grep -q . && r BOOT-EFIFALLBACK boot PASS "EFI/BOOT/BOOTX64.EFI present on the ISO" || r BOOT-EFIFALLBACK boot FAIL "no EFI/BOOT/BOOTX64.EFI"
 k=$(ls "$W"/iso/live/vmlinuz* | head -1); i=$(ls "$W"/iso/live/initrd* | head -1)
 cap kernel file "$k" "$i"
 cap kernel bash -c "lsinitramfs '$i' | grep -cE 'scripts/live|lib/live'"
@@ -117,7 +117,10 @@ awk -F: '($2 !~ /^[!*]/ && $2 != "") {print $1}' "$SQ/etc/shadow" > "$W/pw"
 [ -s "$W/pw" ] && r SEC-PASSWORDS security FAIL "accounts with a password hash in the image: $(tr '\n' ' ' < "$W/pw")" || r SEC-PASSWORDS security PASS "no account has a usable password in the image (root locked)"
 grep -rIl -iE '(password|passwd|api[_-]?key|token|secret)[[:space:]]*[=:][[:space:]]*[A-Za-z0-9/+]{8,}' "$SQ/etc" "$SQ/usr/local" 2>/dev/null | head -30 > "$O/secret-pattern-hits.txt"
 r SEC-PATTERNS security INFO "$(wc -l < "$O/secret-pattern-hits.txt") files match credential-like patterns in /etc and /usr/local (manual review in secret-pattern-hits.txt)"
-find "$SQ" -xdev -perm /6000 -type f -printf '%m %u %g /%P\n' 2>/dev/null | sed "s#$SQ##" | sort > "$O/suid-sgid.txt"
+# Owner/group names from the IMAGE's passwd/group files (not the host's).
+find "$SQ" -xdev -perm /6000 -type f -printf '%m %U %G /%P\n' 2>/dev/null | while read -r m u g p; do
+    un=$(awk -F: -v i="$u" '$3==i{print $1}' "$SQ/etc/passwd"); gn=$(awk -F: -v i="$g" '$3==i{print $1}' "$SQ/etc/group")
+    echo "$m ${un:-$u} ${gn:-$g} $p"; done | sort > "$O/suid-sgid.txt"
 r SEC-SUID security INFO "$(wc -l < "$O/suid-sgid.txt") SUID/SGID files (suid-sgid.txt)"
 find "$SQ" -xdev \( -path "$SQ/tmp" -o -path "$SQ/var/tmp" -o -path "$SQ/proc" -o -path "$SQ/dev" \) -prune -o -perm -0002 ! -type l ! -perm -1000 -printf '%m %y /%P\n' 2>/dev/null > "$O/world-writable.txt"
 [ -s "$O/world-writable.txt" ] && r SEC-WORLDW security FAIL "world-writable files/dirs without sticky bit: $(head -5 "$O/world-writable.txt" | tr '\n' ' ')" || r SEC-WORLDW security PASS "no world-writable files or non-sticky directories"
@@ -162,7 +165,9 @@ badi=$(awk -F'\t' '$3=="True" && $5=="False"{print $1}' "$O/desktop-entries.tsv"
 r APP-STATIC-COUNT applications INFO "$vis visible launchers in /usr/share/applications and /usr/local/share/applications"
 [ -z "$badx" ] && r APP-STATIC-EXEC applications PASS "every visible launcher's program exists" || r APP-STATIC-EXEC applications FAIL "launcher program missing: $badx"
 [ -z "$badi" ] && r APP-STATIC-ICON applications PASS "every visible launcher's icon exists" || r APP-STATIC-ICON applications FAIL "icon not found: $badi"
-awk -F'\t' 'NR>1 && $3=="True"{print $2}' "$O/desktop-entries.tsv" | sort | uniq -d > "$W/dup"
+# Same file name in /usr/local/share and /usr/share = one desktop ID = one menu entry (XDG);
+# count names only across different IDs.
+awk -F'\t' 'NR>1 && $3=="True"{n=split($1,a,"/"); print $2"\t"a[n]}' "$O/desktop-entries.tsv" | sort -u | cut -f1 | uniq -d > "$W/dup"
 [ -s "$W/dup" ] && r APP-STATIC-DUP applications FAIL "duplicate menu names: $(tr '\n' ',' < "$W/dup")" || r APP-STATIC-DUP applications PASS "no duplicate visible launcher names"
 cp "$SQ"/etc/xdg/autostart/*.desktop "$W/" 2>/dev/null; ls "$SQ/etc/xdg/autostart" > "$O/autostart.txt"
 r APP-AUTOSTART applications INFO "$(wc -l < "$O/autostart.txt") system autostart entries: $(tr '\n' ' ' < "$O/autostart.txt")"

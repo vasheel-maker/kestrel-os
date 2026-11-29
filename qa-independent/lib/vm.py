@@ -16,6 +16,7 @@ tests. One VM per invocation, driven by a step file:
   poweroff               ACPI power button, wait for the VM to exit, record time
   kill                   hard power-off (no shutdown)
   start-disk             start from the target disk (VM must be stopped)
+  boot-cdrom             power off (hard) and start from the ISO again
   waitqa PATH SECS       wait until PATH exists on the QA disk (guest wrote it)
   expect-alive           fail if the VM is not running
   note TEXT              write TEXT to the step log
@@ -239,6 +240,8 @@ class VM:
                     self.stop(); self.start("disk")
                 elif cmd == "start-disk":
                     self.start("disk")
+                elif cmd == "boot-cdrom":
+                    self.stop(); self.start("cdrom")
                 elif cmd == "poweroff":
                     t0 = time.time()
                     self.qmp("system_powerdown")
