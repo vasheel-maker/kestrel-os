@@ -1,0 +1,61 @@
+16:36:34 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/inst-invalid-input/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/inst-invalid-input/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d
+16:36:35 step: wait 12
+16:36:47 step: shot live-boot-menu
+16:36:47 step: key ret
+16:36:47 step: wait 140
+16:39:07 step: shot live-desktop
+16:39:07 step: expect-alive live boot
+16:39:07 step: click 467 744
+16:39:07 step: wait 40
+16:39:47 step: shot installer-welcome
+16:39:48 step: key alt-n
+16:39:48 step: wait 5
+16:39:53 step: shot installer-location
+16:39:53 step: key alt-n
+16:39:53 step: wait 5
+16:39:58 step: shot installer-keyboard
+16:39:58 step: key alt-n
+16:39:58 step: wait 10
+16:40:08 step: shot installer-partitions
+16:40:08 step: click 355 198
+16:40:09 step: wait 4
+16:40:13 step: shot partitions-erase
+16:40:13 step: key alt-n
+16:40:13 step: wait 5
+16:40:18 step: shot users-empty-next-disabled
+16:40:18 step: key alt-n
+16:40:18 step: wait 2
+16:40:20 step: shot users-next-pressed-empty
+16:40:20 step: type 'Test User'
+16:40:20 step: key tab
+16:40:21 step: key tab
+16:40:21 step: key tab
+16:40:21 step: type 'a'
+16:40:21 step: key tab
+16:40:21 step: type 'b'
+16:40:21 step: wait 2
+16:40:23 step: shot users-mismatched-passwords
+16:40:23 step: key shift-tab
+16:40:23 step: key ctrl-a
+16:40:23 step: type 'a'
+16:40:23 step: key tab
+16:40:24 step: key ctrl-a
+16:40:24 step: type 'a'
+16:40:24 step: wait 2
+16:40:26 step: shot users-one-char-password
+16:40:26 step: key alt-n
+16:40:26 step: wait 3
+16:40:29 step: shot users-after-next-weak
+16:40:29 step: key shift-tab
+16:40:29 step: key shift-tab
+16:40:29 step: key shift-tab
+16:40:29 step: key ctrl-a
+16:40:29 step: type 'Bad Name!'
+16:40:30 step: key tab
+16:40:30 step: key ctrl-a
+16:40:30 step: type '9Bad'
+16:40:30 step: wait 2
+16:40:32 step: shot users-invalid-login-name
+16:40:33 step: key alt-c
+16:40:33 step: wait 3
+16:40:36 step: shot cancel-dialog
