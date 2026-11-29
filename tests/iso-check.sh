@@ -112,8 +112,11 @@ SNAPD=$(grep -cE 'usr/lib/snapd/snapd$' "$WORK/sq.list"); [ "$SNAPD" -eq 0 ] && 
 FIRST_INITRD="$(echo "$INITRDS" | head -n1)"
 if command -v lsinitramfs >/dev/null && [ -n "$FIRST_INITRD" ]; then
     iso_get "${FIRST_INITRD#/}"
-    IL="$(lsinitramfs "$WORK/$(basename "$FIRST_INITRD")" 2>/dev/null)"
-    echo "$IL" | grep -q 'scripts/live'   && ok "initramfs contains live-boot scripts" || bad "initramfs contains live-boot scripts"
+    IRD="$WORK/$(basename "$FIRST_INITRD")"
+    IL="$(lsinitramfs "$IRD" 2>"$WORK/lsi.err")"
+    # On failure, say why (file type, size, tool error) instead of guessing.
+    IDIAG="type: $(file -b "$IRD" 2>/dev/null | cut -c1-80); size: $(stat -c %s "$IRD" 2>/dev/null); files listed: $(echo "$IL" | grep -c .); error: $(head -c 300 "$WORK/lsi.err" | tr '\n|' '  ')"
+    echo "$IL" | grep -q 'scripts/live'   && ok "initramfs contains live-boot scripts" || bad "initramfs contains live-boot scripts" "$IDIAG"
     echo "$IL" | grep -qE 'usb-storage|uas' && ok "initramfs has USB storage drivers" || warn "initramfs has USB storage drivers" "may be built-in; verify by boot test"
     echo "$IL" | grep -qE 'squashfs'      && ok "initramfs has squashfs support" || warn "initramfs has squashfs support" "may be built-in"
 else
