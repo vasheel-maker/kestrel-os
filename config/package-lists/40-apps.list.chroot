@@ -23,8 +23,10 @@ deja-dup
 # Software ecosystem - D-13
 gnome-software
 gnome-software-plugin-flatpak
-# System updates inside GNOME Software (DEF-023)
+# System updates inside GNOME Software (DEF-023): Debian ships the PackageKit
+# plugin separately in gnome-software-plugin-deb.
 packagekit
+gnome-software-plugin-deb
 flatpak
 xdg-desktop-portal
 xdg-desktop-portal-gtk

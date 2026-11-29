@@ -61,7 +61,7 @@ grep -q '^video/mp4=vlc.desktop' /etc/xdg/mimeapps.list || err "VLC not default 
 [ "$(readlink -f /etc/alternatives/x-www-browser)" = /usr/local/bin/kestrel-browser ] || err "x-www-browser not set"
 command -v firefox-esr >/dev/null 2>&1 && err "Firefox still installed"
 ls /usr/lib/*/gnome-software/plugins-*/libgs_plugin_packagekit.so >/dev/null 2>&1 || err "GNOME Software lacks PackageKit plugin"
-command -v pkcon >/dev/null 2>&1 || err "packagekit missing"
+{ [ -x /usr/libexec/packagekitd ] || [ -x /usr/lib/packagekit/packagekitd ]; } || err "packagekit daemon missing"
 systemctl is-enabled kestrel-flatpak-update.timer >/dev/null 2>&1 || err "flatpak update timer not enabled"
 apt-config dump | grep -q 'codename=${distro_codename}-updates' || err "trixie-updates not in unattended origins"
 apt-config dump | grep -q 'label=Debian-Security' || err "Debian security origin missing from unattended-upgrades"
