@@ -1,0 +1,76 @@
+$ bash -c ls /etc/xdg/autostart ~/.config/autostart 2>/dev/null
+/etc/xdg/autostart:
+at-spi-dbus-bus.desktop
+blueman.desktop
+calamares-desktop-icon.desktop
+gnome-keyring-pkcs11.desktop
+gnome-keyring-secrets.desktop
+gnome-keyring-ssh.desktop
+kestrel-autorotate.desktop
+nm-applet.desktop
+onboard-autostart.desktop
+org.gnome.DejaDup.Monitor.desktop
+org.gnome.SettingsDaemon.DiskUtilityNotify.desktop
+org.gnome.Software.desktop
+polkit-mate-authentication-agent-1.desktop
+print-applet.desktop
+xdg-user-dirs.desktop
+xfce4-notifyd.desktop
+xfce4-power-manager.desktop
+xfce4-screensaver.desktop
+xfsettingsd.desktop
+
+/home/kestrel/.config/autostart:
+kestrel-live-awake.desktop
+[exit 0]
+$ bash -c cat ~/.config/xfce4/panel/docklike-*.rc 2>/dev/null
+[user]
+pinned=calamares-install-debian;thunar;kestrel-chrome;libreoffice-writer;libreoffice-calc;kestrel-zoom;org.gnome.Software;xfce4-terminal;xfce-settings-manager;
+[exit 0]
+$ xfconf-query -c xfce4-panel -lv
+/configver                                   2
+/panels                                      [1,2]
+/panels/panel-1/icon-size                    16
+/panels/panel-1/length                       100.000000
+/panels/panel-1/plugin-ids                   [1,2,3,4,10,11,5,6,7,8,9]
+/panels/panel-1/position                     p=6;x=0;y=0
+/panels/panel-1/position-locked              true
+/panels/panel-1/size                         26
+/panels/panel-2/autohide-behavior            1
+/panels/panel-2/icon-size                    36
+/panels/panel-2/length                       1.000000
+/panels/panel-2/length-adjust                true
+/panels/panel-2/plugin-ids                   [20]
+/panels/panel-2/position                     p=10;x=0;y=0
+/panels/panel-2/position-locked              true
+/panels/panel-2/size                         48
+/plugins/plugin-1                            whiskermenu
+/plugins/plugin-10                           launcher
+/plugins/plugin-10/items                     [kestrel-keyboard-toggle.desktop]
+/plugins/plugin-11                           launcher
+/plugins/plugin-11/items                     [kestrel-rotation-lock.desktop]
+/plugins/plugin-2                            separator
+/plugins/plugin-2/expand                     true
+/plugins/plugin-2/style                      0
+/plugins/plugin-20                           docklike
+/plugins/plugin-3                            clock
+/plugins/plugin-3/digital-layout             3
+/plugins/plugin-3/digital-time-format        %a %d %b  %H:%M
+/plugins/plugin-3/mode                       2
+/plugins/plugin-4                            separator
+/plugins/plugin-4/expand                     true
+/plugins/plugin-4/style                      0
+/plugins/plugin-5                            systray
+/plugins/plugin-5/known-legacy-items         [networkmanager applet]
+/plugins/plugin-5/square-icons               true
+/plugins/plugin-6                            pulseaudio
+/plugins/plugin-6/enable-keyboard-shortcuts  true
+/plugins/plugin-7                            power-manager-plugin
+/plugins/plugin-8                            notification-plugin
+/plugins/plugin-9                            actions
+[exit 0]
+$ flatpak list
+[exit 0]
+$ flatpak remotes -d
+flathub	Flathub	https://dl.flathub.org/repo/	-	-	-	1	system	Central repository of Flatpak applications	Central repository of Flatpak applications	https://flathub.org/	https://dl.flathub.org/repo/logo.svg
+[exit 0]
