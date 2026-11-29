@@ -1,0 +1,6 @@
+*stdin*:1: libguestfs: error: ls0: opendir: /var/log/installer/: No such file or directory
+*stdin*:2: libguestfs: error: download: /var/log/installer/debug: No such file or directory
+*stdin*:3: libguestfs: error: download: /home/*/.cache/calamares/session.log: No such file or directory
+# UNCONFIGURED FSTAB FOR BASE SYSTEM
+
+*stdin*:5: libguestfs: error: download: /etc/default/grub: No such file or directory
