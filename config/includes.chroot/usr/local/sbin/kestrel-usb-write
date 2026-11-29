@@ -1,0 +1,99 @@
+#!/bin/bash
+# =============================================================================
+# kestrel-usb-write - root half of Kestrel USB Creator (D-24).
+#
+#   kestrel-usb-write check IMAGE DEVICE   validate only (exit 0 = safe)
+#   kestrel-usb-write write IMAGE DEVICE   validate, write, read back, compare
+#
+# Prints progress for zenity --progress ("NN" and "# text" lines).
+# Every safety rule is enforced here, whatever the caller already checked:
+#   - DEVICE is a whole disk named /dev/sdX (USB sticks and card readers)
+#   - it is attached by USB or marked removable, writable, and not empty
+#   - it holds none of the running system (/, /boot, /boot/efi, swap, the
+#     live medium) and nothing of it is mounted except removable mounts we
+#     unmount ourselves
+#   - IMAGE is a regular, readable, non-empty file no larger than DEVICE
+# Exit codes: 0 ok, 2 usage, 3 unsafe target, 4 bad image, 5 write failed,
+#             6 verification failed.
+# =============================================================================
+set -uo pipefail
+
+# Test mode: only honoured for an unprivileged caller, so it can never weaken
+# a root run (pkexec and sudo both reset the environment anyway).
+TEST=0
+if [ "${KESTREL_USB_TEST:-0}" = 1 ] && [ "$(id -u)" -ne 0 ]; then
+    TEST=1
+else
+    export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+    [ "$(id -u)" -eq 0 ] || { echo "kestrel-usb-write: must run as root" >&2; exit 1; }
+fi
+
+die() { echo "kestrel-usb-write: $2" >&2; echo "# Stopped: $2"; exit "$1"; }
+
+mode="${1:-}"; img="${2:-}"; dev="${3:-}"
+case "$mode" in check|write) ;; *) echo "usage: kestrel-usb-write check|write IMAGE DEVICE" >&2; exit 2 ;; esac
+[ -n "$img" ] && [ -n "$dev" ] || { echo "usage: kestrel-usb-write check|write IMAGE DEVICE" >&2; exit 2; }
+
+# --- target checks -------------------------------------------------------------
+[[ "$dev" =~ ^/dev/sd[a-z]{1,2}$ ]] || die 3 "$dev is not a USB disk name (/dev/sdX)"
+[ "$TEST" = 1 ] || [ -b "$dev" ] || die 3 "$dev is not a block device"
+
+info=$(lsblk -dnbP -o TYPE,TRAN,RM,HOTPLUG,RO,SIZE "$dev" 2>/dev/null) || die 3 "cannot read $dev"
+field() { sed -n "s/.*\b$1=\"\([^\"]*\)\".*/\1/p" <<< "$info"; }
+type=$(field TYPE); tran=$(field TRAN); rm_=$(field RM); hot=$(field HOTPLUG); ro=$(field RO); size=$(field SIZE)
+[ "$type" = disk ] || die 3 "$dev is not a whole disk"
+[ "$ro" = 0 ] || die 3 "$dev is write-protected"
+[ "$tran" = usb ] || [ "$rm_" = 1 ] || [ "$hot" = 1 ] || die 3 "$dev is not a USB or removable disk"
+[[ "$size" =~ ^[0-9]+$ ]] && [ "$size" -gt 0 ] || die 3 "$dev reports no size (no card inserted?)"
+
+# The running system must not live on this disk.
+base=${dev#/dev/}
+for mp in / /boot /boot/efi /run/live/medium /usr /home; do
+    src=$(findmnt -n -o SOURCE --target "$mp" 2>/dev/null | head -n1) || continue
+    [ -n "$src" ] || continue
+    [[ "$src" == /dev/* ]] || continue
+    # -s lists the device and every device beneath it (partition, LUKS, LVM).
+    if [ "$src" = "$dev" ] || lsblk -nslo NAME "$src" 2>/dev/null | grep -qx "$base"; then
+        die 3 "$dev holds the running system ($mp)"
+    fi
+done
+if lsblk -nlo NAME,TYPE,MOUNTPOINTS "$dev" 2>/dev/null | grep -qE '\[SWAP\]'; then
+    die 3 "$dev is in use as swap"
+fi
+
+# --- image checks --------------------------------------------------------------
+[ -f "$img" ] && [ -r "$img" ] || die 4 "image not found or not readable"
+isize=$(stat -c %s "$img") || die 4 "cannot read image size"
+[ "$isize" -gt 0 ] || die 4 "image is empty"
+[ "$isize" -le "$size" ] || die 4 "image ($isize bytes) is larger than the USB stick ($size bytes)"
+
+[ "$mode" = check ] && { echo "ok"; exit 0; }
+
+# --- write ---------------------------------------------------------------------
+echo "# Preparing the USB stick..."
+echo 1
+while read -r part mnt; do
+    [ -n "$mnt" ] && { umount "/dev/$part" 2>/dev/null || die 5 "could not unmount /dev/$part ($mnt)"; }
+done < <(lsblk -nlo NAME,MOUNTPOINT "$dev" 2>/dev/null | awk 'NF>=2 {print $1, $2}')
+
+echo "# Writing (this takes several minutes)..."
+st=$(mktemp)
+{ dd if="$img" of="$dev" bs=4M oflag=direct conv=fsync status=progress 2>&1; echo "rc=$?" > "$st"; } \
+  | tr '\r' '\n' | while read -r line; do
+        b=${line%% *}
+        [[ "$b" =~ ^[0-9]+$ ]] && echo $(( 2 + b * 88 / isize ))
+    done
+ddrc=$(sed -n 's/^rc=//p' "$st"); rm -f "$st"
+[ "${ddrc:-1}" = 0 ] || die 5 "writing failed (dd exit ${ddrc:-?}); the stick may be faulty or was removed"
+sync
+echo 90
+
+echo "# Checking the copy against the original..."
+if [ "$TEST" = 0 ]; then
+    blockdev --flushbufs "$dev" 2>/dev/null || true
+    echo 3 > /proc/sys/vm/drop_caches 2>/dev/null || true   # read back from the stick, not memory
+fi
+cmp -n "$isize" "$img" "$dev" >/dev/null 2>&1 || die 6 "the copy on the stick does not match the image"
+echo "# Done. The USB stick is ready."
+echo 100
+exit 0

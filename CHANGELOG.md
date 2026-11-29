@@ -4,6 +4,8 @@
 - VLC is the video and audio player (replaces Celluloid).
 - Google Chrome replaces Firefox, and Zoom is in the dock: both install with one click on first use, from
   Google and Flathub respectively (their licences don't allow including them on the ISO). D-23.
+- USB Creator: makes a bootable USB stick from the latest Kestrel release (download checked) or any Linux .iso,
+  offers only USB sticks, asks twice, and checks the copy afterwards. D-24.
 - Updates: GNOME Software can now show and install system updates (PackageKit); Flatpak apps update daily;
   Debian's trixie-updates and Chrome updates install automatically. DEF-023.
 

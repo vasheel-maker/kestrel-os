@@ -216,3 +216,17 @@ offline before Chrome is installed (a browser is of little use offline). Zoom is
 the N3060 (Zoom lists a dual-core 2 GHz minimum); expect high CPU use, keep video off when possible. Firefox can be
 reinstalled from Software at any time.
 
+**D-24 (new) Kestrel USB Creator.** *From S15.* The owner asked for an app on Kestrel to make bootable USB sticks
+"just as for this one". *Options.* GNOME Disks (already shipped) can restore an image to a stick, but it lists every
+disk, including the internal eMMC, and gives no guidance; Impression/Popsicle are Flathub-only (online, large
+runtime); balenaEtcher is a large Electron AppImage. *Decision.* A small Kestrel tool: zenity front end
+(kestrel-usb-creator) and a root helper (kestrel-usb-write) that enforces every rule itself: target must be a
+whole /dev/sdX disk attached by USB or marked removable, writable, non-empty, not holding /, /boot, /boot/efi, the
+live medium or swap (checked through partitions, LUKS and LVM), and at least as large as the image. The front end
+offers only such sticks, downloads the latest Kestrel release and verifies its published SHA-256 (or verifies a
+local .iso against a .sha256/SHA256SUMS/CHECKSUMS.txt beside it, else warns), shows the device name, size and
+model, and requires "Erase and write" plus typing ERASE. After writing, the stick is read back and compared
+byte-for-byte. Device-supplied names are never evaluated and are escaped for display. 29 safety tests (with a
+mutation check) and 15 flow tests. *Limits.* Linux hybrid images only; Windows installers need another tool (the
+app says so). GNOME Disks remains for other cases.
+

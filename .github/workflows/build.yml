@@ -35,6 +35,8 @@ jobs:
           bash tests/test_sanitise.sh
           bash tests/test_autorotate.sh
           bash tests/test_kestrel_app.sh
+          bash tests/test_usb_writer.sh
+          bash tests/test_usb_creator.sh
           bash tests/lint.sh
 
       - name: Free disk space

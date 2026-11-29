@@ -36,6 +36,22 @@ jobs:
           sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf socat python3-pil libguestfs-tools
           sudo chmod 0644 /boot/vmlinuz-* || true
 
+      - name: Show the installer configuration shipped in the ISO
+        run: |
+          sudo apt-get install -y -qq squashfs-tools xorriso
+          xorriso -osirrox on -indev rel/*.iso -extract /live/filesystem.squashfs fs.sq >/dev/null 2>&1
+          sudo unsquashfs -q -d sq fs.sq etc/calamares usr/bin/calamares-install-debian \
+              usr/share/applications usr/share/polkit-1 etc/polkit-1 etc/sudoers.d usr/lib/live/config >/dev/null
+          sudo find sq/etc/calamares sq/usr/bin sq/usr/share/polkit-1 sq/etc/polkit-1 sq/etc/sudoers.d -type f | sort
+          for f in $(sudo find sq/etc/calamares sq/usr/bin sq/etc/sudoers.d -type f) \
+                   $(sudo find sq/usr/share/applications -name '*calamares*' -o -name '*install-debian*') \
+                   $(sudo find sq/usr/share/polkit-1 sq/etc/polkit-1 -name '*calamares*' -o -name '*live*'); do
+            echo "=================== ${f#sq/}"; sudo head -c 6000 "$f"; echo
+          done
+          sudo grep -l -i -E 'polkit|pkla|sudo' sq/usr/lib/live/config/* 2>/dev/null | while read -r f; do
+            echo "=================== ${f#sq/}"; sudo cat "$f"; done
+          sudo rm -rf sq fs.sq
+
       - name: Install and boot test
         run: bash tests/qemu-install.sh rel/*.iso tests/install-steps.txt out
 

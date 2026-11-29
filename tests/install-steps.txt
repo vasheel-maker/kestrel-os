@@ -9,12 +9,14 @@ expect-alive
 # Open the application finder (Alt+F2) and start the installer by name.
 key alt-f2
 wait 4
-type install
-wait 3
+type calamares-install-debian
+wait 2
 shot appfinder
 key ret
+wait 10
+shot installer-10s
 wait 25
-shot installer-launched
+shot installer-35s
 # --- explore the installer pages (exploration run) --------------------------
 key alt-n
 wait 4

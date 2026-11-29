@@ -34,7 +34,7 @@ for b in calamares xfce4-session xfwm4 xfce4-panel NetworkManager nm-applet \
          gnome-software vlc zenity pkexec lowriter localc ufw \
          monitor-sensor onboard xinput notify-send \
          kestrel-autorotate kestrel-rotation-lock kestrel-keyboard-toggle \
-         kestrel-app kestrel-browser; do
+         kestrel-app kestrel-browser kestrel-usb-creator; do
     command -v "$b" >/dev/null 2>&1 || err "missing executable: $b"
 done
 
@@ -47,6 +47,12 @@ systemd-hwdb query "$OTHER" | grep -q 'KEYBOARD_KEY_44' && err "keyboard mapping
 
 # 2d. App installer, defaults and updates (D-23, DEF-023).
 [ -x /usr/local/sbin/kestrel-install-app ] || err "kestrel-install-app missing"
+[ -x /usr/local/sbin/kestrel-usb-write ] || err "kestrel-usb-write missing"
+[ -f /usr/share/polkit-1/actions/org.kestrel.usb-write.policy ] || err "USB writer polkit policy missing"
+[ -f /usr/share/applications/kestrel-usb-creator.desktop ] || err "USB Creator launcher missing"
+for b in python3 lsblk findmnt dd cmp blockdev xdg-user-dir; do
+    command -v "$b" >/dev/null 2>&1 || err "USB Creator needs $b"
+done
 [ -f /usr/share/polkit-1/actions/org.kestrel.install-app.policy ] || err "polkit policy missing"
 for d in kestrel-chrome kestrel-zoom vlc; do
     [ -f "/usr/share/applications/$d.desktop" ] || err "missing launcher $d.desktop"

@@ -15,6 +15,8 @@ xarchiver
 galculator
 vlc
 zenity
+# Kestrel USB Creator (D-24): JSON parsing for release lookup
+python3
 gnome-disk-utility
 gparted
 deja-dup

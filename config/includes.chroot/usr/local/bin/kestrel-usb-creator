@@ -1,0 +1,163 @@
+#!/bin/bash
+# =============================================================================
+# Kestrel USB Creator (D-24): make a bootable USB stick from the latest Kestrel
+# OS release or from any Linux .iso file, with checksum and read-back checks.
+# The privileged part is /usr/local/sbin/kestrel-usb-write, which re-checks
+# every safety rule itself.
+# =============================================================================
+set -u
+REPO="vasheel-maker/kestrel-os"
+HELPER=/usr/local/sbin/kestrel-usb-write
+TITLE="USB Creator"
+DL_DIR=$(xdg-user-dir DOWNLOAD 2>/dev/null || echo "$HOME/Downloads")
+[ -d "$DL_DIR" ] || DL_DIR="$HOME"
+
+info()  { zenity --info  --title="$TITLE" --width=440 --text="$1" 2>/dev/null; }
+error() { zenity --error --title="$TITLE" --width=440 --text="$1" 2>/dev/null; }
+human() { awk -v b="$1" 'BEGIN { printf "%.1f GB", b / 1000000000 }'; }
+# sha256 of a file, with a "please wait" dialog (a 1 GB file takes a minute).
+checksum() {
+    local out; out=$(mktemp)
+    sha256sum "$1" | awk '{print $1}' > "$out" &
+    local pid=$!
+    (while kill -0 "$pid" 2>/dev/null; do echo "# Checking the image is complete and genuine..."; sleep 1; done; echo 100) \
+        | zenity --progress --pulsate --auto-close --no-cancel --title="$TITLE" --width=440 2>/dev/null
+    wait "$pid"; cat "$out"; rm -f "$out"
+}
+# Escape text for zenity's Pango markup (device names come from the device).
+markup() { sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g' <<< "$1"; }
+# Value of KEY in one line of lsblk -P output (no eval: names come from devices).
+pval() { sed -n "s/.*\b$1=\"\([^\"]*\)\".*/\1/p" <<< "$2"; }
+# Disks holding the running system or the live medium (never offered).
+system_disks() {
+    local mp src
+    for mp in / /boot /boot/efi /run/live/medium; do
+        src=$(findmnt -n -o SOURCE --target "$mp" 2>/dev/null | head -n1)
+        [[ "$src" == /dev/* ]] && lsblk -nslo NAME,TYPE "$src" 2>/dev/null | awk '$2=="disk"{print $1}'
+    done | sort -u
+}
+
+# --- 1. Choose the image -----------------------------------------------------
+choice=$(zenity --list --radiolist --title="$TITLE" --width=560 --height=300 \
+    --text="Make a USB stick that can start a computer.\nEverything already on the stick will be erased.\n\nWhat do you want to put on it?" \
+    --column="" --column="Source" --hide-header \
+    TRUE "Download the latest Kestrel OS" \
+    FALSE "Use an image file (.iso) on this computer" 2>/dev/null) || exit 0
+
+verified=""
+if [[ "$choice" == Download* ]]; then
+    meta=$(curl -fsSL --max-time 20 "https://api.github.com/repos/$REPO/releases?per_page=10" 2>/dev/null) || {
+        error "Could not reach GitHub to find the latest Kestrel OS.\n\nCheck your internet connection (network icon, top right)."; exit 1; }
+    read -r iso_name iso_url iso_size sum_url < <(python3 -c '
+import json, sys
+for r in json.load(sys.stdin):
+    a = {x["name"]: x for x in r.get("assets", [])}
+    isos = [n for n in a if n.endswith(".iso")]
+    if isos and isos[0] + ".sha256" in a:
+        i = isos[0]
+        print(i, a[i]["browser_download_url"], a[i]["size"], a[i + ".sha256"]["browser_download_url"]); break
+' <<< "$meta")
+    [ -n "${iso_url:-}" ] || { error "No Kestrel OS download was found on GitHub."; exit 1; }
+    img="$DL_DIR/$iso_name"
+    expected=$(curl -fsSL --max-time 20 "$sum_url" 2>/dev/null | awk '{print $1}')
+    [[ "$expected" =~ ^[0-9a-f]{64}$ ]] || { error "Could not download the checksum for $iso_name."; exit 1; }
+
+    if [ ! -f "$img" ] || [ "$(stat -c %s "$img")" != "$iso_size" ]; then
+        free=$(df -B1 --output=avail "$DL_DIR" | tail -n1)
+        [ "$free" -gt $(( iso_size + 200000000 )) ] || {
+            error "Not enough free space in $DL_DIR.\n\nNeeded: $(human "$iso_size"), free: $(human "$free")."; exit 1; }
+        rm -f "$img.part"
+        curl -fsSL --retry 3 -o "$img.part" "$iso_url" 2>/dev/null &
+        cpid=$!
+        (
+            while kill -0 "$cpid" 2>/dev/null; do
+                have=$(stat -c %s "$img.part" 2>/dev/null || echo 0)
+                echo $(( have * 99 / iso_size ))
+                echo "# Downloading $iso_name: $(human "$have") of $(human "$iso_size")"
+                sleep 2
+            done
+            echo 100
+        ) | zenity --progress --title="$TITLE" --width=480 --auto-close \
+                --text="Downloading..." 2>/dev/null || { kill "$cpid" 2>/dev/null; rm -f "$img.part"; exit 0; }
+        wait "$cpid" || { rm -f "$img.part"; error "The download failed. Please try again."; exit 1; }
+        mv "$img.part" "$img"
+    fi
+    actual=$(checksum "$img")
+    if [ "$actual" != "$expected" ]; then
+        rm -f "$img"
+        error "The downloaded file is damaged (its checksum does not match), so it was deleted.\n\nPlease try again."
+        exit 1
+    fi
+    verified="Checksum verified against the official release."
+else
+    img=$(zenity --file-selection --title="Choose a disk image" --filename="$DL_DIR/" \
+          --file-filter="Disk images (*.iso, *.img) | *.iso *.img" --file-filter="All files | *" 2>/dev/null) || exit 0
+    sumfile=""
+    for c in "$img.sha256" "$(dirname "$img")/SHA256SUMS" "$(dirname "$img")/CHECKSUMS.txt"; do
+        [ -f "$c" ] && grep -qF "$(basename "$img")" "$c" && { sumfile="$c"; break; }
+    done
+    if [ -n "$sumfile" ]; then
+        expected=$(grep -F "$(basename "$img")" "$sumfile" | grep -oE '\b[0-9a-f]{64}\b' | head -n1)
+        actual=$(checksum "$img")
+        if [ -n "$expected" ] && [ "$actual" = "$expected" ]; then
+            verified="Checksum verified ($(basename "$sumfile"))."
+        else
+            error "This image does not match its checksum file ($(basename "$sumfile")).\nIt may be damaged or incomplete. Download it again."
+            exit 1
+        fi
+    else
+        zenity --question --title="$TITLE" --width=460 --ok-label="Continue" --cancel-label="Cancel" \
+            --text="Kestrel cannot confirm this image is complete and genuine (no checksum file next to it).\n\nContinue only if you trust where it came from.\n\nNote: this works for Linux images (Kestrel, Debian, Ubuntu, Lubuntu...). Windows installation images need a different tool." \
+            2>/dev/null || exit 0
+        verified="Not verified (no checksum file)."
+    fi
+fi
+isize=$(stat -c %s "$img")
+
+# --- 2. Choose the USB stick -------------------------------------------------
+while :; do
+    rows=(); sys=$(system_disks)
+    while IFS= read -r line; do
+        name=$(pval NAME "$line"); size=$(pval SIZE "$line")
+        [ "$(pval TYPE "$line")" = disk ] && [ "$(pval RO "$line")" = 0 ] || continue
+        [[ "$name" =~ ^sd[a-z]{1,2}$ ]] || continue
+        [ "$(pval TRAN "$line")" = usb ] || [ "$(pval RM "$line")" = 1 ] || [ "$(pval HOTPLUG "$line")" = 1 ] || continue
+        [[ "$size" =~ ^[0-9]+$ ]] && [ "$size" -ge "$isize" ] || continue
+        grep -qx "$name" <<< "$sys" && continue
+        label=$(echo "$(pval VENDOR "$line") $(pval MODEL "$line")" | tr -s ' ' | sed 's/^ //; s/ $//')
+        rows+=(FALSE "/dev/$name" "$(human "$size")" "${label:-USB disk}")
+    done < <(lsblk -dnbP -o NAME,TYPE,TRAN,RM,HOTPLUG,RO,SIZE,VENDOR,MODEL 2>/dev/null)
+    [ ${#rows[@]} -gt 0 ] && break
+    zenity --question --title="$TITLE" --width=420 --ok-label="Try again" --cancel-label="Cancel" \
+        --text="No suitable USB stick found.\n\nPlug in a USB stick of at least $(human "$isize"), wait a few seconds, then click Try again." \
+        2>/dev/null || exit 0
+done
+rows[0]=TRUE
+dev=$(zenity --list --radiolist --title="$TITLE" --width=560 --height=320 \
+    --text="Choose the USB stick to erase and write to.\nOnly USB sticks are listed; this computer's own disk never is." \
+    --column="" --column="Device" --column="Size" --column="Name" "${rows[@]}" 2>/dev/null) || exit 0
+[ -n "$dev" ] || exit 0
+desc="$dev"
+for ((i = 1; i < ${#rows[@]}; i += 4)); do [ "${rows[i]}" = "$dev" ] && desc="${rows[i+2]} (${rows[i+1]})"; done
+
+# --- 3. Confirm (twice: this erases the stick) -------------------------------
+zenity --question --title="$TITLE" --width=480 --icon=dialog-warning --ok-label="Erase and write" --cancel-label="Cancel" \
+    --text="<b>Everything on this USB stick will be erased:</b>\n\n    $(markup "$desc")  —  $dev\n\nImage: $(markup "$(basename "$img")") ($(human "$isize"))\n$verified\n\nThis cannot be undone." \
+    2>/dev/null || exit 0
+word=$(zenity --entry --title="$TITLE" --width=420 \
+    --text="To confirm, type ERASE in capitals:" 2>/dev/null) || exit 0
+[ "$word" = ERASE ] || { info "Nothing was changed."; exit 0; }
+
+# --- 4. Write -----------------------------------------------------------------
+if sudo -n true 2>/dev/null; then priv=(sudo -n); else priv=(pkexec); fi
+log="$HOME/kestrel-usb-creator.log"
+"${priv[@]}" "$HELPER" write "$img" "$dev" 2>"$log" \
+    | zenity --progress --title="$TITLE" --width=480 --auto-close --no-cancel --text="Starting..." 2>/dev/null
+rc=${PIPESTATUS[0]}
+case "$rc" in
+    0)   info "Your USB stick is ready.\n\n$desc now contains $(basename "$img"), and the copy was checked.\nYou can remove it." ;;
+    126|127) error "Permission was not given, so nothing was changed." ;;
+    6)   error "The copy on the USB stick does not match the image. The stick may be faulty.\nTry again, or use another stick.\n\nDetails: $log" ;;
+    *)   error "Writing did not finish.\n\n$(tail -n1 "$log")\n\nDetails: $log" ;;
+esac
+exit "$rc"

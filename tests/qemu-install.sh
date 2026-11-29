@@ -85,9 +85,9 @@ type_text() {
         case "$c" in
             [a-z0-9]) q="$c" ;;
             [A-Z]) q="shift-${c,,}" ;;
-            ' ') q=spc ;; .) q=dot ;; -) q=minus ;; /) q=slash ;; =) q=equal ;;
-            _) q=shift-minus ;; '|') q=shift-backslash ;; :) q=shift-semicolon ;;
-            '>') q=shift-dot ;; '~') q=shift-grave_accent ;; ,) q=comma ;;
+            ' ') q="spc" ;; .) q="dot" ;; -) q="minus" ;; /) q="slash" ;; =) q="equal" ;;
+            _) q="shift-minus" ;; '|') q="shift-backslash" ;; :) q="shift-semicolon" ;;
+            '>') q="shift-dot" ;; '~') q="shift-grave_accent" ;; ,) q="comma" ;;
             *) echo "WARN: cannot type '$c'"; continue ;;
         esac
         key "$q"

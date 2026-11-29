@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=USB Creator
+Name[fr]=Créateur de clé USB
+GenericName=Make a bootable USB stick
+Comment=Write Kestrel OS or another Linux image to a USB stick, and check the copy
+Exec=/usr/local/bin/kestrel-usb-creator
+Icon=media-removable
+Terminal=false
+Categories=System;Utility;
+Keywords=usb;iso;bootable;flash;image;install;
