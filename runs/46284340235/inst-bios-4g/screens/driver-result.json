@@ -1,0 +1,6 @@
+{
+ "failures": [
+  "QA marker out/inst-bios-4g/quick/progress.txt not written within 300s"
+ ],
+ "metrics": {}
+}

@@ -1,0 +1,13 @@
+*stdin*:1: libguestfs: error: ls0: opendir: /var/log/installer/: No such file or directory
+*stdin*:2: libguestfs: error: download: /var/log/installer/debug: No such file or directory
+*stdin*:3: libguestfs: error: download: /home/*/.cache/calamares/session.log: No such file or directory
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a device; this may
+# be used with UUID= as a more robust way to name devices that works even if
+# disks are added and removed. See fstab(5).
+#
+# <file system>             <mount point>  <type>  <options>  <dump>  <pass>
+UUID=23837072-0ed6-4f7a-aac1-cce44db32f11 /              ext4    defaults   0 1
+
+*stdin*:5: libguestfs: error: download: /etc/default/grub: No such file or directory

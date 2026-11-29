@@ -1,0 +1,87 @@
+16:37:02 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/inst-bios-4g/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d
+16:37:04 step: wait 12
+16:37:16 step: shot live-boot-menu
+16:37:16 step: key ret
+16:37:16 step: wait 140
+16:39:36 step: shot live-desktop
+16:39:36 step: expect-alive live boot
+16:39:36 step: click 467 744
+16:39:36 step: wait 40
+16:40:16 step: shot installer-welcome
+16:40:16 step: key alt-n
+16:40:16 step: wait 5
+16:40:21 step: shot installer-location
+16:40:22 step: key alt-n
+16:40:22 step: wait 5
+16:40:27 step: shot installer-keyboard
+16:40:27 step: key alt-n
+16:40:27 step: wait 10
+16:40:37 step: shot installer-partitions
+16:40:37 step: click 355 198
+16:40:37 step: wait 4
+16:40:41 step: shot partitions-erase
+16:40:41 step: key alt-n
+16:40:41 step: wait 5
+16:40:46 step: shot users-empty
+16:40:47 step: type 'Test User'
+16:40:47 step: key tab
+16:40:47 step: key tab
+16:40:47 step: key tab
+16:40:47 step: type 'kestreltest26'
+16:40:48 step: key tab
+16:40:48 step: type 'kestreltest26'
+16:40:49 step: wait 2
+16:40:51 step: shot users-filled
+16:40:51 step: key alt-n
+16:40:51 step: wait 5
+16:40:56 step: shot summary
+16:40:56 step: click 1050 698
+16:40:57 step: wait 15
+16:41:12 step: shot installing-start
+16:41:12 step: expect-alive installing
+16:41:12 step: wait 240
+16:45:12 step: key shift
+16:45:12 step: wait 2
+16:45:14 step: shot installing-4min
+16:45:14 step: wait 240
+16:49:14 step: key shift
+16:49:14 step: wait 2
+16:49:16 step: shot installing-8min
+16:49:16 step: wait 240
+16:53:16 step: key shift
+16:53:16 step: wait 2
+16:53:18 step: shot installing-12min
+16:53:18 step: wait 240
+16:57:18 step: key shift
+16:57:19 step: wait 2
+16:57:21 step: shot installing-16min
+16:57:21 step: wait 240
+17:01:21 step: key shift
+17:01:21 step: wait 2
+17:01:23 step: shot installing-20min
+17:01:23 step: wait 300
+17:06:23 step: key shift
+17:06:23 step: wait 2
+17:06:25 step: shot install-finished
+17:06:25 step: click 1050 698
+17:06:25 step: wait 25
+17:06:50 step: boot-disk 
+17:06:51 start (disk): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/inst-bios-4g/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick
+17:06:52 step: wait 20
+17:07:12 step: shot disk-boot-20s
+17:07:12 step: wait 70
+17:08:22 step: shot disk-login
+17:08:22 step: type 'kestreltest26'
+17:08:23 step: key ret
+17:08:23 step: wait 50
+17:09:13 step: shot disk-desktop
+17:09:13 step: key ctrl-alt-t
+17:09:13 step: wait 8
+17:09:21 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh quick || { lsblk; sudo blkid; }'
+17:09:27 step: key ret
+17:09:27 step: wait 4
+17:09:31 step: type 'kestreltest26'
+17:09:32 step: key ret
+17:09:32 step: waitqa out/inst-bios-4g/quick/progress.txt 300
+17:14:32 FAIL: QA marker out/inst-bios-4g/quick/progress.txt not written within 300s
+17:14:32 probe did not start: stopping this VM early
