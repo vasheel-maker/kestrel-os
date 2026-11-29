@@ -13,7 +13,9 @@ import collections, csv, glob, json, os, sys
 from xml.sax.saxutils import escape
 
 runs_dir, out = sys.argv[1], sys.argv[2]
-want = set(sys.argv[3:])
+want = set(a for a in sys.argv[3:] if not a.startswith("-x"))
+# -xRUN/CONFIG excludes evidence superseded by a fixed checker (e.g. -x46272992346/static)
+excl = [a[2:] for a in sys.argv[3:] if a.startswith("-x")]
 os.makedirs(out, exist_ok=True)
 rows = []
 for f in sorted(glob.glob(os.path.join(runs_dir, "*", "**", "results.tsv"), recursive=True)):
@@ -23,6 +25,8 @@ for f in sorted(glob.glob(os.path.join(runs_dir, "*", "**", "results.tsv"), recu
         continue
     parts = rel.split(os.sep)
     config = parts[1]
+    if any(rel.startswith(e.rstrip("*")) for e in excl):
+        continue
     mode = parts[-2] if parts[-2] != config else "static"
     for line in open(f, encoding="utf-8", errors="replace"):
         p = line.rstrip("\n").split("\t")
@@ -37,14 +41,22 @@ if os.path.exists(man):
         r["source"] = "auditor"
         rows.append(r)
 
+# Auditor decisions supersede automatic results for the same test ID, either in
+# one configuration or everywhere (config "*"). Superseded rows stay in the JSON,
+# marked, so the change is traceable.
+over = {(r["id"], r.get("config", "")) for r in rows if r["source"] == "auditor"}
+for r in rows:
+    if r["source"] == "automatic" and ((r["id"], r["config"]) in over or (r["id"], "*") in over):
+        r["superseded_by_auditor"] = True
+active = [r for r in rows if not r.get("superseded_by_auditor")]
 json.dump(rows, open(os.path.join(out, "results.json"), "w"), indent=1, ensure_ascii=False)
 keys = ["id", "component", "result", "config", "mode", "run", "source", "evidence", "detail"]
 with open(os.path.join(out, "results.csv"), "w", newline="", encoding="utf-8") as fh:
-    w = csv.DictWriter(fh, fieldnames=keys, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
+    w = csv.DictWriter(fh, fieldnames=keys, extrasaction="ignore"); w.writeheader(); w.writerows(active)
 
 # JUnit: one testsuite per component; INFO rows are properties, not tests.
 by = collections.defaultdict(list)
-for r in rows:
+for r in active:
     by[r["component"]].append(r)
 x = ['<?xml version="1.0" encoding="UTF-8"?>', "<testsuites>"]
 for comp, rs in sorted(by.items()):
@@ -64,15 +76,16 @@ for comp, rs in sorted(by.items()):
 x.append("</testsuites>")
 open(os.path.join(out, "junit.xml"), "w", encoding="utf-8").write("\n".join(x))
 
-# Coverage vs pass rate, by component (distinct test IDs; worst result wins).
-order = {"FAIL": 0, "BLOCKED": 1, "HW_REQUIRED": 2, "NOT_RUN": 3, "NOT_APPLICABLE": 4, "PASS": 5}
+# Coverage vs pass rate, by component (distinct test IDs across configurations):
+# any FAIL -> FAIL; else any PASS -> PASS; else the most limiting non-executed class.
+rank = {"BLOCKED": 0, "HW_REQUIRED": 1, "NOT_RUN": 2, "NOT_APPLICABLE": 3}
+seen = collections.defaultdict(set)
+for r in active:
+    if r["result"] != "INFO":
+        seen[(r["component"], r["id"])].add(r["result"])
 worst = {}
-for r in rows:
-    if r["result"] == "INFO":
-        continue
-    k = (r["component"], r["id"])
-    if k not in worst or order.get(r["result"], 3) < order.get(worst[k], 3):
-        worst[k] = r["result"]
+for k, res in seen.items():
+    worst[k] = "FAIL" if "FAIL" in res else "PASS" if "PASS" in res else min(res, key=lambda x: rank.get(x, 2))
 comp = collections.defaultdict(collections.Counter)
 for (c, _), res in worst.items():
     comp[c][res] += 1
@@ -93,4 +106,4 @@ open(os.path.join(out, "coverage.md"), "w").write(
     "# Test coverage and results\n\nDistinct test IDs; where a test ran in several configurations the worst "
     "result counts. Coverage = executed / identified. Pass rate is over executed tests only; blocked, "
     "not-run and hardware-dependent tests are never counted as passes.\n\n" + "\n".join(lines) + "\n")
-print(json.dumps(dict(tot)), "rows:", len(rows))
+print(json.dumps(dict(tot)), "rows:", len(rows), "active:", len(active))

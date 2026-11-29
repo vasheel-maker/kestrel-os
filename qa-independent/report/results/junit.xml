@@ -1,0 +1,1448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite name="accessibility" tests="22" failures="13" skipped="1">
+  <testcase classname="accessibility" name="A11Y-OSK [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-SR [live-bios-4g-1366/live]">
+    <failure message="screen reader installed (orca)"/>
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-HC [live-bios-4g-1366/live]">
+    <failure message="a high-contrast GTK theme installed"/>
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-OSK [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-SR [live-uefi-2g-1366/live]">
+    <failure message="screen reader installed (orca)"/>
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-HC [live-uefi-2g-1366/live]">
+    <failure message="a high-contrast GTK theme installed"/>
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-OSK [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-SR [live-uefi-4g-offline/live]">
+    <failure message="screen reader installed (orca)"/>
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-HC [live-uefi-4g-offline/live]">
+    <failure message="a high-contrast GTK theme installed"/>
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-OSK [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-SR [live-uefi-8g-1920/live]">
+    <failure message="screen reader installed (orca)"/>
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-HC [live-uefi-8g-1920/live]">
+    <failure message="a high-contrast GTK theme installed"/>
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-OSK [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-SR [inst-uefi-4g-deep/installed]">
+    <failure message="screen reader installed (orca)"/>
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-HC [inst-uefi-4g-deep/installed]">
+    <failure message="a high-contrast GTK theme installed"/>
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-OSK [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-SR [live-uefi-4g-1366/live]">
+    <failure message="screen reader installed (orca)"/>
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-HC [live-uefi-4g-1366/live]">
+    <failure message="a high-contrast GTK theme installed"/>
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-SCALING [-/-]">
+    <skipped message="NOT_RUN: Display scaling not exercised"/>
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-KEYBOARD-INSTALLER [inst-uefi-4g-deep/install]">
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-FRENCH [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="accessibility" name="A11Y-UNICODE-CJK-INDIC [static/static]">
+    <failure message="QA-006: no fonts for Chinese, Japanese, Devanagari (Hindi/Bhojpuri), Tamil, Urdu scripts"/>
+  </testcase>
+</testsuite>
+<testsuite name="appimage" tests="3" failures="0" skipped="0">
+  <testcase classname="appimage" name="AI-FUSE [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="appimage" name="AI-RUN [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="appimage" name="AI-REMOVE [inst-uefi-4g-deep/installed]">
+  </testcase>
+</testsuite>
+<testsuite name="applications" tests="348" failures="4" skipped="3">
+  <testcase classname="applications" name="APP-libreoffice-calc [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-writer [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-settings-manager [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-atril [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-blueman-manager [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-galculator [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-gparted [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-gufw [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-chrome [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-keyboard-toggle [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-usb-creator [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-zoom [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-startcenter [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-lightdm-gtk-greeter-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-nm-connection-editor [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-onboard-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-onboard [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.gnome.DejaDup [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.gnome.DiskUtility [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.pulseaudio.pavucontrol [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.mousepad-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.mousepad [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.ristretto [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-panel-preferences [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-system-config-printer [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-bulk-rename [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-volman-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xarchiver [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-backdrop-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-display-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-keyboard-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-mouse-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-session-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-ui-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-wm-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-wmtweaks-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-workspaces-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-accessibility-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-appfinder [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-color-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-file-manager [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-mail-reader [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-mime-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-notifyd-config [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-power-manager-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-run [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-screensaver-preferences [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-screenshooter [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-settings-editor [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-taskmanager [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal-emulator [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal-settings [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-web-browser [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-calc [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-writer [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-settings-manager [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-atril [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-blueman-manager [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-galculator [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-gparted [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-gufw [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-chrome [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-keyboard-toggle [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-usb-creator [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-zoom [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-startcenter [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-lightdm-gtk-greeter-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-nm-connection-editor [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-onboard-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-onboard [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.gnome.DejaDup [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.gnome.DiskUtility [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.pulseaudio.pavucontrol [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.mousepad-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.mousepad [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.ristretto [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-panel-preferences [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-system-config-printer [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-bulk-rename [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-volman-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xarchiver [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-backdrop-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-display-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-keyboard-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-mouse-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-session-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-ui-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-wm-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-wmtweaks-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-workspaces-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-accessibility-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-appfinder [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-color-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-file-manager [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-mail-reader [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-mime-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-notifyd-config [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-power-manager-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-run [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-screensaver-preferences [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-screenshooter [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-settings-editor [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-taskmanager [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal-emulator [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal-settings [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-web-browser [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-calc [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-writer [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-settings-manager [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-atril [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-blueman-manager [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-galculator [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-gparted [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-gufw [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-chrome [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-keyboard-toggle [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-usb-creator [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-zoom [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-startcenter [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-lightdm-gtk-greeter-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-nm-connection-editor [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-onboard-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-onboard [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.gnome.DejaDup [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.gnome.DiskUtility [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.pulseaudio.pavucontrol [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.mousepad-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.mousepad [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.ristretto [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-panel-preferences [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-system-config-printer [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-bulk-rename [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-volman-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xarchiver [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-backdrop-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-display-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-keyboard-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-mouse-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-session-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-ui-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-wm-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-wmtweaks-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-workspaces-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-accessibility-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-appfinder [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-color-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-file-manager [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-mime-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-notifyd-config [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-power-manager-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-run [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-screensaver-preferences [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-screenshooter [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-settings-editor [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-taskmanager [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal-emulator [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal-settings [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-web-browser [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-calc [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-writer [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-settings-manager [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-atril [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-blueman-manager [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-galculator [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-gparted [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-gufw [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-chrome [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-keyboard-toggle [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-usb-creator [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-zoom [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-startcenter [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-lightdm-gtk-greeter-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-nm-connection-editor [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-onboard-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-onboard [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.gnome.DejaDup [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.gnome.DiskUtility [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.pulseaudio.pavucontrol [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.mousepad-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.mousepad [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.ristretto [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-panel-preferences [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-system-config-printer [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-bulk-rename [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-volman-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xarchiver [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-backdrop-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-display-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-keyboard-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-mouse-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-session-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-ui-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-wm-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-wmtweaks-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-workspaces-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-accessibility-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-appfinder [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-color-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-file-manager [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-mail-reader [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-mime-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-notifyd-config [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-power-manager-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-run [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-screensaver-preferences [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-screenshooter [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-settings-editor [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-taskmanager [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal-emulator [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal-settings [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-web-browser [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-calc [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-writer [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-settings-manager [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-atril [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-blueman-manager [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-galculator [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-gparted [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-gufw [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-chrome [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-keyboard-toggle [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-usb-creator [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-zoom [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-startcenter [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-lightdm-gtk-greeter-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-nm-connection-editor [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-onboard-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-onboard [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.gnome.DejaDup [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.gnome.DiskUtility [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.pulseaudio.pavucontrol [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.mousepad-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.mousepad [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.ristretto [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-panel-preferences [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-system-config-printer [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-bulk-rename [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-volman-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xarchiver [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-backdrop-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-display-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-keyboard-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-mouse-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-session-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-ui-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-wm-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-wmtweaks-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-workspaces-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-accessibility-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-appfinder [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-color-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-file-manager [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-mail-reader [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-mime-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-notifyd-config [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-power-manager-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-run [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-screensaver-preferences [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-screenshooter [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-settings-editor [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-taskmanager [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal-emulator [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal-settings [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-web-browser [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="applications" name="APP-STATIC-ICON [static/static]">
+  </testcase>
+  <testcase classname="applications" name="APP-STATIC-DUP [static/static]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-calc [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-writer [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-settings-manager [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-atril [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-blueman-manager [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-galculator [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-gparted [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-gufw [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-chrome [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-keyboard-toggle [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-usb-creator [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-zoom [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-libreoffice-startcenter [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-lightdm-gtk-greeter-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-nm-connection-editor [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-onboard-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-onboard [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.gnome.DejaDup [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.gnome.DiskUtility [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.pulseaudio.pavucontrol [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.mousepad-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.mousepad [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-org.xfce.ristretto [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-panel-preferences [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-system-config-printer [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-bulk-rename [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-thunar-volman-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xarchiver [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-backdrop-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-display-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-keyboard-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-mouse-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-session-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-ui-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-wm-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-wmtweaks-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce-workspaces-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-accessibility-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-appfinder [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-color-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-file-manager [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-mail-reader [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-mime-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-notifyd-config [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-power-manager-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-run [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-screensaver-preferences [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-screenshooter [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-settings-editor [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-taskmanager [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal-emulator [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-terminal-settings [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-web-browser [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-vlc [*/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-kestrel-rotation-lock [*/-]">
+    <skipped message="HW_REQUIRED: Toggle without a window by design; no visible feedback in the VM (QA-022); needs the accelerometer (HW-28)"/>
+  </testcase>
+  <testcase classname="applications" name="APP-blueman-adapters [*/-]">
+    <skipped message="HW_REQUIRED: Opens nothing without a Bluetooth adapter (VM has none); HW-09"/>
+  </testcase>
+  <testcase classname="applications" name="APP-org.gnome.Software [*/installed]">
+    <failure message="QA-004: window 863 px tall on a 768 px screen, title bar above the top edge (live and installed)"/>
+  </testcase>
+  <testcase classname="applications" name="APP-xfce4-mail-reader [live-uefi-4g-offline/live]">
+    <failure message="QA-009: &quot;Mail Reader&quot; (in Favourites) leads to &quot;No application selected&quot;: no mail program installed"/>
+  </testcase>
+  <testcase classname="applications" name="APP-WEB-BROWSER-PROMPT [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-SOFTWARE-OFFLINE [live-uefi-4g-offline/live]">
+    <failure message="QA-011: offline, Software shows &quot;Sorry, something went wrong&quot; and an empty Explore page, no explanation"/>
+  </testcase>
+  <testcase classname="applications" name="APP-SOFTWARE-ONLINE [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="applications" name="APP-DEFAULT-TEXT [inst-uefi-4g-deep/installed]">
+    <failure message="QA-010: text/plain opens in LibreOffice Writer, not Mousepad (Kestrel mimeapps.list has no text/plain entry)"/>
+  </testcase>
+  <testcase classname="applications" name="APP-SAVE-GUI [-/-]">
+    <skipped message="NOT_RUN: Saving documents through application dialogs not automated (file I/O covered by FILE-*, ODT-&gt;PDF by DOC-CONVERT)"/>
+  </testcase>
+  <testcase classname="applications" name="APP-STATIC-EXEC [*/static]">
+  </testcase>
+</testsuite>
+<testsuite name="audio" tests="5" failures="0" skipped="0">
+  <testcase classname="audio" name="AUDIO-SINK [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="audio" name="AUDIO-VOL [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="audio" name="AUDIO-MUTE [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="audio" name="AUDIO-PLAY [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="audio" name="AUDIO-REC [inst-uefi-4g-deep/installed]">
+  </testcase>
+</testsuite>
+<testsuite name="boot" tests="9" failures="0" skipped="1">
+  <testcase classname="boot" name="BOOT-UEFI [static/static]">
+  </testcase>
+  <testcase classname="boot" name="BOOT-BIOS [static/static]">
+  </testcase>
+  <testcase classname="boot" name="BOOT-HYBRID [static/static]">
+  </testcase>
+  <testcase classname="boot" name="BOOT-EFIFALLBACK [static/static]">
+  </testcase>
+  <testcase classname="boot" name="BOOT-INITRD [static/static]">
+  </testcase>
+  <testcase classname="boot" name="BOOT-LIVE-UEFI [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="boot" name="BOOT-LIVE-BIOS [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="boot" name="BOOT-OFFLINE [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="boot" name="BOOT-SPLASH [-/-]">
+    <skipped message="NOT_RUN: Plymouth splash not captured: QEMU screendump during early boot shows firmware/console only; needs a physical look (HW-02)"/>
+  </testcase>
+</testsuite>
+<testsuite name="browser" tests="2" failures="0" skipped="2">
+  <testcase classname="browser" name="BRW-CHROME [inst-uefi-4g-deep/browser]">
+    <skipped message="NOT_RUN: Harness: the screen had locked during the long probe, so the dock click hit the lock screen; repeated in inst-browser-gui"/>
+  </testcase>
+  <testcase classname="browser" name="BRW-DEFAULT [inst-uefi-4g-deep/browser]">
+    <skipped message="NOT_RUN: Harness: the screen had locked during the long probe, so the dock click hit the lock screen; repeated in inst-browser-gui"/>
+  </testcase>
+</testsuite>
+<testsuite name="desktop" tests="14" failures="1" skipped="7">
+  <testcase classname="desktop" name="GUI-APPMENU [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="desktop" name="GUI-DESKTOP-MENU [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="desktop" name="GUI-DOCK [inst-uefi-4g-deep/install]">
+  </testcase>
+  <testcase classname="desktop" name="GUI-SHORTCUTS [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="desktop" name="GUI-LOCK [inst-uefi-4g-deep/install]">
+  </testcase>
+  <testcase classname="desktop" name="GUI-LOGIN [inst-uefi-2g/quick]">
+  </testcase>
+  <testcase classname="desktop" name="GUI-LAUNCH-FEEDBACK [live-uefi-2g-1366/live]">
+    <failure message="QA-005: &quot;Opening Software&quot; pill stays after the Software window is already open (clears correctly for Writer, Calc, Thunar)"/>
+  </testcase>
+  <testcase classname="desktop" name="GUI-TRAY-NETWORK [-/-]">
+    <skipped message="NOT_RUN: Network menu not clicked; NetworkManager behaviour tested from the command line (NET-*)"/>
+  </testcase>
+  <testcase classname="desktop" name="GUI-TRAY-VOLUME [-/-]">
+    <skipped message="NOT_RUN: Volume menu not clicked; volume/mute tested via wpctl (AUDIO-*)"/>
+  </testcase>
+  <testcase classname="desktop" name="GUI-NOTIFICATIONS [-/-]">
+    <skipped message="NOT_RUN: Notification centre not exercised"/>
+  </testcase>
+  <testcase classname="desktop" name="GUI-CALENDAR [-/-]">
+    <skipped message="NOT_RUN: Clock/calendar popup not exercised"/>
+  </testcase>
+  <testcase classname="desktop" name="GUI-WINDOWS [-/-]">
+    <skipped message="NOT_RUN: Resize/minimise/maximise/full screen and workspaces not exercised by GUI automation"/>
+  </testcase>
+  <testcase classname="desktop" name="GUI-DRAGDROP [-/-]">
+    <skipped message="NOT_RUN: Drag and drop not exercised"/>
+  </testcase>
+  <testcase classname="desktop" name="GUI-LOGOUT [-/-]">
+    <skipped message="NOT_RUN: Log out not exercised (session actions skipped by the app sweep)"/>
+  </testcase>
+</testsuite>
+<testsuite name="display" tests="3" failures="0" skipped="0">
+  <testcase classname="display" name="BOOT-RES-1024 [boot-uefi-4g-1024/live]">
+  </testcase>
+  <testcase classname="display" name="BOOT-RES-1280 [boot-bios-4g-1280/live]">
+  </testcase>
+  <testcase classname="display" name="BOOT-RES-1920 [live-uefi-8g-1920/live]">
+  </testcase>
+</testsuite>
+<testsuite name="documentation" tests="8" failures="6" skipped="0">
+  <testcase classname="documentation" name="DOC-README [-/-]">
+    <failure message="QA-015: status says &quot;Alpha test build v0.1.4 ... installer not tested&quot;; printer decision listed as open although avahi runs"/>
+  </testcase>
+  <testcase classname="documentation" name="DOC-LIVEUSB [-/-]">
+    <failure message="QA-015: written for 0.1.4 on Lubuntu (KODAK card, apt autoremove, GNOME Disks); not for the current release or Kestrel's USB Creator"/>
+  </testcase>
+  <testcase classname="documentation" name="DOC-INSTALL [-/-]">
+    <failure message="QA-015: section 1 assumes Lubuntu; otherwise matches the installer screens (verified)"/>
+  </testcase>
+  <testcase classname="documentation" name="DOC-HWPROFILE [-/-]">
+    <failure message="QA-015: says audio uses SOF and firmware-intel-sound was dropped; the image uses SST with firmware-intel-sound"/>
+  </testcase>
+  <testcase classname="documentation" name="DOC-UPDATES [-/-]">
+    <failure message="QA-020: describes automatic Kestrel updates as active; not active in the published ISO"/>
+  </testcase>
+  <testcase classname="documentation" name="DOC-FIRMWARE [-/-]">
+    <failure message="QA-015: no statement of the firmware prerequisite (MrChromebox UEFI) or of what happens on stock ChromeOS firmware"/>
+  </testcase>
+  <testcase classname="documentation" name="DOC-CHECKSUM [-/-]">
+  </testcase>
+  <testcase classname="documentation" name="DOC-INSTALL-SCREENS [-/-]">
+  </testcase>
+</testsuite>
+<testsuite name="files" tests="17" failures="1" skipped="0">
+  <testcase classname="files" name="FILE-CREATE [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-COPY [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-MOVE [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-UNICODE [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-HIDDEN [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-PERM [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-TRASH [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-TRASHLIST [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-RESTORE [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-EMPTYTRASH [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-SEARCH [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-TAR [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-7Z [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-LARGE [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-RO [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-LOWDISK [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="files" name="FILE-ZIP [*/installed]">
+    <failure message="QA-019: the zip command is not installed (unzip and 7zip are; 7-Zip can create .zip)"/>
+  </testcase>
+</testsuite>
+<testsuite name="flatpak" tests="6" failures="0" skipped="0">
+  <testcase classname="flatpak" name="FP-INSTALL [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="flatpak" name="FP-MENU [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="flatpak" name="FP-ICON [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="flatpak" name="FP-LAUNCH [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="flatpak" name="FP-UPDATE [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="flatpak" name="FP-REMOVE [inst-uefi-4g-deep/installed]">
+  </testcase>
+</testsuite>
+<testsuite name="hygiene" tests="2" failures="0" skipped="0">
+  <testcase classname="hygiene" name="HYG-TMP [static/static]">
+  </testcase>
+  <testcase classname="hygiene" name="HYG-MACHINEID [static/static]">
+  </testcase>
+</testsuite>
+<testsuite name="i18n" tests="12" failures="0" skipped="0">
+  <testcase classname="i18n" name="I18N-FR [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="i18n" name="I18N-LOFR [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="i18n" name="I18N-FR [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="i18n" name="I18N-LOFR [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="i18n" name="I18N-FR [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="i18n" name="I18N-LOFR [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="i18n" name="I18N-FR [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="i18n" name="I18N-LOFR [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="i18n" name="I18N-FR [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="i18n" name="I18N-LOFR [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="i18n" name="I18N-FR [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="i18n" name="I18N-LOFR [live-uefi-4g-1366/live]">
+  </testcase>
+</testsuite>
+<testsuite name="install" tests="8" failures="0" skipped="0">
+  <testcase classname="install" name="INS-ROOTDISK [inst-uefi-2g/quick]">
+  </testcase>
+  <testcase classname="install" name="INS-ROOTDISK [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="install" name="INS-ROOTDISK [inst-uefi-4g-offline/quick]">
+  </testcase>
+  <testcase classname="install" name="INS-ROOTDISK [inst-uefi-encrypted/quick]">
+  </testcase>
+  <testcase classname="install" name="INS-ROOTDISK [inst-uefi-interrupted/quick]">
+  </testcase>
+  <testcase classname="install" name="INS-ROOTDISK [inst-existing-erase/quick]">
+  </testcase>
+  <testcase classname="install" name="INS-ROOTDISK [inst-uefi-interrupted-75s/quick]">
+  </testcase>
+  <testcase classname="install" name="INS-NOMEDIA [*/installed]">
+  </testcase>
+</testsuite>
+<testsuite name="installer" tests="26" failures="6" skipped="2">
+  <testcase classname="installer" name="INST-WELCOME [inst-uefi-4g-deep/install]">
+  </testcase>
+  <testcase classname="installer" name="INST-LOCATION [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="installer" name="INST-KEYBOARD [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="installer" name="INST-ERASE [inst-uefi-4g-deep/install]">
+  </testcase>
+  <testcase classname="installer" name="INST-MANUAL [-/-]">
+    <skipped message="NOT_RUN: Manual partitioning not exercised (needs many coordinate-dependent clicks); offered on the partition page"/>
+  </testcase>
+  <testcase classname="installer" name="INST-PW-MISMATCH [inst-invalid-input/install]">
+  </testcase>
+  <testcase classname="installer" name="INST-PW-EMPTY [inst-invalid-input/install]">
+  </testcase>
+  <testcase classname="installer" name="INST-PW-WEAK [-/-]">
+    <skipped message="NOT_RUN: One-character password not submitted (harness keystrokes did not produce matching fields). Configuration (Debian users.conf + dictcheck=0) accepts any non-empty password: see QA-013"/>
+  </testcase>
+  <testcase classname="installer" name="INST-SUMMARY [inst-existing-erase/install]">
+  </testcase>
+  <testcase classname="installer" name="INST-PROGRESS [inst-uefi-interrupted-75s/install]">
+  </testcase>
+  <testcase classname="installer" name="INST-FINISH [inst-uefi-interrupted/install]">
+  </testcase>
+  <testcase classname="installer" name="INST-RESTART [inst-uefi-4g-deep/install]">
+  </testcase>
+  <testcase classname="installer" name="INST-OFFLINE [inst-uefi-4g-offline/quick]">
+  </testcase>
+  <testcase classname="installer" name="INST-2GB [inst-uefi-2g/quick]">
+  </testcase>
+  <testcase classname="installer" name="INST-ENCRYPTED [inst-uefi-encrypted/quick]">
+  </testcase>
+  <testcase classname="installer" name="INST-BIOS [inst-bios-4g/install]">
+    <failure message="QA-001: bootloader step fails (grub-pc not available); disk erased and unbootable"/>
+  </testcase>
+  <testcase classname="installer" name="INST-SMALLDISK [inst-small-8g/install]">
+  </testcase>
+  <testcase classname="installer" name="INST-EXISTING-ERASE [inst-existing-erase/quick]">
+  </testcase>
+  <testcase classname="installer" name="INST-DUALBOOT [inst-existing-explore/install]">
+    <failure message="QA-008: no &quot;Install alongside&quot;/&quot;Replace a partition&quot; with existing partitions and free space"/>
+  </testcase>
+  <testcase classname="installer" name="INST-INTERRUPT-LATE [inst-uefi-interrupted-75s/install]">
+    <failure message="QA-012: power cut at 78% leaves a system that starts normally with installer/live packages still installed and no warning"/>
+  </testcase>
+  <testcase classname="installer" name="INST-REINSTALL [inst-uefi-interrupted-75s/quick]">
+  </testcase>
+  <testcase classname="installer" name="INST-FIT-1366 [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="installer" name="INST-BRANDING [live-uefi-4g-1366/live]">
+    <failure message="QA-018: title &quot;Welcome to the Calamares installer for Kestrel OS&quot; (upstream name, untranslated when the language changes)"/>
+  </testcase>
+  <testcase classname="installer" name="INST-FONTS [inst-small-8g/install]">
+    <failure message="QA-006: languages offered whose script has no font (UI rendered as boxes)"/>
+  </testcase>
+  <testcase classname="installer" name="INST-ALTN [inst-invalid-input/install]">
+    <failure message="QA-016: Alt+N on a page where Next is disabled types &quot;n&quot; into the focused field (name became &quot;nTest User&quot;; language list switched to Norwegian)"/>
+  </testcase>
+  <testcase classname="installer" name="INST-INTERRUPT-EARLY [inst-uefi-interrupted-25s/install]">
+  </testcase>
+</testsuite>
+<testsuite name="integrity" tests="6" failures="1" skipped="0">
+  <testcase classname="integrity" name="ISO-SHA256 [static/static]">
+  </testcase>
+  <testcase classname="integrity" name="ISO-CHECKSUMS [static/static]">
+  </testcase>
+  <testcase classname="integrity" name="ISO-SHA512 [static/static]">
+  </testcase>
+  <testcase classname="integrity" name="ISO-SIGNED [static/static]">
+    <failure message="no signature (authenticity cannot be verified, only integrity)"/>
+  </testcase>
+  <testcase classname="integrity" name="SQ-EXTRACT [static/static]">
+  </testcase>
+  <testcase classname="integrity" name="ISO-UNCHANGED [static/static]">
+  </testcase>
+</testsuite>
+<testsuite name="inventory" tests="0" failures="0" skipped="0">
+</testsuite>
+<testsuite name="licensing" tests="2" failures="0" skipped="1">
+  <testcase classname="licensing" name="LIC-COPYRIGHT [static/static]">
+  </testcase>
+  <testcase classname="licensing" name="LIC-TRADEMARK [-/-]">
+    <skipped message="BLOCKED: Name clearance needs legal/trademark advice (README states it is unchecked)"/>
+  </testcase>
+</testsuite>
+<testsuite name="logs" tests="0" failures="0" skipped="0">
+</testsuite>
+<testsuite name="multimedia" tests="25" failures="0" skipped="1">
+  <testcase classname="multimedia" name="MEDIA-OPEN-qa-wallpaper-png [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-docx [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-flac [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-html [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-jpg [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-odt [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-pdf [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-png [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-svg [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-txt [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-zip [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-DECODE-sample.mp4 [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-DECODE-sample.webm [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-DECODE-sample.mkv [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-DECODE-sample.mp3 [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-DECODE-sample.ogg [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-DECODE-sample.flac [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-VLC [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="WEBCAM [-/-]">
+    <skipped message="HW_REQUIRED: HW-15"/>
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-mkv [*/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-mp3 [*/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-mp4 [*/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-ogg [*/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-sample-webm [*/installed]">
+  </testcase>
+  <testcase classname="multimedia" name="MEDIA-OPEN-tone-wav [*/installed]">
+  </testcase>
+</testsuite>
+<testsuite name="network" tests="32" failures="0" skipped="10">
+  <testcase classname="network" name="NET-DNS [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="network" name="NET-HTTPS [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="network" name="NET-NMSTATE [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="network" name="NET-DNS [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="network" name="NET-HTTPS [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="network" name="NET-NMSTATE [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="network" name="NET-DNS [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="network" name="NET-HTTPS [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="network" name="NET-NMSTATE [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="network" name="NET-DNS [inst-uefi-2g/quick]">
+  </testcase>
+  <testcase classname="network" name="NET-DNS [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="network" name="NET-HTTPS [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="network" name="NET-NMSTATE [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="network" name="NET-RECONNECT [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="network" name="NET-DNS [inst-uefi-encrypted/quick]">
+  </testcase>
+  <testcase classname="network" name="NET-DNS [inst-uefi-interrupted/quick]">
+  </testcase>
+  <testcase classname="network" name="NET-DNS [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="network" name="NET-HTTPS [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="network" name="NET-NMSTATE [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="network" name="NET-DNS [inst-existing-erase/quick]">
+  </testcase>
+  <testcase classname="network" name="NET-DNS [inst-uefi-interrupted-75s/quick]">
+  </testcase>
+  <testcase classname="network" name="NET-OFFLINE-APT [*/installed]">
+  </testcase>
+  <testcase classname="network" name="NET-PROXY [-/-]">
+    <skipped message="NOT_RUN: Proxy configuration not tested"/>
+  </testcase>
+  <testcase classname="network" name="NET-SUSPEND [-/-]">
+    <skipped message="HW_REQUIRED: Suspend/resume not tested in the VM; HW-08, HW-21"/>
+  </testcase>
+  <testcase classname="network" name="NET-WIFI [-/-]">
+    <skipped message="HW_REQUIRED: Virtual Ethernet only; HW-07"/>
+  </testcase>
+  <testcase classname="network" name="NET-BLUETOOTH [-/-]">
+    <skipped message="HW_REQUIRED: HW-09, HW-10"/>
+  </testcase>
+  <testcase classname="network" name="NET-DNS [live-uefi-4g-offline/-]">
+    <skipped message="NOT_APPLICABLE: Offline configuration: network deliberately absent"/>
+  </testcase>
+  <testcase classname="network" name="NET-HTTPS [live-uefi-4g-offline/-]">
+    <skipped message="NOT_APPLICABLE: Offline configuration: network deliberately absent"/>
+  </testcase>
+  <testcase classname="network" name="NET-NMSTATE [live-uefi-4g-offline/-]">
+    <skipped message="NOT_APPLICABLE: Offline configuration: network deliberately absent"/>
+  </testcase>
+  <testcase classname="network" name="NET-DNS [inst-uefi-4g-offline/-]">
+    <skipped message="NOT_APPLICABLE: Offline configuration: network deliberately absent"/>
+  </testcase>
+  <testcase classname="network" name="NET-HTTPS [inst-uefi-4g-offline/-]">
+    <skipped message="NOT_APPLICABLE: Offline configuration: network deliberately absent"/>
+  </testcase>
+  <testcase classname="network" name="NET-NMSTATE [inst-uefi-4g-offline/-]">
+    <skipped message="NOT_APPLICABLE: Offline configuration: network deliberately absent"/>
+  </testcase>
+</testsuite>
+<testsuite name="office" tests="1" failures="0" skipped="0">
+  <testcase classname="office" name="DOC-CONVERT [inst-uefi-4g-deep/installed]">
+  </testcase>
+</testsuite>
+<testsuite name="packages" tests="15" failures="0" skipped="3">
+  <testcase classname="packages" name="APT-UPDATE [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="packages" name="APT-INSTALL [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="packages" name="APT-RUN [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="packages" name="APT-REMOVE [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="packages" name="APT-DEPS [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="packages" name="APT-LOCALDEB [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="packages" name="APT-BADPKG [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="packages" name="APT-RECOVER [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="packages" name="APT-UU [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="packages" name="APT-SECURITY [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="packages" name="PKG-STATE [static/static]">
+  </testcase>
+  <testcase classname="packages" name="PKG-MANIFEST [static/static]">
+  </testcase>
+  <testcase classname="packages" name="SNAP [-/-]">
+    <skipped message="NOT_APPLICABLE: snapd not shipped; user documentation does not claim Snap support (roadmap mentions testing it: see QA-020)"/>
+  </testcase>
+  <testcase classname="packages" name="KESTREL-UPDATES [-/-]">
+    <skipped message="NOT_APPLICABLE: The published ISO is not subscribed to the Kestrel update channel (no signing key yet); docs describe it as active: QA-020"/>
+  </testcase>
+  <testcase classname="packages" name="SW-UPDATES-GUI [-/-]">
+    <skipped message="NOT_RUN: Software -&gt; Updates page not exercised in this audit (Debian updates verified via APT-UU)"/>
+  </testcase>
+</testsuite>
+<testsuite name="performance" tests="4" failures="1" skipped="0">
+  <testcase classname="performance" name="BOOT-2GB [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="performance" name="PERF-XFWM4 [cmp-kestrel-live/compare]">
+    <failure message="QA-007: xfwm4 uses about 135 MB RSS vs 46 MB on stock Debian 13 Xfce in the same VM (+~90 MB, most of Kestrel's idle difference)"/>
+  </testcase>
+  <testcase classname="performance" name="PERF-BOOT-TARGET [inst-uefi-4g-deep/reboots]">
+  </testcase>
+  <testcase classname="performance" name="PERF-2GB-WORKLOAD [inst-uefi-2g/quick]">
+  </testcase>
+</testsuite>
+<testsuite name="power" tests="3" failures="0" skipped="1">
+  <testcase classname="power" name="BOOT-SHUTDOWN-LIVE [boot-uefi-4g-1024/live]">
+  </testcase>
+  <testcase classname="power" name="PWR-BUTTON [boot-bios-4g-1280/live]">
+  </testcase>
+  <testcase classname="power" name="REC-SUSPEND [-/-]">
+    <skipped message="HW_REQUIRED: HW-21, HW-22"/>
+  </testcase>
+</testsuite>
+<testsuite name="printing" tests="4" failures="0" skipped="3">
+  <testcase classname="printing" name="PRINT-CUPS [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="printing" name="PRINT-TOFILE [-/-]">
+    <skipped message="NOT_RUN: GTK &quot;Print to File&quot; not exercised in the GUI; no CUPS PDF queue exists (INFO); LibreOffice PDF export verified (DOC-CONVERT)"/>
+  </testcase>
+  <testcase classname="printing" name="PRINT-PHYSICAL [-/-]">
+    <skipped message="NOT_APPLICABLE: No printer in the test environment; Print Settings opens (APP-system-config-printer)"/>
+  </testcase>
+  <testcase classname="printing" name="PRINT-PDF [*/installed]">
+    <skipped message="NOT_APPLICABLE: Automatic FAIL looked for a CUPS PDF queue; none is shipped by design; PDF output covered by DOC-CONVERT and PRINT-TOFILE"/>
+  </testcase>
+</testsuite>
+<testsuite name="recovery" tests="2" failures="0" skipped="1">
+  <testcase classname="recovery" name="REC-FORCED-OFF [inst-uefi-4g-deep/reboots]">
+  </testcase>
+  <testcase classname="recovery" name="REC-APP-CRASH [-/-]">
+    <skipped message="NOT_RUN: Recovery from a crashed application/graphical session not exercised"/>
+  </testcase>
+</testsuite>
+<testsuite name="sbom" tests="1" failures="0" skipped="0">
+  <testcase classname="sbom" name="SBOM [static/static]">
+  </testcase>
+</testsuite>
+<testsuite name="security" tests="48" failures="1" skipped="1">
+  <testcase classname="security" name="SEC-PWLOG [inst-uefi-2g/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-SHADOW [inst-uefi-2g/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-SUDOPW [inst-uefi-2g/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-UFW [inst-uefi-2g/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-NOSSH [inst-uefi-2g/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-PWLOG [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="security" name="SEC-SHADOW [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="security" name="SEC-SUDOPW [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="security" name="SEC-UFW [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="security" name="SEC-NOSSH [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="security" name="SEC-PWLOG [inst-uefi-4g-offline/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-SHADOW [inst-uefi-4g-offline/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-SUDOPW [inst-uefi-4g-offline/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-UFW [inst-uefi-4g-offline/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-NOSSH [inst-uefi-4g-offline/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-PWLOG [inst-uefi-encrypted/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-SHADOW [inst-uefi-encrypted/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-SUDOPW [inst-uefi-encrypted/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-UFW [inst-uefi-encrypted/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-NOSSH [inst-uefi-encrypted/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-PWLOG [inst-uefi-interrupted/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-SHADOW [inst-uefi-interrupted/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-SUDOPW [inst-uefi-interrupted/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-UFW [inst-uefi-interrupted/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-NOSSH [inst-uefi-interrupted/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-HOSTKEYS [static/static]">
+  </testcase>
+  <testcase classname="security" name="SEC-WIFI [static/static]">
+  </testcase>
+  <testcase classname="security" name="SEC-PRIVKEYS [static/static]">
+  </testcase>
+  <testcase classname="security" name="SEC-PASSWORDS [static/static]">
+  </testcase>
+  <testcase classname="security" name="SEC-WORLDW [static/static]">
+  </testcase>
+  <testcase classname="security" name="SEC-PWLOG [inst-existing-erase/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-SHADOW [inst-existing-erase/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-SUDOPW [inst-existing-erase/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-UFW [inst-existing-erase/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-NOSSH [inst-existing-erase/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-PWLOG [inst-uefi-interrupted-75s/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-SHADOW [inst-uefi-interrupted-75s/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-SUDOPW [inst-uefi-interrupted-75s/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-UFW [inst-uefi-interrupted-75s/quick]">
+  </testcase>
+  <testcase classname="security" name="SEC-NOSSH [inst-uefi-interrupted-75s/quick]">
+  </testcase>
+  <testcase classname="security" name="NET-TELEMETRY [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="security" name="SEC-AVAHI [inst-uefi-4g-deep/installed]">
+    <failure message="QA-002: avahi-daemon listens on UDP 5353 and announces the host, contrary to D-14 (&quot;deliberately left off&quot;)"/>
+  </testcase>
+  <testcase classname="security" name="SEC-APPARMOR [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="security" name="SEC-POLKIT [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="security" name="SEC-LYNIS-WARN [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="security" name="SEC-CVE-FIXABLE [static/static]">
+  </testcase>
+  <testcase classname="security" name="SEC-SUID-NTFS [static/static]">
+  </testcase>
+  <testcase classname="security" name="SEC-PWPOLICY [-/-]">
+    <skipped message="NOT_RUN: See INST-PW-WEAK; inferred weak policy recorded as QA-013"/>
+  </testcase>
+</testsuite>
+<testsuite name="services" tests="14" failures="0" skipped="0">
+  <testcase classname="services" name="LOG-FAILED [live-bios-4g-1366/live]">
+  </testcase>
+  <testcase classname="services" name="LOG-FAILED [live-uefi-2g-1366/live]">
+  </testcase>
+  <testcase classname="services" name="LOG-FAILED [live-uefi-4g-offline/live]">
+  </testcase>
+  <testcase classname="services" name="LOG-FAILED [live-uefi-8g-1920/live]">
+  </testcase>
+  <testcase classname="services" name="LOG-FAILED [inst-uefi-2g/quick]">
+  </testcase>
+  <testcase classname="services" name="LOG-FAILED [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="services" name="LOG-FAILED [inst-uefi-4g-offline/quick]">
+  </testcase>
+  <testcase classname="services" name="LOG-FAILED [inst-uefi-encrypted/quick]">
+  </testcase>
+  <testcase classname="services" name="LOG-FAILED [inst-uefi-interrupted/quick]">
+  </testcase>
+  <testcase classname="services" name="LOG-FAILED [live-uefi-4g-1366/live]">
+  </testcase>
+  <testcase classname="services" name="LOG-FAILED [cmp-debian13-xfce-live/compare]">
+  </testcase>
+  <testcase classname="services" name="LOG-FAILED [cmp-kestrel-live/compare]">
+  </testcase>
+  <testcase classname="services" name="LOG-FAILED [inst-existing-erase/quick]">
+  </testcase>
+  <testcase classname="services" name="LOG-FAILED [inst-uefi-interrupted-75s/quick]">
+  </testcase>
+</testsuite>
+<testsuite name="settings" tests="2" failures="0" skipped="0">
+  <testcase classname="settings" name="SET-WALLPAPER [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="settings" name="SET-THEME [inst-uefi-4g-deep/installed]">
+  </testcase>
+</testsuite>
+<testsuite name="size" tests="0" failures="0" skipped="0">
+</testsuite>
+<testsuite name="snap" tests="0" failures="0" skipped="0">
+</testsuite>
+<testsuite name="stability" tests="4" failures="0" skipped="2">
+  <testcase classname="stability" name="REBOOT-CYCLES [inst-uefi-4g-deep/reboots]">
+  </testcase>
+  <testcase classname="stability" name="STRESS-THEME [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="stability" name="ENDURANCE-8H [-/-]">
+    <skipped message="BLOCKED: GitHub-hosted runners stop jobs at 6 h; longest feasible run executed separately (ENDURANCE-4H)"/>
+  </testcase>
+  <testcase classname="stability" name="ENDURANCE-24H [-/-]">
+    <skipped message="BLOCKED: As ENDURANCE-8H"/>
+  </testcase>
+</testsuite>
+<testsuite name="usb" tests="3" failures="0" skipped="0">
+  <testcase classname="usb" name="USB-MOUNT [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="usb" name="USB-COPY [inst-uefi-4g-deep/installed]">
+  </testcase>
+  <testcase classname="usb" name="USB-UNMOUNT [inst-uefi-4g-deep/installed]">
+  </testcase>
+</testsuite>
+</testsuites>

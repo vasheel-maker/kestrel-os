@@ -1,0 +1,122 @@
+id	component	result	config	mode	run	source	evidence	detail
+BOOT-LIVE-UEFI	boot	PASS	live-uefi-4g-1366	live	46288320928	auditor	46288320928/live-uefi-4g-1366/screens	Live system reaches the desktop (UEFI, 4 GB, 1366x768); also UEFI 2 GB, 8 GB/1920x1080, offline
+BOOT-LIVE-BIOS	boot	PASS	live-bios-4g-1366	live	46282980734	auditor	46282980734/live-bios-4g-1366/screens	Live system reaches the desktop under SeaBIOS
+BOOT-OFFLINE	boot	PASS	live-uefi-4g-offline	live	46282980734	auditor	46282980734/live-uefi-4g-offline	Boots and works without any network; network checks fail as expected
+BOOT-RES-1024	display	PASS	boot-uefi-4g-1024	live	46288320928	auditor	46288320928/boot-uefi-4g-1024/screens	Desktop, menu and installer usable at 1024x768 (installer window just fits)
+BOOT-RES-1280	display	PASS	boot-bios-4g-1280	live	46288320928	auditor	46288320928/boot-bios-4g-1280/screens	Desktop, menu and installer usable at 1280x800
+BOOT-RES-1920	display	PASS	live-uefi-8g-1920	live	46282980734	auditor	46282980734/live-uefi-8g-1920/screens	Desktop correct at 1920x1080
+BOOT-2GB	performance	PASS	live-uefi-2g-1366	live	46282980734	auditor	46282980734/live-uefi-2g-1366	Live session and full app sweep complete with 2 GB RAM (722 MiB used at idle)
+BOOT-SPLASH	boot	NOT_RUN	-	-	-	auditor	-	Plymouth splash not captured: QEMU screendump during early boot shows firmware/console only; needs a physical look (HW-02)
+BOOT-SHUTDOWN-LIVE	power	PASS	boot-uefi-4g-1024	live	46288320928	auditor	46288320928/boot-uefi-4g-1024/screens/driver-result.json	Power button shows Log out/Restart/Shut Down; Shut Down powers off in 1.5 s (UEFI) and 4.5 s (BIOS)
+PWR-BUTTON	power	PASS	boot-bios-4g-1280	live	46282980734	auditor	46282980734/boot-bios-4g-1280/screens/006-poweroff-timeout.jpg	Power button opens the standard Xfce dialog (does not cut power). Desktop convention; documented in the hardware checklist
+INST-WELCOME	installer	PASS	inst-uefi-4g-deep	install	46284340235	auditor	46284340235/inst-uefi-4g-deep/screens	Welcome page, requirements check, Kestrel branding; window fits 1366x768
+INST-LOCATION	installer	PASS	live-uefi-4g-1366	live	46288320928	auditor	46288320928/live-uefi-4g-1366/screens/006-installer-location.jpg	Defaults to Indian/Mauritius; language British English; dates Kreol Morisien (as the guide says)
+INST-KEYBOARD	installer	PASS	live-uefi-4g-1366	live	46288320928	auditor	46288320928/live-uefi-4g-1366/screens/007-installer-keyboard.jpg	English (US) layout preselected
+INST-ERASE	installer	PASS	inst-uefi-4g-deep	install	46284340235	auditor	46284340235/inst-uefi-4g-deep/screens	Erase disk with No swap; EFI 300 MiB + ext4; completes
+INST-MANUAL	installer	NOT_RUN	-	-	-	auditor	-	Manual partitioning not exercised (needs many coordinate-dependent clicks); offered on the partition page
+INST-PW-MISMATCH	installer	PASS	inst-invalid-input	install	46284340235	auditor	46284340235/inst-invalid-input/screens/010-users-mismatched-passwords.jpg	"Your passwords do not match!" and Next disabled
+INST-PW-EMPTY	installer	PASS	inst-invalid-input	install	46284340235	auditor	46284340235/inst-invalid-input/screens/008-users-empty-next-disabled.jpg	Next disabled with empty fields
+INST-PW-WEAK	installer	NOT_RUN	-	-	-	auditor	-	One-character password not submitted (harness keystrokes did not produce matching fields). Configuration (Debian users.conf + dictcheck=0) accepts any non-empty password: see QA-013
+INST-SUMMARY	installer	PASS	inst-existing-erase	install	46290384567	auditor	46290384567/inst-existing-erase/screens/010-summary.jpg	Summary lists time zone, locale, keyboard, erase /dev/vda, current and new partitions; readable at 1366x768
+INST-PROGRESS	installer	PASS	inst-uefi-interrupted-75s	install	46290384567	auditor	46290384567/inst-uefi-interrupted-75s/screens/011-interrupted-at-75s.jpg	Progress bar with step name ("Install packages", 78%)
+INST-FINISH	installer	PASS	inst-uefi-interrupted	install	46284340235	auditor	46284340235/inst-uefi-interrupted/screens/011-interrupted-at-6min.jpg	"All done." with Restart now ticked
+INST-RESTART	installer	PASS	inst-uefi-4g-deep	install	46284340235	auditor	46284340235/inst-uefi-4g-deep/screens	System starts from the disk with no ISO attached; login screen lists the user
+INST-OFFLINE	installer	PASS	inst-uefi-4g-offline	quick	46284340235	auditor	46284340235/inst-uefi-4g-offline	Installs and starts with no network
+INST-2GB	installer	PASS	inst-uefi-2g	quick	46284340235	auditor	46284340235/inst-uefi-2g	Installs and starts with 2 GB RAM
+INST-ENCRYPTED	installer	PASS	inst-uefi-encrypted	quick	46284340235	auditor	46284340235/inst-uefi-encrypted	Encrypted install; passphrase at start-up; system starts
+INST-BIOS	installer	FAIL	inst-bios-4g	install	46284340235	auditor	46284340235/inst-bios-4g/screens/017-install-finished.jpg	QA-001: bootloader step fails (grub-pc not available); disk erased and unbootable
+INST-SMALLDISK	installer	PASS	inst-small-8g	install	46284340235	auditor	46284340235/inst-small-8g/screens/003-installer-welcome.jpg	8 GB disk refused: "At least 15 GiB is required", installation blocked
+INST-EXISTING-ERASE	installer	PASS	inst-existing-erase	quick	46290384567	auditor	46290384567/inst-existing-erase	Install over a disk with ext4+NTFS partitions; summary shows what is replaced
+INST-DUALBOOT	installer	FAIL	inst-existing-explore	install	46284340235	auditor	46284340235/inst-existing-explore/screens/007-partitions-existing-disk.jpg	QA-008: no "Install alongside"/"Replace a partition" with existing partitions and free space
+INST-INTERRUPT-LATE	installer	FAIL	inst-uefi-interrupted-75s	install	46290384567	auditor	46290384567/inst-uefi-interrupted-75s/screens	QA-012: power cut at 78% leaves a system that starts normally with installer/live packages still installed and no warning
+INST-REINSTALL	installer	PASS	inst-uefi-interrupted-75s	quick	46290384567	auditor	46290384567/inst-uefi-interrupted-75s	Reinstall over a half-installed disk completes and starts
+INST-FIT-1366	installer	PASS	live-uefi-4g-1366	live	46288320928	auditor	46288320928/live-uefi-4g-1366/screens	Every installer page fits 1366x768; buttons reachable
+INST-BRANDING	installer	FAIL	live-uefi-4g-1366	live	46288320928	auditor	46288320928/live-uefi-4g-1366/screens/008-installer-partitions.jpg	QA-018: title "Welcome to the Calamares installer for Kestrel OS" (upstream name, untranslated when the language changes)
+INST-FONTS	installer	FAIL	inst-small-8g	install	46284340235	auditor	46284340235/inst-small-8g/screens/017-install-finished.jpg	QA-006: languages offered whose script has no font (UI rendered as boxes)
+INST-ALTN	installer	FAIL	inst-invalid-input	install	46284340235	auditor	46284340235/inst-invalid-input/screens/010-users-mismatched-passwords.jpg	QA-016: Alt+N on a page where Next is disabled types "n" into the focused field (name became "nTest User"; language list switched to Norwegian)
+GUI-APPMENU	desktop	PASS	live-uefi-4g-1366	live	46288320928	auditor	46288320928/live-uefi-4g-1366/screens/003-app-menu.jpg	Menu opens, categories and search; fits 1366x768
+GUI-DESKTOP-MENU	desktop	PASS	live-uefi-4g-1366	live	46288320928	auditor	46288320928/live-uefi-4g-1366/screens/004-desktop-context-menu.jpg	Right-click desktop menu opens
+GUI-DOCK	desktop	PASS	inst-uefi-4g-deep	install	46284340235	auditor	46284340235/inst-uefi-4g-deep/screens	Dock icons launch apps (installer and browser launched by clicking the dock)
+GUI-SHORTCUTS	desktop	PASS	live-uefi-8g-1920	live	46282980734	auditor	46282980734/live-uefi-8g-1920/screens/005-terminal.jpg	Ctrl+Alt+T opens Terminal; Alt+F2 opens Application Finder
+GUI-LOCK	desktop	PASS	inst-uefi-4g-deep	install	46284340235	auditor	46284340235/inst-uefi-4g-deep/screens/027-browser-click-1.jpg	Screen locks after inactivity; unlocks with the password
+GUI-LOGIN	desktop	PASS	inst-uefi-2g	quick	46284340235	auditor	46284340235/inst-uefi-2g/screens/019-disk-login.jpg	Login screen lists the user, password field focused, login works
+GUI-LAUNCH-FEEDBACK	desktop	FAIL	live-uefi-2g-1366	live	46282980734	auditor	46282980734/live-uefi-2g-1366/qa-disk/live-uefi-2g-1366/live/apps/shots/org.gnome.Software-warm.jpg	QA-005: "Opening Software" pill stays after the Software window is already open (clears correctly for Writer, Calc, Thunar)
+GUI-TRAY-NETWORK	desktop	NOT_RUN	-	-	-	auditor	-	Network menu not clicked; NetworkManager behaviour tested from the command line (NET-*)
+GUI-TRAY-VOLUME	desktop	NOT_RUN	-	-	-	auditor	-	Volume menu not clicked; volume/mute tested via wpctl (AUDIO-*)
+GUI-NOTIFICATIONS	desktop	NOT_RUN	-	-	-	auditor	-	Notification centre not exercised
+GUI-CALENDAR	desktop	NOT_RUN	-	-	-	auditor	-	Clock/calendar popup not exercised
+GUI-WINDOWS	desktop	NOT_RUN	-	-	-	auditor	-	Resize/minimise/maximise/full screen and workspaces not exercised by GUI automation
+GUI-DRAGDROP	desktop	NOT_RUN	-	-	-	auditor	-	Drag and drop not exercised
+GUI-LOGOUT	desktop	NOT_RUN	-	-	-	auditor	-	Log out not exercised (session actions skipped by the app sweep)
+APP-vlc	applications	PASS	*	live	46282980734	auditor	46282980734/live-uefi-4g-offline/qa-disk/live-uefi-4g-offline/live/apps/shots/vlc-cold-nowindow.jpg	Automatic FAIL was a checker artefact: VLC stays resident (tray icon) and reuses its window; screenshot shows the VLC window open
+APP-kestrel-rotation-lock	applications	HW_REQUIRED	*	-	-	auditor	46282980734/live-uefi-2g-1366/qa-disk/live-uefi-2g-1366/live/apps/shots/kestrel-rotation-lock-cold.jpg	Toggle without a window by design; no visible feedback in the VM (QA-022); needs the accelerometer (HW-28)
+APP-blueman-adapters	applications	HW_REQUIRED	*	-	-	auditor	-	Opens nothing without a Bluetooth adapter (VM has none); HW-09
+APP-org.gnome.Software	applications	FAIL	*	installed	46284340235	auditor	46282980734/live-uefi-2g-1366/qa-disk/live-uefi-2g-1366/live/apps/shots/org.gnome.Software-warm.jpg	QA-004: window 863 px tall on a 768 px screen, title bar above the top edge (live and installed)
+APP-xfce4-mail-reader	applications	FAIL	live-uefi-4g-offline	live	46282980734	auditor	46282980734/live-uefi-4g-offline/qa-disk/live-uefi-4g-offline/live/apps/shots/xfce4-mail-reader-cold.jpg	QA-009: "Mail Reader" (in Favourites) leads to "No application selected": no mail program installed
+APP-WEB-BROWSER-PROMPT	applications	PASS	live-uefi-4g-offline	live	46282980734	auditor	46282980734/live-uefi-4g-offline/qa-disk/live-uefi-4g-offline/live/apps/shots/xfce4-web-browser-cold.jpg	Clear "Install Google Chrome" prompt: needs internet, >100 MB, terms link, Not now/Install
+APP-SOFTWARE-OFFLINE	applications	FAIL	live-uefi-4g-offline	live	46282980734	auditor	46282980734/live-uefi-4g-offline/qa-disk/live-uefi-4g-offline/live/apps/shots/org.gnome.Software-cold.jpg	QA-011: offline, Software shows "Sorry, something went wrong" and an empty Explore page, no explanation
+APP-SOFTWARE-ONLINE	applications	PASS	live-uefi-2g-1366	live	46282980734	auditor	46282980734/live-uefi-2g-1366/qa-disk/live-uefi-2g-1366/live/apps/shots/org.gnome.Software-warm.jpg	Explore page loads Flathub/Debian catalogue online
+APP-DEFAULT-TEXT	applications	FAIL	inst-uefi-4g-deep	installed	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/installed/default-apps.txt	QA-010: text/plain opens in LibreOffice Writer, not Mousepad (Kestrel mimeapps.list has no text/plain entry)
+APP-SAVE-GUI	applications	NOT_RUN	-	-	-	auditor	-	Saving documents through application dialogs not automated (file I/O covered by FILE-*, ODT->PDF by DOC-CONVERT)
+MEDIA-OPEN-VLC	multimedia	PASS	inst-uefi-4g-deep	installed	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/installed/default-apps.txt	MP4/WebM/MKV/MP3/OGG/FLAC/WAV associated with VLC and decoded without codec errors; window check inconclusive (VLC single instance)
+PRINT-TOFILE	printing	NOT_RUN	-	-	-	auditor	-	GTK "Print to File" not exercised in the GUI; no CUPS PDF queue exists (INFO); LibreOffice PDF export verified (DOC-CONVERT)
+PRINT-PHYSICAL	printing	NOT_APPLICABLE	-	-	-	auditor	-	No printer in the test environment; Print Settings opens (APP-system-config-printer)
+WEBCAM	multimedia	HW_REQUIRED	-	-	-	auditor	-	HW-15
+NET-OFFLINE-APT	network	PASS	*	installed	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/installed/network-offline.txt	Automatic FAIL was a wrong expectation: apt 3 exits 0 with "Ign"/"W:" offline; no hang, old lists kept, dpkg clean
+NET-PROXY	network	NOT_RUN	-	-	-	auditor	-	Proxy configuration not tested
+NET-SUSPEND	network	HW_REQUIRED	-	-	-	auditor	-	Suspend/resume not tested in the VM; HW-08, HW-21
+NET-WIFI	network	HW_REQUIRED	-	-	-	auditor	-	Virtual Ethernet only; HW-07
+NET-BLUETOOTH	network	HW_REQUIRED	-	-	-	auditor	-	HW-09, HW-10
+NET-TELEMETRY	security	PASS	live-uefi-4g-1366	live	46288320928	auditor	46288320928/live-uefi-4g-1366/network-summary.txt	Idle traffic: NTP only; Flathub/Debian/odrs.gnome.org only after Software opened; mDNS announcements (QA-002); no unexpected telemetry
+FILE-ZIP	files	FAIL	*	installed	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/installed/packages.tsv	QA-019: the zip command is not installed (unzip and 7zip are; 7-Zip can create .zip)
+PRINT-PDF	printing	NOT_APPLICABLE	*	installed	46284340235	auditor	-	Automatic FAIL looked for a CUPS PDF queue; none is shipped by design; PDF output covered by DOC-CONVERT and PRINT-TOFILE
+SNAP	packages	NOT_APPLICABLE	-	-	-	auditor	-	snapd not shipped; user documentation does not claim Snap support (roadmap mentions testing it: see QA-020)
+KESTREL-UPDATES	packages	NOT_APPLICABLE	-	-	-	auditor	46284340235/static/enabled-units.txt	The published ISO is not subscribed to the Kestrel update channel (no signing key yet); docs describe it as active: QA-020
+SW-UPDATES-GUI	packages	NOT_RUN	-	-	-	auditor	-	Software -> Updates page not exercised in this audit (Debian updates verified via APT-UU)
+SEC-AVAHI	security	FAIL	inst-uefi-4g-deep	installed	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/installed/security.txt	QA-002: avahi-daemon listens on UDP 5353 and announces the host, contrary to D-14 ("deliberately left off")
+SEC-APPARMOR	security	PASS	inst-uefi-4g-deep	installed	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/installed/security.txt	112 profiles loaded, 11 enforcing (Debian defaults)
+SEC-POLKIT	security	PASS	inst-uefi-4g-deep	installed	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/installed/security.txt	Only package-default polkit rules; Kestrel actions require admin authentication
+SEC-LYNIS-WARN	security	PASS	inst-uefi-4g-deep	installed	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/installed/lynis.txt	0 warnings, 40 suggestions, hardening index 66
+SEC-CVE-FIXABLE	security	PASS	static	static	46284340235	auditor	46284340235/static/sbom	Debian security tracker: no package in the image has a published fix that the image lacks (at analysis time). grype "fixed" matches are upstream kernel/Go-stdlib version matches, not Debian packages
+SEC-SUID-NTFS	security	PASS	static	static	46284340235	auditor	46284340235/static/suid-sgid.txt	ntfs-3g SUID root is Debian's packaging default (optional hardening, QA-021)
+SEC-PWPOLICY	security	NOT_RUN	-	-	-	auditor	-	See INST-PW-WEAK; inferred weak policy recorded as QA-013
+REC-FORCED-OFF	recovery	PASS	inst-uefi-4g-deep	reboots	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/reboots/boot-12.txt	After a forced power cut: ext4 journal recovery, files/settings intact, no failed units
+REC-APP-CRASH	recovery	NOT_RUN	-	-	-	auditor	-	Recovery from a crashed application/graphical session not exercised
+REC-SUSPEND	power	HW_REQUIRED	-	-	-	auditor	-	HW-21, HW-22
+REBOOT-CYCLES	stability	PASS	inst-uefi-4g-deep	reboots	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/reboots	12 boots (10 clean cycles + forced cut + recovery): 4.1-4.2 s to login screen, no drift, 0 failed units, constant 2 logged errors, settings and files persist
+STRESS-THEME	stability	PASS	inst-uefi-4g-deep	installed	46284340235	auditor	-	10 theme switches, desktop processes alive (SET-THEME)
+ENDURANCE-8H	stability	BLOCKED	-	-	-	auditor	-	GitHub-hosted runners stop jobs at 6 h; longest feasible run executed separately (ENDURANCE-4H)
+ENDURANCE-24H	stability	BLOCKED	-	-	-	auditor	-	As ENDURANCE-8H
+A11Y-SCALING	accessibility	NOT_RUN	-	-	-	auditor	-	Display scaling not exercised
+A11Y-KEYBOARD-INSTALLER	accessibility	PASS	inst-uefi-4g-deep	install	46284340235	auditor	-	Installer pages navigable with Alt+N/Tab/typing (used by the harness)
+A11Y-FRENCH	accessibility	PASS	inst-uefi-4g-deep	installed	46284340235	auditor	-	fr_FR.UTF-8, LibreOffice French UI and spelling installed
+A11Y-UNICODE-CJK-INDIC	accessibility	FAIL	static	static	46284340235	auditor	46284340235/static/fonts.txt	QA-006: no fonts for Chinese, Japanese, Devanagari (Hindi/Bhojpuri), Tamil, Urdu scripts
+PERF-XFWM4	performance	FAIL	cmp-kestrel-live	compare	46289387174	auditor	46289387174/cmp-debian13-xfce-live/qa-disk/cmp-debian13-xfce-live/compare/perf.txt	QA-007: xfwm4 uses about 135 MB RSS vs 46 MB on stock Debian 13 Xfce in the same VM (+~90 MB, most of Kestrel's idle difference)
+PERF-BOOT-TARGET	performance	PASS	inst-uefi-4g-deep	reboots	46284340235	auditor	-	VM boot to login 4.1 s (later boots), 14.3 s first boot: within the project's 30 s target (VM only; HW-31)
+PERF-2GB-WORKLOAD	performance	PASS	inst-uefi-2g	quick	46284340235	auditor	-	Seven apps open with 2 GB RAM: 905 MiB still available, no swap, no OOM
+DOC-README	documentation	FAIL	-	-	-	auditor	README.md	QA-015: status says "Alpha test build v0.1.4 ... installer not tested"; printer decision listed as open although avahi runs
+DOC-LIVEUSB	documentation	FAIL	-	-	-	auditor	docs/LIVE-USB-GUIDE.md	QA-015: written for 0.1.4 on Lubuntu (KODAK card, apt autoremove, GNOME Disks); not for the current release or Kestrel's USB Creator
+DOC-INSTALL	documentation	FAIL	-	-	-	auditor	docs/INSTALL-GUIDE.md	QA-015: section 1 assumes Lubuntu; otherwise matches the installer screens (verified)
+DOC-HWPROFILE	documentation	FAIL	-	-	-	auditor	docs/HARDWARE-PROFILE.md	QA-015: says audio uses SOF and firmware-intel-sound was dropped; the image uses SST with firmware-intel-sound
+DOC-UPDATES	documentation	FAIL	-	-	-	auditor	docs/UPDATES.md	QA-020: describes automatic Kestrel updates as active; not active in the published ISO
+DOC-FIRMWARE	documentation	FAIL	-	-	-	auditor	docs/LIVE-USB-GUIDE.md	QA-015: no statement of the firmware prerequisite (MrChromebox UEFI) or of what happens on stock ChromeOS firmware
+DOC-CHECKSUM	documentation	PASS	-	-	-	auditor	docs/LIVE-USB-GUIDE.md	sha256sum -c instructions correct
+DOC-INSTALL-SCREENS	documentation	PASS	-	-	-	auditor	docs/INSTALL-GUIDE.md	Installer pages, defaults and button names match the guide (Install Kestrel OS dock icon, Mauritius, English (US), Erase disk, No swap, Encrypt option)
+LIC-TRADEMARK	licensing	BLOCKED	-	-	-	auditor	README.md	Name clearance needs legal/trademark advice (README states it is unchecked)
+INS-NOMEDIA	install	PASS	*	installed	46290384567	auditor	46290384567/inst-existing-erase/qa-disk/inst-existing-erase/quick/results.tsv	Earlier FAILs were a checker artefact (QEMU's empty CD drive); the corrected check passes; root is on vda in every install (INS-ROOTDISK)
+NET-DNS	network	NOT_APPLICABLE	live-uefi-4g-offline	-	-	auditor	-	Offline configuration: network deliberately absent
+NET-HTTPS	network	NOT_APPLICABLE	live-uefi-4g-offline	-	-	auditor	-	Offline configuration: network deliberately absent
+NET-NMSTATE	network	NOT_APPLICABLE	live-uefi-4g-offline	-	-	auditor	-	Offline configuration: network deliberately absent
+NET-DNS	network	NOT_APPLICABLE	inst-uefi-4g-offline	-	-	auditor	-	Offline configuration: network deliberately absent
+NET-HTTPS	network	NOT_APPLICABLE	inst-uefi-4g-offline	-	-	auditor	-	Offline configuration: network deliberately absent
+NET-NMSTATE	network	NOT_APPLICABLE	inst-uefi-4g-offline	-	-	auditor	-	Offline configuration: network deliberately absent
+MEDIA-OPEN-sample-mkv	multimedia	PASS	*	installed	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/installed/default-apps.txt	Associated with VLC and decoded (MEDIA-DECODE); automatic window check inconclusive because VLC reuses its single window
+MEDIA-OPEN-sample-mp3	multimedia	PASS	*	installed	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/installed/default-apps.txt	Associated with VLC and decoded (MEDIA-DECODE); automatic window check inconclusive because VLC reuses its single window
+MEDIA-OPEN-sample-mp4	multimedia	PASS	*	installed	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/installed/default-apps.txt	Associated with VLC and decoded (MEDIA-DECODE); automatic window check inconclusive because VLC reuses its single window
+MEDIA-OPEN-sample-ogg	multimedia	PASS	*	installed	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/installed/default-apps.txt	Associated with VLC and decoded (MEDIA-DECODE); automatic window check inconclusive because VLC reuses its single window
+MEDIA-OPEN-sample-webm	multimedia	PASS	*	installed	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/installed/default-apps.txt	Associated with VLC and decoded (MEDIA-DECODE); automatic window check inconclusive because VLC reuses its single window
+MEDIA-OPEN-tone-wav	multimedia	PASS	*	installed	46284340235	auditor	46284340235/inst-uefi-4g-deep/qa-disk/inst-uefi-4g-deep/installed/default-apps.txt	Associated with VLC and decoded (MEDIA-DECODE); automatic window check inconclusive because VLC reuses its single window
+BRW-CHROME	browser	NOT_RUN	inst-uefi-4g-deep	browser	46284340235	auditor	46284340235/inst-uefi-4g-deep/screens/027-browser-click-1.jpg	Harness: the screen had locked during the long probe, so the dock click hit the lock screen; repeated in inst-browser-gui
+BRW-DEFAULT	browser	NOT_RUN	inst-uefi-4g-deep	browser	46284340235	auditor	46284340235/inst-uefi-4g-deep/screens/027-browser-click-1.jpg	Harness: the screen had locked during the long probe, so the dock click hit the lock screen; repeated in inst-browser-gui
+APP-STATIC-EXEC	applications	PASS	*	static	46284340235	auditor	46284340235/static/desktop-entries.tsv	Only vim.desktop lacks its program, and its TryExec=vim hides it from the menu (not user-visible; not in the GUI inventory of 62 launchers)
+INST-INTERRUPT-EARLY	installer	PASS	inst-uefi-interrupted-25s	install	46297041120	auditor	46297041120/inst-uefi-interrupted-25s/screens/012-boot-after-early-interruption.jpg	Power cut at 10% (Filling up filesystems): disk not bootable (firmware falls through to network boot), as expected; recovery by reinstalling from USB proven in INST-REINSTALL
