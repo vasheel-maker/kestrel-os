@@ -806,15 +806,30 @@
     <skipped message="NOT_RUN: Plymouth splash not captured: QEMU screendump during early boot shows firmware/console only; needs a physical look (HW-02)"/>
   </testcase>
 </testsuite>
-<testsuite name="browser" tests="2" failures="0" skipped="2">
+<testsuite name="browser" tests="8" failures="0" skipped="5">
+  <testcase classname="browser" name="BRW-CHROME [inst-browser-gui-2/browser]">
+  </testcase>
   <testcase classname="browser" name="BRW-CHROME [inst-uefi-4g-deep/browser]">
     <skipped message="NOT_RUN: Harness: the screen had locked during the long probe, so the dock click hit the lock screen; repeated in inst-browser-gui"/>
   </testcase>
   <testcase classname="browser" name="BRW-DEFAULT [inst-uefi-4g-deep/browser]">
     <skipped message="NOT_RUN: Harness: the screen had locked during the long probe, so the dock click hit the lock screen; repeated in inst-browser-gui"/>
   </testcase>
+  <testcase classname="browser" name="BRW-CHROME [inst-browser-gui/browser]">
+    <skipped message="NOT_RUN: Chrome not installed because the password never reached the dialog (QA-026); repeated in inst-browser-gui-2 with a click into the field"/>
+  </testcase>
+  <testcase classname="browser" name="BRW-DEFAULT [inst-browser-gui/browser]">
+    <skipped message="NOT_RUN: As BRW-CHROME"/>
+  </testcase>
+  <testcase classname="browser" name="BRW-DEFAULT [inst-browser-gui-2/browser]">
+  </testcase>
+  <testcase classname="browser" name="BRW-HTTPS [inst-browser-gui-2/browser]">
+    <skipped message="NOT_RUN: Not proven: Chrome's own first-run Terms of Service dialog was on screen; the automatic check only confirmed Chrome processes. 5-tab memory (569 MiB RSS sum) is indicative only"/>
+  </testcase>
+  <testcase classname="browser" name="BRW-INSTALL-FLOW [inst-browser-gui-2/browser]">
+  </testcase>
 </testsuite>
-<testsuite name="desktop" tests="14" failures="1" skipped="7">
+<testsuite name="desktop" tests="15" failures="2" skipped="7">
   <testcase classname="desktop" name="GUI-APPMENU [live-uefi-4g-1366/live]">
   </testcase>
   <testcase classname="desktop" name="GUI-DESKTOP-MENU [live-uefi-4g-1366/live]">
@@ -850,6 +865,9 @@
   </testcase>
   <testcase classname="desktop" name="GUI-LOGOUT [-/-]">
     <skipped message="NOT_RUN: Log out not exercised (session actions skipped by the app sweep)"/>
+  </testcase>
+  <testcase classname="desktop" name="GUI-POLKIT-FOCUS [inst-browser-gui/browser]">
+    <failure message="QA-026: the Authenticate dialog opened without keyboard focus; the typed password was lost"/>
   </testcase>
 </testsuite>
 <testsuite name="display" tests="3" failures="0" skipped="0">
@@ -935,6 +953,39 @@
   <testcase classname="flatpak" name="FP-REMOVE [inst-uefi-4g-deep/installed]">
   </testcase>
 </testsuite>
+<testsuite name="gui" tests="15" failures="0" skipped="1">
+  <testcase classname="gui" name="GUI-libreoffice-writer [inst-browser-gui-2/gui]">
+  </testcase>
+  <testcase classname="gui" name="GUI-libreoffice-calc [inst-browser-gui-2/gui]">
+  </testcase>
+  <testcase classname="gui" name="GUI-thunar [inst-browser-gui-2/gui]">
+  </testcase>
+  <testcase classname="gui" name="GUI-org.xfce.mousepad [inst-browser-gui-2/gui]">
+  </testcase>
+  <testcase classname="gui" name="GUI-xfce-settings-manager [inst-browser-gui-2/gui]">
+  </testcase>
+  <testcase classname="gui" name="GUI-vlc [inst-browser-gui-2/gui]">
+  </testcase>
+  <testcase classname="gui" name="GUI-atril [inst-browser-gui-2/gui]">
+  </testcase>
+  <testcase classname="gui" name="GUI-org.xfce.ristretto [inst-browser-gui-2/gui]">
+  </testcase>
+  <testcase classname="gui" name="GUI-xfce4-terminal [inst-browser-gui-2/gui]">
+  </testcase>
+  <testcase classname="gui" name="GUI-kestrel-usb-creator [inst-browser-gui-2/gui]">
+  </testcase>
+  <testcase classname="gui" name="GUI-xarchiver [inst-browser-gui-2/gui]">
+  </testcase>
+  <testcase classname="gui" name="GUI-org.pulseaudio.pavucontrol [inst-browser-gui-2/gui]">
+  </testcase>
+  <testcase classname="gui" name="GUI-xfce4-taskmanager [inst-browser-gui-2/gui]">
+  </testcase>
+  <testcase classname="gui" name="GUI-galculator [inst-browser-gui-2/gui]">
+  </testcase>
+  <testcase classname="gui" name="GUI-org.gnome.Software [inst-browser-gui-2/gui]">
+    <skipped message="NOT_RUN: Harness limitation: Software is a GTK4 app running as a background service, so the accessible tree was not matched to its window (0 controls); not a product defect"/>
+  </testcase>
+</testsuite>
 <testsuite name="hygiene" tests="2" failures="0" skipped="0">
   <testcase classname="hygiene" name="HYG-TMP [static/static]">
   </testcase>
@@ -967,7 +1018,7 @@
   <testcase classname="i18n" name="I18N-LOFR [live-uefi-4g-1366/live]">
   </testcase>
 </testsuite>
-<testsuite name="install" tests="8" failures="0" skipped="0">
+<testsuite name="install" tests="9" failures="0" skipped="0">
   <testcase classname="install" name="INS-ROOTDISK [inst-uefi-2g/quick]">
   </testcase>
   <testcase classname="install" name="INS-ROOTDISK [inst-uefi-4g-deep/installed]">
@@ -977,6 +1028,8 @@
   <testcase classname="install" name="INS-ROOTDISK [inst-uefi-encrypted/quick]">
   </testcase>
   <testcase classname="install" name="INS-ROOTDISK [inst-uefi-interrupted/quick]">
+  </testcase>
+  <testcase classname="install" name="INS-ROOTDISK [endurance-uefi-4g/endurance]">
   </testcase>
   <testcase classname="install" name="INS-ROOTDISK [inst-existing-erase/quick]">
   </testcase>
@@ -1285,7 +1338,7 @@
   <testcase classname="sbom" name="SBOM [static/static]">
   </testcase>
 </testsuite>
-<testsuite name="security" tests="48" failures="1" skipped="1">
+<testsuite name="security" tests="53" failures="1" skipped="1">
   <testcase classname="security" name="SEC-PWLOG [inst-uefi-2g/quick]">
   </testcase>
   <testcase classname="security" name="SEC-SHADOW [inst-uefi-2g/quick]">
@@ -1346,6 +1399,16 @@
   </testcase>
   <testcase classname="security" name="SEC-WORLDW [static/static]">
   </testcase>
+  <testcase classname="security" name="SEC-PWLOG [endurance-uefi-4g/endurance]">
+  </testcase>
+  <testcase classname="security" name="SEC-SHADOW [endurance-uefi-4g/endurance]">
+  </testcase>
+  <testcase classname="security" name="SEC-SUDOPW [endurance-uefi-4g/endurance]">
+  </testcase>
+  <testcase classname="security" name="SEC-UFW [endurance-uefi-4g/endurance]">
+  </testcase>
+  <testcase classname="security" name="SEC-NOSSH [endurance-uefi-4g/endurance]">
+  </testcase>
   <testcase classname="security" name="SEC-PWLOG [inst-existing-erase/quick]">
   </testcase>
   <testcase classname="security" name="SEC-SHADOW [inst-existing-erase/quick]">
@@ -1385,7 +1448,7 @@
     <skipped message="NOT_RUN: See INST-PW-WEAK; inferred weak policy recorded as QA-013"/>
   </testcase>
 </testsuite>
-<testsuite name="services" tests="14" failures="0" skipped="0">
+<testsuite name="services" tests="15" failures="0" skipped="0">
   <testcase classname="services" name="LOG-FAILED [live-bios-4g-1366/live]">
   </testcase>
   <testcase classname="services" name="LOG-FAILED [live-uefi-2g-1366/live]">
@@ -1410,6 +1473,8 @@
   </testcase>
   <testcase classname="services" name="LOG-FAILED [cmp-kestrel-live/compare]">
   </testcase>
+  <testcase classname="services" name="LOG-FAILED [endurance-uefi-4g/endurance]">
+  </testcase>
   <testcase classname="services" name="LOG-FAILED [inst-existing-erase/quick]">
   </testcase>
   <testcase classname="services" name="LOG-FAILED [inst-uefi-interrupted-75s/quick]">
@@ -1425,7 +1490,7 @@
 </testsuite>
 <testsuite name="snap" tests="0" failures="0" skipped="0">
 </testsuite>
-<testsuite name="stability" tests="4" failures="0" skipped="2">
+<testsuite name="stability" tests="5" failures="0" skipped="2">
   <testcase classname="stability" name="REBOOT-CYCLES [inst-uefi-4g-deep/reboots]">
   </testcase>
   <testcase classname="stability" name="STRESS-THEME [inst-uefi-4g-deep/installed]">
@@ -1435,6 +1500,8 @@
   </testcase>
   <testcase classname="stability" name="ENDURANCE-24H [-/-]">
     <skipped message="BLOCKED: As ENDURANCE-8H"/>
+  </testcase>
+  <testcase classname="stability" name="ENDURANCE-4H [endurance-uefi-4g/endurance]">
   </testcase>
 </testsuite>
 <testsuite name="usb" tests="3" failures="0" skipped="0">

@@ -22,6 +22,7 @@ Severity: P0 critical, P1 major, P2 moderate, P3 minor, P4 enhancement (audit br
 | [QA-015](#qa-015) | P3 | README, LIVE-USB-GUIDE, INSTALL-GUIDE, HARDWARE-PROFILE | README, live-USB guide, install guide and hardware profile outdated |
 | [QA-016](#qa-016) | P3 | Installer (Calamares/Qt) | Alt+N types an 'n' into the focused field when Next is disabled |
 | [QA-017](#qa-017) | P3 | Package selection | No screen reader and no high-contrast theme |
+| [QA-026](#qa-026) | P3 | Polkit authentication agent / window focus | Password dialog for installing an app opens without keyboard focus |
 | [QA-003](#qa-003) | P4 | Desktop menu | Duplicate and overlapping menu entries |
 | [QA-018](#qa-018) | P4 | Installer branding | Installer welcome names 'Calamares', translation incomplete; misleading no-disk message |
 | [QA-019](#qa-019) | P4 | Package selection | zip command not installed |
@@ -471,6 +472,32 @@ Severity: P0 critical, P1 major, P2 moderate, P3 minor, P4 enhancement (audit br
 | Recommended correction | Add orca (and speech-dispatcher/espeak-ng) and a high-contrast theme; or document as out of scope |
 | Dependencies | ISO size |
 | Regression test | A11Y-SR, A11Y-HC |
+| Complexity | Low |
+
+## QA-026
+
+**Password dialog for installing an app opens without keyboard focus**
+
+| Field | |
+|---|---|
+| Affected ISO | kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso (v0.1.9-pre-9d69356) |
+| Title | Password dialog for installing an app opens without keyboard focus |
+| Severity | P3 |
+| Scope | Any action needing the admin password from the desktop (e.g. installing Chrome from the dock) |
+| Component | Polkit authentication agent / window focus |
+| Test environment | Installed, UEFI 4 GB, 1366x768 |
+| Preconditions | Chrome not installed |
+| Steps to reproduce | Click the browser in the dock -> Install -> start typing the password |
+| Expected | Password field has focus; typing goes into it |
+| Actual | The Authenticate dialog appears but the password field has no focus; the typed password and Enter were lost and the dialog stayed open with an empty field |
+| Reproducibility | 1/1 |
+| Evidence | 46297041120/inst-browser-gui/screens/022-browser-click-2.jpg, 023-browser-after-install.jpg |
+| Suspected cause | xfwm4 focus-stealing prevention: the dialog comes from a background process, not from the window the user clicked |
+| Confirmed cause | — |
+| User impact | Newcomers type their password into nothing and think the install hung |
+| Recommended correction | Allow the polkit agent's window to take focus (xfwm4 rule or agent setting); re-test |
+| Dependencies | — |
+| Regression test | inst-browser-gui without the extra click: password accepted |
 | Complexity | Low |
 
 ## QA-003

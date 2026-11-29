@@ -523,5 +523,26 @@
   "regression_test": "HYG-SYMLINKS",
   "complexity": "Low",
   "title": "Dangling links left in the image (snakeoil certificate, AppStream catalogue)"
+ },
+ {
+  "id": "QA-026",
+  "title": "Password dialog for installing an app opens without keyboard focus",
+  "severity": "P3",
+  "scope": "Any action needing the admin password from the desktop (e.g. installing Chrome from the dock)",
+  "component": "Polkit authentication agent / window focus",
+  "environment": "Installed, UEFI 4 GB, 1366x768",
+  "preconditions": "Chrome not installed",
+  "steps": "Click the browser in the dock -> Install -> start typing the password",
+  "expected": "Password field has focus; typing goes into it",
+  "actual": "The Authenticate dialog appears but the password field has no focus; the typed password and Enter were lost and the dialog stayed open with an empty field",
+  "reproducibility": "1/1",
+  "evidence": "46297041120/inst-browser-gui/screens/022-browser-click-2.jpg, 023-browser-after-install.jpg",
+  "suspected_cause": "xfwm4 focus-stealing prevention: the dialog comes from a background process, not from the window the user clicked",
+  "confirmed_cause": "",
+  "impact": "Newcomers type their password into nothing and think the install hung",
+  "fix": "Allow the polkit agent's window to take focus (xfwm4 rule or agent setting); re-test",
+  "dependencies": "",
+  "regression_test": "inst-browser-gui without the extra click: password accepted",
+  "complexity": "Low"
  }
 ]

@@ -16,14 +16,14 @@
 | | |
 |---|---|
 | **Release recommendation** | **Suitable for controlled beta testing — on the target Chromebook only (UEFI)**, after QA-001 is fixed or BIOS installs are blocked. Not suitable for stable release: essential hardware functions are unverified and five P2 defects are open. |
-| Test cases identified | **TOTAL_IDENTIFIED** |
-| Executed | **TOTAL_EXECUTED** (coverage **COVERAGE**) |
-| Passed / failed | **TOTAL_PASS** / **TOTAL_FAIL** (pass rate **PASSRATE** of executed tests) |
-| Blocked | **TOTAL_BLOCKED** (8 h and 24 h endurance: 6 h job limit; trademark clearance: legal) |
-| Not executed | **TOTAL_NOTRUN** |
-| Not applicable | **TOTAL_NA** |
-| Hardware validation required | **TOTAL_HW** test cases here, plus the 34-item physical checklist |
-| Defects | **P0: 1** · P1: 0 · **P2: 5** · P3: 11 · P4: 8 (25 total) |
+| Test cases identified | **293** |
+| Executed | **260** (coverage **88%**) |
+| Passed / failed | **235** / **25** (pass rate **90%** of executed tests) |
+| Blocked | **3** (8 h and 24 h endurance: 6 h job limit; trademark clearance: legal) |
+| Not executed | **19** |
+| Not applicable | **4** |
+| Hardware validation required | **7** test cases here, plus the 34-item physical checklist |
+| Defects | **P0: 1** · P1: 0 · **P2: 5** · P3: 12 · P4: 8 (26 total) |
 
 **What works (verified in virtual machines).** The ISO matches its published checksums; it boots in UEFI and BIOS
 mode, at 2, 4 and 8 GB of RAM, at 1024×768, 1280×800, 1366×768 and 1920×1080, with and without a network. The
@@ -31,7 +31,7 @@ installer completes in every UEFI scenario tested: normal, offline, 2 GB of RAM,
 partitions, and after an interrupted install. It correctly refuses an 8 GB disk. The installed system starts
 from its own disk with nothing else attached. Settings, files and the user account survived 12 consecutive
 starts, including a forced power cut. Start-up to the login screen was a steady 4.1 s, with no failed services
-and no growth in errors. All 62 visible launchers were opened; 55 behaved correctly without qualification. File
+and no growth in errors. A 4-hour mixed-workload run showed no leak, crash or error. All 62 visible launchers were opened; 55 behaved correctly without qualification. File
 management, USB sticks, APT (including recovery after a killed install), Flatpak, AppImage, audio controls and
 network reconnection all passed. There was no unexpected network traffic. Debian's security tracker listed no
 published fix that the image lacks.
@@ -42,13 +42,13 @@ published fix that the image lacks.
 |---|---|
 | Functional | **QA-001 (P0, BIOS machines only):** a BIOS install erases the disk and then fails, leaving the computer unbootable. The target Chromebook (UEFI) is not affected. |
 | Functional | **QA-020 (P2):** the update guide promises automatic Kestrel updates; the published ISO has none (the channel is not yet published). |
-| Usability | **QA-004 (P2):** the Software app's window is taller than the 1366×768 screen. **QA-009/QA-010/QA-003:** dead "Mail Reader" favourite, text files open in Writer, duplicate menu entries. |
+| Usability | **QA-004 (P2):** the Software app's window is taller than the 1366×768 screen. **QA-026 (P3):** the password dialog for installing an app opens without keyboard focus, so a typed password is lost. **QA-009/QA-010/QA-003:** dead "Mail Reader" favourite, text files open in Writer, duplicate menu entries. |
 | Internationalisation | **QA-006 (P2):** no fonts for Hindi/Bhojpuri (Devanagari), Tamil, Urdu or Chinese, all relevant in Mauritius. The installer offers languages that then render as boxes. |
 | Performance | **QA-007 (P3):** the window manager uses about 90 MB more memory than in stock Debian Xfce; otherwise resource use is appropriate (783 MiB used at idle on 4 GB, 693 MiB on 2 GB). |
 | Security / privacy | **QA-002 (P2):** avahi announces the computer on every network, contrary to the project's own decision D-14. **QA-014 (P2):** the ISO is not signed. **QA-013 (P3, inferred):** any non-empty password is accepted. |
 
 **Recommended order of remediation:** QA-001 → QA-002 → QA-020 → QA-004 → QA-006 → QA-014 → QA-015 (docs) →
-P3 usability items (QA-009, QA-010, QA-005, QA-011, QA-003) → QA-013, QA-017 → QA-007 → P4 items. Then run the
+P3 usability items (QA-026, QA-009, QA-010, QA-005, QA-011, QA-003) → QA-013, QA-017 → QA-007 → P4 items. Then run the
 physical checklist on the Chromebook.
 
 ---
@@ -176,7 +176,7 @@ Full list with per-run results: `runs/46282980734/live-uefi-4g-offline/qa-disk/l
 and `apps.jsonl` in each configuration. Default applications: video/audio → VLC; PDF → Atril; images → Ristretto;
 ODT/DOCX → Writer; ZIP → Xarchiver; web links/HTML → Chrome launcher; **plain text → Writer (QA-010)**.
 
-GUI functionality inventory (accessible menus and controls of 15 main apps): GUI_INVENTORY_SUMMARY
+GUI functionality inventory (AT-SPI, 15 main apps): every app exposed its menus and controls to assistive technology, e.g. Writer 1,534 controls (896 focusable), Calc 1,389, Mousepad 252, VLC 96, Atril 83, Ristretto 76, Galculator 62, Terminal 42, Xarchiver 32, Thunar 20. Software's tree could not be matched (harness limitation). Full list: `runs/46301832273/inst-browser-gui-2/qa-disk/inst-browser-gui-2/gui/apps/atspi-apps.json`. Menus and controls were inventoried; individual menu items were not activated (NOT RUN).
 
 ---
 
@@ -206,7 +206,7 @@ GUI functionality inventory (accessible menus and controls of 15 main apps): GUI
 - **Consistent and polished:** the panel, dock, Kestrel wallpaper, login screen, lock screen, installer branding
   and the Chrome install prompt are coherent and readable. Writer, Calc, Thunar, Terminal and Settings fit the screen. The
   application menu, power dialog and installer fit at 1024×768 too.
-- **Defects:** Software window off-screen (QA-004); "Opening Software" pill lingers (QA-005); dead Mail Reader
+- **Defects:** password dialog opens without focus (QA-026); Software window off-screen (QA-004); "Opening Software" pill lingers (QA-005); dead Mail Reader
   favourite (QA-009); duplicate menu entries (QA-003); text files open in Writer (QA-010); no feedback from the
   rotation-lock toggle (QA-022); VLC first-run dialog (QA-024); installer title wording (QA-018).
 - **Locale:** dates on an installed system follow Kreol Morisien ("dim 29 nov", "dimans, novam 29") because the
@@ -230,7 +230,7 @@ GUI functionality inventory (accessible menus and controls of 15 main apps): GUI
 | Idle disk writes | 88 KiB in 120 s (installed) |
 | Seven apps open (Writer, Calc, Thunar, Terminal, Mousepad, Atril, VLC) | +320–360 MiB; on 2 GB, 905 MiB still available, no swap, no OOM |
 | First Flathub app | 1.7 GB of disk incl. the GNOME runtime (matters on 29 GB) |
-| Chrome, 5 tabs | CHROME_RESULT |
+| Chrome | installs from the dock in about 4 min (download included); 5 tabs ≈ 569 MiB summed RSS, indicative only: Chrome's first-run terms dialog was open, so page loading was not proven |
 | vs Debian 13.8 Xfce live (same VM) | start-up 12.9 s vs 15.0 s; idle 841 vs 766 MiB (QA-007); 1,190 vs 2,409 packages; 18 vs 21 services; 952 MiB vs 2.9 GiB image |
 
 Application launch to first window (median, seconds; "cold" after dropping the guest's cache, but the host still
@@ -260,7 +260,7 @@ Debian.
 | Theme switched 10 times | PASS |
 | Application sweeps (≈150 launches per configuration) | PASS: no crash, no core dump |
 | Network down/up 5 times | PASS: DNS back every time |
-| Endurance (~4 h mixed workload) | ENDURANCE_RESULT |
+| Endurance, 4.17 h mixed workload (229 cycles: open ODT/PDF/JPG/TXT/DOCX, start Thunar/Calc/Terminal, play audio, copy 200 MB, refresh package lists, drop and restore the network) | **PASS**: all 1,832 opens/launches produced a window; memory used 806 → 902 MiB (peak 936, trend +5.9 MiB/h, consistent with caches, no leak evident); no swap; 0 failed units, 0 new errors, 0 core dumps; journal +2 MiB; Xorg +0.3 MiB/h, xfwm4 flat |
 | 8 h and 24 h endurance | BLOCKED (6 h limit of hosted runners); alternative: chain two jobs carrying the disk image, or a self-hosted runner |
 
 ---
@@ -314,7 +314,7 @@ These need legal advice, not engineering.
 **Before beta testing**
 5. QA-006: add fonts for Devanagari, Tamil, Urdu and Chinese (fonts-noto-core or a subset).
 6. QA-015: refresh README, live-USB guide, install guide section 1 and hardware profile; add firmware prerequisites.
-7. QA-009, QA-010, QA-003, QA-005, QA-011: menu and default-application clean-up; launch-pill fix; offline Software message.
+7. QA-026, QA-009, QA-010, QA-003, QA-005, QA-011: focus for password dialogs; menu and default-application clean-up; launch-pill fix; offline Software message.
 8. Run the physical checklist (34 items) on the Chromebook from the live USB.
 
 **Before stable release**
@@ -369,5 +369,5 @@ the previous run, and the release criteria in §5.
 
 Runs used: 46282980734 (live matrix), 46284340235 (static, installs, deep), 46288320928 (1366 explore,
 compatibility boots), 46289387174 (endurance, Debian comparison), 46290384567 (interrupted 78 %, existing
-partitions), 46297041120 (browser scenario, GUI inventory, interrupted 10 %). Run 46272992346 and the static job of
+partitions), 46297041120 (first browser attempt, interrupted 10 %), 46301832273 (browser scenario, GUI inventory). Run 46272992346 and the static job of
 46282980734 used an earlier checker with known false positives and are excluded from the results.
