@@ -1,0 +1,41 @@
+$ bash -c for p in orca onboard at-spi2-core espeak-ng speech-dispatcher; do dpkg -s $p 2>/dev/null | grep -q "Status: install ok" && echo "$p installed" || echo "$p NOT installed"; done
+orca NOT installed
+onboard installed
+at-spi2-core installed
+espeak-ng NOT installed
+speech-dispatcher NOT installed
+[exit 0]
+$ bash -c ls /usr/share/themes /usr/share/icons | head -80
+/usr/share/icons:
+Adwaita
+HighContrast
+default
+elementary-xfce
+elementary-xfce-dark
+elementary-xfce-hidpi
+hicolor
+locolor
+ubuntu-mono-dark
+ubuntu-mono-light
+
+/usr/share/themes:
+Adwaita
+Adwaita-dark
+Arc
+Arc-Dark
+Arc-Darker
+Arc-Lighter
+Bright
+Daloa
+Default
+Default-hdpi
+Default-xhdpi
+Emacs
+Kokodi
+Moheli
+Raleigh
+Retro
+Smoke
+XP-Balloon
+ZOMG-PONIES!
+[exit 0]

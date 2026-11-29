@@ -1,0 +1,24 @@
+$ locale -a
+C
+C.utf8
+POSIX
+en_GB.utf8
+en_US.utf8
+fr_FR.utf8
+[exit 0]
+$ bash -c grep -iE "fr_FR|fr_MU|mfe_MU|en_MU|en_GB|en_US" /usr/share/i18n/SUPPORTED
+en_GB.UTF-8 UTF-8
+en_GB ISO-8859-1
+en_GB.ISO-8859-15 ISO-8859-15
+en_US.UTF-8 UTF-8
+en_US ISO-8859-1
+en_US.ISO-8859-15 ISO-8859-15
+fr_FR.UTF-8 UTF-8
+fr_FR ISO-8859-1
+fr_FR@euro ISO-8859-15
+mfe_MU UTF-8
+[exit 0]
+$ bash -c LC_TIME=fr_FR.UTF-8 date; LC_ALL=fr_FR.UTF-8 date +"%A %d %B %Y" 2>&1
+Sun Nov 29 16:59:51 UTC 2026
+dimanche 29 novembre 2026
+[exit 0]

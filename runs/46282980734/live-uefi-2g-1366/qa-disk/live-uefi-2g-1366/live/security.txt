@@ -1,0 +1,125 @@
+$ sudo -n -l
+Matching Defaults entries for kestrel on localhost:
+    env_reset, mail_badpass,
+    secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin,
+    use_pty
+
+User kestrel may run the following commands on localhost:
+    (ALL : ALL) ALL
+    (ALL) NOPASSWD: ALL
+[exit 0]
+$ groups
+kestrel cdrom floppy sudo audio dip video plugdev users netdev bluetooth
+[exit 0]
+$ sudo -n sh -c ls -l /etc/sudoers.d; cat /etc/sudoers.d/* 2>/dev/null | grep -v "^#"
+total 6
+-r--r----- 1 root root 1068 Sep 29 14:02 README
+-r--r----- 1 root root   32 Nov 29 16:20 live
+kestrel ALL=(ALL) NOPASSWD: ALL
+[exit 0]
+$ sudo -n sh -c ls -l /etc/polkit-1/rules.d /usr/share/polkit-1/rules.d; cat /etc/polkit-1/rules.d/* /usr/share/polkit-1/rules.d/*kestrel* 2>/dev/null
+/etc/polkit-1/rules.d:
+total 0
+
+/usr/share/polkit-1/rules.d:
+total 10
+-rw-r--r-- 1 root root 325 Jan 17  2025 50-default.rules
+-rw-r--r-- 1 root root 515 Jul 25  2024 blueman.rules
+-rw-r--r-- 1 root root 768 Nov 24 14:26 org.freedesktop.Flatpak.rules
+-rw-r--r-- 1 root root 282 Jul 15  2025 org.freedesktop.NetworkManager.rules
+-rw-r--r-- 1 root root 334 Apr 21  2026 org.freedesktop.packagekit.rules
+-rw-r--r-- 1 root root 594 Mar 29  2026 org.gtk.vfs.file-operations.rules
+-rw-r--r-- 1 root root 230 Nov 29 16:20 sudo_on_live.rules
+-rw-r--r-- 1 root root 527 Mar 13  2026 systemd-networkd.rules
+[exit 1]
+$ bash -c pkaction | grep -i kestrel | while read a; do pkaction --verbose --action-id "$a"; done
+org.kestrel.install-app:
+  description:       Install Google Chrome or Zoom
+  message:           Enter your password to install this app
+  vendor:            
+  vendor_url:        
+  icon:              
+  implicit any:      auth_admin
+  implicit inactive: auth_admin
+  implicit active:   auth_admin_keep
+  annotation:        org.freedesktop.policykit.exec.path -> /usr/local/sbin/kestrel-install-app
+
+org.kestrel.usb-write:
+  description:       Write an image to a USB stick
+  message:           Enter your password to erase and write the USB stick
+  vendor:            
+  vendor_url:        
+  icon:              
+  implicit any:      auth_admin
+  implicit inactive: auth_admin
+  implicit active:   auth_admin
+  annotation:        org.freedesktop.policykit.exec.path -> /usr/local/sbin/kestrel-usb-write
+
+[exit 0]
+$ sudo -n ss -tulpn
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                 
+udp   UNCONN 0      0            0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=1303,fd=12))
+udp   UNCONN 0      0            0.0.0.0:47396      0.0.0.0:*    users:(("avahi-daemon",pid=1303,fd=14))
+udp   UNCONN 0      0               [::]:5353          [::]:*    users:(("avahi-daemon",pid=1303,fd=13))
+udp   UNCONN 0      0               [::]:34579         [::]:*    users:(("avahi-daemon",pid=1303,fd=15))
+tcp   LISTEN 0      4096       127.0.0.1:631        0.0.0.0:*    users:(("cupsd",pid=1767,fd=7))        
+tcp   LISTEN 0      4096           [::1]:631           [::]:*    users:(("cupsd",pid=1767,fd=6))        
+[exit 0]
+$ sudo -n ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+[exit 0]
+$ sudo -n aa-status
+Failed to get profiles: 2....
+apparmor module is loaded.
+[exit 2]
+$ sudo -n find / -xdev -perm /6000 -type f -printf %m %u %g %p\n
+2755 root shadow /usr/bin/chage
+4755 root root /usr/bin/chfn
+4755 root root /usr/bin/chsh
+2755 root crontab /usr/bin/crontab
+2755 root shadow /usr/bin/expiry
+4755 root root /usr/bin/fusermount3
+4755 root root /usr/bin/gpasswd
+4755 root root /usr/bin/mount
+4755 root root /usr/bin/newgrp
+4755 root root /usr/bin/ntfs-3g
+4755 root root /usr/bin/passwd
+4755 root root /usr/bin/pkexec
+4755 root root /usr/bin/su
+4755 root root /usr/bin/sudo
+4755 root root /usr/bin/umount
+4754 root messagebus /usr/lib/dbus-1.0/dbus-daemon-launch-helper
+4755 root root /usr/lib/polkit-1/polkit-agent-helper-1
+2755 root utmp /usr/lib/x86_64-linux-gnu/utempter/utempter
+2755 root shadow /usr/sbin/unix_chkpwd
+[exit 0]
+$ sudo -n find / -xdev ( -path /tmp -o -path /var/tmp -o -path /dev/shm ) -prune -o -perm -0002 ! -type l -printf %m %y %p\n
+[exit 0]
+$ stat -c %a %U %n /etc/shadow /etc/sudoers /home/kestrel /root
+640 root /etc/shadow
+440 root /etc/sudoers
+700 kestrel /home/kestrel
+700 root /root
+[exit 0]
+$ bash -c dpkg -l openssh-server 2>&1 | tail -1
+un  openssh-server <none>       <none>       (no description available)
+[exit 0]
+$ systemctl list-timers --all --no-pager
+NEXT                          LEFT LAST PASSED UNIT                         ACTIVATES
+Sun 2026-11-29 16:34:55 UTC  12min -         - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Mon 2026-11-30 00:00:00 UTC     7h -         - dpkg-db-backup.timer         dpkg-db-backup.service
+Mon 2026-11-30 00:20:20 UTC     7h -         - kestrel-flatpak-update.timer kestrel-flatpak-update.service
+Mon 2026-11-30 00:38:13 UTC     8h -         - apt-daily.timer              apt-daily.service
+Mon 2026-11-30 00:49:22 UTC     8h -         - logrotate.timer              logrotate.service
+Mon 2026-11-30 00:57:39 UTC     8h -         - fstrim.timer                 fstrim.service
+Mon 2026-11-30 06:56:38 UTC    14h -         - apt-daily-upgrade.timer      apt-daily-upgrade.service
+Sun 2026-12-06 03:10:38 UTC 6 days -         - e2scrub_all.timer            e2scrub_all.service
+
+8 timers listed.
+[exit 0]
+$ sudo -n ss -tnp
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+[exit 0]

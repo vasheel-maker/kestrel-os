@@ -1,0 +1,71 @@
+$ systemctl --failed --no-pager
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+[exit 0]
+$ journalctl -b -p 3 --no-pager
+Hint: You are currently not seeing messages from other users and the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+Nov 29 16:20:11 kestrel obexd[1768]: Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+Nov 29 16:20:11 kestrel obexd[1768]: Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+[exit 0]
+$ sudo -n dmesg --level=err,warn
+[    0.217201] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[exit 0]
+$ bash -c coredumpctl list --no-pager 2>&1 | tail -20
+bash: line 1: coredumpctl: command not found
+[exit 0]
+$ bash -c tail -200 ~/.xsession-errors 2>/dev/null
+Xsession: X session started for kestrel at Sun 29 Nov 16:20:08 UTC 2026
+dbus-update-activation-environment: setting DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+dbus-update-activation-environment: setting DISPLAY=:0
+dbus-update-activation-environment: setting XAUTHORITY=/home/kestrel/.Xauthority
+localuser:kestrel being added to access control list
+dbus-update-activation-environment: setting XDG_DATA_DIRS=/usr/share/xfce4:/home/kestrel/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+dbus-update-activation-environment: setting QT_ACCESSIBILITY=1
+dbus-update-activation-environment: setting USER=kestrel
+dbus-update-activation-environment: setting XDG_SESSION_TYPE=x11
+dbus-update-activation-environment: setting HOME=/home/kestrel
+dbus-update-activation-environment: setting DESKTOP_SESSION=lightdm-xsession
+dbus-update-activation-environment: setting DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+dbus-update-activation-environment: setting LOGNAME=kestrel
+dbus-update-activation-environment: setting XDG_SESSION_CLASS=user
+dbus-update-activation-environment: setting PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
+dbus-update-activation-environment: setting XDG_RUNTIME_DIR=/run/user/1000
+dbus-update-activation-environment: setting DISPLAY=:0
+dbus-update-activation-environment: setting LANG=en_GB.UTF-8
+dbus-update-activation-environment: setting XDG_SESSION_DESKTOP=lightdm-xsession
+dbus-update-activation-environment: setting XAUTHORITY=/home/kestrel/.Xauthority
+dbus-update-activation-environment: setting XDG_GREETER_DATA_DIR=/var/lib/lightdm-data/kestrel
+dbus-update-activation-environment: setting SHELL=/bin/bash
+dbus-update-activation-environment: setting GDMSESSION=lightdm-xsession
+dbus-update-activation-environment: setting QT_ACCESSIBILITY=1
+dbus-update-activation-environment: setting GPG_AGENT_INFO=/run/user/1000/gnupg/S.gpg-agent:0:1
+dbus-update-activation-environment: setting PWD=/home/kestrel
+dbus-update-activation-environment: setting XDG_DATA_DIRS=/usr/share/xfce4:/home/kestrel/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+/usr/bin/x-session-manager: X server already running on display :0
+** Message: 16:20:08.545: Failed to fetch _NET_NUMBER_OF_DESKTOPS; assuming 1
+** Message: 16:20:08.545: Failed to get _NET_WORKAREA; using full screen dimensions
+** Message: 16:20:08.545: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+** Message: 16:20:08.545: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+/usr/bin/iceauth:  creating new authority file /run/user/1000/ICEauthority
+
+(xfce4-session:1455): xfce4-session-WARNING **: 16:20:08.552: No SSH authentication agent found
+gpg-agent: a gpg-agent is already running - not starting a new one
+** Message: 16:20:09.026: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+
+(xfwm4:1551): xfwm4-WARNING **: 16:20:09.187: Unsupported GL renderer (llvmpipe (LLVM 19.1.7, 128 bits)).
+ionice: invalid option -- 'C'
+Try 'ionice --help' for more information.
+/usr/bin/add-calamares-desktop-icon: 43: Syntax error: word unexpected (expecting "do")
+
+(polkit-mate-authentication-agent-1:1667): GLib-CRITICAL **: 16:20:10.541: g_variant_new_string: assertion 'string != NULL' failed
+
+(polkit-mate-authentication-agent-1:1667): polkit-mate-1-WARNING **: 16:20:10.542: Failed to register client: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.SessionManager was not provided by any .service files
+
+(wrapper-2.0:1604): xfce4-power-manager-plugin-WARNING **: 16:20:10.761: Xfce4-power-manager: The panel plugin is present, so the tray icon gets disabled.
+blueman-applet 16.20.11 WARNING  PluginManager:153 __load_plugin: Not loading DhcpClient because its conflict has higher priority
+blueman-applet 16.20.11 WARNING  PluginManager:153 __load_plugin: Not loading PPPSupport because its conflict has higher priority
+blueman-applet 16.20.37 WARNING  DiscvManager:122 update_menuitems: warning: Adapter is None
+[exit 0]
