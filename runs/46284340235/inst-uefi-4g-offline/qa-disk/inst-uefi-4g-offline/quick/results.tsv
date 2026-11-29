@@ -1,0 +1,19 @@
+ENV-RES	display	INFO	active mode 1366x768
+INS-ROOTDISK	install	PASS	root filesystem is on the installed virtual disk (vda), not live media
+INS-NOMEDIA	install	FAIL	no installation medium attached
+SEC-PWLOG	security	PASS	test password not found in plain text in /etc /var /root /home
+SEC-SHADOW	security	PASS	/etc/shadow not world-readable
+SEC-SUDOPW	security	PASS	the user's sudo asks for a password (no NOPASSWD rule before the harness)
+SEC-UFW	security	PASS	firewall active
+SEC-NOSSH	security	PASS	no SSH server installed
+SEC-LISTEN	security	INFO	non-loopback listeners: udp 0.0.0.0:53112 users:(("avahi-daemon",pid=874,fd=14));udp 0.0.0.0:5353 users:(("avahi-daemon",pid=874,fd=12));udp [::]:35750 users:(("avahi-daemon",pid=874,fd=15));udp [::]:5353 users:(("avahi-daemon",pid=874,fd=13));
+PERF-IDLE-WRITES	performance	INFO	idle disk writes over 120 s: 88 KiB
+PERF-BOOT	performance	INFO	Startup finished in 1.857s (kernel) + 12.505s (userspace) = 14.362s 
+PERF-IDLE-RAM	performance	INFO	used 800 MiB of 3915, available 3115
+PERF-IDLE-CPU	performance	INFO	vmstat idle%: 100
+PERF-PROCS	performance	INFO	152 processes, 18 running services
+LOG-FAILED	services	PASS	no failed systemd units
+LOG-ERR	logs	INFO	2 priority<=3 journal lines; kernel: 0
+INV-PKGS	inventory	INFO	1099 packages
+PERF-WORKLOAD	performance	INFO	before t=0 used 802 MiB avail 3113 swap 0; open t=0 used 1119 MiB avail 2796 swap 0; open t=110 used 1158 MiB avail 2757 swap 0; after-close t=136 used 891 MiB avail 3024 swap 0
+NET-DNS	network	FAIL	DNS resolution (deb.debian.org)

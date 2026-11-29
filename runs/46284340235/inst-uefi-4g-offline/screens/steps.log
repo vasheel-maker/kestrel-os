@@ -1,0 +1,96 @@
+16:37:00 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/inst-uefi-4g-offline/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/inst-uefi-4g-offline/screens/.work/vars.fd -nic none -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d
+16:37:02 step: wait 12
+16:37:14 step: shot live-boot-menu
+16:37:14 step: key ret
+16:37:14 step: wait 140
+16:39:34 step: shot live-desktop
+16:39:34 step: expect-alive live boot
+16:39:34 step: click 467 744
+16:39:34 step: wait 40
+16:40:14 step: shot installer-welcome
+16:40:14 step: key alt-n
+16:40:15 step: wait 5
+16:40:20 step: shot installer-location
+16:40:20 step: key alt-n
+16:40:20 step: wait 5
+16:40:25 step: shot installer-keyboard
+16:40:25 step: key alt-n
+16:40:25 step: wait 10
+16:40:35 step: shot installer-partitions
+16:40:35 step: click 355 198
+16:40:35 step: wait 4
+16:40:39 step: shot partitions-erase
+16:40:40 step: key alt-n
+16:40:40 step: wait 5
+16:40:45 step: shot users-empty
+16:40:45 step: type 'Test User'
+16:40:45 step: key tab
+16:40:45 step: key tab
+16:40:46 step: key tab
+16:40:46 step: type 'kestreltest26'
+16:40:46 step: key tab
+16:40:47 step: type 'kestreltest26'
+16:40:47 step: wait 2
+16:40:49 step: shot users-filled
+16:40:49 step: key alt-n
+16:40:50 step: wait 5
+16:40:55 step: shot summary
+16:40:55 step: click 1050 698
+16:40:55 step: wait 15
+16:41:10 step: shot installing-start
+16:41:10 step: expect-alive installing
+16:41:10 step: wait 240
+16:45:10 step: key shift
+16:45:10 step: wait 2
+16:45:12 step: shot installing-4min
+16:45:12 step: wait 240
+16:49:12 step: key shift
+16:49:12 step: wait 2
+16:49:14 step: shot installing-8min
+16:49:15 step: wait 240
+16:53:15 step: key shift
+16:53:15 step: wait 2
+16:53:17 step: shot installing-12min
+16:53:17 step: wait 240
+16:57:17 step: key shift
+16:57:17 step: wait 2
+16:57:19 step: shot installing-16min
+16:57:19 step: wait 240
+17:01:19 step: key shift
+17:01:19 step: wait 2
+17:01:21 step: shot installing-20min
+17:01:21 step: wait 300
+17:06:21 step: key shift
+17:06:21 step: wait 2
+17:06:23 step: shot install-finished
+17:06:23 step: click 1050 698
+17:06:24 step: wait 25
+17:06:49 step: boot-disk 
+17:06:49 start (disk): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/inst-uefi-4g-offline/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/inst-uefi-4g-offline/screens/.work/vars.fd -nic none -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick
+17:06:50 step: wait 20
+17:07:10 step: shot disk-boot-20s
+17:07:11 step: wait 70
+17:08:21 step: shot disk-login
+17:08:21 step: type 'kestreltest26'
+17:08:21 step: key ret
+17:08:22 step: wait 50
+17:09:12 step: shot disk-desktop
+17:09:12 step: key ctrl-alt-t
+17:09:12 step: wait 8
+17:09:20 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh quick || { lsblk; sudo blkid; }'
+17:09:25 step: key ret
+17:09:25 step: wait 4
+17:09:29 step: type 'kestreltest26'
+17:09:30 step: key ret
+17:09:30 step: waitqa out/inst-uefi-4g-offline/quick/progress.txt 300
+17:09:30 qa marker out/inst-uefi-4g-offline/quick/progress.txt after 0s
+17:09:30 step: wait 30
+17:10:00 step: shot probe-quick-started
+17:10:00 step: waitqa out/inst-uefi-4g-offline/quick/DONE 3600
+17:16:41 qa marker out/inst-uefi-4g-offline/quick/DONE after 400s
+17:16:41 step: shot probe-quick-finished
+17:16:41 step: key ctrl-alt-t
+17:16:41 step: wait 6
+17:16:47 step: type 'sudo systemctl reboot'
+17:16:48 step: key ret
+17:16:48 step: wait 5
