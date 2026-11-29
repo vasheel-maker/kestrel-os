@@ -1,0 +1,101 @@
+16:37:31 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/inst-uefi-encrypted/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/inst-uefi-encrypted/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d
+16:37:32 step: wait 12
+16:37:44 step: shot live-boot-menu
+16:37:44 step: key ret
+16:37:44 step: wait 140
+16:40:04 step: shot live-desktop
+16:40:04 step: expect-alive live boot
+16:40:04 step: click 467 744
+16:40:05 step: wait 40
+16:40:45 step: shot installer-welcome
+16:40:45 step: key alt-n
+16:40:45 step: wait 5
+16:40:50 step: shot installer-location
+16:40:50 step: key alt-n
+16:40:50 step: wait 5
+16:40:55 step: shot installer-keyboard
+16:40:55 step: key alt-n
+16:40:55 step: wait 10
+16:41:05 step: shot installer-partitions
+16:41:05 step: click 355 198
+16:41:06 step: wait 4
+16:41:10 step: shot partitions-erase
+16:41:10 step: click 355 530
+16:41:10 step: wait 2
+16:41:12 step: key tab
+16:41:12 step: type 'kestrelcrypt26'
+16:41:13 step: key tab
+16:41:13 step: type 'kestrelcrypt26'
+16:41:14 step: wait 2
+16:41:16 step: shot partitions-encrypt
+16:41:16 step: key alt-n
+16:41:16 step: wait 5
+16:41:21 step: shot users-empty
+16:41:21 step: type 'Test User'
+16:41:22 step: key tab
+16:41:22 step: key tab
+16:41:22 step: key tab
+16:41:22 step: type 'kestreltest26'
+16:41:23 step: key tab
+16:41:23 step: type 'kestreltest26'
+16:41:24 step: wait 2
+16:41:26 step: shot users-filled
+16:41:26 step: key alt-n
+16:41:26 step: wait 5
+16:41:31 step: shot summary
+16:41:31 step: click 1050 698
+16:41:32 step: wait 15
+16:41:47 step: shot installing-start
+16:41:47 step: expect-alive installing
+16:41:47 step: wait 240
+16:45:47 step: key shift
+16:45:47 step: wait 2
+16:45:49 step: shot installing-4min
+16:45:49 step: wait 240
+16:49:49 step: key shift
+16:49:49 step: wait 2
+16:49:51 step: shot installing-8min
+16:49:51 step: wait 240
+16:53:51 step: key shift
+16:53:51 step: wait 2
+16:53:53 step: shot installing-12min
+16:53:53 step: wait 240
+16:57:53 step: key shift
+16:57:53 step: wait 2
+16:57:55 step: shot installing-16min
+16:57:55 step: wait 240
+17:01:55 step: key shift
+17:01:55 step: wait 2
+17:01:57 step: shot installing-20min
+17:01:57 step: wait 300
+17:06:57 step: key shift
+17:06:58 step: wait 2
+17:07:00 step: shot install-finished
+17:07:00 step: click 1050 698
+17:07:00 step: wait 25
+17:07:25 step: boot-disk 
+17:07:26 start (disk): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/inst-uefi-encrypted/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/inst-uefi-encrypted/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick
+17:07:27 step: wait 25
+17:07:52 step: shot disk-passphrase-prompt
+17:07:52 step: type 'kestrelcrypt26'
+17:07:53 step: key ret
+17:07:53 step: wait 90
+17:09:23 step: shot disk-login
+17:09:23 step: type 'kestreltest26'
+17:09:24 step: key ret
+17:09:24 step: wait 50
+17:10:14 step: shot disk-desktop
+17:10:14 step: key ctrl-alt-t
+17:10:14 step: wait 8
+17:10:22 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh quick || { lsblk; sudo blkid; }'
+17:10:27 step: key ret
+17:10:28 step: wait 4
+17:10:32 step: type 'kestreltest26'
+17:10:32 step: key ret
+17:10:32 step: waitqa out/inst-uefi-encrypted/quick/progress.txt 300
+17:10:32 qa marker out/inst-uefi-encrypted/quick/progress.txt after 0s
+17:10:32 step: wait 30
+17:11:02 step: shot probe-quick-started
+17:11:02 step: waitqa out/inst-uefi-encrypted/quick/DONE 3600
+17:17:53 qa marker out/inst-uefi-encrypted/quick/DONE after 410s
+17:17:53 step: shot probe-quick-finished

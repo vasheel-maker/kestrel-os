@@ -1,0 +1,5 @@
+guestfish: could not find key to open LUKS encrypted /dev/sda2.
+
+Try using --key on the command line.
+
+Original error: cryptsetup_open: cryptsetup exited with status 2: No key available with this passphrase. (0)
