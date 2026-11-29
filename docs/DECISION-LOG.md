@@ -230,3 +230,13 @@ byte-for-byte. Device-supplied names are never evaluated and are escaped for dis
 mutation check) and 15 flow tests. *Limits.* Linux hybrid images only; Windows installers need another tool (the
 app says so). GNOME Disks remains for other cases.
 
+**D-25 (new) Installer branding and defaults.** *From S15 QA.* The installer test showed Debian names and logo on
+every page, New York as the default time zone (no network for location lookup) and a UK keyboard guessed from the
+British English locale, while the Chromebook keyboard is US. *Decision.* A Kestrel Calamares branding component
+(original artwork rendered by tools/render-branding.py), time zone Indian/Mauritius with location lookup off,
+keyboard guessing off so the live session's US layout carries over, launcher renamed "Install Kestrel OS" and pinned
+first in the live session's dock (desktop icons are off). The EFI directory and firmware entry stay "debian"
+(efiBootloaderId) so Debian's GRUB tooling keeps working; the EFI fallback loader stays enabled so the system still
+starts if the firmware loses its boot entry (tested in the VM with blank NVRAM). Calamares' installer logic is
+unchanged.
+

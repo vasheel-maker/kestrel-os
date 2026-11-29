@@ -1,0 +1,11 @@
+#!/bin/sh
+# Live session only (run by live-config at boot): put "Install Kestrel OS"
+# first in the dock (desktop icons are off in Kestrel). Never runs on an
+# installed system: the installer removes live-config.
+set -e
+user=$(getent passwd 1000 | cut -d: -f1)
+[ -n "$user" ] || exit 0
+rc="/home/$user/.config/xfce4/panel/docklike-20.rc"
+inst=/usr/share/applications/calamares-install-debian.desktop
+[ -f "$rc" ] && [ -f "$inst" ] || exit 0
+grep -q "$inst" "$rc" || sed -i "s#^pinned=#pinned=$inst;#" "$rc"

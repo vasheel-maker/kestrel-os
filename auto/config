@@ -38,5 +38,5 @@ lb config noauto \
     --iso-application "Kestrel OS $KESTREL_VERSION" \
     --iso-publisher "Kestrel OS project" \
     --iso-volume "KESTREL_OS" \
-    --bootappend-live "boot=live components quiet splash locales=en_GB.UTF-8 keyboard-layouts=us username=kestrel hostname=kestrel" \
+    --bootappend-live "boot=live components quiet splash locales=en_GB.UTF-8 keyboard-layouts=us username=kestrel user-fullname=Kestrel hostname=kestrel" \
     "${@}"

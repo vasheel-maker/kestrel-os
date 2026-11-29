@@ -68,6 +68,17 @@ apt-config dump | grep -q 'label=Debian-Security' || err "Debian security origin
 echo "I: verify: unattended-upgrades origins:"; apt-config dump | grep -A0 'Origins-Pattern::' | sed 's/^/I:   /'
 [ -f /usr/share/xfce4/helpers/google-chrome.desktop ] && echo "I: verify: Xfce has a google-chrome helper" || echo "W: verify: no Xfce google-chrome helper (mimeapps/x-www-browser still apply)"
 
+# 2e. Installer branding and defaults (D-25).
+grep -q '^branding: kestrel' /etc/calamares/settings.conf || err "Calamares branding not set to kestrel"
+for f in branding.desc show.qml kestrel-logo.png welcome.png slide1.png; do
+    [ -f "/etc/calamares/branding/kestrel/$f" ] || err "Calamares branding file missing: $f"
+done
+grep -q 'zone: *"Mauritius"' /etc/calamares/modules/locale.conf || err "installer time zone default not set"
+grep -q '^efiBootloaderId: "debian"' /etc/calamares/modules/bootloader.conf || err "EFI bootloader id not pinned"
+grep -q '^installEFIFallback: true' /etc/calamares/modules/bootloader.conf || err "EFI fallback loader not enabled"
+grep -q '^Name=Install Kestrel OS' /usr/share/applications/calamares-install-debian.desktop || err "installer launcher not renamed"
+[ -x /usr/lib/live/config/9000-kestrel-live ] || err "live dock script missing"
+
 # 2c. Audio jack-fallback profile in place (DEF-022).
 u=/usr/share/alsa/ucm2
 dpkg-divert --list | grep -qF "$u/Intel/chtmax98090/HiFi.conf" || err "chtmax98090 HiFi.conf not diverted"

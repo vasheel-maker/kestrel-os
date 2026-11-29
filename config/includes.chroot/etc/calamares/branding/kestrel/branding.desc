@@ -1,0 +1,40 @@
+---
+# Kestrel OS installer branding (D-25). Images rendered by tools/render-branding.py.
+componentName:   kestrel
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,580px
+windowPlacement: center
+
+strings:
+    productName:         Kestrel OS
+    shortProductName:    Kestrel
+    version:             "0.1"
+    shortVersion:        "0.1"
+    versionedName:       Kestrel OS
+    shortVersionedName:  Kestrel OS
+    bootloaderEntryName: Kestrel
+    productUrl:          https://github.com/vasheel-maker/kestrel-os
+    supportUrl:          https://github.com/vasheel-maker/kestrel-os
+    knownIssuesUrl:      https://github.com/vasheel-maker/kestrel-os/blob/main/docs/RISKS-AND-DEFECTS.md
+    releaseNotesUrl:     https://github.com/vasheel-maker/kestrel-os/blob/main/CHANGELOG.md
+    donateUrl:           https://github.com/vasheel-maker/kestrel-os
+
+sidebar: widget
+navigation: widget
+
+images:
+    productLogo:         "kestrel-logo.png"
+    productIcon:         "kestrel-logo.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+
+style:
+   SidebarBackground:    "#3A2A22"
+   SidebarText:          "#FFF7EE"
+   SidebarTextCurrent:   "#FFFFFF"
+   SidebarBackgroundCurrent: "#A9431F"
+
+slideshowAPI: 2

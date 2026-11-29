@@ -1,0 +1,14 @@
+#!/bin/sh
+# Kestrel branding and defaults for the Calamares installer (D-25).
+set -e
+c=/etc/calamares
+[ -f "$c/settings.conf" ] || { echo "E: Calamares settings missing" >&2; exit 1; }
+sed -i 's/^branding: .*/branding: kestrel/' "$c/settings.conf"
+# Keep the EFI directory and firmware entry name "debian" (what Debian's grub
+# tooling expects); only the menu and installer text say Kestrel.
+grep -q '^efiBootloaderId:' "$c/modules/bootloader.conf" || \
+    printf '\nefiBootloaderId: "debian"\n' >> "$c/modules/bootloader.conf"
+# Launcher name and icon in the live session.
+d=/usr/share/applications/calamares-install-debian.desktop
+[ -f "$d" ] || { echo "E: $d missing" >&2; exit 1; }
+sed -i 's/^Name=.*/Name=Install Kestrel OS/; s/^Icon=.*/Icon=system-software-install/; s/^Comment=.*/Comment=Install Kestrel OS on this computer/' "$d"

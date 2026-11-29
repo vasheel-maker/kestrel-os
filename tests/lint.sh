@@ -9,14 +9,14 @@ okm() { echo "ok:   $*"; }
 
 # 1. Shell syntax
 for f in build.sh tools/*.sh tests/*.sh config/includes.chroot/usr/local/bin/* config/includes.chroot/usr/local/sbin/*; do bash -n "$f" || err "bash syntax: $f"; done
-for f in auto/* config/hooks/normal/*.hook.chroot; do sh -n "$f" || err "sh syntax: $f"; done
+for f in auto/* config/hooks/normal/*.hook.chroot config/includes.chroot/usr/lib/live/config/*; do sh -n "$f" || err "sh syntax: $f"; done
 okm "shell syntax"
 
 # 2. ShellCheck (if installed; CI installs it)
 if command -v shellcheck >/dev/null; then
     sc_ok=1
     shellcheck -S warning build.sh tools/*.sh tests/*.sh config/includes.chroot/usr/local/bin/* config/includes.chroot/usr/local/sbin/* || { err "shellcheck (bash scripts)"; sc_ok=0; }
-    shellcheck -S warning -s sh auto/* config/hooks/normal/*.hook.chroot || { err "shellcheck (sh scripts)"; sc_ok=0; }
+    shellcheck -S warning -s sh auto/* config/hooks/normal/*.hook.chroot config/includes.chroot/usr/lib/live/config/* || { err "shellcheck (sh scripts)"; sc_ok=0; }
     [ "$sc_ok" = 1 ] && okm "shellcheck"
 else
     echo "skip: shellcheck not installed"

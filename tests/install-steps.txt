@@ -1,4 +1,5 @@
-# Installer test, driven like a person would. Coordinates are for 1280x800.
+# Installer end-to-end test, driven like a person would (1280x800 screen).
+# Test account: name "Test User", password "kestreltest26" (VM only).
 # --- live session -----------------------------------------------------------
 wait 12
 shot boot-menu
@@ -6,25 +7,87 @@ key ret
 wait 110
 shot live-desktop
 expect-alive
-# Open the application finder (Alt+F2) and start the installer by name.
 key alt-f2
 wait 4
 type calamares-install-debian
 wait 2
-shot appfinder
 key ret
+wait 30
+shot welcome
+# --- installer pages --------------------------------------------------------
+key alt-n
+wait 4
+shot location
+key alt-n
+wait 4
+shot keyboard
+key alt-n
+wait 5
+# Partitions: choose "Erase disk" (radio button left of the label).
+click 316 214
+wait 4
+shot partitions-erase
+key alt-n
+wait 4
+shot users-empty
+# Users: name, then Tab through login name and computer name (auto-filled).
+type Test User
+key tab
+key tab
+key tab
+type kestreltest26
+key tab
+type kestreltest26
+wait 2
+shot users-filled
+key alt-n
+wait 4
+shot summary
+# "Install" button on the summary page.
+key alt-i
 wait 10
-shot installer-10s
-wait 25
-shot installer-35s
-# --- explore the installer pages (exploration run) --------------------------
-key alt-n
-wait 4
-shot page-2
-key alt-n
-wait 4
-shot page-3
-key alt-n
-wait 4
-shot page-4
+shot installing-start
+expect-alive
+wait 240
+shot installing-4min
+wait 240
+shot installing-8min
+wait 240
+shot installing-12min
+wait 240
+shot installing-16min
+expect-alive
+shot finished
+# Finish page: "Restart now" is ticked by default; press Done.
+key alt-d
+wait 20
+# --- installed system, with its firmware boot entry -------------------------
+boot-disk
+wait 15
+shot disk-grub
+wait 75
+shot disk-login
+type kestreltest26
+key ret
+wait 45
+shot disk-desktop
+key ctrl-alt-t
+wait 6
+type systemd-analyze
+key ret
+wait 3
+type lsblk -o name,size,fstype,mountpoint
+key ret
+wait 2
+type df -h /
+key ret
+wait 2
+type systemctl --failed --no-pager
+key ret
+wait 3
+shot disk-terminal
+# --- installed system, firmware boot entries lost (fallback loader) --------
+boot-disk-fresh
+wait 90
+shot fresh-nvram-login
 expect-alive
