@@ -93,6 +93,7 @@ wait 20
 shot disk-unlocking
 wait 75
 shot disk-login
+# The login screen lists the one user; the password box has focus.
 type kestreltest26
 key ret
 wait 45

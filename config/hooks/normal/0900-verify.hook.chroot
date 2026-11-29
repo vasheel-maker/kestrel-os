@@ -80,6 +80,10 @@ done
 grep -q 'zone: *"Mauritius"' /etc/calamares/modules/locale.conf || err "installer time zone default not set"
 grep -q '^efiBootloaderId: "debian"' /etc/calamares/modules/bootloader.conf || err "EFI bootloader id not pinned"
 grep -q '^installEFIFallback: true' /etc/calamares/modules/bootloader.conf || err "EFI fallback loader not enabled"
+# Every package the installer removes must exist, or apt fails (DEF-034).
+for p in $(sed -n 's/^ *- \([a-z0-9.+-]*\)$/\1/p' /etc/calamares/modules/packages.conf); do
+    dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q 'install ok installed' || err "installer would remove $p, which is not installed"
+done
 # Every program the installer's steps call must exist (DEF-028: unsquashfs was
 # missing and every installation failed).
 for b in unsquashfs rsync mkfs.vfat mkfs.ext4 mkswap sfdisk cryptsetup grub-install \

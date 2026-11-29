@@ -15,6 +15,25 @@ grep -q '^efiBootloaderId:' "$c/modules/bootloader.conf" || \
 u="$c/modules/users.conf"
 grep -q 'dictcheck=' "$u" || sed -i 's/^\( *\)- minclass=0$/&\n\1- dictcheck=0/' "$u"
 grep -q -- '- dictcheck=0' "$u" || { echo "E: could not set dictcheck=0 in $u" >&2; exit 1; }
+# Live-only packages to remove from the installed system (DEF-034). Debian's
+# list names packages Kestrel doesn't ship (live-tools, live-task-*, *-doc);
+# apt-get then fails with error 100 and every later installer step (initramfs,
+# final apt sources, unmount) is skipped. List only what is installed here;
+# the verify hook checks each one.
+cat > "$c/modules/packages.conf" <<'CONF'
+---
+# Kestrel OS (DEF-034): remove the live-session and installer packages.
+backend: apt
+operations:
+  - remove:
+      - live-boot
+      - live-boot-initramfs-tools
+      - live-config
+      - live-config-systemd
+      - user-setup
+      - calamares-settings-debian
+      - calamares
+CONF
 # Launcher name and icon in the live session.
 d=/usr/share/applications/calamares-install-debian.desktop
 [ -f "$d" ] || { echo "E: $d missing" >&2; exit 1; }

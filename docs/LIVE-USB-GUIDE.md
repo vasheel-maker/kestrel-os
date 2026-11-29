@@ -97,3 +97,8 @@ Shut down from the menu, remove the USB stick, and start the Chromebook normally
 as before.
 
 Send the list of results back in the chat. If something didn't work, a phone photo of the screen helps.
+
+## Next: installing
+
+Only after every test above passes: follow `INSTALL-GUIDE.md` (backup, recovery stick, then the
+installer screens one by one) and tick the gate in `RELEASE-CHECKLIST.md`.
