@@ -45,6 +45,23 @@ for k, v in SHIFTED.items():
     KEYS[k] = ["shift", v]
 
 
+def restride(rgb, w, h):
+    """Undo the shear: guest rows are w*3 bytes padded to a multiple of 4,
+    QEMU read them w*3 apart and swapped BGR to RGB per pixel."""
+    row = w * 3
+    pad = (-row) % 4
+    if not pad:
+        return rgb
+
+    def flip(b):
+        a = bytearray(b); a[0::3], a[2::3] = b[2::3], b[0::3]; return bytes(a)
+    lin, out = flip(rgb), bytearray()
+    for j in range(h):
+        seg = lin[j * (row + pad): j * (row + pad) + row]
+        out += seg + b"\0" * (row - len(seg))
+    return flip(bytes(out))
+
+
 class VM:
     def __init__(self, a):
         self.a = a
@@ -197,7 +214,14 @@ class VM:
         png = os.path.join(self.out, "%03d-%s.png" % (self.n, name))
         try:
             from PIL import Image
-            Image.open(ppm).save(png)
+            im = Image.open(ppm).convert("RGB")
+            if (im.width * 3) % 4:
+                # Packed 24-bpp guest framebuffer with 4-byte row padding (1366 wide):
+                # QEMU's screendump ignores the padding. Keep the raw image as
+                # evidence and save a re-aligned copy (see restride()).
+                im.save(png[:-4] + "-raw.png")
+                im = Image.frombytes("RGB", im.size, restride(im.tobytes(), im.width, im.height))
+            im.save(png)
         except Exception:  # noqa: BLE001
             shutil.copy(ppm, png[:-4] + ".ppm")
         os.remove(ppm)
@@ -256,6 +280,21 @@ class VM:
                         self.stop()
                     self.metrics.setdefault("shutdown_seconds", []).append(round(dt, 1))
                     self.say("powered off after %.1fs" % dt)
+                elif cmd == "poweroff-ask":
+                    x, y = (int(v) for v in arg.split())
+                    self.qmp("system_powerdown"); time.sleep(4)
+                    self.shot("power-button-dialog")
+                    t0 = time.time(); self.click(x, y)
+                    for _ in range(240):
+                        if not self.alive():
+                            break
+                        time.sleep(0.5)
+                    if self.alive():
+                        self.fail("no power-off within 120 s of choosing Shut Down")
+                        self.shot("shutdown-timeout"); self.stop()
+                    else:
+                        self.metrics.setdefault("shutdown_seconds", []).append(round(time.time() - t0, 1))
+                        self.say("powered off %.1fs after Shut Down" % (time.time() - t0))
                 elif cmd == "kill":
                     self.stop()
                 elif cmd == "waitqa":

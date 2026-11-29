@@ -214,5 +214,17 @@ key alt-c
 wait 3
 shot cancel-dialog
 """)
+def boot_only(w, h):
+    k = w // 2 - 216                      # "Install Kestrel OS" dock icon
+    return (LIVE_BOOT + "click 12 12\nwait 3\nshot app-menu\nkey esc\nwait 1\n"
+            + "click %d %d\nwait 40\nshot installer-welcome\nkey alt-n\nwait 5\nkey alt-n\nwait 5\nkey alt-n\nwait 8\nshot installer-partitions\n" % (k, h - 24)
+            + "key alt-c\nwait 3\nkey ret\nwait 5\n"
+            + "note power button: Xfce asks what to do; choose Shut Down\n"
+            + "host true\n"
+            + "poweroff-ask %d %d\n" % (w // 2 + 101, h // 2 - 30))
+
+
+write("boot-only-1024.txt", boot_only(1024, 768))
+write("boot-only-1280.txt", boot_only(1280, 800))
 write("install-smalldisk.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS + INSTALL)
 print("generated")

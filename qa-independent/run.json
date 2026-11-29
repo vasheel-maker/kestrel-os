@@ -1,15 +1,9 @@
 {
   "iso_tag": "v0.1.9-pre-9d69356",
-  "static": true,
+  "static": false,
   "vms": [
-    {"name": "inst-uefi-4g-deep", "steps": "install-deep.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "blank", "gb": 29, "pcap": true, "minutes": 320},
-    {"name": "inst-uefi-4g-offline", "steps": "install-quick.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "off", "disk": "blank", "gb": 29, "minutes": 120},
-    {"name": "inst-uefi-2g", "steps": "install-quick.txt", "mem": 2048, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "blank", "gb": 29, "minutes": 150},
-    {"name": "inst-bios-4g", "steps": "install-quick.txt", "mem": 4096, "firmware": "bios", "res": "1366x768", "net": "on", "disk": "blank", "gb": 29, "minutes": 120},
-    {"name": "inst-uefi-encrypted", "steps": "install-encrypted.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "blank", "gb": 29, "minutes": 120},
-    {"name": "inst-uefi-interrupted", "steps": "install-interrupted.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "blank", "gb": 29, "minutes": 170},
-    {"name": "inst-existing-explore", "steps": "install-explore-existing.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "existing", "gb": 29, "minutes": 40},
-    {"name": "inst-invalid-input", "steps": "install-invalid-input.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "blank", "gb": 29, "minutes": 40},
-    {"name": "inst-small-8g", "steps": "install-smalldisk.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "blank", "gb": 8, "minutes": 60}
+    {"name": "live-uefi-4g-1366", "steps": "live-explore.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "none", "gb": 0, "pcap": true, "minutes": 200},
+    {"name": "boot-uefi-4g-1024", "steps": "boot-only-1024.txt", "mem": 4096, "firmware": "uefi", "res": "1024x768", "net": "on", "disk": "none", "gb": 0, "minutes": 40},
+    {"name": "boot-bios-4g-1280", "steps": "boot-only-1280.txt", "mem": 4096, "firmware": "bios", "res": "1280x800", "net": "on", "disk": "none", "gb": 0, "minutes": 40}
   ]
 }

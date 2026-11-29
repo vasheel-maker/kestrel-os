@@ -19,11 +19,9 @@ shot desktop-context-menu
 key esc
 wait 1
 # Installer pages (no install).
-key alt-f2
-wait 4
-type calamares-install-debian
-key ret
-wait 35
+# Installer from the dock (first icon), as the guide says.
+click 467 744
+wait 40
 shot installer-welcome
 key alt-n
 wait 5

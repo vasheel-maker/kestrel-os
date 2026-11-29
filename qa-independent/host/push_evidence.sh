@@ -22,6 +22,11 @@ for dp, _, fs in os.walk(sys.argv[1]):
                 print("keep", p, e)
 PY
 find "$src" -name '*.pcap' -exec gzip -9f {} \;
+# GitHub refuses files over 100 MB: keep a record (size, SHA-256) instead.
+find "$src" -type f -size +90M | while read -r f; do
+    printf '%s\t%s bytes\tsha256 %s\n' "${f#$src/}" "$(stat -c %s "$f")" "$(sha256sum "$f" | cut -d' ' -f1)" >> "$src/OVERSIZE-NOT-STORED.txt"
+    rm -f "$f"
+done
 for attempt in 1 2 3 4 5 6; do
     rm -rf "$w/ev"
     if ! git clone -q --depth 1 --branch qa-evidence "$url" "$w/ev" 2>/dev/null; then
