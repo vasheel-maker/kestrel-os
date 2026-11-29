@@ -196,7 +196,7 @@ GUI functionality inventory (accessible menus and controls of 15 main apps): GUI
 | Power cut at 78 % | **FAIL (P3)** | half-finished system boots silently (QA-012) |
 | Reinstall over a half-installed disk | PASS | |
 | Invalid input | PASS / NOT RUN | empty and mismatched passwords blocked; one-character password and invalid login name not submitted |
-| Branding and layout at 1366×768 | PASS with P4/P3 notes | fits; "Calamares installer" title (QA-018); Alt+N quirk (QA-016); missing fonts for some languages (QA-006) |
+| Branding and layout at 1366×768 | PASS with P4/P3 notes | fits; "Calamares installer" title (QA-018); Alt+letter quirk (QA-016); missing fonts for some languages (QA-006) |
 | Install guide vs screens | PASS | defaults and labels match INSTALL-GUIDE.md |
 
 ---

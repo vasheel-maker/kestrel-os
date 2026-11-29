@@ -95,6 +95,9 @@ shot browser-click-1
 click 807 502
 wait 8
 shot browser-click-2
+# The password dialog appears without keyboard focus (QA-026): click the field first.
+click 755 443
+wait 1
 type kestreltest26
 key ret
 wait 240

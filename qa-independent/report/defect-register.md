@@ -23,7 +23,7 @@ Severity: P0 critical, P1 major, P2 moderate, P3 minor, P4 enhancement (audit br
 | [QA-016](#qa-016) | P3 | Installer (Calamares/Qt) | Alt+N types an 'n' into the focused field when Next is disabled |
 | [QA-017](#qa-017) | P3 | Package selection | No screen reader and no high-contrast theme |
 | [QA-003](#qa-003) | P4 | Desktop menu | Duplicate and overlapping menu entries |
-| [QA-018](#qa-018) | P4 | Installer branding | Installer welcome says 'Calamares installer', untranslated; misleading no-disk message |
+| [QA-018](#qa-018) | P4 | Installer branding | Installer welcome names 'Calamares', translation incomplete; misleading no-disk message |
 | [QA-019](#qa-019) | P4 | Package selection | zip command not installed |
 | [QA-021](#qa-021) | P4 | ntfs-3g | ntfs-3g is SUID root (Debian default; optional hardening) |
 | [QA-022](#qa-022) | P4 | Rotation lock toggle | Rotation lock toggle gives no visible feedback |
@@ -436,9 +436,9 @@ Severity: P0 critical, P1 major, P2 moderate, P3 minor, P4 enhancement (audit br
 | Preconditions | A page with Next disabled and a text field or list focused |
 | Steps to reproduce | Press Alt+N |
 | Expected | Nothing happens |
-| Actual | An 'n' is typed into the focused field (name became 'nTest User'); on the welcome page the language list switched to Norwegian |
+| Actual | An unhandled Alt+letter goes to the focused widget: 'n' typed into the name field ('nTest User'); on the welcome page the language list switched to Norwegian, then Alt+C (Cancel's mnemonic in English, not in Norwegian 'Avbryt') switched it to Catalan |
 | Reproducibility | Seen in 3 runs |
-| Evidence | 46284340235/inst-invalid-input/screens/010-users-mismatched-passwords.jpg; 46288320928/boot-uefi-4g-1024/screens/005-installer-partitions.jpg |
+| Evidence | 46284340235/inst-invalid-input/screens/010-users-mismatched-passwords.jpg; 46288320928/boot-uefi-4g-1024/screens/005-installer-partitions.jpg; 46288320928/boot-uefi-4g-1024/screens/006-power-button-dialog.jpg |
 | Suspected cause | Qt passes the unhandled mnemonic to the focused widget |
 | Confirmed cause | — |
 | User impact | Unexpected text or language change for keyboard users |
@@ -501,12 +501,12 @@ Severity: P0 critical, P1 major, P2 moderate, P3 minor, P4 enhancement (audit br
 
 ## QA-018
 
-**Installer welcome says 'Calamares installer', untranslated; misleading no-disk message**
+**Installer welcome names 'Calamares', translation incomplete; misleading no-disk message**
 
 | Field | |
 |---|---|
 | Affected ISO | kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso (v0.1.9-pre-9d69356) |
-| Title | Installer welcome says 'Calamares installer', untranslated; misleading no-disk message |
+| Title | Installer welcome names 'Calamares', translation incomplete; misleading no-disk message |
 | Severity | P4 |
 | Scope | Branding |
 | Component | Installer branding |
@@ -514,7 +514,7 @@ Severity: P0 critical, P1 major, P2 moderate, P3 minor, P4 enhancement (audit br
 | Preconditions | — |
 | Steps to reproduce | Open the installer |
 | Expected | Kestrel wording, translated |
-| Actual | 'Welcome to the Calamares installer for Kestrel OS'; stays English when another language is chosen; with no disk the welcome page says 'not enough drive space' rather than 'no disk found' |
+| Actual | Welcome title 'Welcome to the Calamares installer for Kestrel OS' names the upstream tool; translated in some languages (Catalan) but left in English in others (Norwegian); with no disk at all the page says 'not enough drive space' rather than 'no disk found' |
 | Reproducibility | Always |
 | Evidence | 46288320928/live-uefi-4g-1366/screens/008-installer-partitions.jpg |
 | Suspected cause | — |

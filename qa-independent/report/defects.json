@@ -323,9 +323,9 @@
   "preconditions": "A page with Next disabled and a text field or list focused",
   "steps": "Press Alt+N",
   "expected": "Nothing happens",
-  "actual": "An 'n' is typed into the focused field (name became 'nTest User'); on the welcome page the language list switched to Norwegian",
+  "actual": "An unhandled Alt+letter goes to the focused widget: 'n' typed into the name field ('nTest User'); on the welcome page the language list switched to Norwegian, then Alt+C (Cancel's mnemonic in English, not in Norwegian 'Avbryt') switched it to Catalan",
   "reproducibility": "Seen in 3 runs",
-  "evidence": "46284340235/inst-invalid-input/screens/010-users-mismatched-passwords.jpg; 46288320928/boot-uefi-4g-1024/screens/005-installer-partitions.jpg",
+  "evidence": "46284340235/inst-invalid-input/screens/010-users-mismatched-passwords.jpg; 46288320928/boot-uefi-4g-1024/screens/005-installer-partitions.jpg; 46288320928/boot-uefi-4g-1024/screens/006-power-button-dialog.jpg",
   "suspected_cause": "Qt passes the unhandled mnemonic to the focused widget",
   "confirmed_cause": "",
   "impact": "Unexpected text or language change for keyboard users",
@@ -365,7 +365,7 @@
   "preconditions": "",
   "steps": "Open the installer",
   "expected": "Kestrel wording, translated",
-  "actual": "'Welcome to the Calamares installer for Kestrel OS'; stays English when another language is chosen; with no disk the welcome page says 'not enough drive space' rather than 'no disk found'",
+  "actual": "Welcome title 'Welcome to the Calamares installer for Kestrel OS' names the upstream tool; translated in some languages (Catalan) but left in English in others (Norwegian); with no disk at all the page says 'not enough drive space' rather than 'no disk found'",
   "reproducibility": "Always",
   "evidence": "46288320928/live-uefi-4g-1366/screens/008-installer-partitions.jpg",
   "suspected_cause": "",
@@ -375,7 +375,7 @@
   "dependencies": "",
   "regression_test": "welcome screenshot",
   "complexity": "Low",
-  "title": "Installer welcome says 'Calamares installer', untranslated; misleading no-disk message"
+  "title": "Installer welcome names 'Calamares', translation incomplete; misleading no-disk message"
  },
  {
   "id": "QA-019",

@@ -52,7 +52,9 @@ R="$OUT/results.tsv"; CH="$OUT/harness-changes.txt"
 phase start
 cp "$MNT/apptest.py" /tmp/apptest.py
 if [ "$MODE" = gui ]; then
-    S apt-get install -y -q gir1.2-atspi-2.0 >/dev/null 2>&1 && echo "installed gir1.2-atspi-2.0 for the accessibility-tree inventory" >> "$CH"
+    # gui mode runs before the baseline phase, so authenticate sudo here (disposable VM password).
+    echo "$PW" | sudo -S -v 2>/dev/null
+    S apt-get install -y -q gir1.2-atspi-2.0 > "$OUT/atspi-install.txt" 2>&1 && echo "installed gir1.2-atspi-2.0 for the accessibility-tree inventory" >> "$CH"
     gsettings set org.gnome.desktop.interface toolkit-accessibility true 2>/dev/null
     python3 /tmp/apptest.py atspi-apps "$OUT/apps" 2> "$OUT/apps-stderr.txt"
     python3 - "$OUT/apps/atspi-apps.json" >> "$R" <<'PY'
