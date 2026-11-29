@@ -9,9 +9,8 @@
 # =============================================================================
 set -u
 MODE="${1:?mode}"
-MNT=/mnt
+MNT=${QA_MNT:-/mnt}
 CFG=$(cat "$MNT/config" 2>/dev/null || echo unknown)
-R="$OUT/results.tsv"; CH="$OUT/harness-changes.txt"
 PW=kestreltest26                 # disposable test VM account only
 export LC_ALL=C.UTF-8
 r()  { printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$(printf '%s' "${4:-}" | tr '\t\n' '  ' | cut -c1-400)" >> "$R"; sync; }
@@ -46,9 +45,11 @@ bootlog() {   # root, from qa-bootlog.timer, ~100 s after each boot
 }
 [ "$MODE" = bootlog ] && { bootlog; exit 0; }
 OUT="$MNT/out/$CFG/$MODE"; mkdir -p "$OUT"
+R="$OUT/results.tsv"; CH="$OUT/harness-changes.txt"
 
 phase start
-cp /mnt/apptest.py /tmp/apptest.py
+cp "$MNT/apptest.py" /tmp/apptest.py
+[ -n "${QA_SMOKE:-}" ] && { phase smoke-ok; exit 0; }
 
 # ---------------------------------------------------------------------------
 phase "0 environment"

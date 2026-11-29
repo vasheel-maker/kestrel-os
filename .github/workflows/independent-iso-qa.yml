@@ -1,8 +1,9 @@
 # Independent QA of a PUBLISHED Kestrel OS ISO (audit framework, qa-independent/).
 # Runs only from the qa-independent branch; never builds, publishes or edits
 # releases. Which ISO and which VM configurations: qa-independent/run.json.
-# Evidence (results, logs, screenshots as JPEG) is committed to the separate
-# branch "qa-evidence" under runs/<run id>/.
+# Evidence (results, logs, screenshots as JPEG) is committed by each job, as it
+# ends, to the separate branch "qa-evidence" under runs/<run id>/. That push is
+# the only write these jobs make.
 name: independent-iso-qa
 on:
   push:
@@ -40,6 +41,7 @@ jobs:
     needs: setup
     if: needs.setup.outputs.static == 'true'
     runs-on: ubuntu-24.04
+    permissions: { contents: write }   # only to push the qa-evidence branch
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -64,6 +66,10 @@ jobs:
           ls -la iso
       - name: Static analysis
         run: sudo bash qa-independent/host/iso_static.sh iso evidence/static && sudo chown -R "$USER" evidence
+      - name: Publish evidence
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash qa-independent/host/push_evidence.sh evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: qa-static, path: evidence, retention-days: 30 }
@@ -72,6 +78,7 @@ jobs:
     needs: setup
     if: needs.setup.outputs.matrix != '{"include":[{"name":"none"}]}'
     runs-on: ubuntu-24.04
+    permissions: { contents: write }   # only to push the qa-evidence branch
     timeout-minutes: 330
     strategy:
       fail-fast: false
@@ -121,40 +128,10 @@ jobs:
           EOF
           fi
           sudo chown -R "$USER" evidence; du -sh evidence
+      - name: Publish evidence
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash qa-independent/host/push_evidence.sh evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "qa-vm-${{ matrix.name }}", path: evidence, retention-days: 30 }
-
-  publish:
-    needs: [setup, static, vm]
-    if: always()
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write          # only to push the qa-evidence branch
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { path: arts, pattern: qa-* }
-      - name: Commit evidence to the qa-evidence branch
-        run: |
-          sudo apt-get install -y -qq python3-pil >/dev/null 2>&1 || true
-          git clone -q --depth 1 --branch qa-evidence "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ev \
-            || { git init -q ev && git -C ev checkout -q --orphan qa-evidence && git -C ev remote add origin "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git"; }
-          d="ev/runs/${GITHUB_RUN_ID}"; mkdir -p "$d"
-          for a in arts/*; do cp -r "$a"/* "$d/" 2>/dev/null || true; done
-          rm -f "$d"/*/screens/network.pcap.gz; find "$d" -name '*.pcap' -exec gzip -9 {} \;
-          python3 - "$d" <<'PY'
-          import os, sys
-          from PIL import Image
-          for dp, _, fs in os.walk(sys.argv[1]):
-              for f in fs:
-                  if f.endswith(".png"):
-                      p = os.path.join(dp, f)
-                      try:
-                          Image.open(p).convert("RGB").save(p[:-4] + ".jpg", quality=80); os.remove(p)
-                      except Exception as e:
-                          print("keep", p, e)
-          PY
-          { echo "run ${GITHUB_RUN_ID} of ${GITHUB_SHA} on $(date -u +%FT%TZ)"; echo "ISO tag: ${{ needs.setup.outputs.tag }}"
-            echo "jobs: static=${{ needs.static.result }} vm=${{ needs.vm.result }}"; } > "$d/RUN.txt"
-          cd ev && git add -A && git -c user.name="kestrel-qa" -c user.email="qa@localhost" commit -q -m "QA evidence run ${GITHUB_RUN_ID}" \
-            && git push -q origin qa-evidence && echo "pushed runs/${GITHUB_RUN_ID}"

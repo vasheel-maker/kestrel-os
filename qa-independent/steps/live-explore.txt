@@ -48,9 +48,10 @@ wait 5
 shot after-cancel
 key ctrl-alt-t
 wait 8
-type sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh live
+type sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh live || { lsblk; sudo blkid; }
 key ret
+waitqa out/{{CFG}}/live/progress.txt 300
 wait 20
 shot probe-started
-waitqa out/{{CFG}}/live/DONE 5400
+waitqa out/{{CFG}}/live/DONE 7200
 shot probe-finished

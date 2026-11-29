@@ -79,7 +79,8 @@ class VM:
         a = self.a
         cmd = ["qemu-system-x86_64", "-accel", "kvm" if os.access("/dev/kvm", os.W_OK) else "tcg",
                "-m", str(a.mem), "-smp", "2", "-cpu", a.cpu,
-               "-device", "VGA,edid=on,xres=%d,yres=%d" % (self.w, self.h),
+               # virtio-vga: arbitrary EDID modes incl. 1366 wide (std VGA needs width % 8 == 0)
+               "-device", "virtio-vga,edid=on,xres=%d,yres=%d" % (self.w, self.h),
                "-display", "none", "-qmp", "unix:%s,server,nowait" % self.sock,
                "-device", "qemu-xhci,id=xhci", "-device", "usb-tablet",
                "-audiodev", "none,id=snd0", "-device", "intel-hda", "-device", "hda-duplex,audiodev=snd0",
@@ -248,6 +249,7 @@ class VM:
                     dt = time.time() - t0
                     if self.alive():
                         self.fail("no power-off within %ss of the power button" % arg)
+                        self.shot("poweroff-timeout")
                         self.stop()
                     self.metrics.setdefault("shutdown_seconds", []).append(round(dt, 1))
                     self.say("powered off after %.1fs" % dt)
@@ -255,18 +257,23 @@ class VM:
                     self.stop()
                 elif cmd == "waitqa":
                     path, secs = arg.split()
-                    t0 = time.time()
+                    t0 = time.time(); last = t0
                     while time.time() - t0 < float(secs):
                         if self.qa_exists(path):
                             break
                         if not self.alive():
                             break
+                        if time.time() - last > 600:
+                            self.shot("waiting-%dmin" % ((time.time() - t0) // 60)); last = time.time()
                         time.sleep(10)
                     if self.qa_exists(path):
                         self.say("qa marker %s after %.0fs" % (path, time.time() - t0))
                     else:
                         self.fail("QA marker %s not written within %ss" % (path, secs))
                         self.shot("waitqa-timeout")
+                        if path.endswith("progress.txt"):
+                            self.say("probe did not start: stopping this VM early")
+                            break
                 elif cmd == "expect-alive":
                     if not self.alive():
                         self.fail("VM not running (%s)" % arg)
