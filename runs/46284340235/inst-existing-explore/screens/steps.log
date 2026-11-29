@@ -1,0 +1,27 @@
+16:37:00 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/inst-existing-explore/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/inst-existing-explore/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d
+16:37:02 step: wait 12
+16:37:14 step: shot live-boot-menu
+16:37:14 step: key ret
+16:37:14 step: wait 140
+16:39:34 step: shot live-desktop
+16:39:34 step: expect-alive live boot
+16:39:34 step: click 467 744
+16:39:34 step: wait 40
+16:40:14 step: shot installer-welcome
+16:40:14 step: key alt-n
+16:40:15 step: wait 5
+16:40:20 step: shot installer-location
+16:40:20 step: key alt-n
+16:40:20 step: wait 5
+16:40:25 step: shot installer-keyboard
+16:40:25 step: key alt-n
+16:40:25 step: wait 10
+16:40:35 step: shot installer-partitions
+16:40:35 step: wait 5
+16:40:40 step: shot partitions-existing-disk
+16:40:40 step: key alt-n
+16:40:40 step: wait 3
+16:40:43 step: shot partitions-next-without-choice
+16:40:43 step: key alt-c
+16:40:43 step: wait 3
+16:40:46 step: shot cancel-dialog

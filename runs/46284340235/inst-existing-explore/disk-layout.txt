@@ -1,0 +1,6 @@
+Name       Type        VFS   Label    MBR  Size  Parent
+/dev/sda1  filesystem  ext4  OLDDATA  -    11G   -
+/dev/sda2  filesystem  ntfs  OLDWIN   -    12G   -
+/dev/sda1  partition   -     -        -    12G   /dev/sda
+/dev/sda2  partition   -     -        -    12G   /dev/sda
+/dev/sda   device      -     -        -    29G   -
