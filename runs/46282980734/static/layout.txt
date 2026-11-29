@@ -1,0 +1,98 @@
+$ file /home/runner/work/kestrel-os/kestrel-os/iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso
+/home/runner/work/kestrel-os/kestrel-os/iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso: ISO 9660 CD-ROM filesystem data (DOS/MBR boot sector) 'KESTREL_OS' (bootable)
+[exit 0]
+$ fdisk -l /home/runner/work/kestrel-os/kestrel-os/iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso
+Disk /home/runner/work/kestrel-os/kestrel-os/iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso: 1.03 GiB, 1109803008 bytes, 2167584 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x596bd6e8
+
+Device                                                                                            Boot Start     End Sectors  Size Id Type
+/home/runner/work/kestrel-os/kestrel-os/iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso1 *       64 2167583 2167520    1G  0 Empty
+/home/runner/work/kestrel-os/kestrel-os/iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso2       1508    8163    6656  3.3M ef EFI (FAT-12/16/32)
+[exit 0]
+$ xorriso -indev /home/runner/work/kestrel-os/kestrel-os/iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso -report_el_torito plain -report_system_area plain
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : ISO image bears MBR with  -boot_image any partition_offset=16
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :     412 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev '/home/runner/work/kestrel-os/kestrel-os/iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito , MBR isohybrid cyl-align-on GPT APM
+Media summary: 1 session, 541896 data blocks, 1058m data,  106g free
+Volume id    : 'KESTREL_OS'
+El Torito catalog  : 376  1
+El Torito cat path : /isolinux/boot.cat
+El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
+El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4        2041
+El Torito boot img :   2  UEFI  y   none  0x0000  0x00   6656         377
+El Torito img path :   1  /isolinux/isolinux.bin
+El Torito img opts :   1  boot-info-table isohybrid-suitable
+El Torito img path :   2  /boot/grub/efi.img
+System area options: 0x00000102
+System area summary: MBR isohybrid cyl-align-on GPT APM
+ISO image size/512 : 2167584
+Partition offset   : 16
+MBR heads per cyl  : 67
+MBR secs per head  : 32
+MBR partition table:   N Status  Type        Start       Blocks
+MBR partition      :   1   0x80  0x00           64      2167520
+MBR partition      :   2   0x00  0xef         1508         6656
+MBR partition path :   2  /boot/grub/efi.img
+GPT                :   N  Info
+GPT disk GUID      :      3230323631313249b130303333373035
+GPT entry array    :      12  208  overlapping
+GPT lba range      :      64  2167530  2167583
+GPT partition name :   1  490053004f00480079006200720069006400
+GPT partname local :   1  ISOHybrid
+GPT partition GUID :   1  3230323631313249b131303333373035
+GPT type GUID      :   1  a2a0d0ebe5b9334487c068b6b72699c7
+GPT partition flags:   1  0x1000000000000001
+GPT start and size :   1  64  2167464
+GPT partition name :   2  490053004f004800790062007200690064003100
+GPT partname local :   2  ISOHybrid1
+GPT partition GUID :   2  3230323631313249b132303333373035
+GPT type GUID      :   2  a2a0d0ebe5b9334487c068b6b72699c7
+GPT partition flags:   2  0x1000000000000001
+GPT start and size :   2  1508  6656
+GPT partition path :   2  /boot/grub/efi.img
+APM                :   N  Info
+APM block size     :      2048
+APM gap fillers    :      0
+APM partition name :   1  EFI
+APM partition type :   1  Apple_HFS
+APM start and size :   1  377  1664
+APM partition path :   1  /boot/grub/efi.img
+[exit 0]
+$ mdir -/ -i /tmp/qa-static/iso/efi.img ::
+ Volume in drive : has no label
+ Volume Serial Number is 6B0C-2A81
+Directory for ::/
+
+efi          <DIR>     2026-11-29  13:37 
+        1 file                    0 bytes
+
+Directory for ::/efi
+
+.            <DIR>     2026-11-29  13:37 
+..           <DIR>     2026-11-29  13:37 
+boot         <DIR>     2026-11-29  13:37 
+        3 files                   0 bytes
+
+Directory for ::/efi/boot
+
+.            <DIR>     2026-11-29  13:37 
+..           <DIR>     2026-11-29  13:37 
+bootx64  efi    585728 2026-11-29  13:37 
+        3 files             585 728 bytes
+
+Total files listed:
+        7 files             585 728 bytes
+                             14 336 bytes free
+
+[exit 0]
