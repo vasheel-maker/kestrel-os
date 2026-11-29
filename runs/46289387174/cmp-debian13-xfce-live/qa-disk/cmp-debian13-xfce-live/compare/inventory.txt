@@ -1,0 +1,82 @@
+$ bash -c ls /etc/xdg/autostart ~/.config/autostart 2>/dev/null
+/etc/xdg/autostart:
+at-spi-dbus-bus.desktop
+calamares-desktop-icon.desktop
+geoclue-demo-agent.desktop
+gnome-keyring-pkcs11.desktop
+gnome-keyring-secrets.desktop
+gnome-keyring-ssh.desktop
+im-launch.desktop
+light-locker.desktop
+nm-applet.desktop
+orca-autostart.desktop
+polkit-mate-authentication-agent-1.desktop
+polkit-ukui-authentication-agent-1.desktop
+print-applet.desktop
+pulseaudio.desktop
+spice-vdagent.desktop
+xdg-user-dirs-kde.desktop
+xdg-user-dirs.desktop
+xfce4-clipman-plugin-autostart.desktop
+xfce4-notes-autostart.desktop
+xfce4-notifyd.desktop
+xfce4-power-manager.desktop
+xfsettingsd.desktop
+xiccd.desktop
+[exit 2]
+$ bash -c cat ~/.config/xfce4/panel/docklike-*.rc 2>/dev/null
+[exit 1]
+$ xfconf-query -c xfce4-panel -lv
+/configver                            2
+/panels                               [1,2]
+/panels/dark-mode                     true
+/panels/panel-1/icon-size             16
+/panels/panel-1/length                100
+/panels/panel-1/plugin-ids            [1,2,3,4,5,6,7,8,9,10]
+/panels/panel-1/position              p=6;x=0;y=0
+/panels/panel-1/position-locked       true
+/panels/panel-1/size                  26
+/panels/panel-2/autohide-behavior     1
+/panels/panel-2/length                1
+/panels/panel-2/plugin-ids            [11,12,13,14,15,16,17,18]
+/panels/panel-2/position              p=10;x=0;y=0
+/panels/panel-2/position-locked       true
+/panels/panel-2/size                  48
+/plugins/plugin-1                     applicationsmenu
+/plugins/plugin-10                    actions
+/plugins/plugin-11                    showdesktop
+/plugins/plugin-12                    separator
+/plugins/plugin-13                    launcher
+/plugins/plugin-13/items              [17959735411.desktop]
+/plugins/plugin-14                    launcher
+/plugins/plugin-14/items              [17959735412.desktop]
+/plugins/plugin-15                    launcher
+/plugins/plugin-15/items              [17959735413.desktop]
+/plugins/plugin-16                    launcher
+/plugins/plugin-16/items              [17959735414.desktop]
+/plugins/plugin-17                    separator
+/plugins/plugin-18                    directorymenu
+/plugins/plugin-18/base-directory     /home/user
+/plugins/plugin-2                     tasklist
+/plugins/plugin-2/grouping            1
+/plugins/plugin-3                     separator
+/plugins/plugin-3/expand              true
+/plugins/plugin-3/style               0
+/plugins/plugin-4                     pager
+/plugins/plugin-5                     separator
+/plugins/plugin-5/style               0
+/plugins/plugin-6                     systray
+/plugins/plugin-6/known-legacy-items  [ethernet network connection “wired connection 1” active,ibus panel]
+/plugins/plugin-6/square-icons        true
+/plugins/plugin-7                     separator
+/plugins/plugin-7/style               0
+/plugins/plugin-8                     clock
+/plugins/plugin-9                     separator
+/plugins/plugin-9/style               0
+[exit 0]
+$ flatpak list
+timeout: failed to run command ‘flatpak’: No such file or directory
+[exit 127]
+$ flatpak remotes -d
+timeout: failed to run command ‘flatpak’: No such file or directory
+[exit 127]

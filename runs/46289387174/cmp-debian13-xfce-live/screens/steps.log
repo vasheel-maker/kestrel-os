@@ -1,0 +1,17 @@
+17:31:32 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/cmp-debian13-xfce-live/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/cmp-debian13-xfce-live/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=iso/debian-live-13.8.0-amd64-xfce.iso,media=cdrom,readonly=on -boot d -drive file=work/qa.img,if=virtio,format=raw,cache=directsync
+17:31:33 step: wait 12
+17:31:45 step: shot boot-menu
+17:31:45 step: key ret
+17:31:45 step: wait 140
+17:34:05 step: shot live-desktop
+17:34:05 step: expect-alive live boot
+17:34:05 step: key ctrl-alt-t
+17:34:05 step: wait 10
+17:34:15 step: shot terminal
+17:34:15 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh compare || { lsblk; sudo blkid; }'
+17:34:21 step: key ret
+17:34:21 step: waitqa out/cmp-debian13-xfce-live/compare/progress.txt 300
+17:34:21 qa marker out/cmp-debian13-xfce-live/compare/progress.txt after 0s
+17:34:21 step: waitqa out/cmp-debian13-xfce-live/compare/DONE 1800
+17:42:01 qa marker out/cmp-debian13-xfce-live/compare/DONE after 460s
+17:42:01 step: shot compare-finished

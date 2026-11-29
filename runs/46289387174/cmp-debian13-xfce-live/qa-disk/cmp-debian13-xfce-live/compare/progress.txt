@@ -1,0 +1,7 @@
+17:34:21 start
+17:34:21 0 environment
+17:34:21 1 security baseline (before any harness change)
+17:34:25 2 idle performance
+17:39:25 3 logs
+17:39:25 4 inventory
+17:41:52 done-compare

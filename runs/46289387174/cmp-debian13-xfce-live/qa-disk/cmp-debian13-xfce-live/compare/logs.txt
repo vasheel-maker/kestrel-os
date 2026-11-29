@@ -1,0 +1,81 @@
+$ systemctl --failed --no-pager
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+[exit 0]
+$ journalctl -b -p 3 --no-pager
+Hint: You are currently not seeing messages from other users and the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+Nov 29 17:32:18 debian xdg-desktop-portal[1565]: pw.conf: can't load config client.conf: No such file or directory
+[exit 0]
+$ sudo -n dmesg --level=err,warn
+[    0.241913] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    0.698829] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    6.168652] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[exit 0]
+$ bash -c coredumpctl list --no-pager 2>&1 | tail -20
+bash: line 1: coredumpctl: command not found
+[exit 0]
+$ bash -c tail -200 ~/.xsession-errors 2>/dev/null
+Xsession: X session started for user at Sun Nov 29 05:32:16 PM UTC 2026
+dbus-update-activation-environment: setting DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+dbus-update-activation-environment: setting DISPLAY=:0
+dbus-update-activation-environment: setting XAUTHORITY=/home/user/.Xauthority
+localuser:user being added to access control list
+dbus-update-activation-environment: setting XDG_DATA_DIRS=/usr/share/xfce4:/usr/local/share/:/usr/share/
+dbus-update-activation-environment: setting QT_ACCESSIBILITY=1
+dbus-update-activation-environment: setting USER=user
+dbus-update-activation-environment: setting XDG_SESSION_TYPE=x11
+dbus-update-activation-environment: setting HOME=/home/user
+dbus-update-activation-environment: setting DESKTOP_SESSION=lightdm-xsession
+dbus-update-activation-environment: setting DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+dbus-update-activation-environment: setting IM_CONFIG_PHASE=1
+dbus-update-activation-environment: setting LOGNAME=user
+dbus-update-activation-environment: setting GTK_IM_MODULE=ibus
+dbus-update-activation-environment: setting XDG_SESSION_CLASS=user
+dbus-update-activation-environment: setting PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
+dbus-update-activation-environment: setting XDG_RUNTIME_DIR=/run/user/1000
+dbus-update-activation-environment: setting DISPLAY=:0
+dbus-update-activation-environment: setting LANG=en_US.UTF-8
+dbus-update-activation-environment: setting XDG_SESSION_DESKTOP=lightdm-xsession
+dbus-update-activation-environment: setting XAUTHORITY=/home/user/.Xauthority
+dbus-update-activation-environment: setting XMODIFIERS=@im=ibus
+dbus-update-activation-environment: setting XDG_GREETER_DATA_DIR=/var/lib/lightdm/data/user
+dbus-update-activation-environment: setting SHELL=/bin/bash
+dbus-update-activation-environment: setting GDMSESSION=lightdm-xsession
+dbus-update-activation-environment: setting QT_ACCESSIBILITY=1
+dbus-update-activation-environment: setting GPG_AGENT_INFO=/run/user/1000/gnupg/S.gpg-agent:0:1
+dbus-update-activation-environment: setting QT_IM_MODULE=ibus
+dbus-update-activation-environment: setting PWD=/home/user
+dbus-update-activation-environment: setting XDG_DATA_DIRS=/usr/share/xfce4:/usr/local/share/:/usr/share/
+dbus-update-activation-environment: setting CLUTTER_IM_MODULE=ibus
+/usr/bin/x-session-manager: X server already running on display :0
+** Message: 17:32:17.855: Failed to fetch _NET_NUMBER_OF_DESKTOPS; assuming 1
+** Message: 17:32:17.855: Failed to get _NET_WORKAREA; using full screen dimensions
+** Message: 17:32:17.855: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+** Message: 17:32:17.856: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+/usr/bin/iceauth:  creating new authority file /run/user/1000/ICEauthority
+xfce4-session-Message: 17:32:17.869: SSH authentication agent is already running
+gpg-agent: a gpg-agent is already running - not starting a new one
+** Message: 17:32:18.448: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+
+(xfwm4:1606): xfwm4-WARNING **: 17:32:18.787: Another compositing manager is running on screen 0
+** Message: 17:32:19.411: Unable to migrate old setting /backdrop/screen0/monitor1/last-single-image; monitor 1 is not currently attached
+** Message: 17:32:19.412: Unable to migrate old setting /backdrop/screen0/monitor1/color2; monitor 1 is not currently attached
+** Message: 17:32:19.413: Unable to migrate old setting /backdrop/screen0/monitor1/brightness; monitor 1 is not currently attached
+** Message: 17:32:19.413: Unable to migrate /backdrop/screen0/monitor0/color1 to RGBA as it contains invalid data
+** Message: 17:32:19.414: Unable to migrate old setting /backdrop/screen0/monitor1/last-image; monitor 1 is not currently attached
+** Message: 17:32:19.420: Unable to migrate old setting /backdrop/screen0/monitor1/image-path; monitor 1 is not currently attached
+** Message: 17:32:19.422: Unable to migrate old setting /backdrop/screen0/monitor1/image-show; monitor 1 is not currently attached
+** Message: 17:32:19.423: Unable to migrate old setting /backdrop/screen0/monitor1/color1; monitor 1 is not currently attached
+** Message: 17:32:19.424: Unable to migrate old setting /backdrop/screen0/monitor1/color-style; monitor 1 is not currently attached
+** Message: 17:32:19.425: Unable to migrate /backdrop/screen0/monitor0/color2 to RGBA as it contains invalid data
+ionice: invalid option -- 'C'
+Try 'ionice --help' for more information.
+/usr/bin/add-calamares-desktop-icon: 43: Syntax error: word unexpected (expecting "do")
+
+(polkit-mate-authentication-agent-1:1677): GLib-CRITICAL **: 17:32:20.238: g_variant_new_string: assertion 'string != NULL' failed
+
+(polkit-mate-authentication-agent-1:1677): polkit-mate-1-WARNING **: 17:32:20.239: Failed to register client: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.SessionManager was not provided by any .service files
+[exit 0]
