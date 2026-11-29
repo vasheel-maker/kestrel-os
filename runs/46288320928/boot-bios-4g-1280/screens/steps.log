@@ -1,0 +1,30 @@
+17:15:59 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1280,yres=800 -display none -qmp unix:evidence/boot-bios-4g-1280/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d -drive file=work/qa.img,if=virtio,format=raw,cache=directsync
+17:16:01 step: wait 12
+17:16:13 step: shot live-boot-menu
+17:16:13 step: key ret
+17:16:13 step: wait 140
+17:18:33 step: shot live-desktop
+17:18:33 step: expect-alive live boot
+17:18:33 step: click 12 12
+17:18:33 step: wait 3
+17:18:36 step: shot app-menu
+17:18:36 step: key esc
+17:18:36 step: wait 1
+17:18:37 step: click 424 776
+17:18:38 step: wait 40
+17:19:18 step: shot installer-welcome
+17:19:18 step: key alt-n
+17:19:18 step: wait 5
+17:19:23 step: key alt-n
+17:19:23 step: wait 5
+17:19:28 step: key alt-n
+17:19:28 step: wait 8
+17:19:36 step: shot installer-partitions
+17:19:36 step: key alt-c
+17:19:37 step: wait 3
+17:19:40 step: key ret
+17:19:40 step: wait 5
+17:19:45 step: note power button: Xfce asks what to do; choose Shut Down
+17:19:45 step: host true
+17:19:45 step: poweroff-ask 741 370
+17:19:53 powered off 4.5s after Shut Down
