@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Installed system starts straight to the login screen (no boot-menu wait; hold Esc to show it).
+- Touchpad: right-click is a two-finger tap or two-finger press (ChromeOS style), documented.
+
 ## 0.1.9-pre (2026-11-29) — release candidate: v0.1.9-pre-588e8ba
 - **Installer fixed** (found by the new end-to-end installer test; no earlier build can install):
   every password was rejected (DEF-025); the copy step failed for lack of unsquashfs (DEF-028);

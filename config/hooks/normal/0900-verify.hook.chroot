@@ -68,6 +68,9 @@ apt-config dump | grep -q 'label=Debian-Security' || err "Debian security origin
 echo "I: verify: unattended-upgrades origins:"; apt-config dump | grep -A0 'Origins-Pattern::' | sed 's/^/I:   /'
 [ -f /usr/share/xfce4/helpers/google-chrome.desktop ] && echo "I: verify: Xfce has a google-chrome helper" || echo "W: verify: no Xfce google-chrome helper (mimeapps/x-www-browser still apply)"
 
+# 2g. Installed system starts without a boot-menu wait (owner request).
+grep -q '^GRUB_TIMEOUT=0' /etc/default/grub.d/50-kestrel-quiet.cfg || err "quiet boot config missing"
+
 # 2f. Release identity written by build.sh.
 grep -q '^BUILD_ID=' /etc/kestrel/release && ! grep -q unbuilt /etc/kestrel/release || err "/etc/kestrel/release not stamped by build.sh"
 sed 's/^/I: release: /' /etc/kestrel/release
