@@ -1,0 +1,10 @@
+[Unit]
+Description=Try to install the Kestrel OS update package until it succeeds
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=30min
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target

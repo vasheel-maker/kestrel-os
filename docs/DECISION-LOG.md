@@ -253,3 +253,20 @@ names, so dock grouping and menu entries are unchanged. Installed systems get it
 `tools/add-launch-animation.sh`, generated from the same files as the ISO (CI checks they match).
 *Cost.* One extra package (gir1.2-wnck-3.0); a Python/GTK process for the seconds an app takes to open.
 
+
+**D-27 (new) Kestrel update channel.** *From S15.* The owner asked for a graphical way to receive updates,
+including Kestrel's own changes, without Terminal commands. Debian, Chrome and Flatpak updates were already
+automatic and shown in the Software app. Kestrel's own fixes needed a reinstall (M2). *Options.* (1) A signed
+Kestrel apt channel, so Kestrel changes arrive as normal package updates; (2) a Kestrel "updater" app that
+downloads and runs scripts from the repository. *Decision: 1* (owner's choice). Option 2 would run unsigned
+remote scripts as root, which the brief forbids. Kestrel's files ship as the `kestrel-core` package in a flat
+apt repository stored in the `kestrel-updates` GitHub release. The repository is signed with a key the owner
+generates on the laptop and stores only as a GitHub Actions secret. apt checks it with a `Signed-By` keyring
+limited to that source. unattended-upgrades installs it daily (origin "Kestrel OS", label "Kestrel"), and the
+Software app lists it.
+*Findings while building.* Automatic updates only upgrade installed packages, and machines installed from the
+ISO have Kestrel's files but not the package. A one-time timer therefore installs `kestrel-core` and then
+switches itself off. Publishing is manual (workflow_dispatch) and done after the update VM test, so a push to
+the repository never reaches installed machines untested.
+*Cost.* The owner's GitHub account becomes a root-level trust anchor for Kestrel machines (two-factor sign-in
+recommended in docs/UPDATES.md). There is a one-time owner setup of about 10 minutes.

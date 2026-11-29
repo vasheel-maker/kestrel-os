@@ -63,6 +63,7 @@ Use the ISO from the release that passed section A. Start at **low volume**.
 | D2 | Login with the password chosen in the installer | Desktop appears |
 | D3 | Wi-Fi, sound, microphone, keys, touchpad, rotation | As in B |
 | D4 | Software → Updates | Opens and checks without errors |
+| D4a | Kestrel channel (D-27) | `kestrel-core` installed and current (`apt policy kestrel-core` shows the kestrel-updates source); update VM test passed before each publish |
 | D5 | Startup time | `systemd-analyze` result recorded (target ≤ 30 s, D-22) |
 | D6 | Sleep and battery over a day of normal use | No crashes; note battery hours |
 

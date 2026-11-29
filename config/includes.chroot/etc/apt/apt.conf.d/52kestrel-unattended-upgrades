@@ -1,0 +1,7 @@
+// Kestrel OS: extra origins for automatic updates (appended to Debian's list,
+// which already covers the stable release and security updates).
+Unattended-Upgrade::Origins-Pattern {
+    "origin=Debian,codename=${distro_codename}-updates";
+    "origin=Google LLC,codename=stable,label=Google";
+    "origin=Kestrel OS,label=Kestrel";
+};

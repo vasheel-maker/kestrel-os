@@ -22,7 +22,9 @@ VM-installed disk (tests/inspect-installed.sh). No penetration testing was done.
 | Live session | Live user has passwordless sudo (Debian live default). The installer starts without a password. | Expected for a live USB: anyone holding the stick has full control of the live session, not of an installed system. |
 
 ## Open items
-- No Kestrel apt repository yet, so Kestrel's own fixes reach installed machines only by reinstalling.
+- Kestrel update channel (D-27): signed apt repository with a source-scoped keyring; publishing is manual and done after
+  testing. The owner's GitHub account and the signing secret become root-level trust anchors; two-factor sign-in on
+  GitHub is the main protection (docs/UPDATES.md). In progress until the first publish.
 - GRUB's EFI binary on the EFI partition is not refreshed by package updates (no `grub-efi-amd64`
   package installed; the installer runs grub-install once). Low risk on this machine (no Secure Boot).
   To review together with the update channel.

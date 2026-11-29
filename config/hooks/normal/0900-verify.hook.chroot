@@ -65,6 +65,7 @@ ls /usr/lib/*/gnome-software/plugins-*/libgs_plugin_packagekit.so >/dev/null 2>&
 systemctl is-enabled kestrel-flatpak-update.timer >/dev/null 2>&1 || err "flatpak update timer not enabled"
 apt-config dump | grep -q 'codename=${distro_codename}-updates' || err "trixie-updates not in unattended origins"
 apt-config dump | grep -q 'label=Debian-Security' || err "Debian security origin missing from unattended-upgrades"
+apt-config dump | grep -q 'origin=Kestrel OS,label=Kestrel' || err "Kestrel update channel missing from unattended-upgrades origins (D-27)"
 echo "I: verify: unattended-upgrades origins:"; apt-config dump | grep -A0 'Origins-Pattern::' | sed 's/^/I:   /'
 [ -f /usr/share/xfce4/helpers/google-chrome.desktop ] && echo "I: verify: Xfce has a google-chrome helper" || echo "W: verify: no Xfce google-chrome helper (mimeapps/x-www-browser still apply)"
 

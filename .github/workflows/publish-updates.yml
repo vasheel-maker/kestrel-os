@@ -1,0 +1,89 @@
+# Kestrel update channel (D-27): build kestrel-core from main and publish it as
+# a signed flat apt repository in the "kestrel-updates" release. Installed
+# machines pick it up through the Software app and unattended-upgrades.
+# Needs the KESTREL_SIGNING_KEY secret (made once by the owner with
+# tools/kestrel-setup-updates). Without it, the job stops with an explanation.
+name: publish-updates
+# Deliberate releases only: run this after the update VM test passes
+# (Actions -> publish-updates -> Run workflow). Nothing reaches installed
+# machines from an ordinary push.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-updates
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # full history: the version counts commits
+
+      - name: Check the signing key is configured
+        id: key
+        env:
+          KEY: ${{ secrets.KESTREL_SIGNING_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::KESTREL_SIGNING_KEY is not set yet; nothing published. See docs/UPDATES.md."
+            exit 1
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Tests (package and signed repository)
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq dpkg-dev gnupg >/dev/null
+          bash tests/test_update_repo.sh
+          bash tests/test_setup_updates.sh
+
+      - name: Build and sign
+        if: steps.key.outputs.ok == 'true'
+        env:
+          KEY: ${{ secrets.KESTREL_SIGNING_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export GNUPGHOME=$(mktemp -d); chmod 700 "$GNUPGHOME"
+          printf '%s' "$KEY" | base64 -d | gpg --batch --import
+          fpr=$(gpg --batch --with-colons --list-secret-keys | awk -F: '/^fpr/{print $10; exit}')
+          echo "Signing key fingerprint: $fpr"
+          deb=$(bash packaging/build-kestrel-core.sh debs)
+          if gh release view kestrel-updates --json assets -q '.assets[].name' 2>/dev/null | grep -qx "$(basename "$deb")"; then
+            echo "$(basename "$deb") is already published; nothing to do."
+            echo "skip=true" >> "$GITHUB_ENV"; rm -rf "$GNUPGHOME"; exit 0
+          fi
+          # Keep the previous package too, so a machine mid-update never 404s.
+          gh release download kestrel-updates -p 'kestrel-core_*.deb' -D debs 2>/dev/null || true
+          ls debs/*.deb | sort -V | head -n -2 | xargs -r rm -f
+          bash packaging/make-apt-repo.sh debs repo "$fpr"
+          gpg --batch --armor --export "$fpr" > repo/kestrel-archive-keyring.asc
+          gpg --batch --export "$fpr" > "$GNUPGHOME/pub.gpg"     # gpgv cannot read a pipe
+          gpgv --keyring "$GNUPGHOME/pub.gpg" repo/InRelease
+          rm -rf "$GNUPGHOME"
+
+      - name: Publish to the kestrel-updates release
+        if: steps.key.outputs.ok == 'true' && env.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view kestrel-updates >/dev/null 2>&1; then
+            gh release create kestrel-updates --title "Kestrel OS update channel" --latest=false \
+              --notes "Signed package repository used by installed Kestrel systems for automatic updates. Nothing to download by hand: see docs/UPDATES.md."
+          fi
+          # Upload packages first, then the index, so the index never points at a missing file.
+          gh release upload kestrel-updates repo/*.deb --clobber
+          gh release upload kestrel-updates repo/Packages repo/Packages.gz repo/kestrel-archive-keyring.asc --clobber
+          gh release upload kestrel-updates repo/Release repo/Release.gpg repo/InRelease --clobber
+          # Drop packages that are no longer in the index.
+          keep=$(ls repo/*.deb | xargs -n1 basename)
+          for a in $(gh release view kestrel-updates --json assets -q '.assets[].name' | grep '^kestrel-core_.*\.deb$'); do
+            echo "$keep" | grep -qx "$a" || gh release delete-asset kestrel-updates "$a" -y
+          done
+          echo "Published: $keep"

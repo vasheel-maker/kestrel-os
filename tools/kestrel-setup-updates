@@ -1,0 +1,147 @@
+#!/bin/bash
+# =============================================================================
+# kestrel-setup-updates (D-27): one-time setup of Kestrel's signed update
+# channel. Run on the owner's laptop as the normal user (not with sudo):
+#
+#   bash kestrel-setup-updates
+#
+# 1. Creates a new signing key here, on this machine.
+# 2. Puts the private key on the clipboard and opens the GitHub page where it
+#    is stored as the secret KESTREL_SIGNING_KEY (the owner pastes it).
+# 3. Subscribes this laptop: installs the public key, the update source and
+#    the automatic-update rule (asks for the password once).
+# 4. Deletes the private key from this machine.
+# The private key exists only in memory here and then only in GitHub's
+# encrypted secret store. It never goes through any chat or file in the repo.
+# =============================================================================
+set -euo pipefail
+[ "$(id -u)" -ne 0 ] || { echo "Run this as yourself, without sudo: bash $0"; exit 1; }
+for c in gpg python3 base64 sudo; do
+    command -v "$c" >/dev/null || { echo "Missing $c"; exit 1; }
+done
+
+GH_SECRET_URL="https://github.com/vasheel-maker/kestrel-os/settings/secrets/actions/new"
+# KESTREL_REPO_URL and KESTREL_NO_BROWSER exist for the automated VM test only.
+REPO_URL="${KESTREL_REPO_URL:-https://github.com/vasheel-maker/kestrel-os/releases/download/kestrel-updates/}"
+work=$(mktemp -d)
+cleanup() { # stop gpg's agent (it holds the key in memory), then wipe the files
+    GNUPGHOME="$work/gnupg" gpgconf --kill gpg-agent 2>/dev/null || true
+    find "$work" -type f -exec shred -u {} + 2>/dev/null || true; rm -rf "$work"
+}
+trap cleanup EXIT
+export GNUPGHOME="$work/gnupg"; mkdir -m 700 "$GNUPGHOME"
+
+echo "1/4 Creating the signing key..."
+gpg --batch --quiet --passphrase '' \
+    --quick-gen-key "Kestrel OS updates <kestrel@localhost>" ed25519 sign never 2>/dev/null
+fpr=$(gpg --batch --with-colons --list-keys | awk -F: '/^fpr/{print $10; exit}')
+gpg --batch --export "$fpr" > "$work/kestrel-archive-keyring.gpg"
+gpg --batch --armor --export "$fpr" > "$HOME/kestrel-archive-keyring.asc"
+keydata=$(gpg --batch --export-secret-keys "$fpr" | base64 -w0)
+
+echo "2/4 Opening GitHub. Follow the small window's instructions."
+if [ "${KESTREL_NO_BROWSER:-0}" != 1 ]; then
+    xdg-open "$GH_SECRET_URL" >/dev/null 2>&1 || echo "   Open this page yourself: $GH_SECRET_URL"
+fi
+# Keep the key on the clipboard while the window is open (no clipboard
+# manager is needed), and clear it afterwards.
+KESTREL_KEYDATA="$keydata" KESTREL_FPR="$fpr" python3 - <<'PY'
+import os
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gdk, Gtk
+
+keydata, fpr = os.environ["KESTREL_KEYDATA"], os.environ["KESTREL_FPR"]
+clip = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+clip.set_text(keydata, -1)
+
+win = Gtk.Window(title="Kestrel update channel — one-time setup")
+win.set_default_size(560, -1); win.set_position(Gtk.WindowPosition.CENTER)
+win.set_keep_above(True)
+box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin=18)
+text = Gtk.Label(xalign=0, wrap=True)
+text.set_markup(
+    "<b>The signing key is on your clipboard.</b>\n\n"
+    "In the GitHub page that just opened (sign in if asked):\n"
+    "  1. <b>Name</b>: type  <tt>KESTREL_SIGNING_KEY</tt>\n"
+    "  2. Click in <b>Secret</b> and press <b>Ctrl+V</b>\n"
+    "  3. Click <b>Add secret</b>\n\n"
+    "Then click <b>Done</b> below.\n\n"
+    "<small>Key fingerprint: " + " ".join(fpr[i:i + 4] for i in range(0, len(fpr), 4)) + "</small>")
+box.pack_start(text, False, False, 0)
+again = Gtk.Button(label="Copy the key again")
+again.connect("clicked", lambda *_: clip.set_text(keydata, -1))
+done = Gtk.Button(label="Done — I added the secret")
+done.get_style_context().add_class("suggested-action")
+done.connect("clicked", lambda *_: (clip.set_text("", -1), Gtk.main_quit()))
+done.set_can_default(True)
+row = Gtk.Box(spacing=8); row.pack_start(again, False, False, 0); row.pack_end(done, False, False, 0)
+box.pack_start(row, False, False, 0)
+win.add(box)
+win.connect("destroy", lambda *_: (clip.set_text("", -1), Gtk.main_quit()))
+win.show_all()
+win.set_default(done); done.grab_focus()
+Gtk.main()
+PY
+unset keydata
+
+echo "3/4 Subscribing this laptop (your password may be asked)..."
+sudo install -D -m 0644 "$work/kestrel-archive-keyring.gpg" /usr/share/keyrings/kestrel-archive-keyring.gpg
+sudo tee /etc/apt/sources.list.d/kestrel.sources >/dev/null <<EOF
+# Kestrel OS update channel (D-27): Kestrel's own improvements, signed.
+Types: deb
+URIs: $REPO_URL
+Suites: ./
+Signed-By: /usr/share/keyrings/kestrel-archive-keyring.gpg
+EOF
+sudo tee /etc/apt/apt.conf.d/52kestrel-unattended-upgrades >/dev/null <<'EOF'
+// Kestrel OS: extra origins for automatic updates (appended to Debian's list,
+// which already covers the stable release and security updates).
+Unattended-Upgrade::Origins-Pattern {
+    "origin=Debian,codename=${distro_codename}-updates";
+    "origin=Google LLC,codename=stable,label=Google";
+    "origin=Kestrel OS,label=Kestrel";
+};
+EOF
+
+# One-time job: installs kestrel-core as soon as the first update is
+# published (must stay identical to packaging/kestrel-core-bootstrap.*).
+sudo tee /etc/systemd/system/kestrel-core-bootstrap.service >/dev/null <<'UNIT'
+# Kestrel update channel (D-27): install kestrel-core once, so that later
+# Kestrel updates arrive as normal package upgrades. Retried by the timer until
+# it succeeds; does nothing once the package is installed.
+[Unit]
+Description=Install the Kestrel OS update package (one time)
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=!/var/lib/dpkg/info/kestrel-core.list
+
+[Service]
+Type=oneshot
+Environment=DEBIAN_FRONTEND=noninteractive
+ExecStart=/usr/bin/apt-get update -qq
+ExecStart=/usr/bin/apt-get install -y -qq kestrel-core
+UNIT
+sudo tee /etc/systemd/system/kestrel-core-bootstrap.timer >/dev/null <<'UNIT'
+[Unit]
+Description=Try to install the Kestrel OS update package until it succeeds
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=30min
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target
+UNIT
+sudo systemctl daemon-reload
+sudo systemctl enable --now kestrel-core-bootstrap.timer >/dev/null
+
+echo "4/4 Removing the private key from this laptop..."
+cleanup; trap - EXIT
+
+echo
+echo "Done. Fingerprint: $fpr"
+echo "Send this fingerprint to the chat. The first Kestrel update appears in"
+echo "Software -> Updates once it has been published (and installs by itself daily)."
+echo "Public key saved (safe to share): $HOME/kestrel-archive-keyring.asc"

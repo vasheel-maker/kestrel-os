@@ -1,0 +1,59 @@
+#!/bin/sh
+# kestrel-core postinst (D-27). Idempotent: safe on every update, on a fresh
+# install, and on systems that already carry these files from the ISO.
+set -e
+[ "$1" = configure ] || exit 0
+
+running() { [ -d /run/systemd/system ]; }
+
+# Keyboard map (DEF-021).
+systemd-hwdb update 2>/dev/null || true
+running && udevadm trigger --subsystem-match=input --action=change 2>/dev/null || true
+
+# Audio jack fallback (DEF-022): keep Debian's file diverted, ours in place.
+f=/usr/share/alsa/ucm2/Intel/chtmax98090/HiFi.conf
+k=/usr/share/kestrel/ucm2/chtmax98090-HiFi.conf
+if [ -f "$k" ] && { [ -e "$f" ] || [ -e "$f.debian" ]; }; then
+    dpkg-divert --list "$f" | grep -q . || dpkg-divert --local --rename --divert "$f.debian" --add "$f"
+    install -m 0644 "$k" "$f"
+fi
+
+# Default browser shim until Chrome is installed (D-23).
+for alt in x-www-browser gnome-www-browser; do
+    update-alternatives --install /usr/bin/$alt $alt /usr/local/bin/kestrel-browser 10 >/dev/null 2>&1 || true
+done
+
+# Daily Flatpak app updates (DEF-023).
+running && systemctl daemon-reload || true
+systemctl enable kestrel-flatpak-update.timer >/dev/null 2>&1 || true
+# The one-time "install kestrel-core" job (D-27) has done its work.
+if [ -e /etc/systemd/system/kestrel-core-bootstrap.timer ]; then
+    systemctl disable kestrel-core-bootstrap.timer >/dev/null 2>&1 || true
+    if [ -d /run/systemd/system ]; then systemctl stop kestrel-core-bootstrap.timer >/dev/null 2>&1 || true; fi
+fi
+
+# Launch animation (D-26): same-name copies of the dock apps' launchers,
+# refreshed from the current originals on every update.
+for app in thunar Thunar libreoffice-writer libreoffice-calc org.gnome.Software \
+           xfce4-terminal xfce-settings-manager google-chrome; do
+    [ -f "/usr/share/applications/$app.desktop" ] && \
+        /usr/local/sbin/kestrel-feedback-override "/usr/share/applications/$app.desktop" >/dev/null || true
+done
+z=/var/lib/flatpak/exports/share/applications/us.zoom.Zoom.desktop
+[ -f "$z" ] && /usr/local/sbin/kestrel-feedback-override "$z" >/dev/null || true
+
+# Existing users' docks: point pinned apps at the animation copies.
+for rc in /home/*/.config/xfce4/panel/docklike-20.rc; do
+    [ -f "$rc" ] || continue
+    for c in /usr/local/share/applications/*.desktop; do
+        [ -f "$c" ] || continue
+        b=$(basename "$c")
+        sed -i "s#/usr/share/applications/$b#$c#g; s#/var/lib/flatpak/exports/share/applications/$b#$c#g" "$rc"
+    done
+done
+
+# Boot without a menu wait (owner request), on installed systems with GRUB.
+if [ -x /usr/sbin/update-grub ] && [ -e /boot/grub/grub.cfg ] && running; then
+    update-grub >/dev/null 2>&1 || true
+fi
+exit 0

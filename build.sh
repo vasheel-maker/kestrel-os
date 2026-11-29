@@ -67,7 +67,7 @@ if [ "$IN_CONTAINER" -eq 0 ] && ! is_trixie_host; then
     exec "$ENGINE" run --rm --privileged \
         -e SNAPSHOT="${SNAPSHOT:-}" -e KESTREL_KERNEL="${KESTREL_KERNEL:-}" -e CONTAINER_DIGEST="$DIGEST" \
         -v "$ROOT":/src -w /src "$IMAGE" \
-        bash -c "apt-get update -qq && apt-get install -y -qq live-build xorriso squashfs-tools mtools dosfstools git file fdisk initramfs-tools-core >/dev/null && ./build.sh --in-container $([ $CLEAN -eq 1 ] && echo --clean)"
+        bash -c "apt-get update -qq && apt-get install -y -qq live-build xorriso squashfs-tools mtools dosfstools git file fdisk initramfs-tools-core gnupg >/dev/null && ./build.sh --in-container $([ $CLEAN -eq 1 ] && echo --clean)"
 fi
 
 is_trixie_host || die "the build environment must be Debian 13 (trixie)"
@@ -141,6 +141,22 @@ BASE="Debian 13 (trixie)"
 TARGET="Acer Chromebook R11 (CB5-132T, board CYAN)"
 HOME_URL="https://github.com/vasheel-maker/kestrel-os"
 EOF
+# Kestrel update channel (D-27): once the owner's public key is committed,
+# every new system is subscribed to signed Kestrel updates from first boot.
+if [ -f packaging/kestrel-archive-keyring.asc ]; then
+    mkdir -p "$BUILD_DIR/config/includes.chroot/usr/share/keyrings" "$BUILD_DIR/config/includes.chroot/etc/apt/sources.list.d"
+    gpg --batch --yes --dearmor -o "$BUILD_DIR/config/includes.chroot/usr/share/keyrings/kestrel-archive-keyring.gpg" \
+        packaging/kestrel-archive-keyring.asc
+    install -m 0644 packaging/kestrel.sources "$BUILD_DIR/config/includes.chroot/etc/apt/sources.list.d/kestrel.sources"
+    sd="$BUILD_DIR/config/includes.chroot/etc/systemd/system"
+    install -D -m 0644 packaging/kestrel-core-bootstrap.service "$sd/kestrel-core-bootstrap.service"
+    install -D -m 0644 packaging/kestrel-core-bootstrap.timer "$sd/kestrel-core-bootstrap.timer"
+    mkdir -p "$sd/timers.target.wants"
+    ln -sf ../kestrel-core-bootstrap.timer "$sd/timers.target.wants/kestrel-core-bootstrap.timer"
+    echo "Update channel: subscribed (key $(gpg --show-keys --with-colons packaging/kestrel-archive-keyring.asc | awk -F: '/^fpr/{print $10; exit}'))"
+else
+    echo "Update channel: no public key committed yet; ISO not subscribed."
+fi
 
 # ---------------------------------------------------------------------------
 # 4. Build.

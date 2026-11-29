@@ -1,0 +1,14 @@
+# Kestrel update channel (D-27): install kestrel-core once, so that later
+# Kestrel updates arrive as normal package upgrades. Retried by the timer until
+# it succeeds; does nothing once the package is installed.
+[Unit]
+Description=Install the Kestrel OS update package (one time)
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=!/var/lib/dpkg/info/kestrel-core.list
+
+[Service]
+Type=oneshot
+Environment=DEBIAN_FRONTEND=noninteractive
+ExecStart=/usr/bin/apt-get update -qq
+ExecStart=/usr/bin/apt-get install -y -qq kestrel-core

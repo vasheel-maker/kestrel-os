@@ -1,0 +1,5 @@
+# Kestrel OS update channel (D-27): Kestrel's own improvements, signed.
+Types: deb
+URIs: https://github.com/vasheel-maker/kestrel-os/releases/download/kestrel-updates/
+Suites: ./
+Signed-By: /usr/share/keyrings/kestrel-archive-keyring.gpg

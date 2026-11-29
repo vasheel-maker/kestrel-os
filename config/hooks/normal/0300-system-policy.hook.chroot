@@ -14,12 +14,8 @@ APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 APT::Periodic::AutocleanInterval "7";
 CONF
-cat > /etc/apt/apt.conf.d/52kestrel-unattended-upgrades <<'CONF'
-Unattended-Upgrade::Origins-Pattern {
-    "origin=Debian,codename=${distro_codename}-updates";
-    "origin=Google LLC,codename=stable,label=Google";
-};
-CONF
+# Extra origins (trixie-updates, Google, Kestrel's own channel) are in
+# /etc/apt/apt.conf.d/52kestrel-unattended-upgrades, shipped by kestrel-core.
 
 # Flatpak apps (e.g. Zoom) update daily, like system updates.
 systemctl enable kestrel-flatpak-update.timer

@@ -12,7 +12,7 @@
 # Steps file, one action per line ('#' comments allowed):
 #   wait N            sleep N seconds
 #   key COMBO         QEMU qcodes joined by '-', e.g. ret, alt-n, ctrl-alt-t
-#   type TEXT         type text (a-z 0-9 space . - / _ = | : > ~ and A-Z)
+#   type TEXT         type text (a-z 0-9 space . - / _ = | : > ~ , & ; and A-Z)
 #   click X Y         left-click at screen pixel X,Y (1280x800 assumed)
 #   move X Y          move the pointer to X,Y without clicking
 #   shot NAME         save screenshot NAME.png
@@ -20,6 +20,7 @@
 #   boot-disk-fresh   power off, boot from disk with blank NVRAM (as if the
 #                     firmware had lost its boot entries)
 #   expect-alive      fail if the VM has stopped
+#   host CMD          run CMD on the test machine (e.g. publish a test update)
 #
 # What this proves: the installer completes on a disk of the target's size,
 # and the installed system boots (with and without its NVRAM boot entry) to
@@ -89,6 +90,7 @@ type_text() {
             ' ') q="spc" ;; .) q="dot" ;; -) q="minus" ;; /) q="slash" ;; =) q="equal" ;;
             _) q="shift-minus" ;; '|') q="shift-backslash" ;; :) q="shift-semicolon" ;;
             '>') q="shift-dot" ;; '~') q="shift-grave_accent" ;; ,) q="comma" ;;
+            '&') q="shift-7" ;; ';') q="semicolon" ;;
             *) echo "WARN: cannot type '$c'"; continue ;;
         esac
         key "$q"
@@ -123,6 +125,7 @@ while IFS= read -r line || [ -n "$line" ]; do
         shot) shot "$arg" ;;
         boot-disk) stop_vm; start_vm disk ;;
         boot-disk-fresh) stop_vm; cp "$VARS_TEMPLATE" "$WORK/vars.fd"; start_vm disk ;;
+        host) bash -c "$arg" || { echo "FAIL: host step: $arg"; rc=1; break; } ;;
         expect-alive) kill -0 "$PID" 2>/dev/null || { echo "FAIL: VM stopped before: $line"; rc=1; break; } ;;
         *) echo "FAIL: unknown step '$cmd'"; rc=1; break ;;
     esac

@@ -19,7 +19,7 @@ machine.
 | Q7 *Gate* | **End-to-end installer test, plain and encrypted** | `install-test` workflow: install, restart, log in, blank-NVRAM restart, read-only disk inspection | Met: v0.1.9-pre-588e8ba passed plain (18/18) and encrypted (20/20); four installer blockers found and fixed on the way (DEF-025, 028, 032, 034) |
 | Q8 *Gate* | Defect tracking with severity and verification | `RISKS-AND-DEFECTS.md` (DEF-001 to DEF-034) | Met |
 | Q9 | Independent code review | Self-review only | Open (project): a second reviewer before commercial release |
-| Q10 | Upgrade path tested (release N to N+1) | None: no Kestrel package channel yet | Open (project), see M2 |
+| Q10 | Upgrade path tested (release N to N+1) | Update VM test: installed 0.1.9 → kestrel-core t1 → t2 through the channel (tests/update-steps.txt) | In progress, see M2 |
 
 ## H — Hardware certification (target: Acer R11 CB5-132T, CYAN)
 
@@ -75,7 +75,7 @@ machine.
 | # | Requirement | Evidence | Status |
 |---|---|---|---|
 | M1 *Gate* | Supported base with a known end of life | Debian 13: full security support until 9 Aug 2028, LTS until 30 Jun 2030 | Met |
-| M2 | Update channel for Kestrel's own changes | none (fixes require a reinstall) | Open (project): Kestrel apt repository |
+| M2 | Update channel for Kestrel's own changes | Signed `kestrel-core` apt channel built (D-27, docs/UPDATES.md); 39 unit tests; VM end-to-end test written | In progress: needs the owner's one-time key setup, a passing update VM test and the first publish |
 | M3 | Support and end-of-life policy for Kestrel itself | none | Open (owner) |
 
 ## Current verdict

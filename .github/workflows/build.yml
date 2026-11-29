@@ -14,7 +14,7 @@ on:
         options: [stock, backports]
   push:
     branches: [main]
-    paths-ignore: ['docs/**', '*.md', '.github/workflows/vm-test.yml', '.github/workflows/install-test.yml', 'tests/install-steps.txt', 'tests/qemu-install.sh', 'tests/inspect-installed.sh', 'tests/test_inspect.sh', 'tests/install-steps-encrypted.txt', 'tests/addon-steps.txt', 'tests/pill-steps.txt']
+    paths-ignore: ['docs/**', '*.md', '.github/workflows/vm-test.yml', '.github/workflows/install-test.yml', 'tests/install-steps.txt', 'tests/qemu-install.sh', 'tests/inspect-installed.sh', 'tests/test_inspect.sh', 'tests/install-steps-encrypted.txt', 'tests/addon-steps.txt', 'tests/pill-steps.txt', '.github/workflows/publish-updates.yml', 'tests/update-steps.txt', 'tests/qemu-update.sh']
 
 permissions:
   contents: write   # to publish the pre-release download
@@ -31,7 +31,7 @@ jobs:
       - name: Static checks
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq shellcheck libxml2-utils
+          sudo apt-get install -y -qq shellcheck libxml2-utils dpkg-dev gnupg
           bash tests/test_sanitise.sh
           bash tests/test_autorotate.sh
           bash tests/test_kestrel_app.sh
@@ -39,6 +39,8 @@ jobs:
           bash tests/test_usb_creator.sh
           bash tests/test_inspect.sh
           bash tests/test_launch_feedback.sh
+          bash tests/test_update_repo.sh
+          bash tests/test_setup_updates.sh
           python3 tools/make-addon-script.py >/dev/null && git diff --exit-code tools/add-launch-animation.sh
           bash tests/lint.sh
 

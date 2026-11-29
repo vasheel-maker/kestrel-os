@@ -10,7 +10,7 @@ on:
         required: true
         type: string
       steps:
-        description: "Steps file (tests/install-steps.txt, tests/install-steps-encrypted.txt or tests/addon-steps.txt)"
+        description: "Steps file (tests/install-steps.txt, install-steps-encrypted.txt, addon-steps.txt, pill-steps.txt or update-steps.txt)"
         required: false
         default: tests/install-steps.txt
         type: string
@@ -38,7 +38,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           sudo apt-get update -qq
-          sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf socat python3-pil libguestfs-tools
+          sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf socat python3-pil libguestfs-tools dpkg-dev gnupg
           sudo chmod 0644 /boot/vmlinuz-* || true
 
       - name: Show the installer configuration shipped in the ISO
@@ -68,6 +68,12 @@ jobs:
           set -o pipefail
           bash tests/inspect-installed.sh out/disk.qcow2 | tee out/inspection.txt
 
+      - name: Check the update channel results (read-only)
+        if: always() && contains(inputs.steps, 'update')
+        run: |
+          set -o pipefail
+          bash tests/check-update-results.sh out/disk.qcow2 | tee out/update-results.txt
+
       - name: Attach screenshots and inspection to the release
         if: always()
         env:
@@ -79,12 +85,13 @@ jobs:
             *encrypted*) pfx=install-enc-; pat='^install-enc-' ;;
             *addon*) pfx=install-addon-; pat='^install-addon-' ;;
             *pill*) pfx=install-pill-; pat='^install-pill-' ;;
+            *update*) pfx=install-update-; pat='^install-update-' ;;
           esac
           for a in $(gh release view "$tag" --json assets -q '.assets[].name' | grep -E "$pat" || true); do
             gh release delete-asset "$tag" "$a" -y
           done
           mkdir -p up
-          for f in out/*.png out/inspection.txt; do [ -f "$f" ] && cp "$f" "up/$pfx$(basename "$f")"; done
+          for f in out/*.png out/inspection.txt out/update-results.txt; do [ -f "$f" ] && cp "$f" "up/$pfx$(basename "$f")"; done
           ls up && gh release upload "$tag" up/* --clobber
 
       - name: Keep screenshots and inspection
@@ -95,4 +102,5 @@ jobs:
           path: |
             out/*.png
             out/inspection.txt
+            out/update-results.txt
           retention-days: 30

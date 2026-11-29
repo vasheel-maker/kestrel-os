@@ -1,0 +1,180 @@
+# Update-channel test (D-27): install the published 0.1.9 (588e8ba) exactly as
+# on the owner's laptop, run the owner's setup tool, then receive Kestrel
+# updates from a test channel served by the test machine (10.0.2.2:8000):
+#   - the one-time job installs kestrel-core 0.1.9+t1
+#   - 0.1.9+t2 shows in Software -> Updates and installs automatically
+#     (unattended-upgrade, as the daily timer does)
+#   - an update signed by a different key (an attacker) is refused
+# Test account: name "Test User", password "kestreltest26" (VM only).
+host bash tests/update-host.sh prepare
+# --- live session -----------------------------------------------------------
+wait 12
+shot boot-menu
+key ret
+wait 110
+shot live-desktop
+expect-alive
+key alt-f2
+wait 4
+type calamares-install-debian
+wait 2
+key ret
+wait 30
+shot welcome
+# --- installer pages --------------------------------------------------------
+key alt-n
+wait 4
+shot location
+key alt-n
+wait 4
+shot keyboard
+key alt-n
+wait 5
+# Partitions: choose "Erase disk" (radio button left of the label).
+click 316 214
+wait 4
+shot partitions-erase
+key alt-n
+wait 4
+shot users-empty
+# Users: name, then Tab through login name and computer name (auto-filled).
+type Test User
+key tab
+key tab
+key tab
+type kestreltest26
+key tab
+type kestreltest26
+wait 2
+shot users-filled
+key alt-n
+wait 4
+shot summary
+# The Next button becomes "Install" on the summary page (same place).
+click 1011 714
+wait 10
+shot installing-start
+expect-alive
+# Wake the screen before each photo in case power saving blanked it.
+wait 240
+key shift
+wait 2
+shot installing-4min
+wait 240
+key shift
+wait 2
+shot installing-8min
+wait 240
+key shift
+wait 2
+shot installing-12min
+wait 240
+key shift
+wait 2
+shot installing-16min
+wait 300
+key shift
+wait 2
+shot finished
+expect-alive
+# Finish page: "Restart now" is ticked by default; the button says Done.
+click 1011 714
+wait 20
+# --- installed system, with its firmware boot entry -------------------------
+boot-disk
+wait 15
+shot disk-grub
+wait 75
+shot disk-login
+# The login screen lists the one user; the password box has focus.
+type kestreltest26
+key ret
+wait 45
+shot disk-desktop
+key ctrl-alt-t
+wait 6
+type systemd-analyze
+key ret
+wait 3
+type lsblk -o name,size,fstype,mountpoint
+key ret
+wait 2
+type df -h /
+key ret
+wait 2
+type systemctl --failed --no-pager
+key ret
+wait 3
+shot disk-terminal
+# --- owner setup, test mode (no browser, test channel) ----------------------
+type curl -fsSLo s http://10.0.2.2:8000/kestrel-setup-updates
+key ret
+wait 4
+type KESTREL_NO_BROWSER=1 KESTREL_REPO_URL=http://10.0.2.2:8000/ bash s
+key ret
+wait 25
+shot setup-window
+# "Done" is the default button; the window has focus.
+key ret
+wait 4
+shot setup-after-done
+type kestreltest26
+key ret
+wait 15
+shot setup-finished
+# --- the laptop's own key did not sign this test channel: must be refused ---
+type sudo apt-get update > /var/tmp/apt-foreignkey.log 2>&1
+key ret
+wait 40
+# Use the test publisher's key (in real use the setup tool's key IS the
+# publisher's key, so this step does not exist for the owner).
+type curl -fsSL http://10.0.2.2:8000/kestrel-archive-keyring.asc | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/kestrel-archive-keyring.gpg
+key ret
+wait 5
+# --- the one-time job installs kestrel-core ---------------------------------
+type sudo systemctl start kestrel-core-bootstrap.service; dpkg -l kestrel-core > /var/tmp/core1.log 2>&1; systemctl is-enabled kestrel-core-bootstrap.timer >> /var/tmp/core1.log 2>&1
+key ret
+wait 120
+type clear; cat /var/tmp/core1.log
+key ret
+wait 2
+shot core-installed
+# --- a new Kestrel update is published --------------------------------------
+host bash tests/update-host.sh publish-v2
+type sudo apt-get update -qq
+key ret
+wait 40
+type gnome-software --mode=updates &
+key ret
+wait 120
+shot software-updates
+key alt-f4
+wait 30
+# What the daily automatic update does:
+type sudo unattended-upgrade -v > /var/tmp/uu.log 2>&1; dpkg -l kestrel-core > /var/tmp/core2.log 2>&1; cat /etc/kestrel/release >> /var/tmp/core2.log
+key ret
+wait 150
+type clear; cat /var/tmp/core2.log
+key ret
+wait 2
+shot core-updated
+# --- an attacker replaces the channel with a package signed by another key --
+host bash tests/update-host.sh attack
+type sudo apt-get update > /var/tmp/apt-attack.log 2>&1; sudo unattended-upgrade -v > /var/tmp/uu-attack.log 2>&1; dpkg -l kestrel-core > /var/tmp/core3.log 2>&1
+key ret
+wait 120
+type clear; tail -5 /var/tmp/apt-attack.log; cat /var/tmp/core3.log
+key ret
+wait 2
+shot attack-refused
+# --- restart: Kestrel's improvements (launch animation) are now active ------
+boot-disk
+wait 90
+type kestreltest26
+key ret
+wait 45
+click 558 776
+wait 1.4
+shot after-update-launch-pill
+wait 16
+shot after-update-launch-done
