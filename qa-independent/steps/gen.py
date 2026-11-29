@@ -167,7 +167,7 @@ write("install-quick.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS + INS
 write("install-encrypted.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + ENCRYPT_DISK + USERS + INSTALL
       + LOGIN_CRYPT + probe("quick", 60))
 write("install-interrupted.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS
-      + "click %d %d\nwait 360\nshot interrupted-at-6min\nkill\nnote power cut during installation\n" % NEXT
+      + "click %d %d\nwait 75\nshot interrupted-at-75s\nkill\nnote power cut during installation\n" % NEXT
       + "start-disk\nwait 60\nshot boot-after-interrupted-install\n"
       + "note reinstall over the half-installed disk\nboot-cdrom\n"
       + LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS + INSTALL + LOGIN + probe("quick", 60))

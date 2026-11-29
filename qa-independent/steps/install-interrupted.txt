@@ -36,8 +36,8 @@ key alt-n
 wait 5
 shot summary
 click 1050 698
-wait 360
-shot interrupted-at-6min
+wait 75
+shot interrupted-at-75s
 kill
 note power cut during installation
 start-disk

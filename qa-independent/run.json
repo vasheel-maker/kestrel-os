@@ -2,9 +2,7 @@
   "iso_tag": "v0.1.9-pre-9d69356",
   "static": false,
   "vms": [
-    {"name": "endurance-uefi-4g", "steps": "install-endurance.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "blank", "gb": 29, "endurance_seconds": "15000", "minutes": 322},
-    {"name": "cmp-kestrel-live", "steps": "compare-live.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "none", "gb": 0, "minutes": 60},
-    {"name": "cmp-debian13-xfce-live", "steps": "compare-live.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "none", "gb": 0, "minutes": 60,
-     "ref_iso_dir": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/", "ref_iso_pattern": "debian-live-[0-9.]+-amd64-xfce\\.iso"}
+    {"name": "inst-uefi-interrupted-75s", "steps": "install-interrupted.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "blank", "gb": 29, "minutes": 120},
+    {"name": "inst-existing-erase", "steps": "install-quick.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "existing", "gb": 29, "minutes": 100}
   ]
 }
