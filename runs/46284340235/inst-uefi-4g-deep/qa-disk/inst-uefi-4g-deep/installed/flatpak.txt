@@ -1,0 +1,22 @@
+$ flatpak remotes -d
+flathub	Flathub	https://dl.flathub.org/repo/	-	-	-	1	system	Central repository of Flatpak applications	Central repository of Flatpak applications	https://flathub.org/	https://dl.flathub.org/repo/logo.svg
+[exit 0]
+$ flatpak info --show-permissions org.gnome.Calculator
+[Context]
+shared=network;ipc;
+sockets=wayland;fallback-x11;
+devices=dri;
+[exit 0]
+$ systemctl list-timers --all --no-pager
+NEXT                            LEFT LAST                           PASSED UNIT                         ACTIVATES
+Mon 2026-11-30 00:00:00 +04  2h 7min -                                   - dpkg-db-backup.timer         dpkg-db-backup.service
+Mon 2026-11-30 00:28:07 +04 2h 35min -                                   - logrotate.timer              logrotate.service
+Mon 2026-11-30 00:29:33 +04 2h 37min -                                   - kestrel-flatpak-update.timer kestrel-flatpak-update.service
+Mon 2026-11-30 00:30:27 +04 2h 37min -                                   - fstrim.timer                 fstrim.service
+Mon 2026-11-30 06:06:00 +04       8h -                                   - apt-daily-upgrade.timer      apt-daily-upgrade.service
+Mon 2026-11-30 10:08:02 +04      12h -                                   - apt-daily.timer              apt-daily.service
+Mon 2026-11-30 21:23:39 +04      23h Sun 2026-11-29 21:23:39 +04 28min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Sun 2026-12-06 03:10:52 +04   6 days -                                   - e2scrub_all.timer            e2scrub_all.service
+
+8 timers listed.
+[exit 0]

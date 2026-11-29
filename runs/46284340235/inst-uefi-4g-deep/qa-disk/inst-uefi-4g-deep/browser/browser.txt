@@ -1,0 +1,5 @@
+$ bash -c command -v google-chrome google-chrome-stable; google-chrome --version; xdg-settings get default-web-browser; xdg-mime query default x-scheme-handler/https
+bash: line 1: google-chrome: command not found
+debian-sensible-browser.desktop
+kestrel-chrome.desktop
+[exit 0]

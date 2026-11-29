@@ -1,0 +1,3 @@
+$ /tmp/appimagetool.AppImage --version
+appimagetool, continuous build (git version 11d54c9), build 370 built on 2026-11-06 00:47:16 UTC
+[exit 0]

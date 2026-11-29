@@ -1,0 +1,10 @@
+$ sudo -n dpkg --audit
+[exit 0]
+$ sudo -n dpkg --configure -a
+[exit 0]
+$ sudo -n apt-get -f install -y -q
+Reading package lists...
+Building dependency tree...
+Reading state information...
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+[exit 0]

@@ -1,0 +1,21 @@
+$ nmcli general
+STATE      CONNECTIVITY  WIFI-HW  WIFI     WWAN-HW  WWAN     METERED      
+connected  full          missing  enabled  missing  enabled  no (guessed) 
+[exit 0]
+$ nmcli device
+DEVICE  TYPE      STATE                   CONNECTION         
+ens5    ethernet  connected               Wired connection 1 
+lo      loopback  connected (externally)  lo                 
+[exit 0]
+$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens5             UP             10.0.2.15/24 fec0::c54d:7c60:43b0:d701/64 fe80::5c19:8f88:3880:a107/64 
+[exit 0]
+$ resolvectl status
+timeout: failed to run command ‘resolvectl’: No such file or directory
+[exit 127]
+cycle 1 reconnect 1s
+cycle 2 reconnect 1s
+cycle 3 reconnect 1s
+cycle 4 reconnect 1s
+cycle 5 reconnect 1s

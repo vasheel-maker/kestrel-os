@@ -1,0 +1,42 @@
+$ wpctl status
+PipeWire 'pipewire-0' [1.4.2, testu@test-ubuntu2404pcv2, cookie:3278214659]
+ └─ Clients:
+        33. WirePlumber                         [1.4.2, testu@test-ubuntu2404pcv2, pid:1135]
+        41. pipewire                            [1.4.2, testu@test-ubuntu2404pcv2, pid:1136]
+        42. WirePlumber [export]                [1.4.2, testu@test-ubuntu2404pcv2, pid:1135]
+        58. xfce4-pulseaudio-plugin             [1.4.2, testu@test-ubuntu2404pcv2, pid:1294]
+        59. Blueman                             [1.4.2, testu@test-ubuntu2404pcv2, pid:1357]
+        60. xdg-desktop-portal                  [1.4.2, testu@test-ubuntu2404pcv2, pid:1809]
+        61. wpctl                               [1.4.2, testu@test-ubuntu2404pcv2, pid:5731]
+
+Audio
+ ├─ Devices:
+ │      44. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   52. Built-in Audio Analog Stereo        [vol: 0.40]
+ │  
+ ├─ Sources:
+ │  *   53. Built-in Audio Analog Stereo        [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Video
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+[exit 0]
+$ pactl info
+timeout: failed to run command ‘pactl’: No such file or directory
+[exit 127]

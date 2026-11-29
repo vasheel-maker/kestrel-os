@@ -1,0 +1,96 @@
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+17:18:22:484 Gs  Only 0 apps for curated list, hiding
+blueman-adapters 21.23.11 ERROR    Adapter:61 __init__  : No adapter(s) found
+blueman-adapters 21.23.57 ERROR    Adapter:61 __init__  : No adapter(s) found
+[galculator] configuration file: couldn't open configuration file /home/testu/.config/galculator/galculator.conf for reading. Nothing to worry about if you are starting galculator for the first time. Using defaults.
+Error executing command as another user: Request dismissed
+Error executing command as another user: Request dismissed
+Error executing command as another user: Request dismissed
+Error executing command as another user: Request dismissed
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Error executing command as another user: Request dismissed
+Error executing command as another user: Request dismissed
+21:29:25.526 WARNING Onboard.AtspiStateTracker: Atspi typelib missing, auto-show unavailable
+21:29:25.593 WARNING Config: mousetweaks GSettings schema not found, mousetweaks integration disabled.
+21:29:35.868 WARNING Onboard.AtspiStateTracker: Atspi typelib missing, auto-show unavailable
+21:29:35.926 WARNING Config: mousetweaks GSettings schema not found, mousetweaks integration disabled.
+21:29:46.310 WARNING Onboard.Keyboard: Atspi typelib missing, at-spi key-synth unavailable
+21:29:46.352 WARNING Onboard.AtspiStateTracker: Atspi typelib missing, auto-show unavailable
+21:29:46.435 WARNING Config: mousetweaks GSettings schema not found, mousetweaks integration disabled.
+21:29:56.654 WARNING Onboard.Keyboard: Atspi typelib missing, at-spi key-synth unavailable
+21:29:56.695 WARNING Onboard.AtspiStateTracker: Atspi typelib missing, auto-show unavailable
+21:29:56.778 WARNING Config: mousetweaks GSettings schema not found, mousetweaks integration disabled.
+
+(onboard:3990): Gdk-CRITICAL **: 21:29:56.910: gdk_window_thaw_toplevel_updates: assertion 'window->update_and_descendants_freeze_count > 0' failed
+/usr/share/system-config-printer/system-config-printer.py:325: DeprecationWarning: Gtk.ActionGroup.list_actions is deprecated
+  for action in printer_manager_action_group.list_actions ():
+/usr/share/system-config-printer/system-config-printer.py:326: DeprecationWarning: Gtk.Action.set_sensitive is deprecated
+  action.set_sensitive (False)
+/usr/share/system-config-printer/system-config-printer.py:334: DeprecationWarning: Gtk.ActionGroup.get_action is deprecated
+  act = printer_manager_action_group.get_action (action)
+/usr/share/system-config-printer/system-config-printer.py:364: DeprecationWarning: Gtk.UIManager.ensure_update is deprecated
+  self.ui_manager.ensure_update ()
+/usr/share/system-config-printer/system-config-printer.py:365: DeprecationWarning: Gtk.UIManager.get_accel_group is deprecated
+  self.PrintersWindow.add_accel_group (self.ui_manager.get_accel_group ())
+/usr/share/system-config-printer/system-config-printer.py:374: DeprecationWarning: Gtk.UIManager.get_action is deprecated
+  action = self.ui_manager.get_action ("/new-printer")
+/usr/share/system-config-printer/system-config-printer.py:375: DeprecationWarning: Gtk.Action.create_menu_item is deprecated
+  newprinteritem = action.create_menu_item ()
+/usr/share/system-config-printer/system-config-printer.py:673: DeprecationWarning: Gtk.Action.get_proxies is deprecated
+  for widget in action.get_proxies ():
+/usr/share/system-config-printer/system-config-printer.py:2253: DeprecationWarning: Gdk.threads_enter is deprecated
+  Gdk.threads_enter ()
+/usr/share/system-config-printer/system-config-printer.py:2257: DeprecationWarning: Gdk.threads_leave is deprecated
+  Gdk.threads_leave ()
+/usr/share/system-config-printer/system-config-printer.py:325: DeprecationWarning: Gtk.ActionGroup.list_actions is deprecated
+  for action in printer_manager_action_group.list_actions ():
+/usr/share/system-config-printer/system-config-printer.py:326: DeprecationWarning: Gtk.Action.set_sensitive is deprecated
+  action.set_sensitive (False)
+/usr/share/system-config-printer/system-config-printer.py:334: DeprecationWarning: Gtk.ActionGroup.get_action is deprecated
+  act = printer_manager_action_group.get_action (action)
+/usr/share/system-config-printer/system-config-printer.py:364: DeprecationWarning: Gtk.UIManager.ensure_update is deprecated
+  self.ui_manager.ensure_update ()
+/usr/share/system-config-printer/system-config-printer.py:365: DeprecationWarning: Gtk.UIManager.get_accel_group is deprecated
+  self.PrintersWindow.add_accel_group (self.ui_manager.get_accel_group ())
+/usr/share/system-config-printer/system-config-printer.py:374: DeprecationWarning: Gtk.UIManager.get_action is deprecated
+  action = self.ui_manager.get_action ("/new-printer")
+/usr/share/system-config-printer/system-config-printer.py:375: DeprecationWarning: Gtk.Action.create_menu_item is deprecated
+  newprinteritem = action.create_menu_item ()
+/usr/share/system-config-printer/system-config-printer.py:673: DeprecationWarning: Gtk.Action.get_proxies is deprecated
+  for widget in action.get_proxies ():
+/usr/share/system-config-printer/system-config-printer.py:2253: DeprecationWarning: Gdk.threads_enter is deprecated
+  Gdk.threads_enter ()
+/usr/share/system-config-printer/system-config-printer.py:2257: DeprecationWarning: Gdk.threads_leave is deprecated
+  Gdk.threads_leave ()
+[000055b672e88ca0] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
+[000055b672f1a280] main playlist: playlist is empty
+[00005637796f6ca0] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
+[0000563779788280] main playlist: playlist is empty
+[00005604f5a7fca0] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
+[00005604f5b11280] main playlist: playlist is empty
+[000056311db79ca0] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
+[000056311dc0b280] main playlist: playlist is empty
+[00005590a1ae8ca0] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
+[00005590a1b7a280] main playlist: playlist is empty
+[0000561f4b160ca0] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
+[0000561f4b1f2280] main playlist: playlist is empty
+
+(xfce4-color-settings:4731): xfce4-color-settings-WARNING **: 21:39:30.286: failed to add connected devices: The name org.freedesktop.ColorManager was not provided by any .service files
+
+(xfce4-color-settings:4741): xfce4-color-settings-WARNING **: 21:39:40.182: failed to add connected devices: The name org.freedesktop.ColorManager was not provided by any .service files
+17:52:18:766 Gs  Only 0 apps for curated list, hiding
+17:52:33:503 Gs  Only 0 apps for curated list, hiding
+17:56:09:822 GsPluginMalcontent Failed to reload changed app filter: App filtering is globally disabled
+17:56:10:072 GsPluginMalcontent Failed to reload changed app filter: App filtering is globally disabled

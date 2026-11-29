@@ -1,0 +1,4 @@
+added /etc/sudoers.d/zz-qa-harness (NOPASSWD) after the security baseline
+installed lynis (audit tool) after the security baseline
+theme set to Adwaita-dark for the persistence test
+installed qa-bootlog.timer/service and /usr/local/sbin/qa-probe for the reboot cycles
