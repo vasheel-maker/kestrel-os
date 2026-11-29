@@ -240,3 +240,16 @@ first in the live session's dock (desktop icons are off). The EFI directory and 
 starts if the firmware loses its boot entry (tested in the VM with blank NVRAM). Calamares' installer logic is
 unchanged.
 
+**D-26 (new) Launch animation.** *From S15.* The owner found no feedback after clicking a dock app ("did it
+work, should I click again?"). Xfce's docklike dock sends no startup notification, so the busy pointer never
+appears (known upstream issue). The owner asked for a light, tasteful animation that does not burden the system.
+*Options.* (A) a small animated pill; (B) replace the dock with Plank (bounce), whose upstream is unmaintained and
+would need tablet/touch retesting. *Decision: A* (owner's choice). Dock apps launch through `kestrel-launch`, which
+starts the app first (`gio launch`) and then a short-lived GTK helper: if no window has appeared after 0.6 s, a
+rounded "Opening <app>" pill with a spinner fades in above the dock and fades out when the app's first window
+opens (Wnck event, no polling), or after 30 s. It also sends the standard startup-notification so xfwm4 shows its
+busy pointer. Nothing runs between launches. Desktop-file copies in /usr/local/share/applications keep the same
+names, so dock grouping and menu entries are unchanged. Installed systems get it from
+`tools/add-launch-animation.sh`, generated from the same files as the ISO (CI checks they match).
+*Cost.* One extra package (gir1.2-wnck-3.0); a Python/GTK process for the seconds an app takes to open.
+

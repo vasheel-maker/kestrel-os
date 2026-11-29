@@ -62,3 +62,5 @@ fonts-noto-color-emoji
 fonts-liberation2
 fonts-crosextra-carlito
 fonts-crosextra-caladea
+# Launch animation (D-26): window-opened events for the "Opening..." pill
+gir1.2-wnck-3.0

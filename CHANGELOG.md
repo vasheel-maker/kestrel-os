@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Launch animation: a small "Opening <app>" pill with a spinner above the dock while an app starts, plus the busy pointer (D-26). Installed systems: `sudo bash tools/add-launch-animation.sh`.
 - Installed system starts straight to the login screen (no boot-menu wait; hold Esc to show it).
 - Touchpad: right-click is a two-finger tap or two-finger press (ChromeOS style), documented.
 

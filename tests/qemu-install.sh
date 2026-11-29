@@ -14,6 +14,7 @@
 #   key COMBO         QEMU qcodes joined by '-', e.g. ret, alt-n, ctrl-alt-t
 #   type TEXT         type text (a-z 0-9 space . - / _ = | : > ~ and A-Z)
 #   click X Y         left-click at screen pixel X,Y (1280x800 assumed)
+#   move X Y          move the pointer to X,Y without clicking
 #   shot NAME         save screenshot NAME.png
 #   boot-disk         power off, boot from the installed disk (keep NVRAM)
 #   boot-disk-fresh   power off, boot from disk with blank NVRAM (as if the
@@ -93,6 +94,10 @@ type_text() {
         key "$q"
     done
 }
+move_to() {
+    local ax=$(( $1 * 32767 / (W - 1) )) ay=$(( $2 * 32767 / (H - 1) ))
+    qmp "{\"execute\":\"input-send-event\",\"arguments\":{\"events\":[{\"type\":\"abs\",\"data\":{\"axis\":\"x\",\"value\":$ax}},{\"type\":\"abs\",\"data\":{\"axis\":\"y\",\"value\":$ay}}]}}"
+}
 click() {
     local ax=$(( $1 * 32767 / (W - 1) )) ay=$(( $2 * 32767 / (H - 1) ))
     qmp "{\"execute\":\"input-send-event\",\"arguments\":{\"events\":[{\"type\":\"abs\",\"data\":{\"axis\":\"x\",\"value\":$ax}},{\"type\":\"abs\",\"data\":{\"axis\":\"y\",\"value\":$ay}}]}}"
@@ -114,6 +119,7 @@ while IFS= read -r line || [ -n "$line" ]; do
         key) key "$arg" ;;
         type) type_text "$arg" ;;
         click) read -r x y <<< "$arg"; click "$x" "$y" ;;
+        move) read -r x y <<< "$arg"; move_to "$x" "$y" ;;
         shot) shot "$arg" ;;
         boot-disk) stop_vm; start_vm disk ;;
         boot-disk-fresh) stop_vm; cp "$VARS_TEMPLATE" "$WORK/vars.fd"; start_vm disk ;;

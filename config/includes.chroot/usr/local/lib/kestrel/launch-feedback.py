@@ -1,0 +1,176 @@
+#!/usr/bin/python3
+# =============================================================================
+# Kestrel launch feedback (D-26): a small animated "Opening <app>" pill above
+# the dock while an app starts, plus the standard busy pointer.
+#
+#   launch-feedback.py DESKTOP-FILE         (started by kestrel-launch)
+#   launch-feedback.py --name NAME [--icon ICON]
+#
+# Light by design: started only after the app has been launched (it never
+# delays the app), shown only if no window has appeared after SHOW_DELAY_MS
+# (fast apps never flash it), event-driven (Wnck "window-opened", no polling),
+# and it exits as soon as the window appears, or after TIMEOUT_MS at most.
+# =============================================================================
+import os
+import sys
+
+import gi
+gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
+gi.require_version("Wnck", "3.0")
+from gi.repository import Gdk, Gio, GLib, Gtk, Wnck  # noqa: E402
+
+SHOW_DELAY_MS = 600     # don't show for apps that open faster than this
+TIMEOUT_MS = 30000      # give up quietly after 30 s
+FADE_MS = 140           # fade in/out duration
+DOCK_CLEARANCE = 48 + 18  # dock height (panel-2 size) + gap
+
+CSS = b"""
+window.kestrel-pill-window { background-color: transparent; }
+.kestrel-pill {
+    background-color: rgba(42, 30, 24, 0.92);
+    color: #FFF7EE;
+    border-radius: 22px;
+    padding: 9px 18px 9px 12px;
+}
+.kestrel-pill label { font-weight: 500; }
+.kestrel-pill spinner { color: #F2A27A; }
+"""
+
+
+def parse_args(argv):
+    name, icon, info = None, None, None
+    if len(argv) >= 2 and argv[1].endswith(".desktop") and os.path.isfile(argv[1]):
+        try:
+            info = Gio.DesktopAppInfo.new_from_filename(argv[1])
+        except TypeError:
+            info = None
+        if info is not None:
+            name, icon = info.get_name(), info.get_icon()
+    else:
+        args = argv[1:]
+        while args:
+            a = args.pop(0)
+            if a == "--name" and args:
+                name = args.pop(0)
+            elif a == "--icon" and args:
+                icon = Gio.ThemedIcon.new(args.pop(0))
+    return name or "app", icon, info
+
+
+class Feedback:
+    def __init__(self, name, icon, info):
+        self.done_called = False
+        self.window = None
+        self.sn_id = None
+
+        # Busy pointer through the standard startup-notification protocol;
+        # cleared in finish(). Only for apps that declare StartupNotify.
+        display = Gdk.Display.get_default()
+        if info is not None and info.get_boolean("StartupNotify"):
+            try:
+                ctx = display.get_app_launch_context()
+                self.sn_id = ctx.get_startup_notify_id(info, [])
+            except GLib.Error:
+                self.sn_id = None
+
+        # Track windows that exist now; the first new normal window ends it.
+        self.screen = Wnck.Screen.get_default()
+        self.screen.force_update()
+        self.known = {w.get_xid() for w in self.screen.get_windows()}
+        self.screen.connect("window-opened", self.on_window_opened)
+
+        self.name, self.icon = name, icon
+        GLib.timeout_add(SHOW_DELAY_MS, self.show)
+        GLib.timeout_add(TIMEOUT_MS, self.finish)
+
+    def on_window_opened(self, _screen, win):
+        if win.get_xid() in self.known:
+            return
+        if win.get_window_type() in (Wnck.WindowType.NORMAL, Wnck.WindowType.DIALOG):
+            self.finish()
+
+    def show(self):
+        if self.done_called:
+            return False
+        provider = Gtk.CssProvider()
+        provider.load_from_data(CSS)
+        Gtk.StyleContext.add_provider_for_screen(
+            Gdk.Screen.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+        win = Gtk.Window(type=Gtk.WindowType.POPUP)   # not managed: no focus theft
+        win.get_style_context().add_class("kestrel-pill-window")
+        screen = win.get_screen()
+        visual = screen.get_rgba_visual()
+        composited = visual is not None and screen.is_composited()
+        if composited:
+            win.set_visual(visual)
+            win.set_app_paintable(True)
+
+        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        box.get_style_context().add_class("kestrel-pill")
+        spinner = Gtk.Spinner()
+        spinner.set_size_request(18, 18)
+        spinner.start()
+        box.pack_start(spinner, False, False, 0)
+        if self.icon is not None:
+            box.pack_start(Gtk.Image.new_from_gicon(self.icon, Gtk.IconSize.LARGE_TOOLBAR),
+                           False, False, 0)
+        box.pack_start(Gtk.Label(label="Opening " + self.name), False, False, 0)
+        win.add(box)
+        box.show_all()
+
+        # Bottom centre of the monitor under the pointer, just above the dock.
+        display = Gdk.Display.get_default()
+        seat = display.get_default_seat()
+        _, px, py = seat.get_pointer().get_position()
+        monitor = display.get_monitor_at_point(px, py) or display.get_primary_monitor()
+        geo = monitor.get_geometry()
+        w, h = box.get_preferred_size()[1].width, box.get_preferred_size()[1].height
+        win.move(geo.x + (geo.width - w) // 2, geo.y + geo.height - DOCK_CLEARANCE - h)
+
+        if composited:
+            win.set_opacity(0.0)
+        win.show()
+        self.window = win
+        if composited:
+            self.fade(0.0, 1.0, None)
+        return False
+
+    def fade(self, start, end, then):
+        steps = max(1, FADE_MS // 16)
+        state = {"i": 0}
+
+        def tick():
+            state["i"] += 1
+            t = state["i"] / steps
+            if self.window is not None:
+                self.window.set_opacity(start + (end - start) * min(t, 1.0))
+            if t >= 1.0:
+                if then:
+                    then()
+                return False
+            return True
+        GLib.timeout_add(16, tick)
+
+    def finish(self):
+        if self.done_called:
+            return False
+        self.done_called = True
+        if self.sn_id:
+            Gdk.notify_startup_complete_with_id(self.sn_id)
+        if self.window is not None and self.window.get_screen().is_composited():
+            self.fade(self.window.get_opacity(), 0.0, Gtk.main_quit)
+        else:
+            Gtk.main_quit()
+        return False
+
+
+def main():
+    name, icon, info = parse_args(sys.argv)
+    Feedback(name, icon, info)
+    Gtk.main()
+
+
+if __name__ == "__main__":
+    main()

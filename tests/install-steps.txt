@@ -99,6 +99,19 @@ type systemctl --failed --no-pager
 key ret
 wait 3
 shot disk-terminal
+# Launch animation (D-26): Writer from the dock (3rd icon). The pill should
+# show after ~0.6 s and be gone once Writer's window is up.
+click 558 776
+wait 1.4
+shot launch-pill
+wait 2
+shot launch-pill-3s
+wait 14
+shot launch-done
+# Reveal the dock: Writer should appear once (grouped), with a running dot.
+move 640 799
+wait 2
+shot launch-dock-grouping
 # --- installed system, firmware boot entries lost (fallback loader) --------
 boot-disk-fresh
 wait 90

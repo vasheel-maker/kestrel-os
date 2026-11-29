@@ -1,0 +1,22 @@
+#!/bin/sh
+# kestrel-feedback-override ORIGINAL.desktop (D-26)
+# Writes /usr/local/share/applications/<same name>.desktop: identical to the
+# original except that it starts through kestrel-launch (launch animation).
+# Same file name = same app id, so the dock groups its windows as before, and
+# the menu shows this copy instead of the original (no duplicate entries).
+set -eu
+src=$1
+[ -f "$src" ] || { echo "kestrel-feedback-override: $src not found" >&2; exit 1; }
+out=/usr/local/share/applications/$(basename "$src")
+mkdir -p /usr/local/share/applications
+awk -v src="$src" '
+    /^\[/ { section = $0 }
+    section == "[Desktop Entry]" && /^Exec=/ {
+        print "Exec=/usr/local/bin/kestrel-launch " src " %U"; next }
+    section == "[Desktop Entry]" && /^(DBusActivatable|TryExec)=/ { next }
+    { print }
+' "$src" > "$out.tmp"
+grep -q '^Exec=/usr/local/bin/kestrel-launch ' "$out.tmp" || { rm -f "$out.tmp"; echo "kestrel-feedback-override: no Exec in $src" >&2; exit 1; }
+mv "$out.tmp" "$out"
+chmod 0644 "$out"
+echo "$out"

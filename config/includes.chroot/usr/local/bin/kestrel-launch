@@ -1,0 +1,11 @@
+#!/bin/sh
+# kestrel-launch DESKTOP-FILE [URI...] (D-26)
+# Starts the app described by DESKTOP-FILE straight away, then shows the light
+# "Opening <app>" animation until its window appears. The app never waits for
+# the animation; if the app can't be started, no animation is shown.
+desk=$1
+[ -n "$desk" ] && [ -f "$desk" ] || { echo "usage: kestrel-launch DESKTOP-FILE [URI...]" >&2; exit 2; }
+shift
+gio launch "$desk" "$@" || exit $?
+setsid -f /usr/bin/python3 /usr/local/lib/kestrel/launch-feedback.py "$desk" >/dev/null 2>&1 </dev/null
+exit 0

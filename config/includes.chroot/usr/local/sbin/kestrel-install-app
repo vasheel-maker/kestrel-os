@@ -21,12 +21,17 @@ chrome)
     mkdir -p /usr/local/share/applications
     sed '/^NoDisplay=/d; s/^\[Desktop Entry\]$/[Desktop Entry]\nNoDisplay=true/' \
         /usr/share/applications/kestrel-chrome.desktop > /usr/local/share/applications/kestrel-chrome.desktop
+    # Launch animation for the real Chrome launcher (D-26).
+    [ -x /usr/local/sbin/kestrel-feedback-override ] && \
+        /usr/local/sbin/kestrel-feedback-override /usr/share/applications/google-chrome.desktop >/dev/null || true
     ;;
 zoom)
     flatpak install --system --noninteractive -y flathub us.zoom.Zoom
     mkdir -p /usr/local/share/applications
     sed '/^NoDisplay=/d; s/^\[Desktop Entry\]$/[Desktop Entry]\nNoDisplay=true/' \
         /usr/share/applications/kestrel-zoom.desktop > /usr/local/share/applications/kestrel-zoom.desktop
+    [ -x /usr/local/sbin/kestrel-feedback-override ] && \
+        /usr/local/sbin/kestrel-feedback-override /var/lib/flatpak/exports/share/applications/us.zoom.Zoom.desktop >/dev/null || true
     ;;
 *)
     echo "usage: kestrel-install-app chrome|zoom" >&2; exit 2 ;;

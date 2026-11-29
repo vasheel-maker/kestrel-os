@@ -12,16 +12,26 @@ chrome)
     terms="https://www.google.com/chrome/terms/"
     desktop=/usr/share/applications/google-chrome.desktop
     is_installed() { command -v google-chrome-stable >/dev/null 2>&1; }
-    run() { exec google-chrome-stable "$@"; } ;;
+    run() { feedback; exec google-chrome-stable "$@"; } ;;
 zoom)
     name="Zoom"; size="a few hundred MB the first time"; probe=https://dl.flathub.org/
     terms="https://www.zoom.com/en/trust/terms/"
     desktop=/var/lib/flatpak/exports/share/applications/us.zoom.Zoom.desktop
     is_installed() { flatpak info --system us.zoom.Zoom >/dev/null 2>&1; }
-    run() { exec flatpak run us.zoom.Zoom "$@"; } ;;
+    run() { feedback; exec flatpak run us.zoom.Zoom "$@"; } ;;
 *)
     echo "usage: kestrel-app chrome|zoom [args]" >&2; exit 2 ;;
 esac
+
+# Light launch animation (D-26); never delays the app.
+feedback() {
+    [ -x /usr/local/lib/kestrel/launch-feedback.py ] || return 0
+    if [ -f "$desktop" ]; then
+        setsid -f /usr/bin/python3 /usr/local/lib/kestrel/launch-feedback.py "$desktop" >/dev/null 2>&1 </dev/null
+    else
+        setsid -f /usr/bin/python3 /usr/local/lib/kestrel/launch-feedback.py --name "$name" >/dev/null 2>&1 </dev/null
+    fi
+}
 
 is_installed && run "$@"
 
@@ -54,8 +64,10 @@ fi
 
 # Point the dock at the real app so its windows group under one icon.
 rc_file="$HOME/.config/xfce4/panel/docklike-20.rc"
+pin="$desktop"
+[ -f "/usr/local/share/applications/$(basename "$desktop")" ] && pin="/usr/local/share/applications/$(basename "$desktop")"
 if [ -f "$desktop" ] && [ -f "$rc_file" ]; then
-    sed -i "s#/usr/share/applications/kestrel-$app.desktop#$desktop#" "$rc_file"
+    sed -i "s#/usr/share/applications/kestrel-$app.desktop#$pin#" "$rc_file"
     (xfce4-panel -r >/dev/null 2>&1 &)
 fi
 run "$@"

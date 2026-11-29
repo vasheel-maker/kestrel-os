@@ -5,12 +5,17 @@ set -e
 d=/etc/skel/.config/xfce4/panel
 mkdir -p "$d"
 pinned=""
+# Apps already in the image are pinned through a launch-animation copy (D-26);
+# Chrome and Zoom launchers handle their own feedback in kestrel-app.
 for app in thunar Thunar kestrel-chrome libreoffice-writer libreoffice-calc \
            kestrel-zoom org.gnome.Software xfce4-terminal xfce-settings-manager; do
     f=/usr/share/applications/$app.desktop
-    if [ -f "$f" ]; then
-        pinned="${pinned}${f};"
-    fi
+    [ -f "$f" ] || continue
+    case "$app" in
+        kestrel-chrome|kestrel-zoom) ;;
+        *) f=$(/usr/local/sbin/kestrel-feedback-override "$f") ;;
+    esac
+    pinned="${pinned}${f};"
 done
 [ -n "$pinned" ] || { echo "E: no dock launchers found" >&2; exit 1; }
 printf '[user]\npinned=%s\n' "$pinned" > "$d/docklike-20.rc"

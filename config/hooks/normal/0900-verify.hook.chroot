@@ -68,6 +68,18 @@ apt-config dump | grep -q 'label=Debian-Security' || err "Debian security origin
 echo "I: verify: unattended-upgrades origins:"; apt-config dump | grep -A0 'Origins-Pattern::' | sed 's/^/I:   /'
 [ -f /usr/share/xfce4/helpers/google-chrome.desktop ] && echo "I: verify: Xfce has a google-chrome helper" || echo "W: verify: no Xfce google-chrome helper (mimeapps/x-www-browser still apply)"
 
+# 2h. Launch animation (D-26): helper loads, dock pins use the feedback copies.
+[ -x /usr/local/bin/kestrel-launch ] || err "kestrel-launch missing"
+python3 -c 'import gi; gi.require_version("Gtk","3.0"); gi.require_version("Wnck","3.0"); from gi.repository import Gtk, Wnck' \
+    || err "launch animation: Python GTK/Wnck bindings missing"
+python3 -m py_compile /usr/local/lib/kestrel/launch-feedback.py || err "launch-feedback.py does not compile"
+grep -q '/usr/local/share/applications/libreoffice-writer.desktop' /etc/skel/.config/xfce4/panel/docklike-20.rc \
+    || err "dock not pinned to launch-animation copies"
+grep -q '^Exec=/usr/local/bin/kestrel-launch /usr/share/applications/libreoffice-writer.desktop %U' \
+    /usr/local/share/applications/libreoffice-writer.desktop || err "Writer feedback copy wrong"
+! grep -q '^DBusActivatable=' /usr/local/share/applications/org.gnome.Software.desktop \
+    || err "Software copy still D-Bus activated (animation would be skipped)"
+
 # 2g. Installed system starts without a boot-menu wait (owner request).
 grep -q '^GRUB_TIMEOUT=0' /etc/default/grub.d/50-kestrel-quiet.cfg || err "quiet boot config missing"
 

@@ -10,7 +10,7 @@ on:
         required: true
         type: string
       steps:
-        description: "Steps file (tests/install-steps.txt or tests/install-steps-encrypted.txt)"
+        description: "Steps file (tests/install-steps.txt, tests/install-steps-encrypted.txt or tests/addon-steps.txt)"
         required: false
         default: tests/install-steps.txt
         type: string
@@ -74,7 +74,10 @@ jobs:
         run: |
           tag="${{ inputs.tag }}"
           pfx=install-; pat='^install-([0-9]|inspection)'
-          case "${{ inputs.steps }}" in *encrypted*) pfx=install-enc-; pat='^install-enc-' ;; esac
+          case "${{ inputs.steps }}" in
+            *encrypted*) pfx=install-enc-; pat='^install-enc-' ;;
+            *addon*) pfx=install-addon-; pat='^install-addon-' ;;
+          esac
           for a in $(gh release view "$tag" --json assets -q '.assets[].name' | grep -E "$pat" || true); do
             gh release delete-asset "$tag" "$a" -y
           done
