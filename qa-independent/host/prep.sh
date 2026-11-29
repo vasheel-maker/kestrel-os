@@ -67,6 +67,7 @@ with zipfile.ZipFile(os.path.join(m, "sample.zip"), "w") as z:
 PY
 echo "$NAME" > "$W/config"
 mcopy -i "$W/qa.img" "$here/guest/probe.sh" "$here/guest/apptest.py" "$W/config" ::/
+if [ -n "${QA_ENDURANCE_SECONDS:-}" ]; then echo "$QA_ENDURANCE_SECONDS" > "$W/endurance-seconds"; mcopy -i "$W/qa.img" "$W/endurance-seconds" ::/; fi
 mmd -i "$W/qa.img" ::/media ::/out
 mcopy -i "$W/qa.img" "$M"/* ::/media/
 

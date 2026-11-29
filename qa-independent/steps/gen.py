@@ -226,5 +226,16 @@ def boot_only(w, h):
 
 write("boot-only-1024.txt", boot_only(1024, 768))
 write("boot-only-1280.txt", boot_only(1280, 800))
+write("install-endurance.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS + INSTALL + LOGIN + probe("endurance", 285))
+LIVE_PROBE = """key ctrl-alt-t
+wait 10
+shot terminal
+type sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh compare || { lsblk; sudo blkid; }
+key ret
+waitqa out/{{CFG}}/compare/progress.txt 300
+waitqa out/{{CFG}}/compare/DONE 1800
+shot compare-finished
+"""
+write("compare-live.txt", "wait 12\nshot boot-menu\nkey ret\nwait 140\nshot live-desktop\nexpect-alive live boot\n" + LIVE_PROBE)
 write("install-smalldisk.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS + INSTALL)
 print("generated")

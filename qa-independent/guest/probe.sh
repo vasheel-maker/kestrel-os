@@ -3,6 +3,7 @@
 # Independent QA probe, run inside the Kestrel session from the QA disk:
 #   sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh MODE
 # MODE: live | installed | quick (installed: phases 0-4 + workload) | browser
+#       | compare (another distribution's live session) | endurance (installed)
 #       | bootlog (run by a boot timer, as root)
 # Evidence goes to /mnt/out/<config>/<mode>/ ; results.tsv holds one line per
 # automatically decided check: ID<TAB>component<TAB>PASS|FAIL|INFO<TAB>detail
@@ -79,10 +80,10 @@ cap env locale; cap env localectl status; cap env timedatectl; cap env setxkbmap
 cap env bash -c 'echo XDG_CURRENT_DESKTOP=$XDG_CURRENT_DESKTOP XDG_SESSION_TYPE=$XDG_SESSION_TYPE DISPLAY=$DISPLAY'
 res=$(xrandr --current 2>/dev/null | awk '/\*/{print $1; exit}')
 r ENV-RES display INFO "active mode $res"
-if [ "$MODE" != live ]; then
+if [ "$MODE" != live ] && [ "$MODE" != compare ]; then
     ck INS-ROOTDISK install "root filesystem is on the installed virtual disk (vda), not live media" \
         bash -c 'findmnt -no SOURCE / | grep -qE "^/dev/(vda|mapper/)" && ! grep -q boot=live /proc/cmdline'
-    ck INS-NOMEDIA install "no installation medium attached" bash -c '! lsblk -no TYPE | grep -q rom'
+    ck INS-NOMEDIA install "no installation medium in any drive (QEMU's empty CD drive allowed)" bash -c 'for d in /dev/sr*; do [ -e "$d" ] || continue; sudo -n blkid "$d" >/dev/null 2>&1 && exit 1; done; exit 0'
 fi
 
 # ---------------------------------------------------------------------------
@@ -100,7 +101,7 @@ cap security stat -c '%a %U %n' /etc/shadow /etc/sudoers /home/"$U" /root
 cap security bash -c 'dpkg -l openssh-server 2>&1 | tail -1'
 cap security systemctl list-timers --all --no-pager
 cap security sudo -n ss -tnp
-if [ "$MODE" != live ]; then
+if [ "$MODE" != live ] && [ "$MODE" != compare ]; then
     hits=$(sudo -n grep -rIlF "$PW" /etc /var/log /var/lib /root /home /var/tmp 2>/dev/null | grep -v '^/mnt' | head -20)
     if [ -z "$hits" ]; then r SEC-PWLOG security PASS "test password not found in plain text in /etc /var /root /home"
     else r SEC-PWLOG security FAIL "test password found in: $hits"; fi
@@ -154,6 +155,43 @@ cap inventory xfconf-query -c xfce4-panel -lv
 cap inventory flatpak list
 cap inventory flatpak remotes -d
 
+mkdir -p "$HOME/qa-media"; cp "$MNT"/media/* "$HOME/qa-media/" 2>/dev/null
+if [ "$MODE" = compare ]; then
+    python3 /tmp/apptest.py workload "$OUT/apps" 120 2>>"$OUT/apps-stderr.txt"
+    cap perf bash -c 'cat /etc/os-release; dpkg -l | grep -c "^ii"; du -sh /run/live/medium/live/filesystem.squashfs 2>/dev/null'
+    phase done-compare; touch "$OUT/DONE"; sync; exit 0
+fi
+if [ "$MODE" = endurance ]; then
+    secs=$(cat "$MNT/endurance-seconds" 2>/dev/null || echo 14400)
+    E="$OUT/endurance.tsv"; echo -e "t_s\tcycle\tmem_used_mb\tmem_avail_mb\tswap_mb\tload1\tprocs\tfailed_units\tjournal_err\tcoredumps\tjournal_mb\troot_used_mb\txorg_rss_mb\txfwm4_rss_mb" > "$E"
+    t0=$(date +%s); c=0; err0=$(journalctl -b -p 3 -q --no-pager | wc -l)
+    sample() {
+        local m; m=$(awk '/MemTotal/{t=$2}/MemAvailable/{a=$2}/SwapTotal/{st=$2}/SwapFree/{sf=$2} END{printf "%d\t%d\t%d", (t-a)/1024, a/1024, (st-sf)/1024}' /proc/meminfo)
+        printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(( $(date +%s) - t0 ))" "$c" "$m" "$(cut -d' ' -f1 /proc/loadavg)" \
+            "$(ps -e --no-headers | wc -l)" "$(systemctl --failed --no-legend | wc -l)" "$(( $(journalctl -b -p 3 -q --no-pager | wc -l) - err0 ))" \
+            "$(coredumpctl list --no-legend 2>/dev/null | wc -l)" "$(du -sm /var/log/journal 2>/dev/null | cut -f1)" \
+            "$(df --output=used -BM / | tail -1 | tr -dc 0-9)" "$(ps -C Xorg -o rss= | awk '{s+=$1} END{print int(s/1024)}')" \
+            "$(ps -C xfwm4 -o rss= | awk '{s+=$1} END{print int(s/1024)}')" >> "$E"; sync; }
+    sample
+    while [ $(( $(date +%s) - t0 )) -lt "$secs" ]; do
+        c=$((c + 1))
+        for f in sample.odt sample.pdf sample.jpg sample.txt sample.docx; do
+            python3 /tmp/apptest.py open "$OUT/apps" "e$c-${f%%.*}" "$HOME/qa-media/$f" >/dev/null 2>&1
+        done
+        for d in thunar libreoffice-calc xfce4-terminal; do
+            p=/usr/local/share/applications/$d.desktop; [ -f "$p" ] || p=/usr/share/applications/$d.desktop
+            python3 /tmp/apptest.py launch "$OUT/apps" "e$c-$d" "$p" >/dev/null 2>&1
+        done
+        timeout 20 pw-play "$HOME/qa-media/tone.wav" 2>/dev/null
+        dd if=/dev/urandom of="$HOME/qa-e.bin" bs=1M count=200 status=none; cp "$HOME/qa-e.bin" "$HOME/qa-e2.bin"; rm -f "$HOME/qa-e.bin" "$HOME/qa-e2.bin"
+        [ $((c % 6)) = 0 ] && S apt-get update -qq >/dev/null 2>&1
+        [ $((c % 3)) = 0 ] && { S nmcli networking off; sleep 5; S nmcli networking on; sleep 20; }
+        find "$OUT/apps/shots" -name 'e*' -mmin +30 -delete 2>/dev/null   # keep recent screenshots only
+        sample
+    done
+    cap perf free -m; cap logs journalctl -b -p 3 --no-pager
+    phase done-endurance; touch "$OUT/DONE"; sync; exit 0
+fi
 if [ "$MODE" = quick ]; then
     phase "quick: workload"
     python3 /tmp/apptest.py workload "$OUT/apps" 120 2>>"$OUT/apps-stderr.txt"
@@ -189,6 +227,9 @@ for lab, runs in seen.items():
     print("APP-%s\tapplications\t%s\t%s; cold median %ss, warm median %ss; %s" % (
         lab, res, runs[0].get("name"), med(cold), med(warm), "; ".join(why) or "window ok, fits screen"))
 PY
+if [ "$MODE" = installed ] && ! python3 -c 'import gi; gi.require_version("Atspi","2.0")' 2>/dev/null; then
+    S apt-get install -y -q gir1.2-atspi-2.0 >/dev/null 2>&1 && echo "installed gir1.2-atspi-2.0 (introspection for the accessibility-tree inventory)" >> "$CH"
+fi
 DISPLAY=${DISPLAY:-:0} python3 /tmp/apptest.py atspi "$OUT/apps" 2>>"$OUT/apps-stderr.txt"
 
 [ "$MODE" = live ] && { phase "live network"; }

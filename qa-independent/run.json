@@ -2,8 +2,9 @@
   "iso_tag": "v0.1.9-pre-9d69356",
   "static": false,
   "vms": [
-    {"name": "live-uefi-4g-1366", "steps": "live-explore.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "none", "gb": 0, "pcap": true, "minutes": 200},
-    {"name": "boot-uefi-4g-1024", "steps": "boot-only-1024.txt", "mem": 4096, "firmware": "uefi", "res": "1024x768", "net": "on", "disk": "none", "gb": 0, "minutes": 40},
-    {"name": "boot-bios-4g-1280", "steps": "boot-only-1280.txt", "mem": 4096, "firmware": "bios", "res": "1280x800", "net": "on", "disk": "none", "gb": 0, "minutes": 40}
+    {"name": "endurance-uefi-4g", "steps": "install-endurance.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "blank", "gb": 29, "endurance_seconds": "15000", "minutes": 322},
+    {"name": "cmp-kestrel-live", "steps": "compare-live.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "none", "gb": 0, "minutes": 60},
+    {"name": "cmp-debian13-xfce-live", "steps": "compare-live.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "none", "gb": 0, "minutes": 60,
+     "ref_iso_dir": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/", "ref_iso_pattern": "debian-live-[0-9.]+-amd64-xfce\\.iso"}
   ]
 }
