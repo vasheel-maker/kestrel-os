@@ -98,6 +98,8 @@ must_contain "Tablet: rotation helper"         'usr/local/bin/kestrel-autorotate
 must_contain "Tablet: sensor service"          'usr/libexec/iio-sensor-proxy$|usr/sbin/iio-sensor-proxy$'
 must_contain "Tablet: on-screen keyboard"      'usr/bin/onboard$'
 must_contain "Kestrel branding"                'usr/share/kestrel/branding/logo\.svg$'
+must_contain "Kestrel wallpaper"               'usr/share/kestrel/branding/wallpaper-light\.jpg$'
+must_contain "Kestrel boot splash theme"       'usr/share/plymouth/themes/kestrel/kestrel\.script$'
 must_contain "Desktop defaults in /etc/skel"   'etc/skel/\.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel\.xml$'
 
 # --- 6. Things that must NOT be there -----------------------------------------
@@ -125,6 +127,7 @@ if command -v lsinitramfs >/dev/null && [ -n "$FIRST_INITRD" ]; then
     echo "$IL" | grep -q 'scripts/live'   && ok "initramfs contains live-boot scripts" || bad "initramfs contains live-boot scripts" "$IDIAG"
     echo "$IL" | grep -qE 'usb-storage|uas' && ok "initramfs has USB storage drivers" || warn "initramfs has USB storage drivers" "may be built-in; verify by boot test"
     echo "$IL" | grep -qE 'squashfs'      && ok "initramfs has squashfs support" || warn "initramfs has squashfs support" "may be built-in"
+    echo "$IL" | grep -q 'plymouth/themes/kestrel/kestrel.script' && ok "initramfs has the Kestrel boot splash (D-28)" || bad "initramfs has the Kestrel boot splash (D-28)" "$IDIAG"
 else
     warn "initramfs content check" "lsinitramfs unavailable"
 fi

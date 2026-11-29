@@ -270,3 +270,29 @@ switches itself off. Publishing is manual (workflow_dispatch) and done after the
 the repository never reaches installed machines untested.
 *Cost.* The owner's GitHub account becomes a root-level trust anchor for Kestrel machines (two-factor sign-in
 recommended in docs/UPDATES.md). There is a one-time owner setup of about 10 minutes.
+
+**D-28 (new) Boot splash and Mauritius-kestrel wallpapers.** *From S16.* The owner asked for a startup image and
+a desktop image based on the Mauritius kestrel, "nice to see" but without making the system heavier or slower.
+Until now the boot showed a black screen (no Plymouth installed, although `splash` was on the live kernel line).
+*Options for the splash.* (1) Plymouth `two-step` theme: needs `plymouth-themes`, which pulls `plymouth-label`
+(Pango, Cairo and fonts into the initramfs); (2) Plymouth `script` theme: the plugin is in the base `plymouth`
+package; (3) no splash. *Decision: 2.* Five small PNGs (about 12 KB), no text rendering, and an animation that
+only fades three 10-pixel dots. The password field for encrypted disks is drawn with images (lock, field,
+one dot per character); Esc shows Plymouth's text view with the prompt wording. The theme is selected by hook
+0150, not by shipping `/etc/plymouth/plymouthd.conf`, because that file belongs to the plymouth package and
+kestrel-core would conflict with it. `splash` is appended (not substituted) to the installed system's kernel
+line, so the installer's resume and encryption options stay.
+*Wallpapers.* Iterated with the owner in three rounds. (1) Moka range with a kestrel soaring, seen from below:
+the owner found the bird looked like a kite. (2) Kestrel perched side-on: recognisable but "not nice". (3) Final,
+from the owner's reference image: a Mauritius kestrel (*Falco punctatus*) in flight, side-on, wings built from
+sweeping orange-to-cream feather blades; Le Morne Brabant (steep basalt face, tilted summit) lit by a sunset glow
+and reflected in the lagoon; teal and orange ribbons across the foreground. The reference set the style only;
+all geometry is original and drawn in code. Dusk (default) and morning versions. The wings were then reduced by about a
+quarter at the owner's request, which also brings them closer to the species' short wings.
+The startup screen uses the same flying bird on the wallpaper's night blue.
+The desktop loads 1366x768 JPEGs
+(about 100 KB each, decoded in milliseconds) instead of SVG, which librsvg would otherwise render at every login;
+a one-level dither prevents banding on the panel. The SVGs stay under the old file names so existing desktops
+that point at them show the new artwork after a kestrel-core update. Sources and exporters: `artwork/`.
+*Cost.* About 0.8 MB installed for plymouth; a small, unmeasured addition to boot time and to the initramfs.
+To be measured on the Chromebook against the previous build (boot to login screen, `systemd-analyze`).

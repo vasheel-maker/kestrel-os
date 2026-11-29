@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Boot splash and new wallpapers (D-28): a Mauritius kestrel in flight on the start-up screen, with three pulsing dots, and desktop pictures of the kestrel over the lagoon at Le Morne at dusk (default) and in the morning. Built to stay light: base Plymouth only, small JPEG wallpapers.
 - Kestrel update channel (D-27): Kestrel's own improvements now arrive as a signed update ("kestrel-core") in Software → Updates and install automatically every day, like Debian's updates. One-time owner setup: docs/UPDATES.md.
 - Launch animation: a small "Opening <app>" pill with a spinner above the dock while an app starts, plus the busy pointer (D-26). Installed systems: `sudo bash tools/add-launch-animation.sh`.
 - Installed system starts straight to the login screen (no boot-menu wait; hold Esc to show it).

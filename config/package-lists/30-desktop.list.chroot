@@ -62,5 +62,8 @@ fonts-noto-color-emoji
 fonts-liberation2
 fonts-crosextra-carlito
 fonts-crosextra-caladea
+# Boot splash (D-28): base package only - its script plugin draws the Kestrel
+# theme; plymouth-themes/plymouth-label (Pango, fonts in the initramfs) not needed.
+plymouth
 # Launch animation (D-26): window-opened events for the "Opening..." pill
 gir1.2-wnck-3.0

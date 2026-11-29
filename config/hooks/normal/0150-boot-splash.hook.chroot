@@ -1,0 +1,18 @@
+#!/bin/sh
+# Boot splash (D-28): select the Kestrel Plymouth theme and rebuild the
+# initramfs so the theme is inside it (the splash starts before the disk is
+# mounted). The theme is selected here rather than by shipping
+# /etc/plymouth/plymouthd.conf in includes.chroot: that file belongs to the
+# plymouth package, and kestrel-core (which packages includes.chroot) would
+# then clash with it and stop updates installing. live-build rebuilds the initramfs again at the end of the chroot
+# stage; tests/iso-check.sh confirms the theme reached the ISO's initramfs.
+set -e
+t=/usr/share/plymouth/themes/kestrel
+for f in kestrel.plymouth kestrel.script logo.png dot.png entry.png bullet.png lock.png; do
+    [ -s "$t/$f" ] || { echo "E: boot splash file missing: $t/$f" >&2; exit 1; }
+done
+[ -e /usr/lib/x86_64-linux-gnu/plymouth/script.so ] || \
+    { echo "E: Plymouth script plugin missing (plymouth package not installed?)" >&2; exit 1; }
+plymouth-set-default-theme kestrel
+[ "$(plymouth-set-default-theme)" = kestrel ] || { echo "E: Plymouth theme not selected" >&2; exit 1; }
+update-initramfs -u -k all

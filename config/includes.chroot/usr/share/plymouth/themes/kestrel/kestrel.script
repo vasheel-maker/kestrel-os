@@ -1,0 +1,128 @@
+# Kestrel OS boot splash for Plymouth's script plugin. Original artwork, CC0.
+# Sources: artwork/make_splash.py in the Kestrel OS repository.
+#
+# Kept light on purpose (D-28): five small images, no text rendering (so the
+# plymouth-label/Pango stack is not needed in the initramfs), and an animation
+# that only changes the opacity of three 10-pixel dots.
+
+Window.SetBackgroundTopColor(0.031, 0.071, 0.122);     # #08121F, wallpaper night sky
+Window.SetBackgroundBottomColor(0.063, 0.149, 0.227);  # #10263A
+
+W = Window.GetWidth();
+H = Window.GetHeight();
+X0 = Window.GetX();
+Y0 = Window.GetY();
+
+# Images are drawn for a 768-pixel-high panel (the Chromebook). Enlarge them
+# only on clearly bigger screens, so the target machine stays pixel-sharp.
+S = 1;
+if (H > 1100) {
+    S = H / 768;
+}
+
+fun load(name) {
+    img = Image(name);
+    if (global.S != 1) {
+        img = img.Scale(Math.Int(img.GetWidth() * global.S), Math.Int(img.GetHeight() * global.S));
+    }
+    return img;
+}
+
+# --- Emblem and wordmark, fading in over the first ~0.6 s -------------------
+logo.image = load("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetPosition(Math.Int(X0 + W / 2 - logo.image.GetWidth() / 2),
+                        Math.Int(Y0 + H * 0.42 - logo.image.GetHeight() / 2), 10);
+logo.sprite.SetOpacity(0);
+
+# --- Three dots that pulse in a wave while the system starts ----------------
+dot_image = load("dot.png");
+for (i = 0; i < 3; i++) {
+    dot[i] = Sprite(dot_image);
+    dot[i].SetPosition(Math.Int(X0 + W / 2 + (i - 1) * 22 * S - dot_image.GetWidth() / 2),
+                       Math.Int(Y0 + H * 0.70), 10);
+    dot[i].SetOpacity(0);
+}
+
+# --- Password / question entry (encrypted disks, fsck questions) ------------
+# Shown as a lock, a rounded field and one dot per typed character. Pressing
+# Esc switches Plymouth to its text view, which also shows the prompt text.
+entry.image = load("entry.png");
+entry.sprite = Sprite(entry.image);
+entry.x = Math.Int(X0 + W / 2 - entry.image.GetWidth() / 2);
+entry.y = Math.Int(Y0 + H * 0.70 - entry.image.GetHeight() / 2 + 5);
+entry.sprite.SetPosition(entry.x, entry.y, 20);
+entry.sprite.SetOpacity(0);
+
+lock.image = load("lock.png");
+lock.sprite = Sprite(lock.image);
+lock.sprite.SetPosition(entry.x - lock.image.GetWidth() - Math.Int(12 * S),
+                        Math.Int(entry.y + entry.image.GetHeight() / 2 - lock.image.GetHeight() / 2), 20);
+lock.sprite.SetOpacity(0);
+
+bullet_image = load("bullet.png");
+step = bullet_image.GetWidth() + Math.Int(6 * S);
+max_bullets = Math.Int((entry.image.GetWidth() - 32 * S) / step);
+for (i = 0; i < max_bullets; i++) {
+    bullet[i] = Sprite(bullet_image);
+    bullet[i].SetPosition(Math.Int(entry.x + 16 * S + i * step),
+                          Math.Int(entry.y + entry.image.GetHeight() / 2 - bullet_image.GetHeight() / 2), 21);
+    bullet[i].SetOpacity(0);
+}
+
+mode = "normal";
+t = 0;
+
+fun refresh_callback() {
+    global.t = global.t + 1;                  # called about 50 times a second
+    if (global.t <= 30) {
+        logo.sprite.SetOpacity(global.t / 30);
+    }
+    if (global.mode == "normal") {
+        for (k = 0; k < 3; k++) {
+            a = Math.Sin(global.t * 0.12 - k * 0.9);
+            if (a < 0) {
+                a = 0;
+            }
+            dot[k].SetOpacity(0.22 + 0.78 * a);
+        }
+    }
+}
+
+fun show_entry(count) {
+    global.mode = "entry";
+    for (k = 0; k < 3; k++) {
+        dot[k].SetOpacity(0);
+    }
+    entry.sprite.SetOpacity(1);
+    lock.sprite.SetOpacity(1);
+    for (k = 0; k < global.max_bullets; k++) {
+        if (k < count) {
+            bullet[k].SetOpacity(1);
+        } else {
+            bullet[k].SetOpacity(0);
+        }
+    }
+}
+
+fun display_password_callback(prompt, bullets) {
+    show_entry(bullets);
+}
+
+fun display_question_callback(prompt, entry_text) {
+    show_entry(0);
+}
+
+fun display_normal_callback() {
+    global.mode = "normal";
+    entry.sprite.SetOpacity(0);
+    lock.sprite.SetOpacity(0);
+    for (k = 0; k < global.max_bullets; k++) {
+        bullet[k].SetOpacity(0);
+    }
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+Plymouth.SetDisplayQuestionFunction(display_question_callback);
+Plymouth.SetDisplayNormalFunction(display_normal_callback);

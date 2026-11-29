@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Kestrel
+Description=Kestrel OS boot splash: the Mauritius kestrel in flight on night blue, three pulsing dots.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/kestrel
+ScriptFile=/usr/share/plymouth/themes/kestrel/kestrel.script
