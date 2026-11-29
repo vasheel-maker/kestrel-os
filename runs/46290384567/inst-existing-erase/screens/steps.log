@@ -1,0 +1,96 @@
+17:37:36 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/inst-existing-erase/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/inst-existing-erase/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d
+17:37:37 step: wait 12
+17:37:49 step: shot live-boot-menu
+17:37:49 step: key ret
+17:37:49 step: wait 140
+17:40:09 step: shot live-desktop
+17:40:10 step: expect-alive live boot
+17:40:10 step: click 467 744
+17:40:10 step: wait 40
+17:40:50 step: shot installer-welcome
+17:40:50 step: key alt-n
+17:40:50 step: wait 5
+17:40:55 step: shot installer-location
+17:40:55 step: key alt-n
+17:40:56 step: wait 5
+17:41:01 step: shot installer-keyboard
+17:41:01 step: key alt-n
+17:41:01 step: wait 10
+17:41:11 step: shot installer-partitions
+17:41:11 step: click 355 198
+17:41:11 step: wait 4
+17:41:15 step: shot partitions-erase
+17:41:16 step: key alt-n
+17:41:16 step: wait 5
+17:41:21 step: shot users-empty
+17:41:21 step: type 'Test User'
+17:41:21 step: key tab
+17:41:22 step: key tab
+17:41:22 step: key tab
+17:41:22 step: type 'kestreltest26'
+17:41:23 step: key tab
+17:41:23 step: type 'kestreltest26'
+17:41:23 step: wait 2
+17:41:25 step: shot users-filled
+17:41:26 step: key alt-n
+17:41:26 step: wait 5
+17:41:31 step: shot summary
+17:41:31 step: click 1050 698
+17:41:31 step: wait 15
+17:41:46 step: shot installing-start
+17:41:47 step: expect-alive installing
+17:41:47 step: wait 240
+17:45:47 step: key shift
+17:45:47 step: wait 2
+17:45:49 step: shot installing-4min
+17:45:49 step: wait 240
+17:49:49 step: key shift
+17:49:49 step: wait 2
+17:49:51 step: shot installing-8min
+17:49:51 step: wait 240
+17:53:51 step: key shift
+17:53:51 step: wait 2
+17:53:53 step: shot installing-12min
+17:53:53 step: wait 240
+17:57:53 step: key shift
+17:57:53 step: wait 2
+17:57:55 step: shot installing-16min
+17:57:56 step: wait 240
+18:01:56 step: key shift
+18:01:56 step: wait 2
+18:01:58 step: shot installing-20min
+18:01:58 step: wait 300
+18:06:58 step: key shift
+18:06:58 step: wait 2
+18:07:00 step: shot install-finished
+18:07:00 step: click 1050 698
+18:07:01 step: wait 25
+18:07:26 step: boot-disk 
+18:07:26 start (disk): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/inst-existing-erase/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/inst-existing-erase/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick
+18:07:27 step: wait 20
+18:07:47 step: shot disk-boot-20s
+18:07:47 step: wait 70
+18:08:57 step: shot disk-login
+18:08:58 step: type 'kestreltest26'
+18:08:58 step: key ret
+18:08:59 step: wait 50
+18:09:49 step: shot disk-desktop
+18:09:49 step: key ctrl-alt-t
+18:09:49 step: wait 8
+18:09:57 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh quick || { lsblk; sudo blkid; }'
+18:10:02 step: key ret
+18:10:03 step: wait 4
+18:10:07 step: type 'kestreltest26'
+18:10:07 step: key ret
+18:10:07 step: waitqa out/inst-existing-erase/quick/progress.txt 300
+18:10:07 qa marker out/inst-existing-erase/quick/progress.txt after 0s
+18:10:07 step: wait 30
+18:10:37 step: shot probe-quick-started
+18:10:38 step: waitqa out/inst-existing-erase/quick/DONE 3600
+18:17:18 qa marker out/inst-existing-erase/quick/DONE after 400s
+18:17:18 step: shot probe-quick-finished
+18:17:18 step: key ctrl-alt-t
+18:17:18 step: wait 6
+18:17:24 step: type 'sudo systemctl reboot'
+18:17:25 step: key ret
+18:17:25 step: wait 5

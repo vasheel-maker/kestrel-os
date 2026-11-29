@@ -1,0 +1,1 @@
+added /etc/sudoers.d/zz-qa-harness (NOPASSWD) after the security baseline
