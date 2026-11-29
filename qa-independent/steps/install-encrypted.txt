@@ -86,7 +86,7 @@ wait 50
 shot disk-desktop
 key ctrl-alt-t
 wait 8
-type sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh quick || { lsblk; sudo blkid; }
+type mountpoint -q /mnt || sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh quick || { lsblk; sudo blkid; }
 key ret
 wait 4
 type kestreltest26

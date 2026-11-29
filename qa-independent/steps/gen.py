@@ -106,7 +106,7 @@ shot disk-desktop
 def probe(mode, minutes):
     return """key ctrl-alt-t
 wait 8
-type sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh %s || { lsblk; sudo blkid; }
+type mountpoint -q /mnt || sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh %s || { lsblk; sudo blkid; }
 key ret
 wait 4
 type %s
@@ -125,8 +125,8 @@ wait 3
 click %d %d
 wait 6
 shot browser-click-1
-key ret
-wait 6
+click 807 502
+wait 8
 shot browser-click-2
 type %s
 key ret
@@ -237,5 +237,11 @@ waitqa out/{{CFG}}/compare/DONE 1800
 shot compare-finished
 """
 write("compare-live.txt", "wait 12\nshot boot-menu\nkey ret\nwait 140\nshot live-desktop\nexpect-alive live boot\n" + LIVE_PROBE)
+write("install-browser-gui.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS + INSTALL + LOGIN
+      + BROWSER_GUI.replace("key ctrl-alt-t\nwait 8\ntype bash /mnt/probe.sh browser", "key ctrl-alt-t\nwait 8\ntype sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh browser\nkey ret\nwait 4\ntype %s" % PW)
+      + probe("gui", 40))
+write("install-interrupted-25s.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS
+      + "click %d %d\nwait 25\nshot interrupted-at-25s\nkill\nnote power cut early in the file copy\n" % NEXT
+      + "start-disk\nwait 60\nshot boot-after-early-interruption\n")
 write("install-smalldisk.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS + INSTALL)
 print("generated")

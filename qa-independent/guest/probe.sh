@@ -51,6 +51,20 @@ R="$OUT/results.tsv"; CH="$OUT/harness-changes.txt"
 
 phase start
 cp "$MNT/apptest.py" /tmp/apptest.py
+if [ "$MODE" = gui ]; then
+    S apt-get install -y -q gir1.2-atspi-2.0 >/dev/null 2>&1 && echo "installed gir1.2-atspi-2.0 for the accessibility-tree inventory" >> "$CH"
+    gsettings set org.gnome.desktop.interface toolkit-accessibility true 2>/dev/null
+    python3 /tmp/apptest.py atspi-apps "$OUT/apps" 2> "$OUT/apps-stderr.txt"
+    python3 - "$OUT/apps/atspi-apps.json" >> "$R" <<'PY'
+import json, sys
+for app, d in json.load(open(sys.argv[1])).items():
+    if "error" in d:
+        print("GUI-%s\tgui\tINFO\t%s" % (app, d["error"])); continue
+    res = "PASS" if d["window"] and d["controls"] > 0 else "FAIL"
+    print("GUI-%s\tgui\t%s\t%d accessible controls, %d focusable; menus: %s" % (app, res, d["controls"], d["focusable"], ", ".join(d["menus"])[:250]))
+PY
+    phase done-gui; touch "$OUT/DONE"; sync; exit 0
+fi
 if [ "$MODE" = browser ]; then
     cap browser bash -c 'command -v google-chrome google-chrome-stable; google-chrome --version; xdg-settings get default-web-browser; xdg-mime query default x-scheme-handler/https'
     ck BRW-CHROME browser "Google Chrome installed after the first click on the dock browser" bash -c 'command -v google-chrome'

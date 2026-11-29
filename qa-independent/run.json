@@ -2,7 +2,7 @@
   "iso_tag": "v0.1.9-pre-9d69356",
   "static": false,
   "vms": [
-    {"name": "inst-uefi-interrupted-75s", "steps": "install-interrupted.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "blank", "gb": 29, "minutes": 120},
-    {"name": "inst-existing-erase", "steps": "install-quick.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "existing", "gb": 29, "minutes": 100}
+    {"name": "inst-browser-gui", "steps": "install-browser-gui.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "blank", "gb": 29, "minutes": 120},
+    {"name": "inst-uefi-interrupted-25s", "steps": "install-interrupted-25s.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "blank", "gb": 29, "minutes": 40}
   ]
 }

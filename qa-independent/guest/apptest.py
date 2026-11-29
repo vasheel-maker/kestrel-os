@@ -331,6 +331,63 @@ def atspi(out):
     json.dump(res, open(os.path.join(out, "atspi.json"), "w"), indent=1)
 
 
+GUI_APPS = ("libreoffice-writer", "libreoffice-calc", "thunar", "org.xfce.mousepad", "xfce-settings-manager",
+            "org.gnome.Software", "vlc", "atril", "org.xfce.ristretto", "xfce4-terminal", "kestrel-usb-creator",
+            "xarchiver", "org.pulseaudio.pavucontrol", "xfce4-taskmanager", "galculator")
+
+
+def atspi_apps(out):
+    """Launch the main apps one by one and record their accessible menus/controls."""
+    gi.require_version("Atspi", "2.0")
+    from gi.repository import Atspi
+    res = {}
+    for d in GUI_APPS:
+        path = next((os.path.join(b, d + ".desktop") for b in ("/usr/local/share/applications", "/usr/share/applications")
+                     if os.path.exists(os.path.join(b, d + ".desktop"))), None)
+        if not path:
+            res[d] = {"error": "no launcher"}; continue
+        before = windows()
+        Gio.DesktopAppInfo.new_from_filename(path).launch([], DISP.get_app_launch_context())
+        t0, new = time.time(), []
+        while time.time() - t0 < 45 and not new:
+            new = [x for x in windows() if x not in before]; pump(0.2)
+        pump(4)
+        pid = windows()[new[0]].get_pid() if new and new[0] in windows() else 0
+        items, focusable = [], 0
+        desk = Atspi.get_desktop(0)
+        for i in range(desk.get_child_count()):
+            app = desk.get_child_at_index(i)
+            try:
+                if not app or (pid and app.get_process_id() != pid):
+                    continue
+            except Exception:  # noqa: BLE001
+                continue
+            stack = [(app, 0)]
+            while stack and len(items) < 3000:
+                node, depth = stack.pop()
+                try:
+                    role, name = node.get_role_name(), node.get_name()
+                    st = node.get_state_set()
+                    if st.contains(Atspi.StateType.FOCUSABLE):
+                        focusable += 1
+                    if role in ("menu", "menu item", "push button", "toggle button", "check menu item",
+                                "radio menu item", "page tab", "combo box", "check box", "radio button",
+                                "text", "spin button", "slider", "tool bar"):
+                        items.append([role, name])
+                    if depth < 18:
+                        for k in range(min(node.get_child_count(), 300)):
+                            stack.append((node.get_child_at_index(k), depth + 1))
+                except Exception:  # noqa: BLE001
+                    pass
+        shot(os.path.join(out, "shots", "atspi-%s.png" % d))
+        res[d] = {"window": bool(new), "pid": pid, "controls": len(items), "focusable": focusable,
+                  "menus": sorted({n for r, n in items if r == "menu" and n}), "sample": items[:400]}
+        if new:
+            close_new(new)
+        pump(1)
+    json.dump(res, open(os.path.join(out, "atspi-apps.json"), "w"), indent=1)
+
+
 if __name__ == "__main__":
     mode, out = sys.argv[1], sys.argv[2]
     os.makedirs(out, exist_ok=True)
@@ -344,3 +401,6 @@ if __name__ == "__main__":
         workload(out, int(sys.argv[3]))
     elif mode == "atspi":
         atspi(out)
+    elif mode == "atspi-apps":
+        os.makedirs(os.path.join(out, "shots"), exist_ok=True)
+        atspi_apps(out)

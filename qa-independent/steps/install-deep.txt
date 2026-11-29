@@ -76,7 +76,7 @@ wait 50
 shot disk-desktop
 key ctrl-alt-t
 wait 8
-type sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh installed || { lsblk; sudo blkid; }
+type mountpoint -q /mnt || sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh installed || { lsblk; sudo blkid; }
 key ret
 wait 4
 type kestreltest26
@@ -92,8 +92,8 @@ wait 3
 click 547 744
 wait 6
 shot browser-click-1
-key ret
-wait 6
+click 807 502
+wait 8
 shot browser-click-2
 type kestreltest26
 key ret
