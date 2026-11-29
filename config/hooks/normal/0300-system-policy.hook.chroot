@@ -5,13 +5,30 @@ set -e
 # Firewall: ufw ships with DEFAULT_INPUT_POLICY="DROP"; enable it at boot.
 sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf
 
-# Automatic installation of Debian security updates (default origin
-# pattern in Debian's 50unattended-upgrades is security-only).
+# Automatic updates. Debian's 50unattended-upgrades already allows the
+# stable release (point-release fixes) and security. Kestrel adds
+# trixie-updates and Google's Chrome repository (present only once the user
+# installs Chrome). Lists here are appended to Debian's, not replacing them.
 cat > /etc/apt/apt.conf.d/20auto-upgrades <<'CONF'
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 APT::Periodic::AutocleanInterval "7";
 CONF
+cat > /etc/apt/apt.conf.d/52kestrel-unattended-upgrades <<'CONF'
+Unattended-Upgrade::Origins-Pattern {
+    "origin=Debian,codename=${distro_codename}-updates";
+    "origin=Google LLC,codename=stable,label=Google";
+};
+CONF
+
+# Flatpak apps (e.g. Zoom) update daily, like system updates.
+systemctl enable kestrel-flatpak-update.timer
+
+# Until Google Chrome is installed, links open the one-click installer.
+# Chrome's package registers itself at a higher priority and takes over.
+for alt in x-www-browser gnome-www-browser; do
+    update-alternatives --install /usr/bin/$alt $alt /usr/local/bin/kestrel-browser 10
+done
 
 # Services that are installed but should not run by default.
 # - cups: socket-activated on demand rather than always running.
@@ -21,9 +38,9 @@ systemctl enable cups.socket 2>/dev/null || true
 # TRIM for eMMC/SSD, weekly.
 systemctl enable fstrim.timer 2>/dev/null || true
 
-# Do not autostart GNOME Software's background update service in Xfce;
-# unattended-upgrades handles security updates, and the app still works
-# when opened. Saves resident memory on a 2 GB machine.
+# Do not autostart GNOME Software's background service in Xfce: updates
+# are applied automatically (above), and the app still works when opened.
+# Saves resident memory on a 4 GB machine.
 if [ -f /etc/xdg/autostart/org.gnome.Software.desktop ]; then
     echo "Hidden=true" >> /etc/xdg/autostart/org.gnome.Software.desktop
 fi

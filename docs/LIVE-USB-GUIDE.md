@@ -77,7 +77,7 @@ Write down **works** or **doesn't work** for each:
 | # | Test | How |
 |---|---|---|
 | 1 | Wi-Fi | Click the network icon (top right), choose your network, enter the password |
-| 2 | **Speakers** | **First turn the volume LOW.** Play any video in Firefox; then raise the volume gradually |
+| 2 | **Speakers** | **First turn the volume LOW.** Play any video in the browser (from 0.1.8: click Google Chrome in the dock, which installs it first); then raise the volume gradually |
 | 3 | Headphones | Plug in headphones: sound should move to them |
 | 4 | Microphone | Open the menu, search **Volume Control**, open the **Input Devices** tab: the bar should move when you speak |
 | 5 | Volume keys | Top-row volume keys change the volume |
@@ -87,7 +87,7 @@ Write down **works** or **doesn't work** for each:
 | 9 | **Tablet mode** | Fold it into a tablet and turn it: the picture should rotate, and touch should still hit where you tap |
 | 10 | On-screen keyboard | Tap the keyboard icon in the top bar |
 | 11 | Bluetooth | Click the Bluetooth icon and pair a device, such as headphones or a phone |
-| 12 | Webcam | In Firefox, open **webcamtests.com** and allow the camera |
+| 12 | Webcam | In the browser, open **webcamtests.com** and allow the camera |
 | 13 | Sleep | Close the lid, wait 10 seconds, open it: the desktop should return |
 | 14 | Battery | The battery icon shows a percentage |
 

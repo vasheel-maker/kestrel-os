@@ -8,13 +8,13 @@ err() { echo "FAIL: $*"; fail=1; }
 okm() { echo "ok:   $*"; }
 
 # 1. Shell syntax
-for f in build.sh tools/*.sh tests/*.sh config/includes.chroot/usr/local/bin/*; do bash -n "$f" || err "bash syntax: $f"; done
+for f in build.sh tools/*.sh tests/*.sh config/includes.chroot/usr/local/bin/* config/includes.chroot/usr/local/sbin/*; do bash -n "$f" || err "bash syntax: $f"; done
 for f in auto/* config/hooks/normal/*.hook.chroot; do sh -n "$f" || err "sh syntax: $f"; done
 okm "shell syntax"
 
 # 2. ShellCheck (if installed; CI installs it)
 if command -v shellcheck >/dev/null; then
-    shellcheck -S warning build.sh tools/*.sh tests/*.sh config/includes.chroot/usr/local/bin/* || err "shellcheck (bash scripts)"
+    shellcheck -S warning build.sh tools/*.sh tests/*.sh config/includes.chroot/usr/local/bin/* config/includes.chroot/usr/local/sbin/* || err "shellcheck (bash scripts)"
     shellcheck -S warning -s sh auto/* config/hooks/normal/*.hook.chroot || err "shellcheck (sh scripts)"
     okm "shellcheck"
 else
@@ -22,7 +22,7 @@ else
 fi
 
 # 3. Interpreters and executable bits
-for f in build.sh tools/*.sh tests/*.sh auto/* config/hooks/normal/*.hook.chroot config/includes.chroot/usr/local/bin/*; do
+for f in build.sh tools/*.sh tests/*.sh auto/* config/hooks/normal/*.hook.chroot config/includes.chroot/usr/local/bin/* config/includes.chroot/usr/local/sbin/*; do
     head -c2 "$f" | grep -q '#!' || err "no shebang: $f"
     [ -x "$f" ] || err "not executable: $f"
 done

@@ -1,0 +1,4 @@
+#!/bin/bash
+# Default-browser shim until Google Chrome is installed (D-23). Registered
+# as x-www-browser at low priority; Chrome's own package takes over.
+exec /usr/local/bin/kestrel-app chrome "$@"

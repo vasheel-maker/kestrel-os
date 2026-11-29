@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Zoom
+Comment=Video meetings (installs from Flathub on first use)
+Exec=/usr/local/bin/kestrel-app zoom %U
+Icon=camera-web
+Terminal=false
+Categories=Network;VideoConference;
+MimeType=x-scheme-handler/zoommtg;x-scheme-handler/zoomus;

@@ -1,6 +1,5 @@
-# Default applications - D-12. Provisional pending RAM/size benchmarks.
-firefox-esr
-firefox-esr-l10n-fr
+# Default applications - D-12, D-23. Google Chrome and Zoom are installed on
+# first use by kestrel-app (their licences do not allow putting them on the ISO).
 libreoffice-writer
 libreoffice-calc
 libreoffice-gtk3
@@ -14,13 +13,16 @@ mousepad
 ristretto
 xarchiver
 galculator
-celluloid
+vlc
+zenity
 gnome-disk-utility
 gparted
 deja-dup
 # Software ecosystem - D-13
 gnome-software
 gnome-software-plugin-flatpak
+# System updates inside GNOME Software (DEF-023)
+packagekit
 flatpak
 xdg-desktop-portal
 xdg-desktop-portal-gtk

@@ -199,3 +199,20 @@ It remains the fallback if the Xfce approach proves inadequate in physical testi
 targets become stretch goals rather than limits. Targets kept: idle RAM ≤ 450 MB, installed size ≤ 6 GB, boot
 ≤ 30 s. **Baseline to beat (measured on the current Ubuntu/Lubuntu install):** 33.1 s to graphical target
 (27.2 s in userspace, including cloud-init, snapd and ModemManager, none of which a laptop needs).
+
+**D-23 (new) Owner's application choices.** *From S15.* The owner asked for VLC as the video player, Google
+Chrome instead of Firefox, and Zoom. *Facts.* VLC is in Debian main, so it ships on the ISO and replaces Celluloid;
+it is the default for common video and audio types (/etc/xdg/mimeapps.list). Chrome and Zoom are proprietary;
+their terms grant use, not redistribution, so distributions do not put them on install media without an agreement
+(assessment, medium confidence; not legal advice). *Decision.* Neither is on the ISO. Dock and menu entries run
+kestrel-app, which on first use asks (showing the vendor's terms), checks connectivity, and calls the root helper
+kestrel-install-app via pkexec (sudo -n in the live session). The helper accepts only `chrome` or `zoom` and takes no
+URLs. Chrome: Google's documented .deb from dl.google.com over HTTPS; the package adds Google's signed apt
+repository, so updates arrive through unattended-upgrades (origin added). Zoom: Flathub `us.zoom.Zoom`, chosen over
+Zoom's .deb because the .deb has no update channel; the Flathub wrapper is community-maintained and unverified, and
+has had reported login and file-upload issues; fallback is Zoom's .deb or the web client in Chrome. Until Chrome is
+installed, kestrel-browser is the x-www-browser so links still lead somewhere useful. *Consequences.* No browser works
+offline before Chrome is installed (a browser is of little use offline). Zoom is below its own recommended spec on
+the N3060 (Zoom lists a dual-core 2 GHz minimum); expect high CPU use, keep video off when possible. Firefox can be
+reinstalled from Software at any time.
+

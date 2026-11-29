@@ -31,9 +31,10 @@ done
 # 2. Required executables.
 for b in calamares xfce4-session xfwm4 xfce4-panel NetworkManager nm-applet \
          bluetoothctl blueman-manager pipewire wireplumber flatpak \
-         gnome-software firefox-esr lowriter localc ufw \
+         gnome-software vlc zenity pkexec lowriter localc ufw \
          monitor-sensor onboard xinput notify-send \
-         kestrel-autorotate kestrel-rotation-lock kestrel-keyboard-toggle; do
+         kestrel-autorotate kestrel-rotation-lock kestrel-keyboard-toggle \
+         kestrel-app kestrel-browser; do
     command -v "$b" >/dev/null 2>&1 || err "missing executable: $b"
 done
 
@@ -43,6 +44,23 @@ CYAN='evdev:atkbd:dmi:bvncoreboot:bvrMrChromebox-2606.1:bd07/14/2026:br0.0:svnGO
 OTHER='evdev:atkbd:dmi:bvnDell:bvr1.0:bd01/01/2020:svnDell Inc.:pnXPS 13:pvr1:'
 systemd-hwdb query "$CYAN" | grep -q 'KEYBOARD_KEY_44=volumeup' || err "Chromebook keyboard mapping not active for CYAN"
 systemd-hwdb query "$OTHER" | grep -q 'KEYBOARD_KEY_44' && err "keyboard mapping wrongly applies to other machines"
+
+# 2d. App installer, defaults and updates (D-23, DEF-023).
+[ -x /usr/local/sbin/kestrel-install-app ] || err "kestrel-install-app missing"
+[ -f /usr/share/polkit-1/actions/org.kestrel.install-app.policy ] || err "polkit policy missing"
+for d in kestrel-chrome kestrel-zoom vlc; do
+    [ -f "/usr/share/applications/$d.desktop" ] || err "missing launcher $d.desktop"
+done
+grep -q '^video/mp4=vlc.desktop' /etc/xdg/mimeapps.list || err "VLC not default video player"
+[ "$(readlink -f /etc/alternatives/x-www-browser)" = /usr/local/bin/kestrel-browser ] || err "x-www-browser not set"
+command -v firefox-esr >/dev/null 2>&1 && err "Firefox still installed"
+ls /usr/lib/*/gnome-software/plugins-*/libgs_plugin_packagekit.so >/dev/null 2>&1 || err "GNOME Software lacks PackageKit plugin"
+command -v pkcon >/dev/null 2>&1 || err "packagekit missing"
+systemctl is-enabled kestrel-flatpak-update.timer >/dev/null 2>&1 || err "flatpak update timer not enabled"
+apt-config dump | grep -q 'codename=${distro_codename}-updates' || err "trixie-updates not in unattended origins"
+apt-config dump | grep -q 'label=Debian-Security' || err "Debian security origin missing from unattended-upgrades"
+echo "I: verify: unattended-upgrades origins:"; apt-config dump | grep -A0 'Origins-Pattern::' | sed 's/^/I:   /'
+[ -f /usr/share/xfce4/helpers/google-chrome.desktop ] && echo "I: verify: Xfce has a google-chrome helper" || echo "W: verify: no Xfce google-chrome helper (mimeapps/x-www-browser still apply)"
 
 # 2c. Audio jack-fallback profile in place (DEF-022).
 u=/usr/share/alsa/ucm2

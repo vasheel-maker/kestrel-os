@@ -5,8 +5,8 @@ set -e
 d=/etc/skel/.config/xfce4/panel
 mkdir -p "$d"
 pinned=""
-for app in thunar Thunar firefox-esr libreoffice-writer libreoffice-calc \
-           org.gnome.Software xfce4-terminal xfce-settings-manager; do
+for app in thunar Thunar kestrel-chrome libreoffice-writer libreoffice-calc \
+           kestrel-zoom org.gnome.Software xfce4-terminal xfce-settings-manager; do
     f=/usr/share/applications/$app.desktop
     if [ -f "$f" ]; then
         pinned="${pinned}${f};"

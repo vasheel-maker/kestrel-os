@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.8-pre (2026-11-29)
+- VLC is the video and audio player (replaces Celluloid).
+- Google Chrome replaces Firefox, and Zoom is in the dock: both install with one click on first use, from
+  Google and Flathub respectively (their licences don't allow including them on the ISO). D-23.
+- Updates: GNOME Software can now show and install system updates (PackageKit); Flatpak apps update daily;
+  Debian's trixie-updates and Chrome updates install automatically. DEF-023.
+
+## 0.1.7-pre (2026-11-28)
+- Internal microphone chosen by default (jack-detection fallback in the audio profile). DEF-022.
+- Includes 0.1.5/0.1.6: touchpad back after tablet mode (DEF-020); volume, brightness and mute keys (DEF-021).
+
 ## 0.1.2-pre (2026-11-28), session 3. Not built.
 - Tablet use made mandatory (owner requirement): automatic rotation with touch alignment and touchpad
   disabling (kestrel-autorotate + iio-sensor-proxy), Onboard on-screen keyboard (top bar, login, unlock),

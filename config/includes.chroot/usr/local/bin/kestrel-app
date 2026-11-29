@@ -1,0 +1,61 @@
+#!/bin/bash
+# kestrel-app chrome|zoom [args] - open Google Chrome or Zoom, offering a
+# one-click install the first time (D-23). Neither app may be redistributed
+# on the Kestrel ISO, so each is fetched from its official source on demand.
+set -u
+app=${1:-}
+[ $# -gt 0 ] && shift
+
+case "$app" in
+chrome)
+    name="Google Chrome"; size="over 100 MB"; probe=https://dl.google.com/
+    terms="https://www.google.com/chrome/terms/"
+    desktop=/usr/share/applications/google-chrome.desktop
+    is_installed() { command -v google-chrome-stable >/dev/null 2>&1; }
+    run() { exec google-chrome-stable "$@"; } ;;
+zoom)
+    name="Zoom"; size="a few hundred MB the first time"; probe=https://dl.flathub.org/
+    terms="https://www.zoom.com/en/trust/terms/"
+    desktop=/var/lib/flatpak/exports/share/applications/us.zoom.Zoom.desktop
+    is_installed() { flatpak info --system us.zoom.Zoom >/dev/null 2>&1; }
+    run() { exec flatpak run us.zoom.Zoom "$@"; } ;;
+*)
+    echo "usage: kestrel-app chrome|zoom [args]" >&2; exit 2 ;;
+esac
+
+is_installed && run "$@"
+
+zenity --question --title="Install $name" --width=420 \
+    --text="$name is not installed yet.\n\nInstall it now? It needs an internet connection and downloads $size.\n\nBy installing, you accept the terms of $name:\n$terms" \
+    --ok-label="Install" --cancel-label="Not now" || exit 0
+
+if ! curl -fsI --max-time 10 "$probe" >/dev/null 2>&1; then
+    zenity --error --width=380 --title="No internet connection" \
+        --text="Kestrel could not reach the download server.\n\nConnect to Wi-Fi (network icon, top right) and try again."
+    exit 1
+fi
+
+log="$HOME/kestrel-app-install.log"
+st=$(mktemp)
+if sudo -n true 2>/dev/null; then priv=(sudo -n); else priv=(pkexec); fi
+{
+    "${priv[@]}" /usr/local/sbin/kestrel-install-app "$app" >"$log" 2>&1
+    echo $? >"$st"
+    echo 100
+} | zenity --progress --pulsate --auto-close --no-cancel --width=380 \
+        --title="Installing $name" --text="Installing $name. This can take several minutes..."
+rc=$(cat "$st" 2>/dev/null || echo 1); rm -f "$st"
+
+if [ "$rc" != 0 ] || ! is_installed; then
+    zenity --error --width=400 --title="Installation did not finish" \
+        --text="$name could not be installed.\n\nDetails were saved in:\n$log"
+    exit 1
+fi
+
+# Point the dock at the real app so its windows group under one icon.
+rc_file="$HOME/.config/xfce4/panel/docklike-20.rc"
+if [ -f "$desktop" ] && [ -f "$rc_file" ]; then
+    sed -i "s#/usr/share/applications/kestrel-$app.desktop#$desktop#" "$rc_file"
+    (xfce4-panel -r >/dev/null 2>&1 &)
+fi
+run "$@"

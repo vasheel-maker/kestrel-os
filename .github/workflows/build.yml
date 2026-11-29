@@ -34,6 +34,7 @@ jobs:
           sudo apt-get install -y -qq shellcheck libxml2-utils
           bash tests/test_sanitise.sh
           bash tests/test_autorotate.sh
+          bash tests/test_kestrel_app.sh
           bash tests/lint.sh
 
       - name: Free disk space

@@ -1,0 +1,33 @@
+#!/bin/bash
+# Root half of kestrel-app (D-23). Installs exactly one of two known apps
+# from its official source. Takes no URLs or package names from the caller.
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+[ "$(id -u)" -eq 0 ] || { echo "kestrel-install-app: must run as root" >&2; exit 1; }
+
+case "${1:-}" in
+chrome)
+    # Google's documented install route for Debian. The package adds Google's
+    # signed apt repository, so later updates arrive like any system update.
+    tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+    curl -fL --proto '=https' --tlsv1.2 --retry 2 -o "$tmp/chrome.deb" \
+        https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+    [ "$(dpkg-deb -f "$tmp/chrome.deb" Package)" = google-chrome-stable ] || {
+        echo "kestrel-install-app: downloaded file is not google-chrome-stable" >&2; exit 1; }
+    chmod 0755 "$tmp"; chmod 0644 "$tmp/chrome.deb"   # readable by apt's _apt user
+    apt-get update
+    DEBIAN_FRONTEND=noninteractive apt-get install -y "$tmp/chrome.deb"
+    # Hide the "installs on first use" menu entry now that the real one exists.
+    mkdir -p /usr/local/share/applications
+    sed '/^NoDisplay=/d; s/^\[Desktop Entry\]$/[Desktop Entry]\nNoDisplay=true/' \
+        /usr/share/applications/kestrel-chrome.desktop > /usr/local/share/applications/kestrel-chrome.desktop
+    ;;
+zoom)
+    flatpak install --system --noninteractive -y flathub us.zoom.Zoom
+    mkdir -p /usr/local/share/applications
+    sed '/^NoDisplay=/d; s/^\[Desktop Entry\]$/[Desktop Entry]\nNoDisplay=true/' \
+        /usr/share/applications/kestrel-zoom.desktop > /usr/local/share/applications/kestrel-zoom.desktop
+    ;;
+*)
+    echo "usage: kestrel-install-app chrome|zoom" >&2; exit 2 ;;
+esac
