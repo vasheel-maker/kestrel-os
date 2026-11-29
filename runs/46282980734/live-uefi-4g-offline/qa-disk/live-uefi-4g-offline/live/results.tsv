@@ -1,0 +1,79 @@
+ENV-RES	display	INFO	active mode 1366x768
+PERF-IDLE-WRITES	performance	INFO	idle disk writes over 120 s: 0 KiB
+PERF-BOOT	performance	INFO	Startup finished in 2.752s (kernel) + 8.128s (userspace) = 10.881s 
+PERF-IDLE-RAM	performance	INFO	used 842 MiB of 3915, available 3073
+PERF-IDLE-CPU	performance	INFO	vmstat idle%: 100
+PERF-PROCS	performance	INFO	147 processes, 18 running services
+LOG-FAILED	services	PASS	no failed systemd units
+LOG-ERR	logs	INFO	2 priority<=3 journal lines; kernel: 0
+INV-PKGS	inventory	INFO	1190 packages
+APP-calamares-install-debian	applications	INFO	not launched: destructive or session action
+APP-xfce4-session-logout	applications	INFO	not launched: destructive or session action
+APP-libreoffice-calc	applications	PASS	LibreOffice Calc; cold median 3.43s, warm median 0.37s; window ok, fits screen
+APP-libreoffice-writer	applications	PASS	LibreOffice Writer; cold median 3.43s, warm median 0.39s; window ok, fits screen
+APP-org.gnome.Software	applications	FAIL	Software; cold median 0.71s, warm median 0.21s; window larger than screen [105, -28, 1322, 863]
+APP-thunar	applications	PASS	Thunar File Manager; cold median 0.55s, warm median 0.24s; window ok, fits screen
+APP-xfce-settings-manager	applications	PASS	Settings Manager; cold median 0.83s, warm median 0.2s; window ok, fits screen
+APP-xfce4-terminal	applications	PASS	Xfce Terminal; cold median 0.53s, warm median 0.21s; window ok, fits screen
+APP-atril	applications	PASS	Atril Document Viewer; cold median 1.29s, warm median 0.21s; window ok, fits screen
+APP-blueman-adapters	applications	FAIL	Bluetooth Adapters; cold median Nones, warm median Nones; no window in 2/2
+APP-blueman-manager	applications	PASS	Bluetooth Manager; cold median 0.99s, warm median 0.37s; window ok, fits screen
+APP-galculator	applications	PASS	Galculator; cold median 0.69s, warm median 0.21s; window ok, fits screen
+APP-gparted	applications	PASS	GParted; cold median 1.62s, warm median 0.53s; window ok, fits screen
+APP-gufw	applications	PASS	Firewall Configuration; cold median 2.48s, warm median 0.66s; window ok, fits screen
+APP-kestrel-chrome	applications	PASS	Google Chrome; cold median 0.97s, warm median 0.36s; window ok, fits screen
+APP-kestrel-keyboard-toggle	applications	PASS	On-screen keyboard; cold median 1.13s, warm median 0.51s; window ok, fits screen
+APP-kestrel-rotation-lock	applications	FAIL	Rotation lock; cold median 0.22s, warm median 0.2s; window larger than screen [0, 0, 0, 0]; window gone within 8 s
+APP-kestrel-usb-creator	applications	PASS	USB Creator; cold median 0.98s, warm median 0.36s; window ok, fits screen
+APP-kestrel-zoom	applications	PASS	Zoom; cold median 1.12s, warm median 0.36s; window ok, fits screen
+APP-libreoffice-startcenter	applications	PASS	LibreOffice; cold median 3.12s, warm median 0.38s; window ok, fits screen
+APP-lightdm-gtk-greeter-settings	applications	PASS	LightDM GTK Greeter settings; cold median 1.13s, warm median 0.36s; window ok, fits screen
+APP-nm-connection-editor	applications	PASS	Advanced Network Configuration; cold median 0.67s, warm median 0.22s; window ok, fits screen
+APP-onboard-settings	applications	PASS	Onboard Settings; cold median 1.28s, warm median 0.51s; window ok, fits screen
+APP-onboard	applications	PASS	Onboard; cold median 1.13s, warm median 0.51s; window ok, fits screen
+APP-org.gnome.DejaDup	applications	PASS	Backups; cold median 0.96s, warm median 0.36s; window ok, fits screen
+APP-org.gnome.DiskUtility	applications	PASS	Disks; cold median 0.81s, warm median 0.37s; window ok, fits screen
+APP-org.pulseaudio.pavucontrol	applications	PASS	Volume Control; cold median 0.98s, warm median 0.2s; window ok, fits screen
+APP-org.xfce.mousepad-settings	applications	PASS	Text Editor Settings; cold median 0.69s, warm median 0.2s; window ok, fits screen
+APP-org.xfce.mousepad	applications	PASS	Mousepad; cold median 0.67s, warm median 0.21s; window ok, fits screen
+APP-org.xfce.ristretto	applications	PASS	Ristretto Image Viewer; cold median 1.13s, warm median 0.23s; window ok, fits screen
+APP-panel-preferences	applications	PASS	Panel; cold median 0.68s, warm median 0.22s; window ok, fits screen
+APP-system-config-printer	applications	PASS	Print Settings; cold median 1.44s, warm median 0.66s; window ok, fits screen
+APP-thunar-bulk-rename	applications	PASS	Bulk Rename; cold median 0.52s, warm median 0.21s; window ok, fits screen
+APP-thunar-settings	applications	PASS	Thunar Preferences; cold median 0.38s, warm median 0.21s; window ok, fits screen
+APP-thunar-volman-settings	applications	PASS	Removable Drives and Media; cold median 0.67s, warm median 0.21s; window ok, fits screen
+APP-vlc	applications	FAIL	VLC media player; cold median 1.31s, warm median 0.36s; no window in 3/6
+APP-xarchiver	applications	PASS	Xarchiver; cold median 0.68s, warm median 0.22s; window ok, fits screen
+APP-xfce-backdrop-settings	applications	PASS	Desktop; cold median 0.68s, warm median 0.2s; window ok, fits screen
+APP-xfce-display-settings	applications	PASS	Display; cold median 0.67s, warm median 0.2s; window ok, fits screen
+APP-xfce-keyboard-settings	applications	PASS	Keyboard; cold median 0.68s, warm median 0.36s; window ok, fits screen
+APP-xfce-mouse-settings	applications	PASS	Mouse and Touchpad; cold median 0.67s, warm median 0.21s; window ok, fits screen
+APP-xfce-session-settings	applications	PASS	Session and Startup; cold median 0.7s, warm median 0.2s; window ok, fits screen
+APP-xfce-ui-settings	applications	PASS	Appearance; cold median 0.69s, warm median 0.22s; window ok, fits screen
+APP-xfce-wm-settings	applications	PASS	Window Manager; cold median 0.68s, warm median 0.21s; window ok, fits screen
+APP-xfce-wmtweaks-settings	applications	PASS	Window Manager Tweaks; cold median 0.68s, warm median 0.22s; window ok, fits screen
+APP-xfce-workspaces-settings	applications	PASS	Workspaces; cold median 0.67s, warm median 0.22s; window ok, fits screen
+APP-xfce4-accessibility-settings	applications	PASS	Accessibility; cold median 0.69s, warm median 0.2s; window ok, fits screen
+APP-xfce4-appfinder	applications	PASS	Application Finder; cold median 0.68s, warm median 0.21s; window ok, fits screen
+APP-xfce4-color-settings	applications	PASS	Color Profiles; cold median 0.68s, warm median 0.21s; window ok, fits screen
+APP-xfce4-file-manager	applications	PASS	File Manager; cold median 0.52s, warm median 0.21s; window ok, fits screen
+APP-xfce4-mail-reader	applications	PASS	Mail Reader; cold median 0.54s, warm median 0.21s; window ok, fits screen
+APP-xfce4-mime-settings	applications	PASS	Default Applications; cold median 0.67s, warm median 0.2s; window ok, fits screen
+APP-xfce4-notifyd-config	applications	PASS	Notifications; cold median 0.67s, warm median 0.2s; window ok, fits screen
+APP-xfce4-power-manager-settings	applications	PASS	Power Manager; cold median 0.68s, warm median 0.2s; window ok, fits screen
+APP-xfce4-run	applications	PASS	Run Program...; cold median 0.37s, warm median 0.2s; window ok, fits screen
+APP-xfce4-screensaver-preferences	applications	PASS	Xfce Screensaver; cold median 1.14s, warm median 0.36s; window ok, fits screen
+APP-xfce4-screenshooter	applications	PASS	Screenshot; cold median 0.67s, warm median 0.21s; window ok, fits screen
+APP-xfce4-settings-editor	applications	PASS	Settings Editor; cold median 0.54s, warm median 0.21s; window ok, fits screen
+APP-xfce4-taskmanager	applications	PASS	Task Manager; cold median 0.7s, warm median 0.21s; window ok, fits screen
+APP-xfce4-terminal-emulator	applications	PASS	Terminal Emulator; cold median 0.53s, warm median 0.2s; window ok, fits screen
+APP-xfce4-terminal-settings	applications	PASS	Xfce Terminal Settings; cold median 0.82s, warm median 0.37s; window ok, fits screen
+APP-xfce4-web-browser	applications	PASS	Web Browser; cold median 0.97s, warm median 0.36s; window ok, fits screen
+NET-DNS	network	FAIL	DNS resolution (deb.debian.org)
+NET-HTTPS	network	FAIL	HTTPS to deb.debian.org
+NET-NMSTATE	network	FAIL	NetworkManager reports connected
+I18N-FR	i18n	PASS	French UTF-8 locale available (fr_FR.UTF-8)
+I18N-LOFR	i18n	PASS	LibreOffice French UI and French spell checking installed
+A11Y-OSK	accessibility	PASS	on-screen keyboard installed (onboard)
+A11Y-SR	accessibility	FAIL	screen reader installed (orca)
+A11Y-HC	accessibility	FAIL	a high-contrast GTK theme installed

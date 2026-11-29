@@ -1,0 +1,23 @@
+16:20:27 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/live-uefi-4g-offline/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/live-uefi-4g-offline/screens/.work/vars.fd -nic none -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d -drive file=work/qa.img,if=virtio,format=raw,cache=directsync
+16:20:29 step: wait 12
+16:20:41 step: shot boot-menu
+16:20:41 step: key ret
+16:20:41 step: wait 25
+16:21:06 step: shot boot-25s
+16:21:06 step: wait 50
+16:21:56 step: shot boot-75s
+16:21:56 step: wait 60
+16:22:56 step: shot live-desktop
+16:22:56 step: expect-alive boot
+16:22:56 step: key ctrl-alt-t
+16:22:56 step: wait 8
+16:23:04 step: shot terminal
+16:23:04 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh live || { lsblk; sudo blkid; }'
+16:23:10 step: key ret
+16:23:10 step: waitqa out/live-uefi-4g-offline/live/progress.txt 300
+16:23:10 qa marker out/live-uefi-4g-offline/live/progress.txt after 0s
+16:23:10 step: wait 20
+16:23:30 step: shot probe-started
+16:23:30 step: waitqa out/live-uefi-4g-offline/live/DONE 7200
+16:59:21 qa marker out/live-uefi-4g-offline/live/DONE after 2152s
+16:59:21 step: shot probe-finished

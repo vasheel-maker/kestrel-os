@@ -1,0 +1,221 @@
+$ systemd-analyze
+Startup finished in 2.752s (kernel) + 8.128s (userspace) = 10.881s 
+graphical.target reached after 8.128s in userspace.
+[exit 0]
+$ systemd-analyze blame --no-pager
+3.959s ldconfig.service
+3.445s live-config.service
+1.711s blueman-mechanism.service
+1.225s systemd-random-seed.service
+1.134s dev-sr0.device
+1.066s console-setup.service
+ 817ms ufw.service
+ 801ms dev-loop0.device
+ 537ms systemd-hwdb-update.service
+ 403ms udisks2.service
+ 372ms accounts-daemon.service
+ 333ms NetworkManager.service
+ 276ms user@1000.service
+ 263ms systemd-modules-load.service
+ 192ms wpa_supplicant.service
+ 192ms networking.service
+ 187ms polkit.service
+ 185ms systemd-binfmt.service
+ 182ms systemd-tmpfiles-setup.service
+ 143ms plymouth-start.service
+ 142ms systemd-journal-catalog-update.service
+ 142ms avahi-daemon.service
+ 129ms systemd-journald.service
+ 120ms lightdm.service
+ 110ms plymouth-quit-wait.service
+ 108ms systemd-logind.service
+  97ms systemd-udev-trigger.service
+  94ms systemd-tmpfiles-setup-dev-early.service
+  91ms dbus.service
+  88ms upower.service
+  88ms systemd-zram-setup@zram0.service
+  77ms systemd-timesyncd.service
+  74ms systemd-hostnamed.service
+  64ms proc-sys-fs-binfmt_misc.mount
+  62ms systemd-sysusers.service
+  61ms systemd-udev-load-credentials.service
+  60ms systemd-udevd.service
+  60ms systemd-remount-fs.service
+  59ms cups.service
+  58ms dev-hugepages.mount
+  58ms e2scrub_reap.service
+  57ms systemd-journal-flush.service
+  57ms dev-mqueue.mount
+  56ms run-lock.mount
+  52ms sys-kernel-debug.mount
+  51ms sys-kernel-tracing.mount
+  49ms alsa-restore.service
+  48ms dev-zram0.swap
+  48ms sys-fs-fuse-connections.mount
+  47ms systemd-sysctl.service
+  46ms keyboard-setup.service
+  40ms kmod-static-nodes.service
+  39ms plymouth-read-write.service
+  38ms sys-kernel-config.mount
+  36ms systemd-user-sessions.service
+  32ms modprobe@configfs.service
+  30ms modprobe@drm.service
+  29ms tmp.mount
+  29ms user-runtime-dir@1000.service
+  26ms systemd-tmpfiles-setup-dev.service
+  26ms systemd-update-done.service
+  24ms ifupdown-pre.service
+  23ms modprobe@fuse.service
+  23ms modprobe@efi_pstore.service
+[exit 0]
+$ systemd-analyze critical-chain --no-pager
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+graphical.target @8.128s
+└─multi-user.target @8.128s
+  └─blueman-mechanism.service @6.416s +1.711s
+    └─basic.target @6.408s
+      └─sockets.target @6.408s
+        └─systemd-hostnamed.socket @6.408s
+          └─sysinit.target @6.407s
+            └─systemd-update-done.service @6.380s +26ms
+              └─ldconfig.service @2.419s +3.959s
+                └─systemd-tmpfiles-setup.service @2.233s +182ms
+                  └─local-fs.target @2.199s
+                    └─tmp.mount @2.166s +29ms
+                      └─swap.target @2.016s
+                        └─dev-zram0.swap @1.967s +48ms
+                          └─systemd-zram-setup@zram0.service @1.867s +88ms
+                            └─dev-zram0.device @1.861s
+[exit 0]
+$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:            3915         849        2472          55         931        3066
+Swap:           1957           0        1957
+[exit 0]
+$ vmstat 2 30
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 0  0      0 2531940   1840 952232    0    0  1622     0  291    4  2  3 94  1  0  0
+ 0  0      0 2531724   1840 952268    0    0     0     0   65   40  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952268    0    0     0     0   36   29  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952268    0    0     0     1   59   61  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952268    0    0     0     0   40   33  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952268    0    0     0     0   34   27  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952268    0    0     0     1   46   32  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   52   57  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   37   28  0  0 100  0  0  0
+ 2  0      0 2531676   1840 952272    0    0     0     2   61   39  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   38   31  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   37   29  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     1   48   33  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   37   28  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   35   29  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     1   53   40  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   40   30  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   38   27  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     1   63   57  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   50   40  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   42   33  0  0 100  0  0  0
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 0  0      0 2531676   1840 952272    0    0     0     1   56   35  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   40   32  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   39   30  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     1   54   39  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   39   30  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   35   29  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     1   52   35  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   35   27  0  0 100  0  0  0
+ 0  0      0 2531676   1840 952272    0    0     0     0   42   33  0  0 100  0  0  0
+[exit 0]
+$ zramctl
+timeout: failed to run command ‘zramctl’: No such file or directory
+[exit 127]
+$ swapon --show
+timeout: failed to run command ‘swapon’: No such file or directory
+[exit 127]
+$ bash -c ps -eo rss,pcpu,comm --sort=-rss | head -30; echo; echo processes: $(ps -e --no-headers | wc -l)
+  RSS %CPU COMMAND
+135540 0.1 xfwm4
+116244 0.6 Xorg
+81772  0.0 xfce4-session
+61532  0.1 blueman-applet
+43488  0.0 applet.py
+43476  0.0 xfdesktop
+40852  0.0 xfce4-panel
+40536  0.1 xfce4-terminal
+39876  0.0 wrapper-2.0
+38888  0.0 wrapper-2.0
+38680  0.0 wrapper-2.0
+37424  0.0 nm-applet
+36644  0.0 wrapper-2.0
+36032  0.1 unattended-upgr
+35276  0.0 wrapper-2.0
+30108  0.0 wrapper-2.0
+28180  0.0 xfsettingsd
+26564  0.0 wrapper-2.0
+26364  0.0 xfce4-screensav
+26352  0.0 Thunar
+20296  0.0 xfce4-notifyd
+20172  0.0 xdg-desktop-por
+19704  0.0 NetworkManager
+19176  0.0 wireplumber
+18932  0.0 xdg-desktop-por
+18732  0.0 obexd
+17940  0.0 xfce4-power-man
+16884  0.0 polkit-mate-aut
+14532  0.4 systemd
+
+processes: 162
+[exit 0]
+$ systemctl list-units --type=service --state=running --no-pager --no-legend
+  accounts-daemon.service     loaded active running Accounts Service
+  avahi-daemon.service        loaded active running Avahi mDNS/DNS-SD Stack
+  cron.service                loaded active running Regular background program processing daemon
+  cups.service                loaded active running CUPS Scheduler
+  dbus.service                loaded active running D-Bus System Message Bus
+  getty@tty1.service          loaded active running Getty on tty1
+  lightdm.service             loaded active running Light Display Manager
+  NetworkManager.service      loaded active running Network Manager
+  polkit.service              loaded active running Authorization Manager
+  systemd-journald.service    loaded active running Journal Service
+  systemd-logind.service      loaded active running User Login Management
+  systemd-timesyncd.service   loaded active running Network Time Synchronization
+  systemd-udevd.service       loaded active running Rule-based Manager for Device Events and Files
+  udisks2.service             loaded active running Disk Manager
+  unattended-upgrades.service loaded active running Unattended Upgrades Shutdown
+  upower.service              loaded active running Daemon for power management
+  user@1000.service           loaded active running User Manager for UID 1000
+  wpa_supplicant.service      loaded active running WPA supplicant
+[exit 0]
+$ bash -c systemctl list-unit-files --state=enabled --no-pager --no-legend | wc -l
+34
+[exit 0]
+$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+udev            1.9G     0  1.9G   0% /dev
+tmpfs           392M  736K  391M   1% /run
+/dev/sr0        1.1G  1.1G     0 100% /run/live/medium
+/dev/loop0      952M  952M     0 100% /run/live/rootfs/filesystem.squashfs
+tmpfs           2.0G   43M  1.9G   3% /run/live/overlay
+overlay         2.0G   43M  1.9G   3% /
+tmpfs           2.0G     0  2.0G   0% /dev/shm
+efivarfs        256K   17K  235K   7% /sys/firmware/efi/efivars
+tmpfs           5.0M  8.0K  5.0M   1% /run/lock
+tmpfs           1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           2.0G   24K  2.0G   1% /tmp
+tmpfs           1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           392M  100K  392M   1% /run/user/1000
+/dev/vda        3.0G  1.2M  3.0G   1% /mnt
+[exit 0]
+$ sudo -n du -xsh /
+0	/
+[exit 0]
+$ journalctl --disk-usage
+Hint: You are currently not seeing messages from other users and the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+Archived and active journals take up 8M in the file system.
+[exit 0]

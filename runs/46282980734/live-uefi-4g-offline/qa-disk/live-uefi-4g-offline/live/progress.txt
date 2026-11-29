@@ -1,0 +1,11 @@
+16:23:09 start
+16:23:09 0 environment
+16:23:09 1 security baseline (before any harness change)
+16:23:10 2 idle performance
+16:28:10 3 logs
+16:28:10 4 inventory
+16:28:10 5 application sweep
+16:59:16 live network
+16:59:16 6 network
+16:59:16 7 locale, accessibility
+16:59:16 done-live
