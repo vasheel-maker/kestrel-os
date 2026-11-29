@@ -1,0 +1,7 @@
+# Packages placed in the ISO's own package pool (not installed in the live
+# system). Debian's installer step "bootloader-config" runs
+# `apt-get install grub-efi` inside the new system using only the USB stick
+# as a package source; without these, every installation failed with
+# "Package grub-efi is not available" and left an unbootable disk (DEF-032).
+grub-efi
+grub-efi-amd64

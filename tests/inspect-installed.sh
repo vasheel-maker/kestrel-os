@@ -24,18 +24,19 @@ echo "== release"
 -cat /etc/kestrel/release
 -cat /etc/os-release
 echo "== EFI"
+-mount-ro /dev/sda1 /boot/efi
 -find /boot/efi/EFI
 echo "== /etc/default/grub"
 -cat /etc/default/grub
 echo "== sudoers.d"
 -ls /etc/sudoers.d
 echo "== users (uid >= 1000)"
--grep-lines ":[0-9][0-9][0-9][0-9]:" /etc/passwd
+-grep ":[0-9][0-9][0-9][0-9]:" /etc/passwd
 -grep ^sudo: /etc/group
 echo "== lightdm autologin"
--grep-lines autologin /etc/lightdm/lightdm.conf
+-grep autologin /etc/lightdm/lightdm.conf
 echo "== live/installer packages still installed"
--grep-lines "^Package: \(calamares\|live-boot\|live-config\|user-setup\|calamares-settings-debian\)$" /var/lib/dpkg/status
+-egrep "^Package: (calamares|live-boot|live-config|user-setup|calamares-settings-debian)$" /var/lib/dpkg/status
 echo "== diversions"
 -cat /var/lib/dpkg/diversions
 echo "== kestrel files"
@@ -56,7 +57,7 @@ echo "== encryption"
 -ll /boot
 -ll /crypto_keyfile.bin
 echo "== ufw"
--grep-lines ^ENABLED /etc/ufw/ufw.conf
+-grep ^ENABLED /etc/ufw/ufw.conf
 GF
 if grep -q "no operating system was found" "$dump"; then
     cat "$dump"; echo "FAIL: no installed system on the disk (did the installation run?)"; exit 1
@@ -76,6 +77,10 @@ lacks() { if grep -qE -- "$2" "$dump"; then bad "$1"; else pass "$1"; fi; }
 after() { grep -A1 -- "^$1:\$" "$dump" | sed -n 2p; }
 # Sanity: the dump must come from a real inspection, or every check is void.
 grep -q '^== /etc/fstab$' "$dump" || { echo "FAIL: inspection output incomplete"; exit 1; }
+# A guestfish command the tool doesn't know means a check silently read nothing.
+if grep -qE 'unknown command|syntax error' "$dump"; then
+    grep -E 'unknown command|syntax error' "$dump"; echo "FAIL: inspection script used an invalid command (results void)"; exit 1
+fi
 has   "root filesystem in fstab"                 '[[:space:]]/[[:space:]]+ext4'
 has   "EFI partition in fstab"                   '/boot/efi[[:space:]]+vfat'
 has   "Kestrel release file"                     '^KESTREL_|^NAME="?Kestrel'
@@ -90,7 +95,7 @@ lacks "no live sudo rule"                        '^live$'
 lacks "installer settings removed"               '^Package: calamares-settings-debian$'
 lacks "live-boot removed"                        '^Package: live-boot$'
 lacks "live-config removed"                      '^Package: live-config$'
-lacks "no SSH host keys"                         'ssh_host_'
+lacks "no SSH host keys"                         '^/etc/ssh/ssh_host_'
 lacks "no automatic login"                       '^autologin-user=[^[:space:]]'
 # Encrypted installs keep an unlock key inside the initramfs, so every initramfs
 # and the key file must be readable by root only (CVE-2019-13179).

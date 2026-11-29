@@ -73,6 +73,14 @@ expect_fail "audio jack fallback"   '/HiFi.conf.debian/d'
 expect_fail "USB Creator present"   '/^kestrel-usb-creator$/d'
 expect_fail "ufw enabled"           's/ENABLED=yes/ENABLED=no/'
 expect_fail "no SSH host keys"      's/^== identity$/&\n\/etc\/ssh\/ssh_host_ed25519_key/'
+# guestfish's error text mentions the glob: that alone must not fail the check
+sed 's/^== identity$/&\n*stdin*:34: libguestfs: error: ls0: opendir: \/etc\/ssh\/ssh_host_*: No such file or directory/' "$w/good" > "$w/sshglob"
+o=$(bash "$insp" --from-dump "$w/sshglob" 2>&1); r=$?
+[ "$r" = 0 ] && ok || no "SSH check ignores guestfish's own error text"
+# an invalid guestfish command voids the whole run
+sed 's/^== ufw$/&\ngrep-lines: unknown command/' "$w/good" > "$w/badcmd"
+o=$(bash "$insp" --from-dump "$w/badcmd" 2>&1); r=$?
+[ "$r" != 0 ] && grep -q "invalid command" <<< "$o" && ok || no "invalid guestfish command voids the run"
 
 # Encrypted install: initramfs and key file must be root-only.
 enc_block='/^== encryption$/a luks-1234 UUID=abcd /crypto_keyfile.bin luks,keyscript=/bin/cat\n-rw------- 1 0 0 31000000 Nov 29 04:00 initrd.img-6.12.118+deb13-amd64\n-rw------- 1 0 0 512 Nov 29 04:00 /crypto_keyfile.bin'

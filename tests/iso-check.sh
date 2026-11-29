@@ -108,6 +108,12 @@ ABSENT="$(grep -oE '[^ ]*(nvidia|amdgpu-pro|broadcom-sta)[^ ]*' "$WORK/sq.list" 
 if [ -n "$ABSENT" ]; then warn "No userspace drivers for absent GPUs/Wi-Fi" "e.g. $ABSENT"; else ok "No userspace drivers for absent GPUs/Wi-Fi (kernel modules ignored: they cost disk, not RAM - D-05)"; fi
 SNAPD=$(grep -cE 'usr/lib/snapd/snapd$' "$WORK/sq.list"); [ "$SNAPD" -eq 0 ] && ok "snapd not pre-installed (on-demand by design)" || warn "snapd not pre-installed" "present"
 
+# --- 6b. Package pool the installer needs offline (DEF-032) --------------------
+POOL="$(xorriso -indev "$ISO" -find /pool -name '*.deb' 2>/dev/null | tr -d "'")"
+echo "$POOL" | grep -qE '/grub-efi-amd64_[^/]*\.deb$' && ok "ISO pool has grub-efi-amd64 (installer bootloader step)" || bad "ISO pool has grub-efi-amd64 (installer bootloader step)" "$(echo "$POOL" | grep -c .) packages in pool"
+echo "$POOL" | grep -qE '/grub-efi_[^/]*\.deb$' && ok "ISO pool has grub-efi" || bad "ISO pool has grub-efi"
+xorriso -indev "$ISO" -find /dists -name 'Packages*' 2>/dev/null | grep -q . && ok "ISO pool has a package index" || bad "ISO pool has a package index"
+
 # --- 7. initramfs can boot from USB ------------------------------------------
 FIRST_INITRD="$(echo "$INITRDS" | head -n1)"
 if command -v lsinitramfs >/dev/null && [ -n "$FIRST_INITRD" ]; then
