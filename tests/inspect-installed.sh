@@ -51,6 +51,10 @@ echo "== identity"
 -glob ls /etc/ssh/ssh_host_*
 echo "snakeoil-key:"
 -is-file /etc/ssl/private/ssl-cert-snakeoil.key
+echo "== encryption"
+-cat /etc/crypttab
+-ll /boot
+-ll /crypto_keyfile.bin
 echo "== ufw"
 -grep-lines ^ENABLED /etc/ufw/ufw.conf
 GF
@@ -88,6 +92,13 @@ lacks "live-boot removed"                        '^Package: live-boot$'
 lacks "live-config removed"                      '^Package: live-config$'
 lacks "no SSH host keys"                         'ssh_host_'
 lacks "no automatic login"                       '^autologin-user=[^[:space:]]'
+# Encrypted installs keep an unlock key inside the initramfs, so every initramfs
+# and the key file must be readable by root only (CVE-2019-13179).
+if grep -qE '^[^#[:space:]]+[[:space:]]+UUID=' <(sed -n '/^== encryption$/,/^== ufw$/p' "$dump"); then
+    lsl() { grep -E '^[-l][rwxsStT-]{9}[.+]? ' "$dump"; }   # file-listing lines only
+    if lsl | grep -E 'initrd\.img' | grep -qvE '^-rw-------'; then bad "initramfs readable by root only (encrypted)"; else pass "initramfs readable by root only (encrypted)"; fi
+    if ! lsl | grep -qE 'crypto_keyfile\.bin' || lsl | grep -E 'crypto_keyfile\.bin' | grep -qvE '^-r[w-]-------'; then bad "unlock key file readable by root only"; else pass "unlock key file readable by root only"; fi
+fi
 [ "$(after snakeoil-key)" = false ] && pass "no snakeoil TLS key" || bad "no snakeoil TLS key"
 [ "$(after hwdb-bin)" = true ] && pass "keyboard hwdb compiled" || bad "keyboard hwdb compiled"
 exit $fail

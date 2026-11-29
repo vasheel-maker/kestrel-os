@@ -46,6 +46,7 @@ true
 == identity
 snakeoil-key:
 false
+== encryption
 == ufw
 ENABLED=yes
 D
@@ -72,6 +73,15 @@ expect_fail "audio jack fallback"   '/HiFi.conf.debian/d'
 expect_fail "USB Creator present"   '/^kestrel-usb-creator$/d'
 expect_fail "ufw enabled"           's/ENABLED=yes/ENABLED=no/'
 expect_fail "no SSH host keys"      's/^== identity$/&\n\/etc\/ssh\/ssh_host_ed25519_key/'
+
+# Encrypted install: initramfs and key file must be root-only.
+enc_block='/^== encryption$/a luks-1234 UUID=abcd /crypto_keyfile.bin luks,keyscript=/bin/cat\n-rw------- 1 0 0 31000000 Nov 29 04:00 initrd.img-6.12.118+deb13-amd64\n-rw------- 1 0 0 512 Nov 29 04:00 /crypto_keyfile.bin'
+sed "$enc_block" "$w/good" > "$w/enc-good"
+o=$(bash "$insp" --from-dump "$w/enc-good" 2>&1); r=$?
+[ "$r" = 0 ] && grep -q "PASS: initramfs readable by root only" <<< "$o" && ok || no "encrypted good sample passes"
+sed "$enc_block" "$w/good" | sed 's/^-rw------- 1 0 0 31000000/-rw-r--r-- 1 0 0 31000000/' > "$w/enc-bad"
+o=$(bash "$insp" --from-dump "$w/enc-bad" 2>&1); r=$?
+[ "$r" != 0 ] && grep -q "FAIL: initramfs readable by root only" <<< "$o" && ok || no "catches world-readable initramfs with key inside"
 
 # Empty or failed inspection must never pass.
 printf 'guestfish: no operating system was found on this disk\n' > "$w/none"
