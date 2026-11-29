@@ -1,0 +1,30 @@
+17:15:27 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1024,yres=768 -display none -qmp unix:evidence/boot-uefi-4g-1024/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/boot-uefi-4g-1024/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d -drive file=work/qa.img,if=virtio,format=raw,cache=directsync
+17:15:28 step: wait 12
+17:15:40 step: shot live-boot-menu
+17:15:40 step: key ret
+17:15:40 step: wait 140
+17:18:00 step: shot live-desktop
+17:18:01 step: expect-alive live boot
+17:18:01 step: click 12 12
+17:18:01 step: wait 3
+17:18:04 step: shot app-menu
+17:18:04 step: key esc
+17:18:04 step: wait 1
+17:18:05 step: click 296 744
+17:18:06 step: wait 40
+17:18:46 step: shot installer-welcome
+17:18:46 step: key alt-n
+17:18:46 step: wait 5
+17:18:51 step: key alt-n
+17:18:51 step: wait 5
+17:18:56 step: key alt-n
+17:18:56 step: wait 8
+17:19:04 step: shot installer-partitions
+17:19:04 step: key alt-c
+17:19:04 step: wait 3
+17:19:07 step: key ret
+17:19:07 step: wait 5
+17:19:12 step: note power button: Xfce asks what to do; choose Shut Down
+17:19:12 step: host true
+17:19:12 step: poweroff-ask 613 354
+17:19:18 powered off 1.5s after Shut Down

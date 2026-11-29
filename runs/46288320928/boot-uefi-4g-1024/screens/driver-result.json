@@ -1,0 +1,8 @@
+{
+ "failures": [],
+ "metrics": {
+  "shutdown_seconds": [
+   1.5
+  ]
+ }
+}
