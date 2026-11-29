@@ -3,8 +3,9 @@
 # Kestrel launch feedback (D-26): a small animated "Opening <app>" pill above
 # the dock while an app starts, plus the standard busy pointer.
 #
-#   launch-feedback.py DESKTOP-FILE         (started by kestrel-launch)
-#   launch-feedback.py --name NAME [--icon ICON]
+#   launch-feedback.py DESKTOP-FILE               (started by kestrel-launch)
+#   launch-feedback.py --title NAME [--icon-name ICON]
+# (Not --name: GTK claims --name/--class for itself and removes them.)
 #
 # Light by design: started only after the app has been launched (it never
 # delays the app), shown only if no window has appeared after SHOW_DELAY_MS
@@ -14,7 +15,11 @@
 import os
 import sys
 
-import gi
+# Read our arguments before GTK loads: importing Gtk runs gtk_init(), which
+# removes options it owns (such as --name) from sys.argv.
+ARGV = list(sys.argv)
+
+import gi  # noqa: E402
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 gi.require_version("Wnck", "3.0")
@@ -51,9 +56,9 @@ def parse_args(argv):
         args = argv[1:]
         while args:
             a = args.pop(0)
-            if a == "--name" and args:
+            if a == "--title" and args:
                 name = args.pop(0)
-            elif a == "--icon" and args:
+            elif a == "--icon-name" and args:
                 icon = Gio.ThemedIcon.new(args.pop(0))
     return name or "app", icon, info
 
@@ -113,7 +118,9 @@ class Feedback:
         spinner.set_size_request(18, 18)
         spinner.start()
         box.pack_start(spinner, False, False, 0)
-        if self.icon is not None:
+        # Only show the icon if the theme can draw it (never a broken image).
+        if self.icon is not None and Gtk.IconTheme.get_default().lookup_by_gicon(
+                self.icon, 24, Gtk.IconLookupFlags.FORCE_SIZE) is not None:
             box.pack_start(Gtk.Image.new_from_gicon(self.icon, Gtk.IconSize.LARGE_TOOLBAR),
                            False, False, 0)
         box.pack_start(Gtk.Label(label="Opening " + self.name), False, False, 0)
@@ -130,7 +137,7 @@ class Feedback:
         win.move(geo.x + (geo.width - w) // 2, geo.y + geo.height - DOCK_CLEARANCE - h)
 
         if composited:
-            win.set_opacity(0.0)
+            Gtk.Widget.set_opacity(win, 0.0)
         win.show()
         self.window = win
         if composited:
@@ -145,7 +152,7 @@ class Feedback:
             state["i"] += 1
             t = state["i"] / steps
             if self.window is not None:
-                self.window.set_opacity(start + (end - start) * min(t, 1.0))
+                Gtk.Widget.set_opacity(self.window, start + (end - start) * min(t, 1.0))
             if t >= 1.0:
                 if then:
                     then()
@@ -160,14 +167,14 @@ class Feedback:
         if self.sn_id:
             Gdk.notify_startup_complete_with_id(self.sn_id)
         if self.window is not None and self.window.get_screen().is_composited():
-            self.fade(self.window.get_opacity(), 0.0, Gtk.main_quit)
+            self.fade(Gtk.Widget.get_opacity(self.window), 0.0, Gtk.main_quit)
         else:
             Gtk.main_quit()
         return False
 
 
 def main():
-    name, icon, info = parse_args(sys.argv)
+    name, icon, info = parse_args(ARGV)
     Feedback(name, icon, info)
     Gtk.main()
 

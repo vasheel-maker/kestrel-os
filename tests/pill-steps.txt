@@ -1,17 +1,23 @@
-# Launch-animation look test (D-26), live session, no install. Shows the pill
-# on its own (no window will open), so it stays up until its 30 s timeout.
+# Launch-animation look test (D-26), live session, no install. The helper is
+# run on its own (no window will open), so the pill stays until stopped.
 wait 12
 key ret
 wait 110
 key ctrl-alt-t
 wait 6
-type python3 /usr/local/lib/kestrel/launch-feedback.py --name Chrome --icon google-chrome
+# 1. As the dock runs it: name and icon from the app's launcher file.
+type python3 /usr/local/lib/kestrel/launch-feedback.py /usr/share/applications/libreoffice-writer.desktop
 key ret
 wait 0.3
-shot pill-0.3s-should-be-hidden
-wait 1.2
-shot pill-1.5s
-wait 1
-shot pill-2.5s
-wait 32
-shot pill-35s-gone
+shot pill-desktop-0.3s-hidden
+wait 1.5
+shot pill-desktop-1.8s
+key ctrl-c
+wait 2
+# 2. Fallback form with an icon that isn't installed: name shown, no icon.
+type python3 /usr/local/lib/kestrel/launch-feedback.py --title Chrome --icon-name google-chrome
+key ret
+wait 1.8
+shot pill-title-1.8s
+wait 33
+shot pill-title-35s-gone

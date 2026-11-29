@@ -29,7 +29,7 @@ feedback() {
     if [ -f "$desktop" ]; then
         setsid -f /usr/bin/python3 /usr/local/lib/kestrel/launch-feedback.py "$desktop" >/dev/null 2>&1 </dev/null
     else
-        setsid -f /usr/bin/python3 /usr/local/lib/kestrel/launch-feedback.py --name "$name" >/dev/null 2>&1 </dev/null
+        setsid -f /usr/bin/python3 /usr/local/lib/kestrel/launch-feedback.py --title "$name" >/dev/null 2>&1 </dev/null
     fi
 }
 
