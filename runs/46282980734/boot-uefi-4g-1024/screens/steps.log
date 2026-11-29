@@ -1,0 +1,27 @@
+16:20:04 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1024,yres=768 -display none -qmp unix:evidence/boot-uefi-4g-1024/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/boot-uefi-4g-1024/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d -drive file=work/qa.img,if=virtio,format=raw,cache=directsync
+16:20:05 step: wait 12
+16:20:17 step: shot boot-menu
+16:20:17 step: key ret
+16:20:17 step: wait 130
+16:22:27 step: shot live-desktop
+16:22:27 step: expect-alive boot
+16:22:27 step: click 12 12
+16:22:28 step: wait 3
+16:22:31 step: shot app-menu
+16:22:31 step: key esc
+16:22:31 step: key alt-f2
+16:22:31 step: wait 4
+16:22:35 step: type 'calamares-install-debian'
+16:22:37 step: key ret
+16:22:37 step: wait 35
+16:23:12 step: shot installer-welcome
+16:23:12 step: key alt-n
+16:23:12 step: wait 5
+16:23:17 step: key alt-n
+16:23:17 step: wait 5
+16:23:22 step: key alt-n
+16:23:22 step: wait 8
+16:23:30 step: shot installer-partitions
+16:23:30 step: poweroff 120
+16:25:30 FAIL: no power-off within 120s of the power button
+16:25:31 powered off after 120.0s
