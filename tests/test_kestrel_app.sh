@@ -3,6 +3,7 @@
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
 app="$here/config/includes.chroot/usr/local/bin/kestrel-app"
+# shellcheck disable=SC2034  # used inside the eval'd test expressions below
 inst="$here/config/includes.chroot/usr/local/sbin/kestrel-install-app"
 pass=0; fail=0
 t() { if eval "$2"; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL: $1"; fi; }
@@ -51,6 +52,7 @@ STUB
 chmod +x "$w/bin/pkexec"
 stub flatpak 'exit 1'
 rc=$(run_app zoom)
+t "install succeeds" '[ "$rc" = 0 ]'
 t "install uses pkexec on fixed helper" 'grep -q "^pkexec /usr/local/sbin/kestrel-install-app zoom$" "$log"'
 t "zoom launched after install" 'grep -q "^flatpak run us.zoom.Zoom" "$log"'
 t "dock re-pin attempted only if desktop file exists" 'grep -q "kestrel-zoom.desktop" "$w/home/.config/xfce4/panel/docklike-20.rc"'
