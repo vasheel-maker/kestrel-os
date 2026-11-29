@@ -1,0 +1,139 @@
+17:37:09 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/inst-uefi-interrupted-75s/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/inst-uefi-interrupted-75s/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d
+17:37:10 step: wait 12
+17:37:22 step: shot live-boot-menu
+17:37:22 step: key ret
+17:37:22 step: wait 140
+17:39:42 step: shot live-desktop
+17:39:42 step: expect-alive live boot
+17:39:42 step: click 467 744
+17:39:43 step: wait 40
+17:40:23 step: shot installer-welcome
+17:40:23 step: key alt-n
+17:40:23 step: wait 5
+17:40:28 step: shot installer-location
+17:40:28 step: key alt-n
+17:40:28 step: wait 5
+17:40:33 step: shot installer-keyboard
+17:40:33 step: key alt-n
+17:40:33 step: wait 10
+17:40:43 step: shot installer-partitions
+17:40:43 step: click 355 198
+17:40:44 step: wait 4
+17:40:48 step: shot partitions-erase
+17:40:48 step: key alt-n
+17:40:48 step: wait 5
+17:40:53 step: shot users-empty
+17:40:53 step: type 'Test User'
+17:40:54 step: key tab
+17:40:54 step: key tab
+17:40:54 step: key tab
+17:40:54 step: type 'kestreltest26'
+17:40:55 step: key tab
+17:40:55 step: type 'kestreltest26'
+17:40:56 step: wait 2
+17:40:58 step: shot users-filled
+17:40:58 step: key alt-n
+17:40:58 step: wait 5
+17:41:03 step: shot summary
+17:41:03 step: click 1050 698
+17:41:04 step: wait 75
+17:42:19 step: shot interrupted-at-75s
+17:42:19 step: kill 
+17:42:19 step: note power cut during installation
+17:42:19 step: start-disk 
+17:42:19 start (disk): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/inst-uefi-interrupted-75s/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/inst-uefi-interrupted-75s/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick
+17:42:20 step: wait 60
+17:43:20 step: shot boot-after-interrupted-install
+17:43:20 step: note reinstall over the half-installed disk
+17:43:20 step: boot-cdrom 
+17:43:21 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/inst-uefi-interrupted-75s/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/inst-uefi-interrupted-75s/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d
+17:43:22 step: wait 12
+17:43:34 step: shot live-boot-menu
+17:43:34 step: key ret
+17:43:34 step: wait 140
+17:45:54 step: shot live-desktop
+17:45:55 step: expect-alive live boot
+17:45:55 step: click 467 744
+17:45:55 step: wait 40
+17:46:35 step: shot installer-welcome
+17:46:35 step: key alt-n
+17:46:35 step: wait 5
+17:46:40 step: shot installer-location
+17:46:40 step: key alt-n
+17:46:41 step: wait 5
+17:46:46 step: shot installer-keyboard
+17:46:46 step: key alt-n
+17:46:46 step: wait 10
+17:46:56 step: shot installer-partitions
+17:46:56 step: click 355 198
+17:46:56 step: wait 4
+17:47:00 step: shot partitions-erase
+17:47:00 step: key alt-n
+17:47:01 step: wait 5
+17:47:06 step: shot users-empty
+17:47:06 step: type 'Test User'
+17:47:06 step: key tab
+17:47:06 step: key tab
+17:47:07 step: key tab
+17:47:07 step: type 'kestreltest26'
+17:47:07 step: key tab
+17:47:08 step: type 'kestreltest26'
+17:47:08 step: wait 2
+17:47:10 step: shot users-filled
+17:47:10 step: key alt-n
+17:47:11 step: wait 5
+17:47:16 step: shot summary
+17:47:16 step: click 1050 698
+17:47:16 step: wait 15
+17:47:31 step: shot installing-start
+17:47:31 step: expect-alive installing
+17:47:31 step: wait 240
+17:51:31 step: key shift
+17:51:31 step: wait 2
+17:51:33 step: shot installing-4min
+17:51:34 step: wait 240
+17:55:34 step: key shift
+17:55:34 step: wait 2
+17:55:36 step: shot installing-8min
+17:55:36 step: wait 240
+17:59:36 step: key shift
+17:59:36 step: wait 2
+17:59:38 step: shot installing-12min
+17:59:38 step: wait 240
+18:03:38 step: key shift
+18:03:38 step: wait 2
+18:03:40 step: shot installing-16min
+18:03:40 step: wait 240
+18:07:40 step: key shift
+18:07:40 step: wait 2
+18:07:42 step: shot installing-20min
+18:07:43 step: wait 300
+18:12:43 step: key shift
+18:12:43 step: wait 2
+18:12:45 step: shot install-finished
+18:12:45 step: click 1050 698
+18:12:45 step: wait 25
+18:13:10 step: boot-disk 
+18:13:11 start (disk): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/inst-uefi-interrupted-75s/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/inst-uefi-interrupted-75s/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick
+18:13:12 step: wait 20
+18:13:32 step: shot disk-boot-20s
+18:13:32 step: wait 70
+18:14:42 step: shot disk-login
+18:14:42 step: type 'kestreltest26'
+18:14:43 step: key ret
+18:14:43 step: wait 50
+18:15:33 step: shot disk-desktop
+18:15:33 step: key ctrl-alt-t
+18:15:33 step: wait 8
+18:15:41 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh quick || { lsblk; sudo blkid; }'
+18:15:47 step: key ret
+18:15:47 step: wait 4
+18:15:51 step: type 'kestreltest26'
+18:15:52 step: key ret
+18:15:52 step: waitqa out/inst-uefi-interrupted-75s/quick/progress.txt 300
+18:15:52 qa marker out/inst-uefi-interrupted-75s/quick/progress.txt after 0s
+18:15:52 step: wait 30
+18:16:22 step: shot probe-quick-started
+18:16:22 step: waitqa out/inst-uefi-interrupted-75s/quick/DONE 3600
+18:23:02 qa marker out/inst-uefi-interrupted-75s/quick/DONE after 400s
+18:23:02 step: shot probe-quick-finished

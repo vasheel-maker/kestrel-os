@@ -1,0 +1,8 @@
+22:15:52 start
+22:15:52 0 environment
+22:15:52 1 security baseline (before any harness change)
+22:15:54 2 idle performance
+22:20:38 3 logs
+22:20:38 4 inventory
+22:20:38 quick: workload
+22:22:57 done-quick
