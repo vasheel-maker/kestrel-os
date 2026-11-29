@@ -1,0 +1,91 @@
+17:32:38 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/endurance-uefi-4g/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/endurance-uefi-4g/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d
+17:32:40 step: wait 12
+17:32:52 step: shot live-boot-menu
+17:32:52 step: key ret
+17:32:52 step: wait 140
+17:35:12 step: shot live-desktop
+17:35:12 step: expect-alive live boot
+17:35:12 step: click 467 744
+17:35:12 step: wait 40
+17:35:52 step: shot installer-welcome
+17:35:53 step: key alt-n
+17:35:53 step: wait 5
+17:35:58 step: shot installer-location
+17:35:58 step: key alt-n
+17:35:58 step: wait 5
+17:36:03 step: shot installer-keyboard
+17:36:03 step: key alt-n
+17:36:03 step: wait 10
+17:36:13 step: shot installer-partitions
+17:36:13 step: click 355 198
+17:36:14 step: wait 4
+17:36:18 step: shot partitions-erase
+17:36:18 step: key alt-n
+17:36:18 step: wait 5
+17:36:23 step: shot users-empty
+17:36:23 step: type 'Test User'
+17:36:24 step: key tab
+17:36:24 step: key tab
+17:36:24 step: key tab
+17:36:24 step: type 'kestreltest26'
+17:36:25 step: key tab
+17:36:25 step: type 'kestreltest26'
+17:36:26 step: wait 2
+17:36:28 step: shot users-filled
+17:36:28 step: key alt-n
+17:36:28 step: wait 5
+17:36:33 step: shot summary
+17:36:33 step: click 1050 698
+17:36:34 step: wait 15
+17:36:49 step: shot installing-start
+17:36:49 step: expect-alive installing
+17:36:49 step: wait 240
+17:40:49 step: key shift
+17:40:49 step: wait 2
+17:40:51 step: shot installing-4min
+17:40:51 step: wait 240
+17:44:51 step: key shift
+17:44:51 step: wait 2
+17:44:53 step: shot installing-8min
+17:44:53 step: wait 240
+17:48:53 step: key shift
+17:48:54 step: wait 2
+17:48:56 step: shot installing-12min
+17:48:56 step: wait 240
+17:52:56 step: key shift
+17:52:56 step: wait 2
+17:52:58 step: shot installing-16min
+17:52:58 step: wait 240
+17:56:58 step: key shift
+17:56:58 step: wait 2
+17:57:00 step: shot installing-20min
+17:57:00 step: wait 300
+18:02:00 step: key shift
+18:02:00 step: wait 2
+18:02:02 step: shot install-finished
+18:02:02 step: click 1050 698
+18:02:03 step: wait 25
+18:02:28 step: boot-disk 
+18:02:28 start (disk): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/endurance-uefi-4g/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/endurance-uefi-4g/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick
+18:02:30 step: wait 20
+18:02:50 step: shot disk-boot-20s
+18:02:50 step: wait 70
+18:04:00 step: shot disk-login
+18:04:00 step: type 'kestreltest26'
+18:04:01 step: key ret
+18:04:01 step: wait 50
+18:04:51 step: shot disk-desktop
+18:04:51 step: key ctrl-alt-t
+18:04:51 step: wait 8
+18:04:59 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh endurance || { lsblk; sudo blkid; }'
+18:05:05 step: key ret
+18:05:05 step: wait 4
+18:05:09 step: type 'kestreltest26'
+18:05:10 step: key ret
+18:05:10 step: waitqa out/endurance-uefi-4g/endurance/progress.txt 300
+18:05:10 qa marker out/endurance-uefi-4g/endurance/progress.txt after 0s
+18:05:10 step: wait 30
+18:05:40 step: shot probe-endurance-started
+18:05:40 step: waitqa out/endurance-uefi-4g/endurance/DONE 17100
+22:20:35 qa marker out/endurance-uefi-4g/endurance/DONE after 15295s
+22:20:35 step: shot probe-endurance-finished
