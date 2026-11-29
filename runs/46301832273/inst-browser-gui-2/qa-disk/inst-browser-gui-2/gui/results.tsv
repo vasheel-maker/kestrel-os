@@ -1,0 +1,15 @@
+GUI-libreoffice-writer	gui	PASS	1534 accessible controls, 896 focusable; menus: Align Text, Anchor, Arrange, AutoCorrect, Basic Shapes, Block Arrows, Callout Shapes, Comment, Content Controls, Convert, Customization, Delete, Digital Signatures, Edit, Export As, Field, File, Filter, Flowchart, Footer, Footnote and Endnote, For Al
+GUI-libreoffice-calc	gui	PASS	1389 accessible controls, 1149 focusable; menus: Align Text, Anchor, Arrange, Basic Shapes, Block Arrows, Calculate, Callout Shapes, Cell Comments, Chart, Columns, Condition..., Conditional, Customization, Data, Delete Page Break, Detective, Digital Signatures, Edit, Field, File, Fill Cells, Flip, 
+GUI-thunar	gui	PASS	20 accessible controls, 128 focusable; menus: Bookmarks, Edit, File, Go, Help, View
+GUI-org.xfce.mousepad	gui	PASS	252 accessible controls, 17 focusable; menus: Color Scheme      , Convert      , Document, Edit, File, Filetype      , Help, Line Ending      , Markup      , Move      , New From Template      , Open Recent      , Other      , Paste Special      , Scientific      , Script      , Search, Source  
+GUI-xfce-settings-manager	gui	PASS	1 accessible controls, 10 focusable; menus: 
+GUI-org.gnome.Software	gui	FAIL	0 accessible controls, 4 focusable; menus: 
+GUI-vlc	gui	PASS	96 accessible controls, 7 focusable; menus: 
+GUI-atril	gui	PASS	83 accessible controls, 38 focusable; menus: Bookmarks, Edit, File, Go, Help, View
+GUI-org.xfce.ristretto	gui	PASS	76 accessible controls, 15 focusable; menus: Default Zoom, Edit, File, Flip, Go, Help, Open with, Recently used, Rotation, Sort by, Thumbnail Bar Position, Thumbnail Size, View, Zoom
+GUI-xfce4-terminal	gui	PASS	42 accessible controls, 36 focusable; menus: Edit, File, Help, Tabs, Terminal, View
+GUI-kestrel-usb-creator	gui	PASS	2 accessible controls, 9 focusable; menus: 
+GUI-xarchiver	gui	PASS	32 accessible controls, 14 focusable; menus: Action, Archive, Help, List as
+GUI-org.pulseaudio.pavucontrol	gui	PASS	13 accessible controls, 11 focusable; menus: 
+GUI-xfce4-taskmanager	gui	PASS	2 accessible controls, 407 focusable; menus: 
+GUI-galculator	gui	PASS	62 accessible controls, 30 focusable; menus: Angle units, Buttons, Calculator, Edit, File, Help, Notation modes, Number bases, View

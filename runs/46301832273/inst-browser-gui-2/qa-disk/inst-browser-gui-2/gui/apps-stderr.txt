@@ -1,0 +1,12 @@
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+
+(apptest.py:2335): dbind-WARNING **: 00:20:30.453: AT-SPI: Error in GetItems, sender=:1.52, error=Object does not exist at path “/org/a11y/atspi/cache”
+[0000561254847ca0] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
+[00005612548d9180] main playlist: playlist is empty
+20:20:41:633 Gs  Only 0 apps for curated list, hiding
+
+(apptest.py:2335): dbind-WARNING **: 00:21:02.156: AT-SPI: Error in GetItems, sender=:1.58, error=Object does not exist at path “/org/a11y/atspi/cache”
+
+(apptest.py:2335): dbind-WARNING **: 00:21:14.763: AT-SPI: Error in GetItems, sender=:1.60, error=Object does not exist at path “/org/a11y/atspi/cache”
+[galculator] configuration file: couldn't open configuration file /home/testu/.config/galculator/galculator.conf for reading. Nothing to worry about if you are starting galculator for the first time. Using defaults.

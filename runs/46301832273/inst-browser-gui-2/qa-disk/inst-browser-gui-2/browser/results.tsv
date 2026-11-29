@@ -1,0 +1,4 @@
+BRW-CHROME	browser	PASS	Google Chrome installed after the first click on the dock browser
+BRW-DEFAULT	browser	FAIL	Chrome is the default web browser after installation
+BRW-5TABS	performance	INFO	Chrome with 5 tabs: available memory 3045 -> 3022 MiB; Chrome processes RSS sum 569 MiB
+BRW-HTTPS	browser	PASS	Chrome loaded HTTPS pages (window title not an error page)

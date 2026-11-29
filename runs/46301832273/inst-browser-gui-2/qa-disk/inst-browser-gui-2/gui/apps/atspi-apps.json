@@ -1,0 +1,6288 @@
+{
+ "libreoffice-writer": {
+  "window": true,
+  "pid": 2379,
+  "controls": 1534,
+  "focusable": 896,
+  "menus": [
+   "Align Text",
+   "Anchor",
+   "Arrange",
+   "AutoCorrect",
+   "Basic Shapes",
+   "Block Arrows",
+   "Callout Shapes",
+   "Comment",
+   "Content Controls",
+   "Convert",
+   "Customization",
+   "Delete",
+   "Digital Signatures",
+   "Edit",
+   "Export As",
+   "Field",
+   "File",
+   "Filter",
+   "Flowchart",
+   "Footer",
+   "Footnote and Endnote",
+   "For All Text",
+   "For Paragraph",
+   "For Selection",
+   "Form",
+   "Format",
+   "Formatting Mark",
+   "Frame",
+   "Frame and Object",
+   "Grid and Helplines",
+   "Group Shapes",
+   "Header",
+   "Header and Footer",
+   "Help",
+   "Image",
+   "Insert",
+   "Language",
+   "Line",
+   "Lists",
+   "Macros",
+   "Media",
+   "More Breaks",
+   "More Fields",
+   "New",
+   "OLE Object",
+   "Organize Macros",
+   "Page Layout",
+   "Paste Special",
+   "Protect Document",
+   "Recent Documents",
+   "Reference",
+   "Rotate or Flip",
+   "Rulers",
+   "Scan",
+   "Scrollbars",
+   "Select",
+   "Selection Mode",
+   "Send",
+   "Shape",
+   "Size",
+   "Spacing",
+   "Spotlight",
+   "Stars and Banners",
+   "Styles",
+   "Symbol Shapes",
+   "Table",
+   "Table of Contents and Index",
+   "Templates",
+   "Text",
+   "Text Box and Shape",
+   "Toolbars",
+   "Tools",
+   "Track Changes",
+   "Update",
+   "View",
+   "Window",
+   "Wizards",
+   "Wrap",
+   "Zoom"
+  ],
+  "sample": [
+   [
+    "tool bar",
+    "Formatting"
+   ],
+   [
+    "toggle button",
+    "Right-To-Left"
+   ],
+   [
+    "toggle button",
+    "Left-To-Right"
+   ],
+   [
+    "toggle button",
+    "Line Spacing"
+   ],
+   [
+    "toggle button",
+    "Outline Format"
+   ],
+   [
+    "toggle button",
+    "Ordered List"
+   ],
+   [
+    "toggle button",
+    "Unordered List"
+   ],
+   [
+    "toggle button",
+    "Justified"
+   ],
+   [
+    "toggle button",
+    "Right"
+   ],
+   [
+    "toggle button",
+    "Center"
+   ],
+   [
+    "toggle button",
+    "Left"
+   ],
+   [
+    "toggle button",
+    "Small capitals"
+   ],
+   [
+    "toggle button",
+    "Outline Font Effect"
+   ],
+   [
+    "toggle button",
+    "Shadow"
+   ],
+   [
+    "toggle button",
+    "Subscript"
+   ],
+   [
+    "toggle button",
+    "Superscript"
+   ],
+   [
+    "toggle button",
+    "Overline"
+   ],
+   [
+    "toggle button",
+    "Strikethrough"
+   ],
+   [
+    "toggle button",
+    "Double Underline"
+   ],
+   [
+    "toggle button",
+    "Underline"
+   ],
+   [
+    "toggle button",
+    "Italic"
+   ],
+   [
+    "toggle button",
+    "Bold"
+   ],
+   [
+    "tool bar",
+    "Standard"
+   ],
+   [
+    "toggle button",
+    "Line"
+   ],
+   [
+    "toggle button",
+    "Track Changes Functions"
+   ],
+   [
+    "toggle button",
+    "Record"
+   ],
+   [
+    "toggle button",
+    "Insert Index Entry"
+   ],
+   [
+    "toggle button",
+    "Hyperlink"
+   ],
+   [
+    "toggle button",
+    "Field"
+   ],
+   [
+    "toggle button",
+    "Formatting Marks"
+   ],
+   [
+    "toggle button",
+    "Auto Spellcheck"
+   ],
+   [
+    "toggle button",
+    "Navigator"
+   ],
+   [
+    "toggle button",
+    "Find and Replace"
+   ],
+   [
+    "toggle button",
+    "Clone"
+   ],
+   [
+    "toggle button",
+    "Print Preview"
+   ],
+   [
+    "tool bar",
+    ""
+   ],
+   [
+    "text",
+    ""
+   ],
+   [
+    "tool bar",
+    "Find"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "tool bar",
+    "Accessibility Check"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "tool bar",
+    "Manage Changes"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "tool bar",
+    "Style Inspector"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "tool bar",
+    "Page"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "tool bar",
+    "Navigator"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "tool bar",
+    "Gallery"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "tool bar",
+    "Styles"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "tool bar",
+    "Properties"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "tool bar",
+    ""
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "toggle button",
+    "Menu"
+   ],
+   [
+    "menu",
+    "Customization"
+   ],
+   [
+    "check menu item",
+    "Find"
+   ],
+   [
+    "check menu item",
+    "Accessibility Check"
+   ],
+   [
+    "check menu item",
+    "Manage Changes"
+   ],
+   [
+    "check menu item",
+    "Style Inspector"
+   ],
+   [
+    "check menu item",
+    "Page"
+   ],
+   [
+    "check menu item",
+    "Navigator"
+   ],
+   [
+    "check menu item",
+    "Gallery"
+   ],
+   [
+    "check menu item",
+    "Styles"
+   ],
+   [
+    "check menu item",
+    "Properties"
+   ],
+   [
+    "menu item",
+    "Close Sidebar"
+   ],
+   [
+    "menu item",
+    "Undock"
+   ],
+   [
+    "menu item",
+    "Dock"
+   ],
+   [
+    "check menu item",
+    "Find"
+   ],
+   [
+    "check menu item",
+    "Accessibility Check"
+   ],
+   [
+    "check menu item",
+    "Manage Changes"
+   ],
+   [
+    "check menu item",
+    "Style Inspector"
+   ],
+   [
+    "check menu item",
+    "Page"
+   ],
+   [
+    "check menu item",
+    "Navigator"
+   ],
+   [
+    "check menu item",
+    "Gallery"
+   ],
+   [
+    "check menu item",
+    "Styles"
+   ],
+   [
+    "check menu item",
+    "Properties"
+   ],
+   [
+    "menu",
+    "Help"
+   ],
+   [
+    "menu item",
+    "About LibreOffice"
+   ],
+   [
+    "menu item",
+    "License Information"
+   ],
+   [
+    "menu item",
+    "Donate to LibreOffice"
+   ],
+   [
+    "menu item",
+    "Get Involved"
+   ],
+   [
+    "menu item",
+    "Restart in Safe Mode..."
+   ],
+   [
+    "menu item",
+    "Send Feedback"
+   ],
+   [
+    "menu item",
+    "Get Help Online"
+   ],
+   [
+    "menu item",
+    "Search Commands"
+   ],
+   [
+    "menu item",
+    "Show Tip of the Day"
+   ],
+   [
+    "menu item",
+    "User Guides"
+   ],
+   [
+    "menu item",
+    "What's This?"
+   ],
+   [
+    "menu item",
+    "LibreOffice Help"
+   ],
+   [
+    "menu",
+    "Window"
+   ],
+   [
+    "radio menu item",
+    "Untitled 1 \u2014 LibreOffice Writer"
+   ],
+   [
+    "menu item",
+    "Close Window"
+   ],
+   [
+    "menu item",
+    "New Window"
+   ],
+   [
+    "menu",
+    "Tools"
+   ],
+   [
+    "menu item",
+    "Options..."
+   ],
+   [
+    "menu item",
+    "Customize..."
+   ],
+   [
+    "menu item",
+    "Extensions..."
+   ],
+   [
+    "menu item",
+    "XML Filter Settings..."
+   ],
+   [
+    "check menu item",
+    "Development Tools"
+   ],
+   [
+    "menu",
+    "Macros"
+   ],
+   [
+    "menu item",
+    "Organize Dialogs..."
+   ],
+   [
+    "menu item",
+    "Digital Signature..."
+   ],
+   [
+    "menu",
+    "Organize Macros"
+   ],
+   [
+    "menu item",
+    "Basic..."
+   ],
+   [
+    "menu item",
+    "Edit Macros..."
+   ],
+   [
+    "menu item",
+    "Run Macro..."
+   ],
+   [
+    "menu item",
+    "Record Macro"
+   ],
+   [
+    "menu item",
+    "Sort..."
+   ],
+   [
+    "menu item",
+    "Calculate"
+   ],
+   [
+    "menu",
+    "Protect Document"
+   ],
+   [
+    "check menu item",
+    "Protect Bookmarks"
+   ],
+   [
+    "check menu item",
+    "Protect Fields"
+   ],
+   [
+    "menu",
+    "Update"
+   ],
+   [
+    "menu item",
+    "Charts"
+   ],
+   [
+    "menu item",
+    "Links"
+   ],
+   [
+    "menu item",
+    "Current Index"
+   ],
+   [
+    "menu item",
+    "Indexes and Tables"
+   ],
+   [
+    "menu item",
+    "Fields"
+   ],
+   [
+    "menu item",
+    "Update Selected Field"
+   ],
+   [
+    "menu item",
+    "Page Formatting"
+   ],
+   [
+    "menu item",
+    "Update All"
+   ],
+   [
+    "menu item",
+    "Address Book Source..."
+   ],
+   [
+    "menu item",
+    "Bibliography Database"
+   ],
+   [
+    "menu item",
+    "Mail Merge Wizard..."
+   ],
+   [
+    "menu item",
+    "Footnote/Endnote Settings..."
+   ],
+   [
+    "menu item",
+    "Line Numbering..."
+   ],
+   [
+    "menu item",
+    "Heading Numbering..."
+   ],
+   [
+    "menu item",
+    "Auto-Redact"
+   ],
+   [
+    "menu item",
+    "Redact"
+   ],
+   [
+    "menu item",
+    "ImageMap"
+   ],
+   [
+    "menu item",
+    "AutoText..."
+   ],
+   [
+    "menu",
+    "AutoCorrect"
+   ],
+   [
+    "menu item",
+    "AutoCorrect Options..."
+   ],
+   [
+    "menu item",
+    "Apply and Edit Changes"
+   ],
+   [
+    "menu item",
+    "Apply"
+   ],
+   [
+    "check menu item",
+    "While Typing"
+   ],
+   [
+    "menu item",
+    "Translate..."
+   ],
+   [
+    "check menu item",
+    "Automatic Accessibility Checking"
+   ],
+   [
+    "menu item",
+    "Accessibility Check..."
+   ],
+   [
+    "menu item",
+    "Word Count..."
+   ],
+   [
+    "menu",
+    "Language"
+   ],
+   [
+    "menu item",
+    "More Dictionaries Online..."
+   ],
+   [
+    "menu item",
+    "Hangul/Hanja Conversion..."
+   ],
+   [
+    "menu item",
+    "Chinese Conversion..."
+   ],
+   [
+    "menu item",
+    "Hyphenation..."
+   ],
+   [
+    "menu",
+    "For All Text"
+   ],
+   [
+    "menu item",
+    "More..."
+   ],
+   [
+    "menu item",
+    "Reset to Default Language"
+   ],
+   [
+    "menu item",
+    "None (Do not check spelling)"
+   ],
+   [
+    "check menu item",
+    "English (USA)"
+   ],
+   [
+    "menu",
+    "For Paragraph"
+   ],
+   [
+    "menu item",
+    "More..."
+   ],
+   [
+    "menu item",
+    "Reset to Default Language"
+   ],
+   [
+    "menu item",
+    "None (Do not check spelling)"
+   ],
+   [
+    "check menu item",
+    "English (USA)"
+   ],
+   [
+    "menu",
+    "For Selection"
+   ],
+   [
+    "menu item",
+    "More..."
+   ],
+   [
+    "menu item",
+    "Reset to Default Language"
+   ],
+   [
+    "menu item",
+    "None (Do not check spelling)"
+   ],
+   [
+    "check menu item",
+    "English (USA)"
+   ],
+   [
+    "menu item",
+    "Thesaurus..."
+   ],
+   [
+    "check menu item",
+    "Automatic Spell Checking"
+   ],
+   [
+    "menu item",
+    "Spelling..."
+   ],
+   [
+    "menu",
+    "Form"
+   ],
+   [
+    "menu",
+    "Content Controls"
+   ],
+   [
+    "menu item",
+    "Properties"
+   ],
+   [
+    "menu item",
+    "Date Control"
+   ],
+   [
+    "menu item",
+    "Drop-Down List"
+   ],
+   [
+    "menu item",
+    "Combo Box"
+   ],
+   [
+    "menu item",
+    "Check Box"
+   ],
+   [
+    "menu item",
+    "Picture"
+   ],
+   [
+    "menu item",
+    "Plain Text"
+   ],
+   [
+    "menu item",
+    "Rich Text"
+   ],
+   [
+    "check menu item",
+    "Automatic Control Focus"
+   ],
+   [
+    "check menu item",
+    "Open in Design Mode"
+   ],
+   [
+    "menu item",
+    "Activation Order..."
+   ],
+   [
+    "check menu item",
+    "Form Navigator..."
+   ],
+   [
+    "menu item",
+    "Form Properties..."
+   ],
+   [
+    "menu item",
+    "Control Properties..."
+   ],
+   [
+    "menu item",
+    "Navigation Bar"
+   ],
+   [
+    "menu item",
+    "Table Control"
+   ],
+   [
+    "check menu item",
+    "File Selection"
+   ],
+   [
+    "check menu item",
+    "Image Control"
+   ],
+   [
+    "check menu item",
+    "Group Box"
+   ],
+   [
+    "menu",
+    "More Fields"
+   ],
+   [
+    "check menu item",
+    "Pattern Field"
+   ],
+   [
+    "check menu item",
+    "Currency Field"
+   ],
+   [
+    "check menu item",
+    "Numerical Field"
+   ],
+   [
+    "check menu item",
+    "Time Field"
+   ],
+   [
+    "check menu item",
+    "Date Field"
+   ],
+   [
+    "check menu item",
+    "Formatted Field"
+   ],
+   [
+    "check menu item",
+    "Image Button"
+   ],
+   [
+    "check menu item",
+    "Push Button"
+   ],
+   [
+    "check menu item",
+    "Combo Box"
+   ],
+   [
+    "check menu item",
+    "List Box"
+   ],
+   [
+    "check menu item",
+    "Option Button"
+   ],
+   [
+    "check menu item",
+    "Check Box"
+   ],
+   [
+    "check menu item",
+    "Text Box"
+   ],
+   [
+    "check menu item",
+    "Label"
+   ],
+   [
+    "menu item",
+    "Control Wizards"
+   ],
+   [
+    "check menu item",
+    "Design Mode"
+   ],
+   [
+    "menu",
+    "Table"
+   ],
+   [
+    "menu item",
+    "Properties..."
+   ],
+   [
+    "menu item",
+    "Sort..."
+   ],
+   [
+    "menu item",
+    "Edit Formula"
+   ],
+   [
+    "menu",
+    "Convert"
+   ],
+   [
+    "menu item",
+    "Table to Text..."
+   ],
+   [
+    "menu item",
+    "Text to Table..."
+   ],
+   [
+    "menu item",
+    "Row to Break Across Pages"
+   ],
+   [
+    "menu item",
+    "Header Rows Repeat Across Pages"
+   ],
+   [
+    "check menu item",
+    "Number Recognition"
+   ],
+   [
+    "menu item",
+    "Number Format..."
+   ],
+   [
+    "menu item",
+    "AutoFormat Styles..."
+   ],
+   [
+    "menu item",
+    "Unprotect Cells"
+   ],
+   [
+    "menu item",
+    "Protect Cells"
+   ],
+   [
+    "menu item",
+    "Split Table..."
+   ],
+   [
+    "menu item",
+    "Merge Table"
+   ],
+   [
+    "menu item",
+    "Split Cells..."
+   ],
+   [
+    "menu item",
+    "Merge Cells"
+   ],
+   [
+    "menu",
+    "Size"
+   ],
+   [
+    "menu item",
+    "Distribute Columns Evenly"
+   ],
+   [
+    "menu item",
+    "Optimal Column Width"
+   ],
+   [
+    "menu item",
+    "Minimal Column Width"
+   ],
+   [
+    "menu item",
+    "Column Width..."
+   ],
+   [
+    "menu item",
+    "Distribute Rows Evenly"
+   ],
+   [
+    "menu item",
+    "Optimal Row Height"
+   ],
+   [
+    "menu item",
+    "Minimal Row Height"
+   ],
+   [
+    "menu item",
+    "Row Height..."
+   ],
+   [
+    "menu",
+    "Select"
+   ],
+   [
+    "menu item",
+    "Table"
+   ],
+   [
+    "menu item",
+    "Column"
+   ],
+   [
+    "menu item",
+    "Row"
+   ],
+   [
+    "menu item",
+    "Cell"
+   ],
+   [
+    "menu",
+    "Delete"
+   ],
+   [
+    "menu item",
+    "Table"
+   ],
+   [
+    "menu item",
+    "Columns"
+   ],
+   [
+    "menu item",
+    "Rows"
+   ],
+   [
+    "menu",
+    "Insert"
+   ],
+   [
+    "menu item",
+    "Columns..."
+   ],
+   [
+    "menu item",
+    "Columns After"
+   ],
+   [
+    "menu item",
+    "Columns Before"
+   ],
+   [
+    "menu item",
+    "Rows..."
+   ],
+   [
+    "menu item",
+    "Rows Below"
+   ],
+   [
+    "menu item",
+    "Rows Above"
+   ],
+   [
+    "menu item",
+    "Insert Table..."
+   ],
+   [
+    "menu",
+    "Styles"
+   ],
+   [
+    "menu item",
+    "Manage Styles"
+   ],
+   [
+    "menu item",
+    "Load Styles from Template"
+   ],
+   [
+    "menu item",
+    "New Style from Selection"
+   ],
+   [
+    "menu item",
+    "Update Selected Style"
+   ],
+   [
+    "menu item",
+    "Edit Style..."
+   ],
+   [
+    "radio menu item",
+    "Numbering ivx List Style"
+   ],
+   [
+    "radio menu item",
+    "Numbering IVX List Style"
+   ],
+   [
+    "radio menu item",
+    "Numbering abc List Style"
+   ],
+   [
+    "radio menu item",
+    "Numbering ABC List Style"
+   ],
+   [
+    "radio menu item",
+    "Numbering 123 List Style"
+   ],
+   [
+    "radio menu item",
+    "Bullet \u2022 List Style"
+   ],
+   [
+    "radio menu item",
+    "No List"
+   ],
+   [
+    "radio menu item",
+    "Source Text"
+   ],
+   [
+    "radio menu item",
+    "Quotation"
+   ],
+   [
+    "radio menu item",
+    "Strong Emphasis"
+   ],
+   [
+    "radio menu item",
+    "Emphasis"
+   ],
+   [
+    "radio menu item",
+    "No Character Style"
+   ],
+   [
+    "radio menu item",
+    "Preformatted Text"
+   ],
+   [
+    "radio menu item",
+    "Block Quotation"
+   ],
+   [
+    "radio menu item",
+    "Heading 3"
+   ],
+   [
+    "radio menu item",
+    "Heading 2"
+   ],
+   [
+    "radio menu item",
+    "Heading 1"
+   ],
+   [
+    "radio menu item",
+    "Subtitle"
+   ],
+   [
+    "radio menu item",
+    "Title"
+   ],
+   [
+    "radio menu item",
+    "Body Text"
+   ],
+   [
+    "menu",
+    "Format"
+   ],
+   [
+    "menu",
+    "Group Shapes"
+   ],
+   [
+    "menu item",
+    "Exit Group"
+   ],
+   [
+    "menu item",
+    "Enter Group"
+   ],
+   [
+    "menu item",
+    "Ungroup"
+   ],
+   [
+    "menu item",
+    "Group"
+   ],
+   [
+    "menu",
+    "Rotate or Flip"
+   ],
+   [
+    "menu item",
+    "Flip Horizontally"
+   ],
+   [
+    "menu item",
+    "Flip Vertically"
+   ],
+   [
+    "menu item",
+    "Reset Rotation"
+   ],
+   [
+    "menu item",
+    "Rotate 180\u00b0"
+   ],
+   [
+    "menu item",
+    "Rotate 90\u00b0 Right"
+   ],
+   [
+    "menu item",
+    "Rotate 90\u00b0 Left"
+   ],
+   [
+    "menu item",
+    "Rotate"
+   ],
+   [
+    "menu",
+    "Arrange"
+   ],
+   [
+    "menu item",
+    "To Background"
+   ],
+   [
+    "menu item",
+    "To Foreground"
+   ],
+   [
+    "menu item",
+    "Send to Back"
+   ],
+   [
+    "menu item",
+    "Back One"
+   ],
+   [
+    "menu item",
+    "Forward One"
+   ],
+   [
+    "menu item",
+    "Bring to Front"
+   ],
+   [
+    "menu",
+    "Wrap"
+   ],
+   [
+    "menu item",
+    "Edit..."
+   ],
+   [
+    "menu item",
+    "First Paragraph"
+   ],
+   [
+    "menu item",
+    "Edit Contour..."
+   ],
+   [
+    "menu item",
+    "Contour"
+   ],
+   [
+    "menu item",
+    "In Background"
+   ],
+   [
+    "menu item",
+    "Through"
+   ],
+   [
+    "menu item",
+    "After"
+   ],
+   [
+    "menu item",
+    "Before"
+   ],
+   [
+    "menu item",
+    "Optimal"
+   ],
+   [
+    "menu item",
+    "Parallel"
+   ],
+   [
+    "menu item",
+    "None"
+   ],
+   [
+    "menu",
+    "Anchor"
+   ],
+   [
+    "radio menu item",
+    "To Frame"
+   ],
+   [
+    "radio menu item",
+    "As Character"
+   ],
+   [
+    "radio menu item",
+    "To Character"
+   ],
+   [
+    "radio menu item",
+    "To Paragraph"
+   ],
+   [
+    "menu item",
+    "Alt Text..."
+   ],
+   [
+    "menu item",
+    "Name..."
+   ],
+   [
+    "menu",
+    "Frame and Object"
+   ],
+   [
+    "menu item",
+    "Properties..."
+   ],
+   [
+    "menu item",
+    "Unlink Frames"
+   ],
+   [
+    "menu item",
+    "Link Frames"
+   ],
+   [
+    "menu",
+    "Text Box and Shape"
+   ],
+   [
+    "menu item",
+    "Text along Path"
+   ],
+   [
+    "menu item",
+    "Text Attributes..."
+   ],
+   [
+    "menu item",
+    "Area..."
+   ],
+   [
+    "menu item",
+    "Line..."
+   ],
+   [
+    "menu item",
+    "Position and Size..."
+   ],
+   [
+    "menu",
+    "Image"
+   ],
+   [
+    "menu item",
+    "Graphic Size Check..."
+   ],
+   [
+    "menu item",
+    "Properties..."
+   ],
+   [
+    "menu item",
+    "Color"
+   ],
+   [
+    "menu",
+    "Filter"
+   ],
+   [
+    "menu item",
+    "Solarization"
+   ],
+   [
+    "menu item",
+    "Smooth"
+   ],
+   [
+    "menu item",
+    "Sharpen"
+   ],
+   [
+    "menu item",
+    "Remove Noise"
+   ],
+   [
+    "menu item",
+    "Relief"
+   ],
+   [
+    "menu item",
+    "Posterize"
+   ],
+   [
+    "menu item",
+    "Pop Art"
+   ],
+   [
+    "menu item",
+    "Mosaic"
+   ],
+   [
+    "menu item",
+    "Invert"
+   ],
+   [
+    "menu item",
+    "Charcoal Sketch"
+   ],
+   [
+    "menu item",
+    "Aging"
+   ],
+   [
+    "menu item",
+    "Save..."
+   ],
+   [
+    "menu item",
+    "Compress..."
+   ],
+   [
+    "menu item",
+    "Replace..."
+   ],
+   [
+    "menu item",
+    "Edit with External Tool"
+   ],
+   [
+    "menu item",
+    "Crop"
+   ],
+   [
+    "menu item",
+    "Sections..."
+   ],
+   [
+    "menu item",
+    "Watermark..."
+   ],
+   [
+    "menu item",
+    "Columns..."
+   ],
+   [
+    "menu item",
+    "Asian Phonetic Guide..."
+   ],
+   [
+    "menu item",
+    "Comments..."
+   ],
+   [
+    "menu item",
+    "Title Page..."
+   ],
+   [
+    "menu item",
+    "Page Style..."
+   ],
+   [
+    "menu item",
+    "Theme..."
+   ],
+   [
+    "menu item",
+    "Bullets and Numbering..."
+   ],
+   [
+    "menu",
+    "Lists"
+   ],
+   [
+    "menu item",
+    "To Previous Paragraph in Level"
+   ],
+   [
+    "menu item",
+    "To Next Paragraph in Level"
+   ],
+   [
+    "menu item",
+    "Add to List"
+   ],
+   [
+    "menu item",
+    "Restart Numbering"
+   ],
+   [
+    "menu item",
+    "Insert Unnumbered Entry"
+   ],
+   [
+    "menu item",
+    "Move Item Up with Subpoints"
+   ],
+   [
+    "menu item",
+    "Move Item Down with Subpoints"
+   ],
+   [
+    "menu item",
+    "Move Item Up"
+   ],
+   [
+    "menu item",
+    "Move Item Down"
+   ],
+   [
+    "menu item",
+    "Promote Outline Level with Subpoints"
+   ],
+   [
+    "menu item",
+    "Demote Outline Level with Subpoints"
+   ],
+   [
+    "menu item",
+    "Promote Outline Level"
+   ],
+   [
+    "menu item",
+    "Demote Outline Level"
+   ],
+   [
+    "radio menu item",
+    "Ordered List"
+   ],
+   [
+    "radio menu item",
+    "Unordered List"
+   ],
+   [
+    "radio menu item",
+    "No List"
+   ],
+   [
+    "menu item",
+    "Paragraph..."
+   ],
+   [
+    "menu item",
+    "Character..."
+   ],
+   [
+    "menu",
+    "Spotlight"
+   ],
+   [
+    "check menu item",
+    "Character Styles"
+   ],
+   [
+    "check menu item",
+    "Paragraph Styles"
+   ],
+   [
+    "check menu item",
+    "Character Direct Formatting"
+   ],
+   [
+    "menu item",
+    "Clear Direct Formatting"
+   ],
+   [
+    "check menu item",
+    "Clone Formatting"
+   ],
+   [
+    "menu",
+    "Align Text"
+   ],
+   [
+    "radio menu item",
+    "Bottom"
+   ],
+   [
+    "radio menu item",
+    "Center"
+   ],
+   [
+    "radio menu item",
+    "Top"
+   ],
+   [
+    "radio menu item",
+    "Justified"
+   ],
+   [
+    "radio menu item",
+    "Right"
+   ],
+   [
+    "radio menu item",
+    "Centered"
+   ],
+   [
+    "radio menu item",
+    "Left"
+   ],
+   [
+    "menu",
+    "Spacing"
+   ],
+   [
+    "menu item",
+    "Decrease Indent"
+   ],
+   [
+    "menu item",
+    "Increase Indent"
+   ],
+   [
+    "menu item",
+    "Decrease Paragraph Spacing"
+   ],
+   [
+    "menu item",
+    "Increase Paragraph Spacing"
+   ],
+   [
+    "check menu item",
+    "Line Spacing: 2"
+   ],
+   [
+    "check menu item",
+    "Line Spacing: 1.5"
+   ],
+   [
+    "check menu item",
+    "Line Spacing: 1.15"
+   ],
+   [
+    "check menu item",
+    "Line Spacing: 1"
+   ],
+   [
+    "menu",
+    "Text"
+   ],
+   [
+    "menu item",
+    "Katakana"
+   ],
+   [
+    "menu item",
+    "Hiragana"
+   ]
+  ]
+ },
+ "libreoffice-calc": {
+  "window": true,
+  "pid": 2425,
+  "controls": 1389,
+  "focusable": 1149,
+  "menus": [
+   "Align Text",
+   "Anchor",
+   "Arrange",
+   "Basic Shapes",
+   "Block Arrows",
+   "Calculate",
+   "Callout Shapes",
+   "Cell Comments",
+   "Chart",
+   "Columns",
+   "Condition...",
+   "Conditional",
+   "Customization",
+   "Data",
+   "Delete Page Break",
+   "Detective",
+   "Digital Signatures",
+   "Edit",
+   "Field",
+   "File",
+   "Fill Cells",
+   "Flip",
+   "Flowchart",
+   "For All Text",
+   "Form Control",
+   "Format",
+   "Formatting Mark",
+   "Forms",
+   "Freeze Cells",
+   "Grid and Helplines",
+   "Group Shapes",
+   "Group and Outline",
+   "Help",
+   "Image",
+   "Insert",
+   "Insert Columns",
+   "Insert Page Break",
+   "Insert Rows",
+   "Language",
+   "Line",
+   "Macros",
+   "Media",
+   "Merge and Unmerge Cells",
+   "More Filters",
+   "Named Ranges and Expressions",
+   "Navigate",
+   "New",
+   "Number Format",
+   "OLE Object",
+   "Organize Macros",
+   "Paste Special",
+   "Pivot Table",
+   "Print Ranges",
+   "Recent Documents",
+   "Rows",
+   "Scan",
+   "Select",
+   "Send",
+   "Shape",
+   "Sheet",
+   "Sparklines",
+   "Stars and Banners",
+   "Statistics",
+   "Styles",
+   "Symbol Shapes",
+   "Templates",
+   "Text",
+   "Text Box and Shape",
+   "Toolbars",
+   "Tools",
+   "Track Changes",
+   "View",
+   "Window",
+   "Wizards",
+   "Zoom"
+  ],
+  "sample": [
+   [
+    "check box",
+    "Show tips on startup"
+   ],
+   [
+    "tool bar",
+    "Formatting"
+   ],
+   [
+    "toggle button",
+    "Right-To-Left"
+   ],
+   [
+    "toggle button",
+    "Left-To-Right"
+   ],
+   [
+    "toggle button",
+    "Outline Font Effect"
+   ],
+   [
+    "toggle button",
+    "Overline"
+   ],
+   [
+    "toggle button",
+    "Subscript"
+   ],
+   [
+    "toggle button",
+    "Superscript"
+   ],
+   [
+    "toggle button",
+    "Strikethrough"
+   ],
+   [
+    "toggle button",
+    "Double Underline"
+   ],
+   [
+    "toggle button",
+    "Underline"
+   ],
+   [
+    "toggle button",
+    "Italic"
+   ],
+   [
+    "toggle button",
+    "Bold"
+   ],
+   [
+    "tool bar",
+    "Standard"
+   ],
+   [
+    "toggle button",
+    "Data Sources"
+   ],
+   [
+    "toggle button",
+    "Draw Functions"
+   ],
+   [
+    "toggle button",
+    "Hyperlink"
+   ],
+   [
+    "toggle button",
+    "Navigator"
+   ],
+   [
+    "toggle button",
+    "Auto Spellcheck"
+   ],
+   [
+    "toggle button",
+    "Find and Replace"
+   ],
+   [
+    "toggle button",
+    "Clone"
+   ],
+   [
+    "toggle button",
+    "Print Preview"
+   ],
+   [
+    "toggle button",
+    "Edit Mode"
+   ],
+   [
+    "tool bar",
+    "Formula Tool Bar"
+   ],
+   [
+    "tool bar",
+    "Functions"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "tool bar",
+    "Navigator"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "tool bar",
+    "Gallery"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "tool bar",
+    "Styles"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "tool bar",
+    "Properties"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "tool bar",
+    ""
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "toggle button",
+    "Menu"
+   ],
+   [
+    "menu",
+    "Customization"
+   ],
+   [
+    "check menu item",
+    "Functions"
+   ],
+   [
+    "check menu item",
+    "Navigator"
+   ],
+   [
+    "check menu item",
+    "Gallery"
+   ],
+   [
+    "check menu item",
+    "Styles"
+   ],
+   [
+    "check menu item",
+    "Properties"
+   ],
+   [
+    "menu item",
+    "Close Sidebar"
+   ],
+   [
+    "menu item",
+    "Undock"
+   ],
+   [
+    "menu item",
+    "Dock"
+   ],
+   [
+    "check menu item",
+    "Functions"
+   ],
+   [
+    "check menu item",
+    "Navigator"
+   ],
+   [
+    "check menu item",
+    "Gallery"
+   ],
+   [
+    "check menu item",
+    "Styles"
+   ],
+   [
+    "check menu item",
+    "Properties"
+   ],
+   [
+    "page tab",
+    "Sheet1"
+   ],
+   [
+    "menu",
+    "Help"
+   ],
+   [
+    "menu item",
+    "About LibreOffice"
+   ],
+   [
+    "menu item",
+    "License Information"
+   ],
+   [
+    "menu item",
+    "Donate to LibreOffice"
+   ],
+   [
+    "menu item",
+    "Get Involved"
+   ],
+   [
+    "menu item",
+    "Restart in Safe Mode..."
+   ],
+   [
+    "menu item",
+    "Send Feedback"
+   ],
+   [
+    "menu item",
+    "Get Help Online"
+   ],
+   [
+    "menu item",
+    "Search Commands"
+   ],
+   [
+    "menu item",
+    "Show Tip of the Day"
+   ],
+   [
+    "menu item",
+    "User Guides"
+   ],
+   [
+    "menu item",
+    "What's This?"
+   ],
+   [
+    "menu item",
+    "LibreOffice Help"
+   ],
+   [
+    "menu",
+    "Window"
+   ],
+   [
+    "radio menu item",
+    "Untitled 1 \u2014 LibreOffice Calc"
+   ],
+   [
+    "menu item",
+    "Close Window"
+   ],
+   [
+    "menu item",
+    "New Window"
+   ],
+   [
+    "menu",
+    "Tools"
+   ],
+   [
+    "menu item",
+    "Options..."
+   ],
+   [
+    "menu item",
+    "Customize..."
+   ],
+   [
+    "menu item",
+    "Extensions..."
+   ],
+   [
+    "menu item",
+    "XML Filter Settings..."
+   ],
+   [
+    "check menu item",
+    "Development Tools"
+   ],
+   [
+    "menu",
+    "Macros"
+   ],
+   [
+    "menu item",
+    "Organize Dialogs..."
+   ],
+   [
+    "menu item",
+    "Digital Signature..."
+   ],
+   [
+    "menu",
+    "Organize Macros"
+   ],
+   [
+    "menu item",
+    "Basic..."
+   ],
+   [
+    "menu item",
+    "Edit Macros..."
+   ],
+   [
+    "menu item",
+    "Run Macro..."
+   ],
+   [
+    "menu item",
+    "Record Macro"
+   ],
+   [
+    "check menu item",
+    "Protect Spreadsheet Structure..."
+   ],
+   [
+    "check menu item",
+    "Protect Sheet..."
+   ],
+   [
+    "menu item",
+    "Share Spreadsheet..."
+   ],
+   [
+    "menu",
+    "Forms"
+   ],
+   [
+    "check menu item",
+    "Automatic Control Focus"
+   ],
+   [
+    "check menu item",
+    "Open in Design Mode"
+   ],
+   [
+    "menu item",
+    "Add Field..."
+   ],
+   [
+    "menu item",
+    "Activation Order..."
+   ],
+   [
+    "check menu item",
+    "Form Navigator..."
+   ],
+   [
+    "menu item",
+    "Form Properties..."
+   ],
+   [
+    "menu item",
+    "Control Properties..."
+   ],
+   [
+    "menu item",
+    "Control Wizards"
+   ],
+   [
+    "check menu item",
+    "Design Mode"
+   ],
+   [
+    "menu item",
+    "Scenarios..."
+   ],
+   [
+    "menu",
+    "Detective"
+   ],
+   [
+    "menu item",
+    "Mark Invalid Data"
+   ],
+   [
+    "check menu item",
+    "AutoRefresh"
+   ],
+   [
+    "check menu item",
+    "Fill Mode"
+   ],
+   [
+    "menu item",
+    "Refresh Traces"
+   ],
+   [
+    "menu item",
+    "Trace Error"
+   ],
+   [
+    "menu item",
+    "Remove Dependents"
+   ],
+   [
+    "menu item",
+    "Remove Precedents"
+   ],
+   [
+    "menu item",
+    "Remove All Traces"
+   ],
+   [
+    "menu item",
+    "Trace Dependents"
+   ],
+   [
+    "menu item",
+    "Trace Precedents"
+   ],
+   [
+    "menu item",
+    "Solver..."
+   ],
+   [
+    "menu item",
+    "Goal Seek..."
+   ],
+   [
+    "menu item",
+    "Auto-Redact"
+   ],
+   [
+    "menu item",
+    "Redact"
+   ],
+   [
+    "menu item",
+    "ImageMap"
+   ],
+   [
+    "check menu item",
+    "AutoInput"
+   ],
+   [
+    "menu item",
+    "AutoCorrect Options..."
+   ],
+   [
+    "menu",
+    "Language"
+   ],
+   [
+    "menu item",
+    "More Dictionaries Online..."
+   ],
+   [
+    "menu item",
+    "Hangul/Hanja Conversion..."
+   ],
+   [
+    "menu item",
+    "Chinese Conversion..."
+   ],
+   [
+    "check menu item",
+    "Hyphenation..."
+   ],
+   [
+    "menu",
+    "For All Text"
+   ],
+   [
+    "menu item",
+    "More..."
+   ],
+   [
+    "menu item",
+    "Reset to Default Language"
+   ],
+   [
+    "menu item",
+    "None (Do not check spelling)"
+   ],
+   [
+    "check menu item",
+    "English (USA)"
+   ],
+   [
+    "menu item",
+    "Thesaurus..."
+   ],
+   [
+    "check menu item",
+    "Automatic Spell Checking"
+   ],
+   [
+    "menu item",
+    "Spelling..."
+   ],
+   [
+    "menu",
+    "Data"
+   ],
+   [
+    "menu",
+    "Statistics"
+   ],
+   [
+    "menu item",
+    "Fourier Analysis..."
+   ],
+   [
+    "menu item",
+    "Chi-square Test..."
+   ],
+   [
+    "menu item",
+    "Z-test..."
+   ],
+   [
+    "menu item",
+    "F-test..."
+   ],
+   [
+    "menu item",
+    "Paired t-test..."
+   ],
+   [
+    "menu item",
+    "Regression..."
+   ],
+   [
+    "menu item",
+    "Moving Average..."
+   ],
+   [
+    "menu item",
+    "Exponential Smoothing..."
+   ],
+   [
+    "menu item",
+    "Covariance..."
+   ],
+   [
+    "menu item",
+    "Correlation..."
+   ],
+   [
+    "menu item",
+    "Analysis of Variance (ANOVA)..."
+   ],
+   [
+    "menu item",
+    "Descriptive Statistics..."
+   ],
+   [
+    "menu item",
+    "Sampling..."
+   ],
+   [
+    "menu",
+    "Group and Outline"
+   ],
+   [
+    "menu item",
+    "Show Details"
+   ],
+   [
+    "menu item",
+    "Hide Details"
+   ],
+   [
+    "menu item",
+    "Remove Outline"
+   ],
+   [
+    "menu item",
+    "AutoOutline"
+   ],
+   [
+    "menu item",
+    "Ungroup..."
+   ],
+   [
+    "menu item",
+    "Group..."
+   ],
+   [
+    "menu item",
+    "Consolidate..."
+   ],
+   [
+    "menu item",
+    "Text to Columns..."
+   ],
+   [
+    "menu item",
+    "Multiple Operations..."
+   ],
+   [
+    "menu item",
+    "XML Source..."
+   ],
+   [
+    "menu item",
+    "Streams..."
+   ],
+   [
+    "menu item",
+    "Form..."
+   ],
+   [
+    "menu item",
+    "Subtotals..."
+   ],
+   [
+    "menu item",
+    "Validity..."
+   ],
+   [
+    "menu",
+    "Calculate"
+   ],
+   [
+    "check menu item",
+    "AutoCalculate"
+   ],
+   [
+    "menu item",
+    "Formula to Value"
+   ],
+   [
+    "menu item",
+    "Recalculate Hard"
+   ],
+   [
+    "menu item",
+    "Recalculate"
+   ],
+   [
+    "menu",
+    "Pivot Table"
+   ],
+   [
+    "menu item",
+    "Delete"
+   ],
+   [
+    "menu item",
+    "Refresh"
+   ],
+   [
+    "menu item",
+    "Insert or Edit..."
+   ],
+   [
+    "menu item",
+    "Refresh Range"
+   ],
+   [
+    "menu item",
+    "Select Range..."
+   ],
+   [
+    "menu item",
+    "Define Range..."
+   ],
+   [
+    "menu item",
+    "Duplicates..."
+   ],
+   [
+    "menu",
+    "More Filters"
+   ],
+   [
+    "menu item",
+    "Hide AutoFilter"
+   ],
+   [
+    "menu item",
+    "Reset Filter"
+   ],
+   [
+    "menu item",
+    "Advanced Filter..."
+   ],
+   [
+    "menu item",
+    "Standard Filter..."
+   ],
+   [
+    "check menu item",
+    "AutoFilter"
+   ],
+   [
+    "menu item",
+    "Sort Descending"
+   ],
+   [
+    "menu item",
+    "Sort Ascending"
+   ],
+   [
+    "menu item",
+    "Sort..."
+   ],
+   [
+    "menu",
+    "Sheet"
+   ],
+   [
+    "menu item",
+    "Right-To-Left"
+   ],
+   [
+    "menu item",
+    "Sheet Events..."
+   ],
+   [
+    "menu item",
+    "Sheet Tab Color..."
+   ],
+   [
+    "menu",
+    "Navigate"
+   ],
+   [
+    "menu item",
+    "To Next Sheet"
+   ],
+   [
+    "menu item",
+    "To Previous Sheet"
+   ],
+   [
+    "menu item",
+    "Go to Sheet..."
+   ],
+   [
+    "menu item",
+    "Duplicate Sheet"
+   ],
+   [
+    "menu item",
+    "Move or Copy Sheet..."
+   ],
+   [
+    "menu item",
+    "Show Sheet..."
+   ],
+   [
+    "menu item",
+    "Hide Sheet"
+   ],
+   [
+    "menu item",
+    "Rename Sheet..."
+   ],
+   [
+    "menu",
+    "Cell Comments"
+   ],
+   [
+    "menu item",
+    "Delete All Comments"
+   ],
+   [
+    "menu item",
+    "Delete Comment"
+   ],
+   [
+    "menu item",
+    "Show Comment"
+   ],
+   [
+    "menu item",
+    "Hide Comment"
+   ],
+   [
+    "menu item",
+    "Edit Comment"
+   ],
+   [
+    "menu",
+    "Named Ranges and Expressions"
+   ],
+   [
+    "menu item",
+    "Labels..."
+   ],
+   [
+    "menu item",
+    "Create..."
+   ],
+   [
+    "menu item",
+    "Insert..."
+   ],
+   [
+    "menu item",
+    "Manage..."
+   ],
+   [
+    "menu item",
+    "Define..."
+   ],
+   [
+    "menu",
+    "Fill Cells"
+   ],
+   [
+    "menu item",
+    "Fill Random Number..."
+   ],
+   [
+    "menu item",
+    "Fill Series..."
+   ],
+   [
+    "menu item",
+    "Fill Sheets..."
+   ],
+   [
+    "menu item",
+    "Fill Left"
+   ],
+   [
+    "menu item",
+    "Fill Up"
+   ],
+   [
+    "menu item",
+    "Fill Right"
+   ],
+   [
+    "menu item",
+    "Fill Down"
+   ],
+   [
+    "menu item",
+    "Cycle Cell Reference Types"
+   ],
+   [
+    "menu item",
+    "Clear Cells..."
+   ],
+   [
+    "menu item",
+    "Delete Sheet..."
+   ],
+   [
+    "menu item",
+    "External Links..."
+   ],
+   [
+    "menu item",
+    "Insert Sheet from File..."
+   ],
+   [
+    "menu item",
+    "Insert Sheet at End..."
+   ],
+   [
+    "menu item",
+    "Insert Sheet..."
+   ],
+   [
+    "menu",
+    "Delete Page Break"
+   ],
+   [
+    "menu item",
+    "Column Break"
+   ],
+   [
+    "menu item",
+    "Row Break"
+   ],
+   [
+    "menu item",
+    "Delete Columns"
+   ],
+   [
+    "menu item",
+    "Delete Rows"
+   ],
+   [
+    "menu item",
+    "Delete Cells..."
+   ],
+   [
+    "menu",
+    "Insert Page Break"
+   ],
+   [
+    "menu item",
+    "Column Break"
+   ],
+   [
+    "menu item",
+    "Row Break"
+   ],
+   [
+    "menu",
+    "Insert Columns"
+   ],
+   [
+    "menu item",
+    "Columns After"
+   ],
+   [
+    "menu item",
+    "Columns Before"
+   ],
+   [
+    "menu",
+    "Insert Rows"
+   ],
+   [
+    "menu item",
+    "Rows Below"
+   ],
+   [
+    "menu item",
+    "Rows Above"
+   ],
+   [
+    "menu item",
+    "Insert Cells..."
+   ],
+   [
+    "menu",
+    "Styles"
+   ],
+   [
+    "menu item",
+    "Manage Styles"
+   ],
+   [
+    "menu item",
+    "New Style from Selection"
+   ],
+   [
+    "menu item",
+    "Update Selected Style"
+   ],
+   [
+    "radio menu item",
+    "Note"
+   ],
+   [
+    "radio menu item",
+    "Footnote"
+   ],
+   [
+    "radio menu item",
+    "Warning"
+   ],
+   [
+    "radio menu item",
+    "Error"
+   ],
+   [
+    "radio menu item",
+    "Neutral"
+   ],
+   [
+    "radio menu item",
+    "Bad"
+   ],
+   [
+    "radio menu item",
+    "Good"
+   ],
+   [
+    "radio menu item",
+    "Heading 2"
+   ],
+   [
+    "radio menu item",
+    "Heading 1"
+   ],
+   [
+    "radio menu item",
+    "Accent 3"
+   ],
+   [
+    "radio menu item",
+    "Accent 2"
+   ],
+   [
+    "radio menu item",
+    "Accent 1"
+   ],
+   [
+    "radio menu item",
+    "Default"
+   ],
+   [
+    "menu",
+    "Format"
+   ],
+   [
+    "menu",
+    "Group Shapes"
+   ],
+   [
+    "menu item",
+    "Exit Group"
+   ],
+   [
+    "menu item",
+    "Enter Group"
+   ],
+   [
+    "menu item",
+    "Ungroup"
+   ],
+   [
+    "menu item",
+    "Group"
+   ],
+   [
+    "menu",
+    "Flip"
+   ],
+   [
+    "menu item",
+    "Flip Horizontally"
+   ],
+   [
+    "menu item",
+    "Flip Vertically"
+   ],
+   [
+    "menu",
+    "Arrange"
+   ],
+   [
+    "menu item",
+    "To Background"
+   ],
+   [
+    "menu item",
+    "To Foreground"
+   ],
+   [
+    "menu item",
+    "Send to Back"
+   ],
+   [
+    "menu item",
+    "Back One"
+   ],
+   [
+    "menu item",
+    "Forward One"
+   ],
+   [
+    "menu item",
+    "Bring to Front"
+   ],
+   [
+    "menu",
+    "Anchor"
+   ],
+   [
+    "radio menu item",
+    "To Page"
+   ],
+   [
+    "radio menu item",
+    "To Cell (resize with cell)"
+   ],
+   [
+    "radio menu item",
+    "To Cell"
+   ],
+   [
+    "menu item",
+    "Alt Text..."
+   ],
+   [
+    "menu item",
+    "Name..."
+   ],
+   [
+    "menu",
+    "Text Box and Shape"
+   ],
+   [
+    "menu item",
+    "Toggle Point Edit Mode"
+   ],
+   [
+    "menu item",
+    "Text..."
+   ],
+   [
+    "menu item",
+    "Area..."
+   ],
+   [
+    "menu item",
+    "Line..."
+   ],
+   [
+    "menu item",
+    "Position and Size..."
+   ],
+   [
+    "menu",
+    "Sparklines"
+   ],
+   [
+    "menu item",
+    "Ungroup Sparklines"
+   ],
+   [
+    "menu item",
+    "Group Sparklines"
+   ],
+   [
+    "menu item",
+    "Edit Sparkline..."
+   ],
+   [
+    "menu item",
+    "Edit Sparkline Group..."
+   ],
+   [
+    "menu item",
+    "Delete Sparkline Group"
+   ],
+   [
+    "menu item",
+    "Delete Sparkline"
+   ],
+   [
+    "menu item",
+    "Sparkline..."
+   ],
+   [
+    "menu",
+    "Chart"
+   ],
+   [
+    "menu item",
+    "Export as Image"
+   ],
+   [
+    "menu",
+    "Image"
+   ],
+   [
+    "menu item",
+    "Save..."
+   ],
+   [
+    "menu item",
+    "Compress..."
+   ],
+   [
+    "menu item",
+    "Replace..."
+   ],
+   [
+    "menu item",
+    "Edit with External Tool"
+   ],
+   [
+    "menu item",
+    "Fit to Cell Size"
+   ],
+   [
+    "menu item",
+    "Original Size"
+   ],
+   [
+    "menu item",
+    "Crop"
+   ],
+   [
+    "menu item",
+    "Theme..."
+   ],
+   [
+    "menu item",
+    "Spreadsheet Theme"
+   ],
+   [
+    "menu item",
+    "AutoFormat Styles..."
+   ],
+   [
+    "menu",
+    "Conditional"
+   ],
+   [
+    "menu item",
+    "Manage..."
+   ],
+   [
+    "menu item",
+    "Date..."
+   ],
+   [
+    "menu item",
+    "Icon Set..."
+   ],
+   [
+    "menu item",
+    "Data Bar..."
+   ],
+   [
+    "menu item",
+    "Color Scale..."
+   ],
+   [
+    "menu",
+    "Condition..."
+   ],
+   [
+    "menu item",
+    "More rules..."
+   ],
+   [
+    "menu item",
+    "Containing text..."
+   ],
+   [
+    "menu item",
+    "Between..."
+   ],
+   [
+    "menu item",
+    "Equals..."
+   ],
+   [
+    "menu item",
+    "Less than..."
+   ],
+   [
+    "menu item",
+    "Greater than..."
+   ],
+   [
+    "menu",
+    "Print Ranges"
+   ],
+   [
+    "menu item",
+    "Clear"
+   ],
+   [
+    "menu item",
+    "Edit..."
+   ],
+   [
+    "menu item",
+    "Add"
+   ],
+   [
+    "menu item",
+    "Define"
+   ],
+   [
+    "menu item",
+    "Page Style..."
+   ],
+   [
+    "menu item",
+    "Paragraph..."
+   ],
+   [
+    "menu item",
+    "Character..."
+   ],
+   [
+    "menu",
+    "Merge and Unmerge Cells"
+   ],
+   [
+    "menu item",
+    "Unmerge Cells"
+   ],
+   [
+    "menu item",
+    "Merge Cells"
+   ],
+   [
+    "menu item",
+    "Merge and Center Cells"
+   ],
+   [
+    "menu",
+    "Columns"
+   ],
+   [
+    "menu item",
+    "Show"
+   ],
+   [
+    "menu item",
+    "Hide"
+   ],
+   [
+    "menu item",
+    "Optimal Width..."
+   ],
+   [
+    "menu item",
+    "Width..."
+   ],
+   [
+    "menu",
+    "Rows"
+   ],
+   [
+    "menu item",
+    "Show"
+   ],
+   [
+    "menu item",
+    "Hide"
+   ],
+   [
+    "menu item",
+    "Optimal Height..."
+   ],
+   [
+    "menu item",
+    "Height..."
+   ],
+   [
+    "menu item",
+    "Cells..."
+   ],
+   [
+    "menu item",
+    "Clear Direct Formatting"
+   ],
+   [
+    "check menu item",
+    "Clone Formatting"
+   ],
+   [
+    "menu",
+    "Number Format"
+   ],
+   [
+    "check menu item",
+    "Thousands Separator"
+   ],
+   [
+    "check menu item",
+    "Scientific"
+   ],
+   [
+    "check menu item",
+    "Time"
+   ],
+   [
+    "check menu item",
+    "Date"
+   ],
+   [
+    "check menu item",
+    "Currency"
+   ],
+   [
+    "check menu item",
+    "Percent"
+   ],
+   [
+    "check menu item",
+    "Number"
+   ],
+   [
+    "check menu item",
+    "General"
+   ],
+   [
+    "menu",
+    "Align Text"
+   ],
+   [
+    "radio menu item",
+    "Bottom"
+   ],
+   [
+    "radio menu item",
+    "Center"
+   ],
+   [
+    "radio menu item",
+    "Top"
+   ],
+   [
+    "radio menu item",
+    "Justified"
+   ],
+   [
+    "radio menu item",
+    "Right"
+   ],
+   [
+    "radio menu item",
+    "Centered"
+   ],
+   [
+    "radio menu item",
+    "Left"
+   ],
+   [
+    "menu",
+    "Text"
+   ],
+   [
+    "menu item",
+    "Katakana"
+   ],
+   [
+    "menu item",
+    "Hiragana"
+   ],
+   [
+    "menu item",
+    "Full-width"
+   ],
+   [
+    "menu item",
+    "Half-width"
+   ],
+   [
+    "menu item",
+    "tOGGLE cASE"
+   ],
+   [
+    "menu item",
+    "Capitalize Every Word"
+   ],
+   [
+    "menu item",
+    "Sentence case"
+   ],
+   [
+    "menu item",
+    "Cycle Case"
+   ],
+   [
+    "menu item",
+    "lowercase"
+   ],
+   [
+    "menu item",
+    "UPPERCASE"
+   ],
+   [
+    "check menu item",
+    "Wrap Text"
+   ],
+   [
+    "check menu item",
+    "Outline Font Effect"
+   ],
+   [
+    "check menu item",
+    "Shadow"
+   ],
+   [
+    "menu item",
+    "Subscript"
+   ],
+   [
+    "menu item",
+    "Superscript"
+   ],
+   [
+    "check menu item",
+    "Overline"
+   ],
+   [
+    "check menu item",
+    "Strikethrough"
+   ],
+   [
+    "check menu item",
+    "Double Underline"
+   ],
+   [
+    "check menu item",
+    "Single Underline"
+   ],
+   [
+    "check menu item",
+    "Italic"
+   ],
+   [
+    "check menu item",
+    "Bold"
+   ],
+   [
+    "menu",
+    "Insert"
+   ],
+   [
+    "menu item",
+    "Signature Line..."
+   ],
+   [
+    "menu",
+    "Form Control"
+   ],
+   [
+    "check menu item",
+    "Scrollbar"
+   ],
+   [
+    "check menu item",
+    "Spin Button"
+   ],
+   [
+    "menu item",
+    "Navigation Bar"
+   ],
+   [
+    "menu item",
+    "Table Control"
+   ],
+   [
+    "check menu item",
+    "File Selection"
+   ],
+   [
+    "check menu item",
+    "Image Control"
+   ],
+   [
+    "check menu item",
+    "Group Box"
+   ],
+   [
+    "check menu item",
+    "Pattern Field"
+   ],
+   [
+    "check menu item",
+    "Currency Field"
+   ],
+   [
+    "check menu item",
+    "Numerical Field"
+   ],
+   [
+    "check menu item",
+    "Time Field"
+   ],
+   [
+    "check menu item",
+    "Date Field"
+   ],
+   [
+    "check menu item",
+    "Formatted Field"
+   ],
+   [
+    "check menu item",
+    "Image Button"
+   ],
+   [
+    "check menu item",
+    "Push Button"
+   ],
+   [
+    "check menu item",
+    "Combo Box"
+   ],
+   [
+    "check menu item",
+    "List Box"
+   ],
+   [
+    "check menu item",
+    "Option Button"
+   ]
+  ]
+ },
+ "thunar": {
+  "window": true,
+  "pid": 1288,
+  "controls": 20,
+  "focusable": 128,
+  "menus": [
+   "Bookmarks",
+   "Edit",
+   "File",
+   "Go",
+   "Help",
+   "View"
+  ],
+  "sample": [
+   [
+    "page tab",
+    ""
+   ],
+   [
+    "menu item",
+    ""
+   ],
+   [
+    "menu",
+    "Help"
+   ],
+   [
+    "menu",
+    "Bookmarks"
+   ],
+   [
+    "menu",
+    "Go"
+   ],
+   [
+    "menu",
+    "View"
+   ],
+   [
+    "menu",
+    "Edit"
+   ],
+   [
+    "menu",
+    "File"
+   ],
+   [
+    "tool bar",
+    ""
+   ],
+   [
+    "toggle button",
+    "Search for Files..."
+   ],
+   [
+    "text",
+    ""
+   ],
+   [
+    "toggle button",
+    "Menu"
+   ],
+   [
+    "menu item",
+    "Compact View"
+   ],
+   [
+    "menu item",
+    "List View"
+   ],
+   [
+    "menu item",
+    "Icon View"
+   ],
+   [
+    "radio button",
+    ""
+   ],
+   [
+    "radio button",
+    ""
+   ],
+   [
+    "radio button",
+    ""
+   ],
+   [
+    "toggle button",
+    "Split View"
+   ],
+   [
+    "toggle button",
+    "Menu"
+   ]
+  ]
+ },
+ "org.xfce.mousepad": {
+  "window": true,
+  "pid": 2482,
+  "controls": 252,
+  "focusable": 17,
+  "menus": [
+   "Color Scheme      ",
+   "Convert      ",
+   "Document",
+   "Edit",
+   "File",
+   "Filetype      ",
+   "Help",
+   "Line Ending      ",
+   "Markup      ",
+   "Move      ",
+   "New From Template      ",
+   "Open Recent      ",
+   "Other      ",
+   "Paste Special      ",
+   "Scientific      ",
+   "Script      ",
+   "Search",
+   "Source      ",
+   "Tab Size      ",
+   "View"
+  ],
+  "sample": [
+   [
+    "page tab",
+    ""
+   ],
+   [
+    "text",
+    ""
+   ],
+   [
+    "tool bar",
+    ""
+   ],
+   [
+    "menu",
+    "Help"
+   ],
+   [
+    "menu item",
+    "About      "
+   ],
+   [
+    "menu item",
+    "Contents      "
+   ],
+   [
+    "menu",
+    "Document"
+   ],
+   [
+    "menu item",
+    "Next Tab      "
+   ],
+   [
+    "menu item",
+    "Previous Tab      "
+   ],
+   [
+    "menu item",
+    "Viewer Mode      "
+   ],
+   [
+    "menu item",
+    "Write Unicode BOM      "
+   ],
+   [
+    "menu",
+    "Line Ending      "
+   ],
+   [
+    "menu item",
+    "DOS / Windows (CR LF)      "
+   ],
+   [
+    "menu item",
+    "Mac (CR)      "
+   ],
+   [
+    "menu item",
+    "Unix (LF)      "
+   ],
+   [
+    "menu",
+    "Filetype      "
+   ],
+   [
+    "menu",
+    "Source      "
+   ],
+   [
+    "menu item",
+    "Verilog      "
+   ],
+   [
+    "menu item",
+    "Vala      "
+   ],
+   [
+    "menu item",
+    "VHDL      "
+   ],
+   [
+    "menu item",
+    "VB.NET      "
+   ],
+   [
+    "menu item",
+    "Thrift      "
+   ],
+   [
+    "menu item",
+    "SystemVerilog      "
+   ],
+   [
+    "menu item",
+    "Swift      "
+   ],
+   [
+    "menu item",
+    "Standard ML      "
+   ],
+   [
+    "menu item",
+    "Solidity      "
+   ],
+   [
+    "menu item",
+    "Scheme      "
+   ],
+   [
+    "menu item",
+    "Scala      "
+   ],
+   [
+    "menu item",
+    "SQL      "
+   ],
+   [
+    "menu item",
+    "SPARQL      "
+   ],
+   [
+    "menu item",
+    "Rust      "
+   ],
+   [
+    "menu item",
+    "Prolog      "
+   ],
+   [
+    "menu item",
+    "PowerShell      "
+   ],
+   [
+    "menu item",
+    "Pig      "
+   ],
+   [
+    "menu item",
+    "Pascal      "
+   ],
+   [
+    "menu item",
+    "OpenGL Shading Language      "
+   ],
+   [
+    "menu item",
+    "OpenCL      "
+   ],
+   [
+    "menu item",
+    "Opal      "
+   ],
+   [
+    "menu item",
+    "Objective-J      "
+   ],
+   [
+    "menu item",
+    "Objective-C      "
+   ],
+   [
+    "menu item",
+    "OOC      "
+   ],
+   [
+    "menu item",
+    "OCaml      "
+   ],
+   [
+    "menu item",
+    "NetRexx      "
+   ],
+   [
+    "menu item",
+    "Nemerle      "
+   ],
+   [
+    "menu item",
+    "Meson      "
+   ],
+   [
+    "menu item",
+    "Makefile      "
+   ],
+   [
+    "menu item",
+    "Logtalk      "
+   ],
+   [
+    "menu item",
+    "Literate Haskell      "
+   ],
+   [
+    "menu item",
+    "Lex      "
+   ],
+   [
+    "menu item",
+    "Lean      "
+   ],
+   [
+    "menu item",
+    "LLVM IR      "
+   ],
+   [
+    "menu item",
+    "Kotlin      "
+   ],
+   [
+    "menu item",
+    "Java      "
+   ],
+   [
+    "menu item",
+    "J      "
+   ],
+   [
+    "menu item",
+    "IDL      "
+   ],
+   [
+    "menu item",
+    "Haxe      "
+   ],
+   [
+    "menu item",
+    "Haskell      "
+   ],
+   [
+    "menu item",
+    "Groovy      "
+   ],
+   [
+    "menu item",
+    "Gradle      "
+   ],
+   [
+    "menu item",
+    "Go      "
+   ],
+   [
+    "menu item",
+    "Genie      "
+   ],
+   [
+    "menu item",
+    "Fortran 95      "
+   ],
+   [
+    "menu item",
+    "Forth      "
+   ],
+   [
+    "menu item",
+    "F#      "
+   ],
+   [
+    "menu item",
+    "Erlang      "
+   ],
+   [
+    "menu item",
+    "Eiffel      "
+   ],
+   [
+    "menu item",
+    "Dockerfile      "
+   ],
+   [
+    "menu item",
+    "Dart      "
+   ],
+   [
+    "menu item",
+    "D      "
+   ],
+   [
+    "menu item",
+    "Common Lisp      "
+   ],
+   [
+    "menu item",
+    "CUDA      "
+   ],
+   [
+    "menu item",
+    "COBOL      "
+   ],
+   [
+    "menu item",
+    "CG Shader Language      "
+   ],
+   [
+    "menu item",
+    "C/ObjC Header      "
+   ],
+   [
+    "menu item",
+    "C++ Header      "
+   ],
+   [
+    "menu item",
+    "C++      "
+   ],
+   [
+    "menu item",
+    "C#      "
+   ],
+   [
+    "menu item",
+    "C      "
+   ],
+   [
+    "menu item",
+    "Boo      "
+   ],
+   [
+    "menu item",
+    "Bluespec SystemVerilog      "
+   ],
+   [
+    "menu item",
+    "BennuGD      "
+   ],
+   [
+    "menu item",
+    "Automake      "
+   ],
+   [
+    "menu item",
+    "Ada      "
+   ],
+   [
+    "menu item",
+    "ActionScript      "
+   ],
+   [
+    "menu item",
+    "ASP      "
+   ],
+   [
+    "menu item",
+    "ANS-Forth94      "
+   ],
+   [
+    "menu item",
+    "ABNF      "
+   ],
+   [
+    "menu",
+    "Script      "
+   ],
+   [
+    "menu item",
+    "sh      "
+   ],
+   [
+    "menu item",
+    "m4      "
+   ],
+   [
+    "menu item",
+    "awk      "
+   ],
+   [
+    "menu item",
+    "TypeScript JSX      "
+   ],
+   [
+    "menu item",
+    "TypeScript      "
+   ],
+   [
+    "menu item",
+    "Tcl      "
+   ],
+   [
+    "menu item",
+    "Ruby      "
+   ],
+   [
+    "menu item",
+    "Python 2      "
+   ],
+   [
+    "menu item",
+    "Python      "
+   ],
+   [
+    "menu item",
+    "Perl      "
+   ],
+   [
+    "menu item",
+    "PHP      "
+   ],
+   [
+    "menu item",
+    "Lua      "
+   ],
+   [
+    "menu item",
+    "JavaScript      "
+   ],
+   [
+    "menu item",
+    "JSX      "
+   ],
+   [
+    "menu item",
+    "GDScript      "
+   ],
+   [
+    "menu item",
+    "Fish      "
+   ],
+   [
+    "menu item",
+    "DOS Batch      "
+   ],
+   [
+    "menu",
+    "Scientific      "
+   ],
+   [
+    "menu item",
+    "Scilab      "
+   ],
+   [
+    "menu item",
+    "STAR      "
+   ],
+   [
+    "menu item",
+    "SPICE      "
+   ],
+   [
+    "menu item",
+    "R      "
+   ],
+   [
+    "menu item",
+    "Octave      "
+   ],
+   [
+    "menu item",
+    "Modelica      "
+   ],
+   [
+    "menu item",
+    "Maxima      "
+   ],
+   [
+    "menu item",
+    "Matlab      "
+   ],
+   [
+    "menu item",
+    "Julia      "
+   ],
+   [
+    "menu item",
+    "ImageJ      "
+   ],
+   [
+    "menu item",
+    "IDL/PV-WAVE/GDL      "
+   ],
+   [
+    "menu item",
+    "GAP      "
+   ],
+   [
+    "menu item",
+    "FCL      "
+   ],
+   [
+    "menu",
+    "Other      "
+   ],
+   [
+    "menu item",
+    "pkg-config      "
+   ],
+   [
+    "menu item",
+    "logcat      "
+   ],
+   [
+    "menu item",
+    "libtool      "
+   ],
+   [
+    "menu item",
+    "gettext translation      "
+   ],
+   [
+    "menu item",
+    "Yacc      "
+   ],
+   [
+    "menu item",
+    "YARA      "
+   ],
+   [
+    "menu item",
+    "YAML      "
+   ],
+   [
+    "menu item",
+    "Terraform      "
+   ],
+   [
+    "menu item",
+    "TOML      "
+   ],
+   [
+    "menu item",
+    "SCSS      "
+   ],
+   [
+    "menu item",
+    "RPM spec      "
+   ],
+   [
+    "menu item",
+    "Puppet      "
+   ],
+   [
+    "menu item",
+    "Protobuf      "
+   ],
+   [
+    "menu item",
+    "OCL      "
+   ],
+   [
+    "menu item",
+    "NSIS      "
+   ],
+   [
+    "menu item",
+    "Less      "
+   ],
+   [
+    "menu item",
+    "JSON      "
+   ],
+   [
+    "menu item",
+    "GtkRC      "
+   ],
+   [
+    "menu item",
+    "Graphviz Dot      "
+   ],
+   [
+    "menu item",
+    "GDB Log      "
+   ],
+   [
+    "menu item",
+    "Fluent      "
+   ],
+   [
+    "menu item",
+    "Diff      "
+   ],
+   [
+    "menu item",
+    "DPatch      "
+   ],
+   [
+    "menu item",
+    "ChangeLog      "
+   ],
+   [
+    "menu item",
+    "CSV      "
+   ],
+   [
+    "menu item",
+    "CSS      "
+   ],
+   [
+    "menu item",
+    "CMake      "
+   ],
+   [
+    "menu item",
+    ".ini      "
+   ],
+   [
+    "menu item",
+    ".desktop      "
+   ],
+   [
+    "menu",
+    "Markup      "
+   ],
+   [
+    "menu item",
+    "txt2tags      "
+   ],
+   [
+    "menu item",
+    "reStructuredText      "
+   ],
+   [
+    "menu item",
+    "XSLT      "
+   ],
+   [
+    "menu item",
+    "XML      "
+   ],
+   [
+    "menu item",
+    "Texinfo      "
+   ],
+   [
+    "menu item",
+    "Tera Template      "
+   ],
+   [
+    "menu item",
+    "Sweave      "
+   ],
+   [
+    "menu item",
+    "MediaWiki      "
+   ],
+   [
+    "menu item",
+    "Markdown      "
+   ],
+   [
+    "menu item",
+    "Mallard      "
+   ],
+   [
+    "menu item",
+    "MXML      "
+   ],
+   [
+    "menu item",
+    "LaTeX      "
+   ],
+   [
+    "menu item",
+    "Jade      "
+   ],
+   [
+    "menu item",
+    "HTML      "
+   ],
+   [
+    "menu item",
+    "ERB (JavaScript)      "
+   ],
+   [
+    "menu item",
+    "ERB (HTML)      "
+   ],
+   [
+    "menu item",
+    "ERB      "
+   ],
+   [
+    "menu item",
+    "DocBook      "
+   ],
+   [
+    "menu item",
+    "Django Template      "
+   ],
+   [
+    "menu item",
+    "DTD      "
+   ],
+   [
+    "menu item",
+    "BibTeX      "
+   ],
+   [
+    "menu item",
+    "AsciiDoc      "
+   ],
+   [
+    "menu item",
+    "Plain Text      "
+   ],
+   [
+    "menu",
+    "Tab Size      "
+   ],
+   [
+    "menu item",
+    "Insert Spaces      "
+   ],
+   [
+    "menu item",
+    "Other...      "
+   ],
+   [
+    "menu item",
+    "8      "
+   ],
+   [
+    "menu item",
+    "4      "
+   ],
+   [
+    "menu item",
+    "3      "
+   ],
+   [
+    "menu item",
+    "2      "
+   ],
+   [
+    "menu item",
+    "Auto Indent      "
+   ],
+   [
+    "menu item",
+    "Word Wrap      "
+   ],
+   [
+    "menu",
+    "View"
+   ],
+   [
+    "menu item",
+    "Fullscreen      "
+   ],
+   [
+    "menu item",
+    "Statusbar      "
+   ],
+   [
+    "menu item",
+    "Toolbar      "
+   ],
+   [
+    "menu item",
+    "Menubar      "
+   ],
+   [
+    "menu item",
+    "Line Numbers      "
+   ],
+   [
+    "menu",
+    "Color Scheme      "
+   ],
+   [
+    "menu item",
+    "Tango      "
+   ],
+   [
+    "menu item",
+    "Solarized Light      "
+   ],
+   [
+    "menu item",
+    "Solarized Dark      "
+   ],
+   [
+    "menu item",
+    "Oblivion      "
+   ],
+   [
+    "menu item",
+    "Kate      "
+   ],
+   [
+    "menu item",
+    "Cobalt      "
+   ],
+   [
+    "menu item",
+    "Classic      "
+   ],
+   [
+    "menu item",
+    "None      "
+   ],
+   [
+    "menu item",
+    "Select Font...      "
+   ],
+   [
+    "menu",
+    "Search"
+   ],
+   [
+    "menu item",
+    "Go to...      "
+   ],
+   [
+    "menu item",
+    "Highlight All      "
+   ],
+   [
+    "menu item",
+    "Incremental Search      "
+   ],
+   [
+    "menu item",
+    "Find and Replace...      "
+   ],
+   [
+    "menu item",
+    "Find Previous      "
+   ],
+   [
+    "menu item",
+    "Find Next      "
+   ],
+   [
+    "menu item",
+    "Find      "
+   ],
+   [
+    "menu",
+    "Edit"
+   ],
+   [
+    "menu item",
+    "Preferences...      "
+   ],
+   [
+    "menu item",
+    "Decrease Indent      "
+   ],
+   [
+    "menu item",
+    "Increase Indent      "
+   ],
+   [
+    "menu item",
+    "Duplicate Line / Selection      "
+   ],
+   [
+    "menu",
+    "Move      "
+   ],
+   [
+    "menu item",
+    "One Word Right      "
+   ],
+   [
+    "menu item",
+    "One Word Left      "
+   ],
+   [
+    "menu item",
+    "One Line Down      "
+   ],
+   [
+    "menu item",
+    "One Line Up      "
+   ],
+   [
+    "menu",
+    "Convert      "
+   ],
+   [
+    "menu item",
+    "Transpose      "
+   ],
+   [
+    "menu item",
+    "Strip Trailing Spaces      "
+   ],
+   [
+    "menu item",
+    "Leading Spaces to Tabs      "
+   ],
+   [
+    "menu item",
+    "Tabs to Spaces      "
+   ],
+   [
+    "menu item",
+    "To Opposite Case      "
+   ],
+   [
+    "menu item",
+    "To Title Case      "
+   ],
+   [
+    "menu item",
+    "To Uppercase      "
+   ],
+   [
+    "menu item",
+    "To Lowercase      "
+   ],
+   [
+    "menu item",
+    "Select All      "
+   ],
+   [
+    "menu item",
+    "Delete Line      "
+   ],
+   [
+    "menu item",
+    "Delete Selection      "
+   ],
+   [
+    "menu",
+    "Paste Special      "
+   ],
+   [
+    "menu item",
+    "Paste as Column      "
+   ],
+   [
+    "menu item",
+    "Paste from History      "
+   ],
+   [
+    "menu item",
+    "Paste      "
+   ],
+   [
+    "menu item",
+    "Copy      "
+   ],
+   [
+    "menu item",
+    "Cut      "
+   ],
+   [
+    "menu item",
+    "Redo      "
+   ],
+   [
+    "menu item",
+    "Undo      "
+   ],
+   [
+    "menu",
+    "File"
+   ],
+   [
+    "menu item",
+    "Quit      "
+   ],
+   [
+    "menu item",
+    "Close Window      "
+   ],
+   [
+    "menu item",
+    "Close Tab      "
+   ],
+   [
+    "menu item",
+    "Detach Tab      "
+   ],
+   [
+    "menu item",
+    "Print...      "
+   ],
+   [
+    "menu item",
+    "Reload      "
+   ],
+   [
+    "menu item",
+    "Save All      "
+   ],
+   [
+    "menu item",
+    "Save As...      "
+   ],
+   [
+    "menu item",
+    "Save      "
+   ],
+   [
+    "menu",
+    "Open Recent      "
+   ],
+   [
+    "menu item",
+    "Clear History      "
+   ],
+   [
+    "menu item",
+    "Open...      "
+   ],
+   [
+    "menu",
+    "New From Template      "
+   ],
+   [
+    "menu item",
+    "New Window      "
+   ],
+   [
+    "menu item",
+    "New      "
+   ]
+  ]
+ },
+ "xfce-settings-manager": {
+  "window": true,
+  "pid": 2496,
+  "controls": 1,
+  "focusable": 10,
+  "menus": [],
+  "sample": [
+   [
+    "text",
+    "Search"
+   ]
+  ]
+ },
+ "org.gnome.Software": {
+  "window": true,
+  "pid": 2516,
+  "controls": 0,
+  "focusable": 4,
+  "menus": [],
+  "sample": []
+ },
+ "vlc": {
+  "window": true,
+  "pid": 2640,
+  "controls": 96,
+  "focusable": 7,
+  "menus": [],
+  "sample": [
+   [
+    "check box",
+    "Allow metadata network access"
+   ],
+   [
+    "check box",
+    ""
+   ],
+   [
+    "check box",
+    ""
+   ],
+   [
+    "slider",
+    ""
+   ],
+   [
+    "spin button",
+    ""
+   ],
+   [
+    "check box",
+    ""
+   ],
+   [
+    "check box",
+    ""
+   ],
+   [
+    "check box",
+    ""
+   ],
+   [
+    "slider",
+    ""
+   ],
+   [
+    "menu item",
+    "Help"
+   ],
+   [
+    "menu item",
+    "About"
+   ],
+   [
+    "menu item",
+    "Help"
+   ],
+   [
+    "menu item",
+    "View"
+   ],
+   [
+    "menu item",
+    "VLsub"
+   ],
+   [
+    "menu item",
+    "Add Interface"
+   ],
+   [
+    "menu item",
+    "Mouse Gestures"
+   ],
+   [
+    "menu item",
+    "Web"
+   ],
+   [
+    "menu item",
+    "Telnet"
+   ],
+   [
+    "menu item",
+    "Status Bar"
+   ],
+   [
+    "menu item",
+    "Advanced Controls"
+   ],
+   [
+    "menu item",
+    "Fullscreen Interface"
+   ],
+   [
+    "menu item",
+    "Minimal Interface"
+   ],
+   [
+    "menu item",
+    "Always on top"
+   ],
+   [
+    "menu item",
+    "Docked Playlist"
+   ],
+   [
+    "menu item",
+    "Playlist"
+   ],
+   [
+    "menu item",
+    "Tools"
+   ],
+   [
+    "menu item",
+    "Preferences"
+   ],
+   [
+    "menu item",
+    "Customize Interface..."
+   ],
+   [
+    "menu item",
+    "Plugins and extensions"
+   ],
+   [
+    "menu item",
+    "Messages"
+   ],
+   [
+    "menu item",
+    "Program Guide"
+   ],
+   [
+    "menu item",
+    "VLM Configuration"
+   ],
+   [
+    "menu item",
+    "Codec Information"
+   ],
+   [
+    "menu item",
+    "Media Information"
+   ],
+   [
+    "menu item",
+    "Track Synchronization"
+   ],
+   [
+    "menu item",
+    "Effects and Filters"
+   ],
+   [
+    "menu item",
+    "Subtitle"
+   ],
+   [
+    "menu item",
+    "Sub Track"
+   ],
+   [
+    "menu item",
+    "Add Subtitle File..."
+   ],
+   [
+    "menu item",
+    "Video"
+   ],
+   [
+    "menu item",
+    "Take Snapshot"
+   ],
+   [
+    "menu item",
+    "Deinterlace mode"
+   ],
+   [
+    "menu item",
+    "Deinterlace"
+   ],
+   [
+    "menu item",
+    "Crop"
+   ],
+   [
+    "menu item",
+    "Aspect Ratio"
+   ],
+   [
+    "menu item",
+    "Zoom"
+   ],
+   [
+    "menu item",
+    "Set as Wallpaper"
+   ],
+   [
+    "menu item",
+    "Always Fit Window"
+   ],
+   [
+    "menu item",
+    "Fullscreen"
+   ],
+   [
+    "menu item",
+    "Video Track"
+   ],
+   [
+    "menu item",
+    "Audio"
+   ],
+   [
+    "menu item",
+    "Mute"
+   ],
+   [
+    "menu item",
+    "Decrease Volume"
+   ],
+   [
+    "menu item",
+    "Increase Volume"
+   ],
+   [
+    "menu item",
+    "Visualizations"
+   ],
+   [
+    "menu item",
+    "Stereo Mode"
+   ],
+   [
+    "menu item",
+    "Audio Device"
+   ],
+   [
+    "menu item",
+    "Built-in Audio Analog Stereo"
+   ],
+   [
+    "menu item",
+    "Audio Track"
+   ],
+   [
+    "menu item",
+    "Playback"
+   ],
+   [
+    "menu item",
+    "Record"
+   ],
+   [
+    "menu item",
+    "Next"
+   ],
+   [
+    "menu item",
+    "Previous"
+   ],
+   [
+    "menu item",
+    "Stop"
+   ],
+   [
+    "menu item",
+    "Play"
+   ],
+   [
+    "menu item",
+    "Jump to Specific Time"
+   ],
+   [
+    "menu item",
+    "Jump Backward"
+   ],
+   [
+    "menu item",
+    "Jump Forward"
+   ],
+   [
+    "menu item",
+    "Speed"
+   ],
+   [
+    "menu item",
+    "Slower"
+   ],
+   [
+    "menu item",
+    "Slower (fine)"
+   ],
+   [
+    "menu item",
+    "Normal Speed"
+   ],
+   [
+    "menu item",
+    "Faster (fine)"
+   ],
+   [
+    "menu item",
+    "Faster"
+   ],
+   [
+    "menu item",
+    "Renderer"
+   ],
+   [
+    "menu item",
+    "Scanning..."
+   ],
+   [
+    "menu item",
+    "<Local>"
+   ],
+   [
+    "menu item",
+    "Custom Bookmarks"
+   ],
+   [
+    "menu item",
+    "Manage"
+   ],
+   [
+    "menu item",
+    "Program"
+   ],
+   [
+    "menu item",
+    "Chapter"
+   ],
+   [
+    "menu item",
+    "Title"
+   ],
+   [
+    "menu item",
+    "Media"
+   ],
+   [
+    "menu item",
+    "Quit"
+   ],
+   [
+    "menu item",
+    "Quit at the end of playlist"
+   ],
+   [
+    "menu item",
+    "Stream..."
+   ],
+   [
+    "menu item",
+    "Convert / Save..."
+   ],
+   [
+    "menu item",
+    "Save Playlist to File..."
+   ],
+   [
+    "menu item",
+    "Open Recent Media"
+   ],
+   [
+    "menu item",
+    "Open Location from clipboard"
+   ],
+   [
+    "menu item",
+    "Open Capture Device..."
+   ],
+   [
+    "menu item",
+    "Open Network Stream..."
+   ],
+   [
+    "menu item",
+    "Open Disc..."
+   ],
+   [
+    "menu item",
+    "Open Directory..."
+   ],
+   [
+    "menu item",
+    "Open Multiple Files..."
+   ],
+   [
+    "menu item",
+    "Open File..."
+   ]
+  ]
+ },
+ "atril": {
+  "window": true,
+  "pid": 2662,
+  "controls": 83,
+  "focusable": 38,
+  "menus": [
+   "Bookmarks",
+   "Edit",
+   "File",
+   "Go",
+   "Help",
+   "View"
+  ],
+  "sample": [
+   [
+    "tool bar",
+    ""
+   ],
+   [
+    "toggle button",
+    "Case Sensitive"
+   ],
+   [
+    "text",
+    ""
+   ],
+   [
+    "page tab",
+    ""
+   ],
+   [
+    "page tab",
+    ""
+   ],
+   [
+    "toggle button",
+    "Add"
+   ],
+   [
+    "page tab",
+    ""
+   ],
+   [
+    "page tab",
+    ""
+   ],
+   [
+    "page tab",
+    ""
+   ],
+   [
+    "page tab",
+    ""
+   ],
+   [
+    "toggle button",
+    "Thumbnails"
+   ],
+   [
+    "tool bar",
+    ""
+   ],
+   [
+    "combo box",
+    "Fit Width"
+   ],
+   [
+    "menu",
+    ""
+   ],
+   [
+    "menu item",
+    "6400%"
+   ],
+   [
+    "menu item",
+    "3200%"
+   ],
+   [
+    "menu item",
+    "1600%"
+   ],
+   [
+    "menu item",
+    "800%"
+   ],
+   [
+    "menu item",
+    "400%"
+   ],
+   [
+    "menu item",
+    "300%"
+   ],
+   [
+    "menu item",
+    "200%"
+   ],
+   [
+    "menu item",
+    "175%"
+   ],
+   [
+    "menu item",
+    "150%"
+   ],
+   [
+    "menu item",
+    "125%"
+   ],
+   [
+    "menu item",
+    "100%"
+   ],
+   [
+    "menu item",
+    "85%"
+   ],
+   [
+    "menu item",
+    "70%"
+   ],
+   [
+    "menu item",
+    "50%"
+   ],
+   [
+    "menu item",
+    "Expand Window to Fit"
+   ],
+   [
+    "menu item",
+    "Fit Width"
+   ],
+   [
+    "menu item",
+    "Fit Page"
+   ],
+   [
+    "text",
+    "page-label-entry"
+   ],
+   [
+    "menu",
+    "Help"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu item",
+    "About"
+   ],
+   [
+    "menu item",
+    "Contents"
+   ],
+   [
+    "menu",
+    "Bookmarks"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu item",
+    "Add Bookmark"
+   ],
+   [
+    "menu",
+    "Go"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu item",
+    "Last Page"
+   ],
+   [
+    "menu item",
+    "First Page"
+   ],
+   [
+    "menu item",
+    "Next Page"
+   ],
+   [
+    "menu item",
+    "Previous Page"
+   ],
+   [
+    "menu",
+    "View"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu item",
+    "Reload"
+   ],
+   [
+    "menu item",
+    "Expand Window to Fit"
+   ],
+   [
+    "check menu item",
+    "Fit Width"
+   ],
+   [
+    "check menu item",
+    "Fit Page"
+   ],
+   [
+    "menu item",
+    "Reset Zoom"
+   ],
+   [
+    "menu item",
+    "Zoom Out"
+   ],
+   [
+    "menu item",
+    "Zoom In"
+   ],
+   [
+    "check menu item",
+    "Caret Navigation"
+   ],
+   [
+    "check menu item",
+    "Inverted Colors"
+   ],
+   [
+    "check menu item",
+    "Odd pages left"
+   ],
+   [
+    "check menu item",
+    "Dual"
+   ],
+   [
+    "check menu item",
+    "Continuous"
+   ],
+   [
+    "check menu item",
+    "Presentation"
+   ],
+   [
+    "check menu item",
+    "Fullscreen"
+   ],
+   [
+    "check menu item",
+    "Side Pane"
+   ],
+   [
+    "check menu item",
+    "Toolbar"
+   ],
+   [
+    "menu",
+    "Edit"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu item",
+    "Save Current Settings as Default"
+   ],
+   [
+    "menu item",
+    "Toolbar"
+   ],
+   [
+    "menu item",
+    "Rotate Right"
+   ],
+   [
+    "menu item",
+    "Rotate Left"
+   ],
+   [
+    "menu item",
+    "Find Previous"
+   ],
+   [
+    "menu item",
+    "Find Next"
+   ],
+   [
+    "menu item",
+    "Find\u2026"
+   ],
+   [
+    "menu item",
+    "Select All"
+   ],
+   [
+    "menu item",
+    "Copy"
+   ],
+   [
+    "menu",
+    "File"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu item",
+    "Close"
+   ],
+   [
+    "menu item",
+    "Properties"
+   ],
+   [
+    "menu item",
+    "Print\u2026"
+   ],
+   [
+    "menu item",
+    "Send To..."
+   ],
+   [
+    "menu item",
+    "Save As\u2026"
+   ],
+   [
+    "menu item",
+    "Open a Copy"
+   ],
+   [
+    "menu item",
+    "Open\u2026"
+   ]
+  ]
+ },
+ "org.xfce.ristretto": {
+  "window": true,
+  "pid": 2709,
+  "controls": 76,
+  "focusable": 15,
+  "menus": [
+   "Default Zoom",
+   "Edit",
+   "File",
+   "Flip",
+   "Go",
+   "Help",
+   "Open with",
+   "Recently used",
+   "Rotation",
+   "Sort by",
+   "Thumbnail Bar Position",
+   "Thumbnail Size",
+   "View",
+   "Zoom"
+  ],
+  "sample": [
+   [
+    "tool bar",
+    ""
+   ],
+   [
+    "menu",
+    "Help"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu item",
+    "About"
+   ],
+   [
+    "menu item",
+    "Contents"
+   ],
+   [
+    "menu",
+    "Go"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu item",
+    "Play"
+   ],
+   [
+    "menu item",
+    "Last"
+   ],
+   [
+    "menu item",
+    "First"
+   ],
+   [
+    "menu item",
+    "Forward"
+   ],
+   [
+    "menu item",
+    "Back"
+   ],
+   [
+    "menu",
+    "View"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu item",
+    "Set as Wallpaper..."
+   ],
+   [
+    "menu item",
+    "Fullscreen"
+   ],
+   [
+    "menu",
+    "Flip"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu item",
+    "Flip Vertically"
+   ],
+   [
+    "menu item",
+    "Flip Horizontally"
+   ],
+   [
+    "menu",
+    "Rotation"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu item",
+    "Rotate Left"
+   ],
+   [
+    "menu item",
+    "Rotate Right"
+   ],
+   [
+    "menu",
+    "Zoom"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu",
+    "Default Zoom"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "check menu item",
+    "Normal Size"
+   ],
+   [
+    "check menu item",
+    "Zoom Fit"
+   ],
+   [
+    "check menu item",
+    "Smart Zoom"
+   ],
+   [
+    "menu item",
+    "Normal Size"
+   ],
+   [
+    "menu item",
+    "Zoom Fit"
+   ],
+   [
+    "menu item",
+    "Zoom Out"
+   ],
+   [
+    "menu item",
+    "Zoom In"
+   ],
+   [
+    "menu",
+    "Thumbnail Size"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "check menu item",
+    "Very Large"
+   ],
+   [
+    "check menu item",
+    "Larger"
+   ],
+   [
+    "check menu item",
+    "Large"
+   ],
+   [
+    "check menu item",
+    "Normal"
+   ],
+   [
+    "check menu item",
+    "Small"
+   ],
+   [
+    "check menu item",
+    "Smaller"
+   ],
+   [
+    "check menu item",
+    "Very Small"
+   ],
+   [
+    "menu",
+    "Thumbnail Bar Position"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "check menu item",
+    "Bottom"
+   ],
+   [
+    "check menu item",
+    "Top"
+   ],
+   [
+    "check menu item",
+    "Right"
+   ],
+   [
+    "check menu item",
+    "Left"
+   ],
+   [
+    "check menu item",
+    "Show Thumbnail Bar"
+   ],
+   [
+    "check menu item",
+    "Show Status Bar"
+   ],
+   [
+    "check menu item",
+    "Show Toolbar"
+   ],
+   [
+    "menu",
+    "Edit"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu item",
+    "Preferences..."
+   ],
+   [
+    "menu item",
+    "Clear private data..."
+   ],
+   [
+    "menu item",
+    "Delete"
+   ],
+   [
+    "menu",
+    "Sort by"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "check menu item",
+    "date"
+   ],
+   [
+    "check menu item",
+    "file type"
+   ],
+   [
+    "check menu item",
+    "file name"
+   ],
+   [
+    "menu",
+    "Open with"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu item",
+    "Copy image to clipboard"
+   ],
+   [
+    "menu",
+    "File"
+   ],
+   [
+    "menu item",
+    "Empty"
+   ],
+   [
+    "menu item",
+    "Quit"
+   ],
+   [
+    "menu item",
+    "Close"
+   ],
+   [
+    "menu item",
+    "Print..."
+   ],
+   [
+    "menu item",
+    "Properties..."
+   ],
+   [
+    "menu item",
+    "Save copy..."
+   ],
+   [
+    "menu",
+    "Recently used"
+   ],
+   [
+    "menu item",
+    "No items found"
+   ],
+   [
+    "menu item",
+    "Open..."
+   ]
+  ]
+ },
+ "xfce4-terminal": {
+  "window": true,
+  "pid": 2121,
+  "controls": 42,
+  "focusable": 36,
+  "menus": [
+   "Edit",
+   "File",
+   "Help",
+   "Tabs",
+   "Terminal",
+   "View"
+  ],
+  "sample": [
+   [
+    "page tab",
+    ""
+   ],
+   [
+    "tool bar",
+    ""
+   ],
+   [
+    "menu",
+    "Help"
+   ],
+   [
+    "menu",
+    "Tabs"
+   ],
+   [
+    "check menu item",
+    "testu@test-ubuntu2404pcv2: ~"
+   ],
+   [
+    "menu item",
+    "Move Tab Right"
+   ],
+   [
+    "menu item",
+    "Move Tab Left"
+   ],
+   [
+    "menu item",
+    "Last Active Tab"
+   ],
+   [
+    "menu item",
+    "Next Tab"
+   ],
+   [
+    "menu item",
+    "Previous Tab"
+   ],
+   [
+    "menu",
+    "Terminal"
+   ],
+   [
+    "menu",
+    "View"
+   ],
+   [
+    "menu",
+    "Edit"
+   ],
+   [
+    "menu",
+    "File"
+   ],
+   [
+    "page tab",
+    ""
+   ],
+   [
+    "tool bar",
+    ""
+   ],
+   [
+    "menu",
+    "Help"
+   ],
+   [
+    "menu",
+    "Tabs"
+   ],
+   [
+    "check menu item",
+    "testu@test-ubuntu2404pcv2: ~"
+   ],
+   [
+    "menu item",
+    "Move Tab Right"
+   ],
+   [
+    "menu item",
+    "Move Tab Left"
+   ],
+   [
+    "menu item",
+    "Last Active Tab"
+   ],
+   [
+    "menu item",
+    "Next Tab"
+   ],
+   [
+    "menu item",
+    "Previous Tab"
+   ],
+   [
+    "menu",
+    "Terminal"
+   ],
+   [
+    "menu",
+    "View"
+   ],
+   [
+    "menu",
+    "Edit"
+   ],
+   [
+    "menu",
+    "File"
+   ],
+   [
+    "page tab",
+    ""
+   ],
+   [
+    "tool bar",
+    ""
+   ],
+   [
+    "menu",
+    "Help"
+   ],
+   [
+    "menu",
+    "Tabs"
+   ],
+   [
+    "check menu item",
+    "testu@test-ubuntu2404pcv2: ~"
+   ],
+   [
+    "menu item",
+    "Move Tab Right"
+   ],
+   [
+    "menu item",
+    "Move Tab Left"
+   ],
+   [
+    "menu item",
+    "Last Active Tab"
+   ],
+   [
+    "menu item",
+    "Next Tab"
+   ],
+   [
+    "menu item",
+    "Previous Tab"
+   ],
+   [
+    "menu",
+    "Terminal"
+   ],
+   [
+    "menu",
+    "View"
+   ],
+   [
+    "menu",
+    "Edit"
+   ],
+   [
+    "menu",
+    "File"
+   ]
+  ]
+ },
+ "kestrel-usb-creator": {
+  "window": true,
+  "pid": 2741,
+  "controls": 2,
+  "focusable": 9,
+  "menus": [],
+  "sample": [
+   [
+    "radio button",
+    ""
+   ],
+   [
+    "radio button",
+    ""
+   ]
+  ]
+ },
+ "xarchiver": {
+  "window": true,
+  "pid": 2754,
+  "controls": 32,
+  "focusable": 14,
+  "menus": [
+   "Action",
+   "Archive",
+   "Help",
+   "List as"
+  ],
+  "sample": [
+   [
+    "tool bar",
+    ""
+   ],
+   [
+    "text",
+    ""
+   ],
+   [
+    "tool bar",
+    ""
+   ],
+   [
+    "menu",
+    "Help"
+   ],
+   [
+    "menu item",
+    "About"
+   ],
+   [
+    "menu item",
+    "Contents"
+   ],
+   [
+    "menu",
+    "Action"
+   ],
+   [
+    "menu item",
+    "Preferences"
+   ],
+   [
+    "menu item",
+    "Enter password"
+   ],
+   [
+    "menu item",
+    "Cmd-line output"
+   ],
+   [
+    "menu item",
+    "Select by pattern"
+   ],
+   [
+    "menu item",
+    "Deselect all"
+   ],
+   [
+    "menu item",
+    "Select all"
+   ],
+   [
+    "menu item",
+    "Archive comment"
+   ],
+   [
+    "menu item",
+    "Multi-Extract"
+   ],
+   [
+    "menu item",
+    "Make SFX"
+   ],
+   [
+    "menu item",
+    "Unsort"
+   ],
+   [
+    "menu item",
+    "Rename"
+   ],
+   [
+    "menu item",
+    "Delete"
+   ],
+   [
+    "menu item",
+    "Extract"
+   ],
+   [
+    "menu item",
+    "Add"
+   ],
+   [
+    "menu",
+    "Archive"
+   ],
+   [
+    "menu item",
+    "Quit"
+   ],
+   [
+    "menu item",
+    "Close"
+   ],
+   [
+    "menu item",
+    "Properties"
+   ],
+   [
+    "menu item",
+    "Test"
+   ],
+   [
+    "menu item",
+    "Save As"
+   ],
+   [
+    "menu",
+    "List as"
+   ],
+   [
+    "menu item",
+    "HTML file"
+   ],
+   [
+    "menu item",
+    "Text file"
+   ],
+   [
+    "menu item",
+    "Open"
+   ],
+   [
+    "menu item",
+    "New"
+   ]
+  ]
+ },
+ "org.pulseaudio.pavucontrol": {
+  "window": true,
+  "pid": 2791,
+  "controls": 13,
+  "focusable": 11,
+  "menus": [],
+  "sample": [
+   [
+    "combo box",
+    "Show:"
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "slider",
+    ""
+   ],
+   [
+    "combo box",
+    ""
+   ],
+   [
+    "toggle button",
+    ""
+   ],
+   [
+    "toggle button",
+    "Set as default"
+   ],
+   [
+    "toggle button",
+    "Lock channels together"
+   ],
+   [
+    "toggle button",
+    "Mute audio"
+   ],
+   [
+    "page tab",
+    "Configuration"
+   ],
+   [
+    "page tab",
+    "Input Devices"
+   ],
+   [
+    "page tab",
+    "Output Devices"
+   ],
+   [
+    "page tab",
+    "Recording"
+   ],
+   [
+    "page tab",
+    "Playback"
+   ]
+  ]
+ },
+ "xfce4-taskmanager": {
+  "window": true,
+  "pid": 2813,
+  "controls": 2,
+  "focusable": 407,
+  "menus": [],
+  "sample": [
+   [
+    "tool bar",
+    ""
+   ],
+   [
+    "text",
+    "Search"
+   ]
+  ]
+ },
+ "galculator": {
+  "window": true,
+  "pid": 2820,
+  "controls": 62,
+  "focusable": 30,
+  "menus": [
+   "Angle units",
+   "Buttons",
+   "Calculator",
+   "Edit",
+   "File",
+   "Help",
+   "Notation modes",
+   "Number bases",
+   "View"
+  ],
+  "sample": [
+   [
+    "toggle button",
+    "7"
+   ],
+   [
+    "toggle button",
+    "8"
+   ],
+   [
+    "toggle button",
+    "9"
+   ],
+   [
+    "toggle button",
+    "/"
+   ],
+   [
+    "toggle button",
+    "4"
+   ],
+   [
+    "toggle button",
+    "5"
+   ],
+   [
+    "toggle button",
+    "6"
+   ],
+   [
+    "toggle button",
+    "3"
+   ],
+   [
+    "toggle button",
+    "-"
+   ],
+   [
+    "toggle button",
+    "+"
+   ],
+   [
+    "toggle button",
+    "+/-"
+   ],
+   [
+    "toggle button",
+    "*"
+   ],
+   [
+    "toggle button",
+    "M+"
+   ],
+   [
+    "toggle button",
+    "MR"
+   ],
+   [
+    "toggle button",
+    "MS"
+   ],
+   [
+    "toggle button",
+    ")"
+   ],
+   [
+    "toggle button",
+    "("
+   ],
+   [
+    "toggle button",
+    "0"
+   ],
+   [
+    "toggle button",
+    "."
+   ],
+   [
+    "toggle button",
+    "1"
+   ],
+   [
+    "toggle button",
+    "2"
+   ],
+   [
+    "toggle button",
+    "="
+   ],
+   [
+    "toggle button",
+    "sqrt"
+   ],
+   [
+    "toggle button",
+    "%"
+   ],
+   [
+    "text",
+    ""
+   ],
+   [
+    "toggle button",
+    "AC"
+   ],
+   [
+    "toggle button",
+    "C"
+   ],
+   [
+    "toggle button",
+    "<-"
+   ],
+   [
+    "text",
+    ""
+   ],
+   [
+    "menu",
+    "Help"
+   ],
+   [
+    "menu item",
+    "About"
+   ],
+   [
+    "menu",
+    "Calculator"
+   ],
+   [
+    "menu",
+    "Notation modes"
+   ],
+   [
+    "radio menu item",
+    "Formula Entry"
+   ],
+   [
+    "radio menu item",
+    "Reverse Polish (RPN)"
+   ],
+   [
+    "radio menu item",
+    "Algebraic"
+   ],
+   [
+    "menu",
+    "Angle units"
+   ],
+   [
+    "radio menu item",
+    "Gradians"
+   ],
+   [
+    "radio menu item",
+    "Radians"
+   ],
+   [
+    "radio menu item",
+    "Degrees"
+   ],
+   [
+    "menu",
+    "Number bases"
+   ],
+   [
+    "radio menu item",
+    "Binary"
+   ],
+   [
+    "radio menu item",
+    "Octal"
+   ],
+   [
+    "radio menu item",
+    "Hexadecimal"
+   ],
+   [
+    "radio menu item",
+    "Decimal"
+   ],
+   [
+    "menu",
+    "View"
+   ],
+   [
+    "check menu item",
+    "Show menu bar"
+   ],
+   [
+    "menu",
+    "Buttons"
+   ],
+   [
+    "check menu item",
+    "Standard"
+   ],
+   [
+    "check menu item",
+    "Logical"
+   ],
+   [
+    "check menu item",
+    "Functions"
+   ],
+   [
+    "check menu item",
+    "Display Control"
+   ],
+   [
+    "radio menu item",
+    "Paper Mode"
+   ],
+   [
+    "radio menu item",
+    "Scientific Mode"
+   ],
+   [
+    "radio menu item",
+    "Basic Mode"
+   ],
+   [
+    "menu",
+    "Edit"
+   ],
+   [
+    "menu item",
+    "Preferences..."
+   ],
+   [
+    "menu item",
+    "Paste and Append to Display Value"
+   ],
+   [
+    "menu item",
+    "Copy Display Value"
+   ],
+   [
+    "menu item",
+    "Cut Display Value"
+   ],
+   [
+    "menu",
+    "File"
+   ],
+   [
+    "menu item",
+    "Quit"
+   ]
+  ]
+ }
+}

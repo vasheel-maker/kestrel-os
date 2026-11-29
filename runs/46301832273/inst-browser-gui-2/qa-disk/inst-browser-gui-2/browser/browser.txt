@@ -1,0 +1,7 @@
+$ bash -c command -v google-chrome google-chrome-stable; google-chrome --version; xdg-settings get default-web-browser; xdg-mime query default x-scheme-handler/https
+/usr/bin/google-chrome
+/usr/bin/google-chrome-stable
+Google Chrome 158.0.8127.88 
+debian-sensible-browser.desktop
+google-chrome.desktop
+[exit 0]

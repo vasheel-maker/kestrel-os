@@ -1,0 +1,1 @@
+installed gir1.2-atspi-2.0 for the accessibility-tree inventory
