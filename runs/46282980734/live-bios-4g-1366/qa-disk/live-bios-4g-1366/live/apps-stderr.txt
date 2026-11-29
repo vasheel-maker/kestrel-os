@@ -1,0 +1,270 @@
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+16:30:49:584 Gs  Only 0 apps for curated list, hiding
+blueman-adapters 16.35.51 ERROR    Adapter:61 __init__  : No adapter(s) found
+blueman-adapters 16.36.36 ERROR    Adapter:61 __init__  : No adapter(s) found
+[galculator] configuration file: couldn't open configuration file /home/kestrel/.config/galculator/galculator.conf for reading. Nothing to worry about if you are starting galculator for the first time. Using defaults.
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+Warning: failed to launch javaldx - java may not function correctly
+
+(soffice:4756): dbind-WARNING **: 16:41:19.930: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+Warning: failed to launch javaldx - java may not function correctly
+
+(soffice:4792): dbind-WARNING **: 16:41:30.497: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(nm-connection-editor:4862): dbind-WARNING **: 16:42:02.370: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(nm-connection-editor:4890): dbind-WARNING **: 16:42:12.522: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(onboard-settings:4923): dbind-WARNING **: 16:42:23.110: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+16:42:23.309 WARNING Onboard.AtspiStateTracker: Atspi typelib missing, auto-show unavailable
+16:42:23.375 WARNING Config: mousetweaks GSettings schema not found, mousetweaks integration disabled.
+
+(onboard-settings:4931): dbind-WARNING **: 16:42:33.775: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+16:42:33.844 WARNING Onboard.AtspiStateTracker: Atspi typelib missing, auto-show unavailable
+16:42:33.890 WARNING Config: mousetweaks GSettings schema not found, mousetweaks integration disabled.
+
+(onboard:4944): dbind-WARNING **: 16:42:44.526: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+16:42:44.735 WARNING Onboard.Keyboard: Atspi typelib missing, at-spi key-synth unavailable
+16:42:44.781 WARNING Onboard.AtspiStateTracker: Atspi typelib missing, auto-show unavailable
+16:42:44.875 WARNING Config: mousetweaks GSettings schema not found, mousetweaks integration disabled.
+
+(onboard:4957): dbind-WARNING **: 16:42:55.224: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+16:42:55.300 WARNING Onboard.Keyboard: Atspi typelib missing, at-spi key-synth unavailable
+16:42:55.332 WARNING Onboard.AtspiStateTracker: Atspi typelib missing, auto-show unavailable
+16:42:55.397 WARNING Config: mousetweaks GSettings schema not found, mousetweaks integration disabled.
+
+(onboard:4957): Gdk-CRITICAL **: 16:42:55.563: gdk_window_thaw_toplevel_updates: assertion 'window->update_and_descendants_freeze_count > 0' failed
+
+(mousepad:5094): dbind-WARNING **: 16:44:08.763: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(mousepad:5102): dbind-WARNING **: 16:44:19.090: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(mousepad:5115): dbind-WARNING **: 16:44:29.488: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(mousepad:5124): dbind-WARNING **: 16:44:39.797: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(ristretto:5137): dbind-WARNING **: 16:44:50.559: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(ristretto:5157): dbind-WARNING **: 16:45:01.324: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-panel:5169): dbind-WARNING **: 16:45:11.742: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-panel:5206): dbind-WARNING **: 16:45:22.073: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(system-config-printer.py:5216): dbind-WARNING **: 16:45:32.613: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+/usr/share/system-config-printer/system-config-printer.py:325: DeprecationWarning: Gtk.ActionGroup.list_actions is deprecated
+  for action in printer_manager_action_group.list_actions ():
+/usr/share/system-config-printer/system-config-printer.py:326: DeprecationWarning: Gtk.Action.set_sensitive is deprecated
+  action.set_sensitive (False)
+/usr/share/system-config-printer/system-config-printer.py:334: DeprecationWarning: Gtk.ActionGroup.get_action is deprecated
+  act = printer_manager_action_group.get_action (action)
+/usr/share/system-config-printer/system-config-printer.py:364: DeprecationWarning: Gtk.UIManager.ensure_update is deprecated
+  self.ui_manager.ensure_update ()
+/usr/share/system-config-printer/system-config-printer.py:365: DeprecationWarning: Gtk.UIManager.get_accel_group is deprecated
+  self.PrintersWindow.add_accel_group (self.ui_manager.get_accel_group ())
+/usr/share/system-config-printer/system-config-printer.py:374: DeprecationWarning: Gtk.UIManager.get_action is deprecated
+  action = self.ui_manager.get_action ("/new-printer")
+/usr/share/system-config-printer/system-config-printer.py:375: DeprecationWarning: Gtk.Action.create_menu_item is deprecated
+  newprinteritem = action.create_menu_item ()
+/usr/share/system-config-printer/system-config-printer.py:673: DeprecationWarning: Gtk.Action.get_proxies is deprecated
+  for widget in action.get_proxies ():
+/usr/share/system-config-printer/system-config-printer.py:2253: DeprecationWarning: Gdk.threads_enter is deprecated
+  Gdk.threads_enter ()
+/usr/share/system-config-printer/system-config-printer.py:2257: DeprecationWarning: Gdk.threads_leave is deprecated
+  Gdk.threads_leave ()
+
+(system-config-printer.py:5233): dbind-WARNING **: 16:45:43.618: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+/usr/share/system-config-printer/system-config-printer.py:325: DeprecationWarning: Gtk.ActionGroup.list_actions is deprecated
+  for action in printer_manager_action_group.list_actions ():
+/usr/share/system-config-printer/system-config-printer.py:326: DeprecationWarning: Gtk.Action.set_sensitive is deprecated
+  action.set_sensitive (False)
+/usr/share/system-config-printer/system-config-printer.py:334: DeprecationWarning: Gtk.ActionGroup.get_action is deprecated
+  act = printer_manager_action_group.get_action (action)
+/usr/share/system-config-printer/system-config-printer.py:364: DeprecationWarning: Gtk.UIManager.ensure_update is deprecated
+  self.ui_manager.ensure_update ()
+/usr/share/system-config-printer/system-config-printer.py:365: DeprecationWarning: Gtk.UIManager.get_accel_group is deprecated
+  self.PrintersWindow.add_accel_group (self.ui_manager.get_accel_group ())
+/usr/share/system-config-printer/system-config-printer.py:374: DeprecationWarning: Gtk.UIManager.get_action is deprecated
+  action = self.ui_manager.get_action ("/new-printer")
+/usr/share/system-config-printer/system-config-printer.py:375: DeprecationWarning: Gtk.Action.create_menu_item is deprecated
+  newprinteritem = action.create_menu_item ()
+/usr/share/system-config-printer/system-config-printer.py:673: DeprecationWarning: Gtk.Action.get_proxies is deprecated
+  for widget in action.get_proxies ():
+/usr/share/system-config-printer/system-config-printer.py:2253: DeprecationWarning: Gdk.threads_enter is deprecated
+  Gdk.threads_enter ()
+/usr/share/system-config-printer/system-config-printer.py:2257: DeprecationWarning: Gdk.threads_leave is deprecated
+  Gdk.threads_leave ()
+
+(thunar-volman-settings:5279): dbind-WARNING **: 16:46:35.120: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(thunar-volman-settings:5289): dbind-WARNING **: 16:46:45.312: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+[0000559b3161b0b0] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
+[0000559b316abc80] main playlist: playlist is empty
+
+(xarchiver:5385): dbind-WARNING **: 16:50:58.607: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xarchiver:5403): dbind-WARNING **: 16:51:08.970: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xarchiver:5419): dbind-WARNING **: 16:51:19.336: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xarchiver:5430): dbind-WARNING **: 16:51:29.696: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xarchiver:5446): dbind-WARNING **: 16:51:40.418: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xarchiver:5456): dbind-WARNING **: 16:51:50.778: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfdesktop-settings:5474): dbind-WARNING **: 16:52:01.181: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfdesktop-settings:5492): dbind-WARNING **: 16:52:11.581: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-display-settings:5509): dbind-WARNING **: 16:52:21.932: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-display-settings:5516): dbind-WARNING **: 16:52:32.479: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-keyboard-settings:5531): dbind-WARNING **: 16:52:42.880: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-keyboard-settings:5538): dbind-WARNING **: 16:52:53.209: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-mouse-settings:5550): dbind-WARNING **: 16:53:03.734: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-mouse-settings:5557): dbind-WARNING **: 16:53:13.925: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-session-settings:5569): dbind-WARNING **: 16:53:24.295: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-session-settings:5576): dbind-WARNING **: 16:53:34.638: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-appearance-settings:5588): dbind-WARNING **: 16:53:45.030: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-appearance-settings:5600): dbind-WARNING **: 16:53:55.478: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfwm4-settings:5623): dbind-WARNING **: 16:54:05.868: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfwm4-settings:5630): dbind-WARNING **: 16:54:16.097: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfwm4-tweaks-settings:5644): dbind-WARNING **: 16:54:26.476: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfwm4-tweaks-settings:5651): dbind-WARNING **: 16:54:36.681: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfwm4-workspace-settings:5663): dbind-WARNING **: 16:54:47.084: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfwm4-workspace-settings:5670): dbind-WARNING **: 16:54:57.285: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-accessibility-settings:5682): dbind-WARNING **: 16:55:07.656: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-accessibility-settings:5689): dbind-WARNING **: 16:55:18.002: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-appfinder:5701): dbind-WARNING **: 16:55:28.373: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-appfinder:5709): dbind-WARNING **: 16:55:38.726: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-color-settings:5719): dbind-WARNING **: 16:55:49.166: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-color-settings:5719): xfce4-color-settings-WARNING **: 16:55:49.506: failed to add connected devices: The name org.freedesktop.ColorManager was not provided by any .service files
+
+(xfce4-color-settings:5729): dbind-WARNING **: 16:55:59.578: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-color-settings:5729): xfce4-color-settings-WARNING **: 16:55:59.687: failed to add connected devices: The name org.freedesktop.ColorManager was not provided by any .service files
+
+(exo-open:5741): dbind-WARNING **: 16:56:09.939: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-mime-helper:5743): dbind-WARNING **: 16:56:09.990: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(exo-open:5752): dbind-WARNING **: 16:56:20.107: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-mime-helper:5754): dbind-WARNING **: 16:56:20.123: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(exo-open:5766): dbind-WARNING **: 16:56:30.463: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-mime-helper:5768): dbind-WARNING **: 16:56:30.511: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(exo-open:5777): dbind-WARNING **: 16:56:40.666: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-mime-helper:5779): dbind-WARNING **: 16:56:40.681: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-mime-settings:5790): dbind-WARNING **: 16:56:51.037: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-mime-settings:5797): dbind-WARNING **: 16:57:01.392: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-notifyd-config:5809): dbind-WARNING **: 16:57:11.774: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-notifyd-config:5818): dbind-WARNING **: 16:57:22.002: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-power-manager-settings:5831): dbind-WARNING **: 16:57:32.381: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-power-manager-settings:5841): dbind-WARNING **: 16:57:42.712: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-appfinder:5856): dbind-WARNING **: 16:57:53.081: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-appfinder:5861): dbind-WARNING **: 16:58:03.122: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-screensaver-preferences:5871): dbind-WARNING **: 16:58:13.540: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(/usr/libexec/xfce4-screensaver-gl-helper:5877): dbind-WARNING **: 16:58:13.860: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-screensaver-preferences:5882): dbind-WARNING **: 16:58:24.504: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(/usr/libexec/xfce4-screensaver-gl-helper:5888): dbind-WARNING **: 16:58:24.578: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-screenshooter:5895): dbind-WARNING **: 16:58:35.060: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-screenshooter:5902): dbind-WARNING **: 16:58:45.240: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-settings-editor:5914): dbind-WARNING **: 16:58:55.611: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-settings-editor:5921): dbind-WARNING **: 16:59:05.912: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-taskmanager:5933): dbind-WARNING **: 16:59:16.306: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-taskmanager:5942): dbind-WARNING **: 16:59:26.472: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(exo-open:5954): dbind-WARNING **: 16:59:36.832: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-mime-helper:5956): dbind-WARNING **: 16:59:36.881: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-terminal:5957): dbind-WARNING **: 16:59:37.062: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(exo-open:5965): dbind-WARNING **: 16:59:47.047: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-mime-helper:5967): dbind-WARNING **: 16:59:47.064: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-terminal:5968): dbind-WARNING **: 16:59:47.085: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-terminal:5980): dbind-WARNING **: 16:59:57.468: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-terminal:5995): dbind-WARNING **: 17:00:07.902: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(exo-open:6009): dbind-WARNING **: 17:00:18.493: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-mime-helper:6011): dbind-WARNING **: 17:00:18.545: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(exo-open:6028): dbind-WARNING **: 17:00:29.131: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-mime-helper:6030): dbind-WARNING **: 17:00:29.148: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(apptest.py:6050): dbind-WARNING **: 17:00:39.620: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied

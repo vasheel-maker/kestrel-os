@@ -1,0 +1,23 @@
+16:20:25 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/live-bios-4g-1366/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d -drive file=work/qa.img,if=virtio,format=raw,cache=directsync
+16:20:26 step: wait 12
+16:20:38 step: shot boot-menu
+16:20:38 step: key ret
+16:20:38 step: wait 25
+16:21:03 step: shot boot-25s
+16:21:04 step: wait 50
+16:21:54 step: shot boot-75s
+16:21:54 step: wait 60
+16:22:54 step: shot live-desktop
+16:22:54 step: expect-alive boot
+16:22:54 step: key ctrl-alt-t
+16:22:54 step: wait 8
+16:23:02 step: shot terminal
+16:23:02 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh live || { lsblk; sudo blkid; }'
+16:23:07 step: key ret
+16:23:07 step: waitqa out/live-bios-4g-1366/live/progress.txt 300
+16:23:07 qa marker out/live-bios-4g-1366/live/progress.txt after 0s
+16:23:07 step: wait 20
+16:23:27 step: shot probe-started
+16:23:28 step: waitqa out/live-bios-4g-1366/live/DONE 7200
+17:00:48 qa marker out/live-bios-4g-1366/live/DONE after 2241s
+17:00:48 step: shot probe-finished
