@@ -1,0 +1,15 @@
+/usr/share/doc/cups-core-drivers/README.Debian.gz -> ../libcups2/README.Debian.gz
+/usr/share/doc/cups-client/README.Debian.gz -> ../libcups2/README.Debian.gz
+/usr/share/doc/cups/README.Debian.gz -> ../libcups2/README.Debian.gz
+/usr/share/doc/cups-daemon/README.Debian.gz -> ../libcups2/README.Debian.gz
+/usr/share/ghostscript/10.05.1/Resource/CIDFSubst/DroidSansFallback.ttf -> ../../../../fonts/truetype/droid/DroidSansFallbackFull.ttf
+/usr/lib/x86_64-linux-gnu/qt-default/qtchooser/default.conf -> ../../../../share/qtchooser/qt5-x86_64-linux-gnu.conf
+/etc/mtab -> ../proc/self/mounts
+/etc/ssl/certs/0c31d5ce.0 -> ssl-cert-snakeoil.pem
+/var/lib/swcatalog/yaml/deb.debian.org_debian_dists_trixie_contrib_dep11_Components-amd64.yml.gz -> /var/lib/apt/lists/deb.debian.org_debian_dists_trixie_contrib_dep11_Components-amd64.yml.gz
+/var/lib/swcatalog/yaml/deb.debian.org_debian_dists_trixie_non-free-firmware_dep11_Components-amd64.yml.gz -> /var/lib/apt/lists/deb.debian.org_debian_dists_trixie_non-free-firmware_dep11_Components-amd64.yml.gz
+/var/lib/swcatalog/yaml/deb.debian.org_debian_dists_trixie_main_dep11_Components-amd64.yml.gz -> /var/lib/apt/lists/deb.debian.org_debian_dists_trixie_main_dep11_Components-amd64.yml.gz
+/dev/fd -> /proc/self/fd
+/dev/stdout -> /proc/self/fd/1
+/dev/stderr -> /proc/self/fd/2
+/dev/stdin -> /proc/self/fd/0

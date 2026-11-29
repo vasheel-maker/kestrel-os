@@ -1,0 +1,10 @@
+file     : kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso
+bytes    : 1109803008
+version  : 0.1.9
+build id : 202611291341-9d693565c5f5
+date     : 2026-11-29
+sha256   : 9fd0e7040fe511f8261d65f03c2ed9fe1f52252ad82eef8894b6ee03cb5b72ed
+sha512   : 55880584a2e9627eb6728f9d9fe6541b46ee2802cf3658488b9c8f8ab57465a92ae46481e40a36f6bacc2c7587bb71f145da2a005598759e4c02b25eac92c363
+
+Integrity only. This file is not signed; a matching checksum shows the
+file is unchanged from what was published here, not who published it.

@@ -1,0 +1,40 @@
+ISO-SHA256	integrity	PASS	matches published kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso.sha256
+ISO-CHECKSUMS	integrity	PASS	SHA-256 also listed in CHECKSUMS.txt
+ISO-SHA512	integrity	PASS	SHA-512 published and matches
+ISO-SIGNED	integrity	FAIL	no signature (authenticity cannot be verified, only integrity)
+BOOT-UEFI	boot	PASS	El Torito UEFI boot image present
+BOOT-BIOS	boot	PASS	El Torito BIOS boot entry present
+BOOT-HYBRID	boot	PASS	hybrid partition table (USB-bootable when written raw)
+BOOT-ENTRIES	boot	INFO	menu entries: menuentry "Live system (amd64)" --hotkey=l |menuentry "Live system (amd64 fail-safe mode)" |  menuentry "UEFI Firmware Settings" --hotkey=f |  menuentry "Verify integrity of the boot medium" --hotkey=v |label live-amd64|label live-amd64-failsafe| label mainmenu|label hdt|
+BOOT-EFIFALLBACK	boot	PASS	EFI/BOOT/BOOTX64.EFI present on the ISO
+BOOT-INITRD	boot	PASS	initramfs contains live-boot scripts
+ISO-LABEL	integrity	INFO	Debian GNU/Linux 13 "Trixie" - Snapshot amd64 LIVE Binary 20261129-13:37
+SQ-EXTRACT	integrity	PASS	squashfs extracts completely (every block decompresses)
+SQ-SIZE	size	INFO	squashfs 952 MiB; unpacked 2924 MiB
+PKG-COUNT	packages	INFO	1190 packages, 2634 MiB installed size
+PKG-STATE	packages	PASS	every package fully installed (ii)
+PKG-MANIFEST	packages	PASS	published .manifest matches the packages in the squashfs
+LIC-NONFREE	licensing	INFO	4 non-free/contrib packages: firmware-intel-sound firmware-iwlwifi firmware-realtek intel-microcode 
+LIC-COPYRIGHT	licensing	PASS	every package ships /usr/share/doc/<pkg>/copyright
+HYG-SYMLINKS	hygiene	INFO	10 dangling symlinks (outside /dev /proc /run; see broken-symlinks.txt; many are normal runtime targets)
+HYG-TMP	hygiene	PASS	no files left in /tmp or /var/tmp
+SEC-HOSTKEYS	security	PASS	no SSH host keys in the image
+HYG-MACHINEID	hygiene	PASS	machine-id empty (generated per system)
+SEC-WIFI	security	PASS	no saved network connections/Wi-Fi credentials
+SEC-PRIVKEYS	security	PASS	no private keys in /etc /root /home /opt /usr/local /var/lib
+SEC-PASSWORDS	security	PASS	no account has a usable password in the image (root locked)
+SEC-PATTERNS	security	INFO	0 files match credential-like patterns in /etc and /usr/local (manual review in secret-pattern-hits.txt)
+SEC-SUID	security	INFO	19 SUID/SGID files (suid-sgid.txt)
+SEC-WORLDW	security	PASS	no world-writable files or non-sticky directories
+SVC-ENABLED	services	INFO	37 enabled unit links in /etc/systemd/system
+APP-STATIC-COUNT	applications	INFO	69 visible launchers in /usr/share/applications and /usr/local/share/applications
+APP-STATIC-EXEC	applications	FAIL	launcher program missing: /usr/share/applications/vim.desktop 
+APP-STATIC-ICON	applications	PASS	every visible launcher's icon exists
+APP-STATIC-DUP	applications	PASS	no duplicate visible launcher names
+APP-AUTOSTART	applications	INFO	19 system autostart entries: at-spi-dbus-bus.desktop blueman.desktop calamares-desktop-icon.desktop gnome-keyring-pkcs11.desktop gnome-keyring-secrets.desktop gnome-keyring-ssh.desktop kestrel-autorotate.desktop nm-applet.desktop onboard-autostart.desktop org.gnome.DejaDup.Monitor.desktop org.gnome.SettingsDaemon.DiskUtilityNotify.desktop org.gnome.Software.desktop polkit-mate-authentication-agent-1.desktop print-applet.desktop xdg-user-dirs.desktop xfce4-notifyd.desktop xfce4-power-manager.desk
+LIC-FONTS	licensing	INFO	136 font files (fonts.txt); all from Debian packages unless listed in kestrel files
+SIZE-FIRMWARE	size	INFO	156 MiB of firmware in the image (target needs iwlwifi-7265D, ibt-hw-37.8, fw_sst_22a8, i915)
+SBOM	sbom	PASS	SPDX and CycloneDX SBOMs generated with syft 1.57.2
+VULN-GRYPE	security	INFO	by severity: {'Negligible': 798, 'High': 1130, 'Critical': 89, 'Low': 339, 'Medium': 1953, 'Unknown': 187} with a fixed version available: {'High': 190, 'Critical': 26, 'Medium': 255, 'Unknown': 150, 'Low': 1} 
+VULN-DEBSECAN	security	INFO	Debian security tracker: 2930 CVE entries open in trixie for these packages; 0 packages have a fix already published (image older than the fix)
+ISO-UNCHANGED	integrity	PASS	ISO checksum unchanged after analysis
