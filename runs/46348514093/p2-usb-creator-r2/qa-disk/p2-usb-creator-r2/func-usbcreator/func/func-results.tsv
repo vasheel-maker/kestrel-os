@@ -1,0 +1,1 @@
+UC-01	usb-creator	ERROR	GUI	USB Creator: download the latest Kestrel, choose the stick, confirm twice, write, verified copy | automation: no accessible push button /^_?OK$/ in /zenity/
