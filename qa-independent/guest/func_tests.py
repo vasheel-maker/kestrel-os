@@ -1142,6 +1142,18 @@ def dpkg_installed(pkg):
 SWRE = r"gnome-software|Software"
 
 
+def software_details(w, name="Mines"):
+    """Open an app's page from the search results like a person: click the row;
+    if the page did not open, move into the results with Tab and press Enter."""
+    ui.click_node(ui.atspi_find(SWRE, None, r"^%s$" % name, 60, showing=True), w); ui.pump(5)
+    for keys in ((), ("Tab", "Return"), ("Tab", "Tab", "Return"), ("Down", "Return")):
+        if keys:
+            ui.activate(w); ui.key(*keys); ui.pump(5)
+        if ui.atspi_all(SWRE, "push button", r"^(Install|Uninstall|Open)$"):
+            return True
+    return False
+
+
 def software_open():
     ui.sh("gnome-software --quit"); ui.pump(2)
     w = ui.launch("org.gnome.Software", title_re=r"^Software$", timeout=60); ui.pump(6)
@@ -1164,7 +1176,7 @@ def _():
 def _():
     forget_sudo()
     w = software_open(); ui.key("ctrl+f"); ui.type_text("mines"); ui.pump(10)
-    ui.click_node(ui.atspi_find(SWRE, None, r"^Mines$", 60, showing=True), w); ui.pump(6); ui.shot("software-details")
+    software_details(w); ui.shot("software-details")
     ui.atspi_do(ui.atspi_find(SWRE, "push button", r"^Install$", 30))
     rec = polkit_auth(90)
     end = time.time() + 900
@@ -1180,7 +1192,7 @@ def _():
 def _():
     check(dpkg_installed("gnome-mines"), "precondition: gnome-mines not installed (SW-02)")
     w = software_open(); ui.key("ctrl+f"); ui.type_text("mines"); ui.pump(10)
-    ui.click_node(ui.atspi_find(SWRE, None, r"^Mines$", 60, showing=True), w); ui.pump(6)
+    software_details(w)
     ui.atspi_do(ui.atspi_find(SWRE, "push button", r"^Uninstall$", 30)); ui.pump(2); ui.shot("software-uninstall-confirm")
     try:
         btns = []
