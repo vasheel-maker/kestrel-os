@@ -1,0 +1,11 @@
+Parallel unsquashfs: Using 4 processors
+90240 inodes (93746 blocks) to write
+
+
+created 78798 files
+created 9468 directories
+created 11421 symlinks
+created 8 devices
+created 0 fifos
+created 0 sockets
+created 13 hardlinks

@@ -1,0 +1,18 @@
+file=kestrel-os-0.2.0-202611300711-48c7984266ad-amd64.iso
+size_bytes=1114193920
+sha256=0cc324879af83776100fd9478b68322fe34f15ecfefef5f9dcd5c0d7c3beca03
+sha512=2261d1e7fedbcc9c029eaf06eee9d4b3891ba32b2c45d7c3b750d08f92cce57693bcf2835ee2de604d2da8a2764315a82934cdd91c6260f4eeeb70531ebe1732
+Kestrel OS build information
+version            : 0.2.0
+build id           : 202611300711-48c7984266ad
+build date (UTC)   : 2026-11-30 07:17:33
+git commit         : 48c7984266ad
+SOURCE_DATE_EPOCH  : 1796022500
+hardware profile   : confirmed (CYAN)
+kernel choice      : stock
+mirror             : http://deb.debian.org/debian/ (current)
+security mirror    : http://security.debian.org/debian-security/ (current)
+live-build         : 1:20250505+deb13u1
+xorriso            : 1.5.6-1.2+b1
+container image    : docker.io/library/debian@sha256:1c2fd3096624441883bc13fd646c376664b3ee8a990fde0f6246e567349512e9
+kernel in image    : linux-image-6.12.118+deb13-amd64 6.12.118-1
