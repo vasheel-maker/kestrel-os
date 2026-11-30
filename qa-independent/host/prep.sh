@@ -108,6 +108,9 @@ echo "$NAME" > "$W/config"
 mcopy -i "$W/qa.img" "$here/guest/probe.sh" "$here/guest/apptest.py" "$here/guest/ui.py" "$here/guest/func_tests.py" "$here/guest/qa-setup.sh" "$here/guest/qa-shot.sh" "$here/guest/investigate.sh" "$W/config" ::/
 if [ -n "${QA_ENDURANCE_SECONDS:-}" ]; then echo "$QA_ENDURANCE_SECONDS" > "$W/endurance-seconds"; mcopy -i "$W/qa.img" "$W/endurance-seconds" ::/; fi
 mmd -i "$W/qa.img" ::/media ::/out
+if [ -n "${QA_ISO_ON_DISK:-}" ]; then      # for the USB Creator's "Use an image file" path
+    mmd -i "$W/qa.img" ::/iso; mcopy -i "$W/qa.img" iso/*.iso iso/*.sha256 ::/iso/
+fi
 mcopy -i "$W/qa.img" "$M"/* ::/media/
 
 case "$KIND" in

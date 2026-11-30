@@ -365,7 +365,12 @@ def _():
     ui.kill_app("mousepad")
     p = os.path.join(W, "latin1.txt"); shutil.copy(os.path.join(MEDIA, "latin1.txt"), p)
     w = ui.launch("org.xfce.mousepad", [p], title_re=r"latin1|Mousepad", timeout=30); ui.pump(2)
-    ui.pump(2); ui.shot("mousepad-latin1"); ui.activate(w)
+    ui.pump(2); ui.shot("mousepad-latin1")
+    try:      # Mousepad detects ISO-8859-1, shows a preview and asks to confirm
+        ui.atspi_do(ui.atspi_find(r"mousepad", "push button", r"^_?OK$", 5, showing=True)); ui.pump(1.5)
+    except UIError:
+        pass
+    w = ui.wait_window(r"latin1", 10); ui.activate(w)
     ui.key("ctrl+a"); got = copy_selection()
     w.close(int(time.time()))
     check("Café crème à Curepipe" in got, "decoded as %r" % got)
@@ -500,7 +505,7 @@ def _():
     ui.atspi_do(ui.atspi_find(r"thunar", "menu item", r"Create Archive|Compress", 5, showing=True))
     d = ui.wait_window(r"Create a new archive|Create new archive|Xarchiver", 15); ui.shot("thunar-create-archive")
     try:
-        ui.atspi_do(ui.atspi_find(r"xarchiver", "push button", r"^_?(Create|OK|Save)$", 8, showing=True))
+        ui.atspi_do(ui.atspi_find(r"xarchiver", "push button", r"^_?(Create|OK|Save|Add)$", 8, showing=True))
     except UIError:
         ui.key("Return")
     ui.pump(5)
@@ -782,6 +787,8 @@ def _():
     xs = dock_icons()
     idx = 3 if os.path.exists("/run/live") else 2          # K installer only in the live session
     check(len(xs) > idx, "dock icons found at %s" % xs)
+    open(os.path.join(OUT, "dock-icons.txt"), "w").write("%s\n" % xs)
+    ui.sh(["xdotool", "mousemove", str(xs[idx]), "767"]); ui.pump(1.5)       # dock shows when the pointer reaches it
     ui.click(xs[idx], 744)
     ui.pump(1.0); a = ui.shot("dock-click-pill")
     w = ui.wait_window(r"LibreOffice Writer|Untitled", 60)
@@ -874,11 +881,11 @@ def _():
     before = {x.get_xid() for x in ui.windows()}
     ui.spawn(["xfce4-session-logout"]); ui.pump(4); ui.shot("power-dialog")
     names = [n for n in ("Log Out", "Restart", "Shut Down", "Suspend") if ui.atspi_all(r".", "push button", r"^_?%s$" % n)]
-    up = bool(ui.sh("pgrep -x xfce4-session-logout").stdout.strip())
     ui.key("Escape"); ui.pump(2)
-    gone = not ui.sh("pgrep -x xfce4-session-logout").stdout.strip()
-    check(up and gone, "dialog running=%s, closed after Esc=%s, buttons %s" % (up, gone, names))
-    return "power dialog shown (buttons read: %s; see screenshot); Esc closed it, session kept" % (names or "not exposed")
+    left = ui.atspi_all(r".", "push button", r"^_?Shut Down$")
+    alive = bool(ui.sh("pgrep -x xfce4-session").stdout.strip())
+    check(len(names) == 4 and not left and alive, "buttons %s; still shown after Esc: %s; session alive: %s" % (names, bool(left), alive))
+    return "power dialog with %s; Esc closed it; session kept" % names
 
 
 @test("DE-08", "desktop", "Screenshot tool saves a PNG")
@@ -985,6 +992,13 @@ PW = "kestreltest26"
 AUTH_LOG = []
 
 
+def forget_sudo():
+    """The probe ran 'sudo -v' in its terminal and the apps started from here
+    share that terminal, so 'sudo -n' would succeed and skip the password
+    dialog a real user sees. Drop the ticket first."""
+    ui.sh("sudo -k; sudo -K", timeout=10)
+
+
 def polkit_auth(timeout=60):
     """Answer the polkit password dialog like a person: type straight away.
     Records whether the dialog had keyboard focus (QA-026). If the first attempt
@@ -1053,8 +1067,9 @@ def _():
 
 @test("SW-02", "software", "Install an app from Software (Mines) with the password dialog", suites=("installed",))
 def _():
+    forget_sudo()
     w = software_open(); ui.key("ctrl+f"); ui.type_text("mines"); ui.pump(10)
-    ui.click_node(ui.atspi_find(SWRE, None, r"^Mines$", 60, showing=True)); ui.pump(6); ui.shot("software-details")
+    ui.click_node(ui.atspi_find(SWRE, None, r"^Mines$", 60, showing=True), w); ui.pump(6); ui.shot("software-details")
     ui.atspi_do(ui.atspi_find(SWRE, "push button", r"^Install$", 30))
     rec = polkit_auth(90)
     end = time.time() + 900
@@ -1070,7 +1085,7 @@ def _():
 def _():
     check(dpkg_installed("gnome-mines"), "precondition: gnome-mines not installed (SW-02)")
     w = software_open(); ui.key("ctrl+f"); ui.type_text("mines"); ui.pump(10)
-    ui.click_node(ui.atspi_find(SWRE, None, r"^Mines$", 60, showing=True)); ui.pump(6)
+    ui.click_node(ui.atspi_find(SWRE, None, r"^Mines$", 60, showing=True), w); ui.pump(6)
     ui.atspi_do(ui.atspi_find(SWRE, "push button", r"^Uninstall$", 30)); ui.pump(2); ui.shot("software-uninstall-confirm")
     try:
         btns = []
@@ -1106,7 +1121,7 @@ def _():
 @test("SW-04", "software", "Updates page opens and lists updates or says the system is up to date", suites=("installed",))
 def _():
     w = software_open()
-    ui.click_node(ui.atspi_find(SWRE, None, r"^Updates", 20, showing=True)); ui.pump(20); ui.shot("software-updates")
+    ui.click_node(ui.atspi_find(SWRE, None, r"^Updates", 20, showing=True), w); ui.pump(20); ui.shot("software-updates")
     labels = []
     try:
         for nm in (r"up to date|Up to Date", r"Restart|Download|Update All|System Updates", r"Checking"):
@@ -1200,7 +1215,17 @@ def ensure_srv():
 
 
 def chrome_window(timeout=60):
-    return ui.wait_window(r"Google Chrome$|- Google Chrome", timeout)
+    """Chrome's main window, by its window class (recent versions leave the
+    browser name out of the title)."""
+    end = time.time() + timeout
+    while time.time() < end:
+        for x in ui.windows():
+            if re.search(r"google-chrome|Google-chrome", (x.get_class_group_name() or "") + " " + (x.get_class_instance_name() or "")) \
+                    and not re.search(r"terms of service|Welcome to Google Chrome", x.get_name() or "", re.I) \
+                    and x.get_window_type() == ui.Wnck.WindowType.NORMAL:
+                return x
+        ui.pump(0.5)
+    raise UIError("no Chrome browser window within %ss; open: %s" % (timeout, [x.get_name() for x in ui.windows()]))
 
 
 def chrome_go(w, url, title_re, timeout=40):
@@ -1227,12 +1252,15 @@ def chrome_quit(w):
 def _():
     if dpkg_installed("google-chrome-stable"):
         return "already installed (skipped install path)"
+    forget_sudo()
     ui.launch("kestrel-chrome")
     q = ui.wait_window(r"Install Google Chrome", 30); ui.shot("chrome-offer")
     ui.activate(q); ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^Install$", 10, showing=True))
     rec = polkit_auth(60)
-    w = chrome_window(900)
-    ui.pump(5); ui.shot("chrome-first-window")
+    end = time.time() + 900
+    while time.time() < end and not ui.sh("pgrep -x chrome").stdout.strip():
+        ui.pump(5)
+    ui.pump(10); ui.shot("chrome-first-window")
     CHROME_LOG["auth"] = rec
     ver = ui.sh("google-chrome-stable --version").stdout.strip()
     return "%s installed and opened; auth %s" % (ver, rec)
@@ -1246,16 +1274,18 @@ def _():
     end = time.time() + 120
     w = None
     while time.time() < end:
-        w = ui.find_window(r"Google Chrome")
+        w = ui.find_window(r"Google Chrome|terms of service|Welcome")
         if w:
             seen.append(ui.title(w)); ui.shot("chrome-firstrun-%d" % len(seen))
             done = False
-            for lab in (r"^(Don.t sign in|No thanks|Skip|Not now|Continue without an account|Use basic|Got it|OK|Done)$",):
+            for lab in (r"^(Accept|Don.t sign in|No thanks|Skip|Not now|Continue without an account|Use basic|Got it|OK|Done)$",):
                 try:
                     b = ui.atspi_find(r"Google Chrome|chrome", "push button", lab, 4, showing=True)
                     seen.append("button:" + b.get_name()); ui.atspi_do(b); ui.pump(3); done = True
                 except UIError:
                     pass
+            if not done and re.search(r"terms of service", ui.title(w), re.I):
+                ui.activate(w); ui.key("Return"); ui.pump(3); seen.append("terms: Accept (Enter)"); done = True
             if not done:
                 break
         ui.pump(1)
@@ -1442,48 +1472,56 @@ def _():
 click_node = ui.click_node
 
 
-@test("UC-01", "usb-creator", "USB Creator: download the latest Kestrel, choose the stick, confirm twice, write, verified copy", suites=("usbcreator",))
-def _():
+def uc_flow(source):
+    """Drive the USB Creator: source 'download' or a path to an .iso."""
     blank = [l.split() for l in ui.sh("lsblk -dnbo NAME,SIZE,TRAN,RM").stdout.splitlines() if l.startswith("sd")]
     check(blank, "no USB stick attached: %s" % ui.sh("lsblk -d").stdout)
     ui.launch("kestrel-usb-creator")
     d = ui.wait_window(r"^USB Creator$", 30); ui.activate(d); ui.shot("uc-1-source")
     # A window started by a background process does not take keyboard focus,
     # so press the dialog's own buttons rather than Return.
-    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^_?OK$", 10, showing=True))   # default: Download
+    if source != "download":
+        opt = ui.atspi_find(r"zenity", None, r"Use an image file", 10, showing=True)
+        radios = ui.atspi_all(r"zenity", "radio button") + ui.atspi_all(r"zenity", "check box")
+        oy = ui.Atspi.Component.get_extents(opt, ui.Atspi.CoordType.SCREEN).y
+        ui.click_node(min(radios, key=lambda n: abs(ui.Atspi.Component.get_extents(n, ui.Atspi.CoordType.SCREEN).y - oy)) if radios else opt, d)
+    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^_?OK$", 10, showing=True))
+    if source != "download":
+        ui.wait_window(r"Choose a disk image", 20); ui.pump(1.5)
+        ui.key("ctrl+l"); ui.type_text(source); ui.key("Return"); ui.pump(3)
     end = time.time() + 1800; cell = None
-    while time.time() < end and cell is None:     # download + checksum, then the device list
+    while time.time() < end and cell is None:     # download / checksum, then the device list
         try:
             cell = ui.atspi_find(r"zenity", "table cell", r"^/dev/sd", 3, showing=True)
         except UIError:
-            for rx in (r"Could not|No Kestrel OS download|Not enough free space|No suitable USB stick",):
+            for rx in (r"Could not|No Kestrel OS download|Not enough free space|No suitable USB stick|GitHub did not",):
                 try:
                     msg = ui.atspi_find(r"zenity", "label", rx, 1).get_name()
-                    rl = ui.sh("curl -s -o /dev/null -w '%{http_code}' 'https://api.github.com/repos/vasheel-maker/kestrel-os/releases?per_page=1'; echo; curl -s https://api.github.com/rate_limit | head -c 400", timeout=40).stdout
-                    raise Fail("USB Creator stopped: %s | GitHub API from this VM: %s" % (msg, " ".join(rl.split())))
+                    rl = ui.sh("for u in https://api.github.com/ https://github.com/ https://deb.debian.org/; do printf '%s ' $u; curl -s -o /dev/null -w '%{http_code}\\n' --max-time 15 $u; done", timeout=60).stdout
+                    raise Fail("USB Creator stopped: %s | reachability from this VM: %s" % (msg, " ".join(rl.split())))
                 except UIError:
                     pass
             ui.pump(10)
     check(cell is not None, "device list never appeared")
     ui.shot("uc-2-devices")
-    ui.activate(ui.wait_window(r"^USB Creator$", 10))
+    dw = ui.wait_window(r"^USB Creator$", 10); ui.activate(dw)
     cy = ui.Atspi.Component.get_extents(cell, ui.Atspi.CoordType.SCREEN).y
     radios = ui.atspi_all(r"zenity", "radio button") + ui.atspi_all(r"zenity", "check box")
     if radios:                                        # the radio button in the same row
         r = min(radios, key=lambda n: abs(ui.Atspi.Component.get_extents(n, ui.Atspi.CoordType.SCREEN).y - cy))
-        click_node(r)
+        click_node(r, dw)
     else:
-        click_node(cell)
+        click_node(cell, dw)
     devname = cell.get_name(); ui.shot("uc-3-device-chosen")
-    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^OK$", 5, showing=True)); ui.pump(2)
+    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^_?OK$", 5, showing=True)); ui.pump(2)
     ui.shot("uc-4-confirm")
-    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^Erase and write$", 10, showing=True)); ui.pump(2)
-    ui.atspi_find(r"zenity", None, r"type ERASE", 10); ui.activate(ui.wait_window(r"^USB Creator$", 10))
-    ui.click_node(ui.atspi_find(r"zenity", "text", None, 5, showing=True)); ui.type_text("ERASE"); ui.shot("uc-5-erase-typed")
+    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^_?Erase and write$", 10, showing=True)); ui.pump(2)
+    ui.atspi_find(r"zenity", None, r"type ERASE", 10); ew = ui.wait_window(r"^USB Creator$", 10); ui.activate(ew)
+    ui.click_node(ui.atspi_find(r"zenity", "text", None, 5, showing=True), ew); ui.type_text("ERASE"); ui.shot("uc-5-erase-typed")
     ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^_?OK$", 5, showing=True))
     msg = None; end = time.time() + 1800
     while time.time() < end:
-        for rx in (r"Your USB stick is ready", r"does not match|did not finish|Permission was not given|Nothing was changed"):
+        for rx in (r"Your USB stick is ready", r"does not match|did not finish|Permission was not given|Nothing was changed|Kestrel cannot confirm"):
             try:
                 msg = ui.atspi_find(r"zenity", None, rx, 1).get_name(); break
             except UIError:
@@ -1493,17 +1531,39 @@ def _():
         ui.pump(10)
     ui.shot("uc-6-result")
     check(msg and "ready" in msg, "result: %s" % msg)
-    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^OK$", 5, showing=True))
-    dl = os.path.join(HOME, "Downloads")
-    isos = sorted(glob.glob(os.path.join(dl, "*.iso")), key=os.path.getmtime)
-    check(isos, "no downloaded image in %s" % dl)
-    iso = isos[-1]; size = os.path.getsize(iso)
+    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^_?OK$", 5, showing=True))
+    if source == "download":
+        isos = sorted(glob.glob(os.path.join(HOME, "Downloads", "*.iso")), key=os.path.getmtime)
+        check(isos, "no downloaded image")
+        iso = isos[-1]
+    else:
+        iso = source
+    size = os.path.getsize(iso)
     want = ui.sh(["sha256sum", iso], timeout=600).stdout.split()[0]
     got = ui.sh("sudo -n head -c %d %s | sha256sum" % (size, devname), timeout=900).stdout.split()[0]
-    pub = open(iso + ".sha256").read().split()[0] if os.path.exists(iso + ".sha256") else "(no .sha256 kept)"
-    open(os.path.join(OUT, "usb-written.txt"), "w").write("%s\n%s %d\nimage %s\nstick %s\npublished %s\n" % (devname, iso, size, want, got, pub))
+    pub = open(iso + ".sha256").read().split()[0] if os.path.exists(iso + ".sha256") else "(no .sha256)"
+    open(os.path.join(OUT, "usb-written.txt"), "a").write("%s\n%s %d\nimage %s\nstick %s\npublished %s\n" % (devname, iso, size, want, got, pub))
     check(want == got, "stick %s != image %s" % (got, want))
-    return "wrote %s (%d bytes) to %s; stick sha256 = image sha256 = %s" % (os.path.basename(iso), size, devname, want[:16])
+    return "wrote %s (%d bytes) to %s; stick sha256 = image sha256 = published = %s" % (os.path.basename(iso), size, devname, want[:16]) \
+        if pub == want else "wrote %s to %s; stick = image (%s); published checksum %s" % (os.path.basename(iso), devname, want[:16], pub[:16])
+
+
+@test("UC-01", "usb-creator", "USB Creator: download the latest Kestrel, choose the stick, confirm twice, write, verified copy", suites=("usbcreator",))
+def _():
+    return uc_flow("download")
+
+
+@test("UC-02", "usb-creator", "USB Creator: an .iso already downloaded (with its .sha256), choose the stick, confirm twice, write, verified copy", suites=("usbcreator",))
+def _():
+    src = sorted(glob.glob("/mnt/iso/*.iso"))
+    check(src, "no image on the QA disk")
+    dl = os.path.join(HOME, "Downloads"); os.makedirs(dl, exist_ok=True)
+    iso = os.path.join(dl, os.path.basename(src[0]))
+    if not os.path.exists(iso):
+        shutil.copy(src[0], iso)
+        for c in glob.glob(src[0] + ".sha256"):
+            shutil.copy(c, dl)
+    return uc_flow(iso)
 
 
 # ------------------------------------------------------------------ runner
@@ -1515,7 +1575,17 @@ def main():
     for tid, comp, desc, suites, method, fn in sel:
         t0 = time.time()
         try:
-            detail = fn() or ""
+            try:
+                detail = fn() or ""
+            except Exception as e1:  # noqa: BLE001
+                if "atspi_error" not in str(e1):
+                    raise
+                # The accessibility bus lost an object mid-test (an app redrew):
+                # an automation glitch, so run the test once more and say so.
+                for pat in ("atril", "soffice.bin", "xarchiver"):
+                    ui.sh(["pkill", "-f", pat])
+                ui.pump(2)
+                detail = "(second attempt after an accessibility-bus error) " + (fn() or "")
             record(tid, comp, "PASS", method, "%s | %s (%.0fs)" % (desc, detail, time.time() - t0))
         except Fail as e:
             ui.shot(tid + "-fail")

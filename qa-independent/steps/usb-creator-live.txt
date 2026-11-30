@@ -8,11 +8,11 @@ shot live-desktop
 expect-alive live boot
 key ctrl-alt-t
 wait 8
-type sudo mount -o uid=1000 -L QAEVID /mnt && QA_TESTS=UC-01 bash /mnt/probe.sh func-usbcreator || { lsblk; sudo blkid; }
+type sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh func-usbcreator || { lsblk; sudo blkid; }
 key ret
 waitqa out/{{CFG}}/func-usbcreator/progress.txt 300
 gshot uc-started
-waitqa out/{{CFG}}/func-usbcreator/DONE 5400
+waitqa out/{{CFG}}/func-usbcreator/DONE 7200
 gshot uc-finished
 note now start the VM from the stick the USB Creator wrote (no CD attached)
 boot-usb

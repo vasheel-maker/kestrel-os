@@ -235,10 +235,16 @@ def open_with_default(path, title_re, timeout=60):
     return wait_window(title_re, timeout, exclude=before)
 
 
-def click_node(node):
-    """A real pointer click in the middle of an accessible element."""
+def click_node(node, win=None):
+    """A real pointer click in the middle of an accessible element. GTK 4 apps
+    report positions relative to their window: pass that window to correct."""
     e = Atspi.Component.get_extents(node, Atspi.CoordType.SCREEN)
-    click(e.x + max(e.width // 2, 1), e.y + max(e.height // 2, 1)); pump(0.8)
+    x, y = e.x + max(e.width // 2, 1), e.y + max(e.height // 2, 1)
+    if win is not None:
+        gx, gy, gw, gh = geometry(win)
+        if not (gx <= x <= gx + gw and gy <= y <= gy + gh):
+            x, y = gx + x, gy + y
+    click(x, y); pump(0.8)
 
 
 def select_tab(app_re, name_re, timeout=8):

@@ -106,7 +106,7 @@ jobs:
             (cd iso && sha256sum -c ./*.sha256) | tee iso-verify.txt
           fi
       - name: Prepare disks and test media
-        env: { QA_ENDURANCE_SECONDS: "${{ matrix.endurance_seconds }}" }
+        env: { QA_ENDURANCE_SECONDS: "${{ matrix.endurance_seconds }}", QA_ISO_ON_DISK: "${{ matrix.iso_on_disk }}" }
         run: bash qa-independent/host/prep.sh "${{ matrix.name }}" "${{ matrix.disk }}" "${{ matrix.gb }}" work
       - name: Run the VM
         timeout-minutes: ${{ matrix.minutes }}
