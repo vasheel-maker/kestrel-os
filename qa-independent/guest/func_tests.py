@@ -68,6 +68,7 @@ def dismiss(title_re, timeout=4):
 
 
 def save_as(path, keep_format=True):
+    ui.key("Escape", "Escape"); ui.pump(0.5)     # close any open menu, leave picture selection
     ui.key("ctrl+shift+s")
     dlg = ui.wait_window(r"^Save( As)?$|Save As", 20)
     ui.file_dialog_path(path)
@@ -143,7 +144,8 @@ def _():
 @test("WR-02", "writer", "Insert a table (Ctrl+F12), fill cells, save, verify table in file")
 def _():
     w = lo_start("writer")
-    ui.menu(LO, "Table"); ui.atspi_do(ui.atspi_find(LO, "menu item", r"^Insert Table", 8, showing=True))
+    ui.atspi_do(ui.atspi_find(LO, "menu", r"^Table$", 8, showing=True))
+    ui.atspi_do(ui.atspi_find(LO, "menu item", r"^Insert Table", 8, showing=True))
     ui.wait_window(r"Insert Table", 15); ui.key("Return"); ui.pump(1)
     ui.type_text("A1cell"); ui.key("Tab"); ui.type_text("B1cell"); ui.key("Tab"); ui.type_text("A2cell")
     ui.shot("writer-table")
@@ -157,7 +159,8 @@ def _():
 @test("WR-03", "writer", "Insert an image (Insert > Image), save, verify embedded picture")
 def _():
     w = lo_start("writer")
-    ui.menu(LO, "Insert"); ui.menu(LO, "Image")
+    ui.atspi_do(ui.atspi_find(LO, "menu", r"^Insert$", 8, showing=True))
+    ui.atspi_do(ui.atspi_find(LO, "menu item", r"^Image", 8, showing=True))
     ui.wait_window(r"Insert Image", 15)
     ui.file_dialog_path(os.path.join(MEDIA, "sample.png"))
     ui.pump(2); ui.shot("writer-image")
