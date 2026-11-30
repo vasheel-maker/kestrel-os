@@ -254,7 +254,7 @@ def _():
 def _():
     w = lo_start("calc")
     ui.type_text("Fruit\npear\napple\nfig\nkiwi\n")
-    calc_goto("A1:A5")
+    calc_goto("A2:A5")
     ui.menu(LO, "Data"); ui.menu(LO, "Sort Ascending"); ui.pump(1)
     got = []
     for c in ("A2", "A3", "A4", "A5"):
@@ -504,6 +504,10 @@ def _():
     ui.key("Escape"); ui.key("shift+F10"); ui.pump(1); ui.shot("thunar-context-menu-archive")
     ui.atspi_do(ui.atspi_find(r"thunar", "menu item", r"Create Archive|Compress", 5, showing=True))
     d = ui.wait_window(r"Create a new archive|Create new archive|Xarchiver", 15); ui.shot("thunar-create-archive")
+    gx, gy, gw, gh = ui.visible_geometry(d)
+    open(os.path.join(OUT, "archive-dialog-geometry.txt"), "w").write("%dx%d at %d,%d (screen 1366x768)\n" % (gw, gh, gx, gy))
+    if gy + gh > 768:
+        raise Fail("'Create a new archive' dialog is %dx%d at %d,%d: its bottom (with the Create button) is below the 768-px screen" % (gw, gh, gx, gy))
     try:
         ui.atspi_do(ui.atspi_find(r"xarchiver", "push button", r"^_?(Create|OK|Save|Add)$", 8, showing=True))
     except UIError:
@@ -626,28 +630,41 @@ def _():
 
 
 # ------------------------------------------------------------------ Xarchiver
+def xa_answer_password(password, timeout=6):
+    """Xarchiver asks for the password of an encrypted 7z as soon as it opens it."""
+    try:
+        ui.atspi_find(r"xarchiver", None, r"Enter password", timeout, showing=True)
+    except UIError:
+        return False
+    ent = ui.atspi_find(r"xarchiver", "text", None, 3, showing=True) if False else \
+        [n for n in ui.atspi_all(r"xarchiver", "text") if n.get_state_set().contains(ui.Atspi.StateType.EDITABLE)][-1]
+    ui.Atspi.EditableText.set_text_contents(ent, password); ui.pump(0.5)
+    ui.atspi_do(ui.atspi_find(r"xarchiver", "push button", r"^_?OK$", 5, showing=True)); ui.pump(2)
+    return True
+
+
 def xa_extract(arch, dest, password=None):
+    """Open an archive by double-click, then Action > Extract to dest."""
     ui.kill_app("xarchiver")
     w = ui.open_with_default(arch, r"Xarchiver|xarchiver|%s" % re.escape(os.path.basename(arch)), 30)
-    try:
-        ui.activate(w)
-    except Exception:  # noqa: BLE001
-        pass
-    ui.key("ctrl+e"); ui.wait_window(r"Extract", 10)
-    pathf = ui.atspi_find(r"xarchiver", "text", None, 5)
-    ui.key("ctrl+a") if False else None
-    try:
-        Atspi = ui.Atspi
-        Atspi.EditableText.set_text_contents(pathf, dest)
-    except Exception:  # noqa: BLE001
-        pass
+    ui.pump(1.5)
+    asked = xa_answer_password(password) if password is not None else False
+    w = ui.find_window(re.escape(os.path.basename(arch))) or w
+    ui.atspi_do(ui.atspi_find(r"xarchiver", "menu", r"^Action$", 8, showing=True))
+    ui.atspi_do(ui.atspi_find(r"xarchiver", "menu item", r"^Extract", 5, showing=True))
+    ui.wait_window(r"Extract", 10); ui.pump(1)
+    ents = [n for n in ui.atspi_all(r"xarchiver", "text") if n.get_state_set().contains(ui.Atspi.StateType.EDITABLE)]
+    if ents:
+        ui.Atspi.EditableText.set_text_contents(ents[0], dest)
+    ui.shot("xarchiver-extract-dialog")
     try:
         ui.atspi_do(ui.atspi_find(r"xarchiver", "push button", r"^_?Extract$|^_?OK$", 5, showing=True))
     except UIError:
         ui.key("Return")
     ui.pump(2)
-    if password is not None:
-        ui.wait_window(r"password|Password", 10); ui.type_text(password); ui.key("Return"); ui.pump(3)
+    if password is not None and not asked:
+        xa_answer_password(password, 8)
+    ui.pump(2)
     return w
 
 
@@ -666,7 +683,11 @@ def _():
 def _():
     a = os.path.join(W, "enc.7z"); shutil.copy(os.path.join(MEDIA, "enc.7z"), a)
     dest = os.path.join(W, "xa2"); shutil.rmtree(dest, ignore_errors=True); os.makedirs(dest)
-    xa_extract(a, dest, password="wrong-pass"); ui.shot("xarchiver-wrong-password")
+    try:          # a wrong password may already stop Xarchiver listing the archive
+        xa_extract(a, dest, password="wrong-pass")
+    except UIError:
+        pass
+    ui.shot("xarchiver-wrong-password")
     bad_ok = not os.path.exists(os.path.join(dest, "secret.txt")) or open(os.path.join(dest, "secret.txt")).read() != "top secret\n"
     for d in ui.windows():
         if re.search(r"error|wrong|password", d.get_name() or "", re.I):
