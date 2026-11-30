@@ -1,0 +1,231 @@
+Warning: failed to launch javaldx - java may not function correctly
+WR-01 PASS New document: type, bold, heading, save as ODT, verify content and formatting | ODT saved; heading, bold and accented text verified in content.xml (29s)
+Warning: failed to launch javaldx - java may not function correctly
+
+(soffice:2297): Gtk-WARNING **: 06:03:37.690: no trigger event for menu popup
+
+(soffice:2297): GLib-GObject-CRITICAL **: 06:03:37.760: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2297): GLib-GObject-CRITICAL **: 06:03:37.760: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2297): GLib-GObject-CRITICAL **: 06:03:37.767: g_object_get_qdata: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2297): GLib-GObject-CRITICAL **: 06:03:38.341: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2297): Gtk-WARNING **: 06:03:38.491: no trigger event for menu popup
+WR-02 FAIL Insert a table (Ctrl+F12), fill cells, save, verify table in file | table or cell text missing
+Warning: failed to launch javaldx - java may not function correctly
+
+(soffice:2376): Gtk-WARNING **: 06:04:03.227: no trigger event for menu popup
+
+(soffice:2376): GLib-GObject-CRITICAL **: 06:04:03.298: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2376): GLib-GObject-CRITICAL **: 06:04:03.298: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2376): GLib-GObject-CRITICAL **: 06:04:03.306: g_object_get_qdata: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2376): GLib-GObject-CRITICAL **: 06:04:03.872: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2376): Gtk-WARNING **: 06:04:04.152: no trigger event for menu popup
+WR-03 PASS Insert an image (Insert > Image), save, verify embedded picture | picture embedded: Pictures/1000000000000190000000E11A60528E.png (31s)
+Warning: failed to launch javaldx - java may not function correctly
+WR-04 PASS Spelling: misspelt words flagged and the Spelling dialog offers a correction | Spelling dialog 'Spelling: English (USA)' suggested 'sentence' (22s)
+WR-05 FAIL Open a DOCX, edit, save in Word format (Keep current format), reopen and verify | wr05.docx opened in the wrong application: 'wr05.docx - xarchiver 0.5.4.25'
+Warning: failed to launch javaldx - java may not function correctly
+
+(soffice:2553): Gtk-WARNING **: 06:05:08.012: no trigger event for menu popup
+
+(soffice:2553): GLib-GObject-CRITICAL **: 06:05:08.150: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2553): GLib-GObject-CRITICAL **: 06:05:08.150: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2553): GLib-GObject-CRITICAL **: 06:05:08.157: g_object_get_qdata: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2553): GLib-GObject-CRITICAL **: 06:05:08.659: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2553): GLib-GObject-CRITICAL **: 06:05:09.010: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2553): GLib-GObject-CRITICAL **: 06:05:09.010: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2553): GLib-GObject-CRITICAL **: 06:05:09.010: g_object_get_qdata: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2553): GLib-GObject-CRITICAL **: 06:05:09.593: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2553): GLib-GObject-CRITICAL **: 06:05:09.594: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+WR-06 PASS Export as PDF (File > Export As > Export as PDF) | PDF written (14602 bytes) (29s)
+
+(soffice:2553): Gtk-WARNING **: 06:05:27.864: no trigger event for menu popup
+Warning: failed to launch javaldx - java may not function correctly
+WR-07 PASS Print dialog opens; printing to a file produces output | print dialog opened (no printer configured in the test VM; print-to-file tested in AT-05) (22s)
+Warning: failed to launch javaldx - java may not function correctly
+CA-01 PASS Formulas: SUM, AVERAGE, arithmetic and an error case | SUM=60, AVERAGE=20, A1*A2-A3/3=190, 1/0 -> #DIV/0! (33s)
+Warning: failed to launch javaldx - java may not function correctly
+
+(soffice:2793): Gtk-WARNING **: 06:06:43.341: no trigger event for menu popup
+
+(soffice:2793): GLib-GObject-CRITICAL **: 06:06:43.408: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2793): GLib-GObject-CRITICAL **: 06:06:43.408: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2793): GLib-GObject-CRITICAL **: 06:06:43.412: g_object_get_qdata: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2793): GLib-GObject-CRITICAL **: 06:06:43.984: g_object_ref: assertion 'G_IS_OBJECT (object)' failed
+
+(soffice:2793): Gtk-WARNING **: 06:06:45.962: no trigger event for menu popup
+CA-02 FAIL Sort ascending and AutoFilter | sorted: ['', '', '', '']
+Warning: failed to launch javaldx - java may not function correctly
+
+(soffice:2882): Gtk-WARNING **: 06:07:10.618: no trigger event for menu popup
+
+(soffice:2882): Gtk-WARNING **: 06:07:16.270: no trigger event for menu popup
+CA-03 PASS Insert a chart from data (Insert > Chart), save, verify chart object | chart object stored (['Object 1/content.xml']) (32s)
+CA-04 FAIL CSV import (Text Import dialog), edit, save as CSV (Keep format), verify file | ca04.csv opened in the wrong application: '~/qa-func/ca04.csv - Mousepad'
+CA-05 FAIL Open XLSX, read value, edit, save as Excel, verify | ca05.xlsx opened in the wrong application: 'ca05.xlsx - xarchiver 0.5.4.25'
+MP-01 PASS Type, find and replace all, save, reopen | 2 replacements, saved, reopened with the same text (19s)
+MP-02 PASS Encoding: ISO-8859-1 file shown correctly; UTF-8 accents kept | ISO-8859-1 file decoded correctly (11s)
+MP-03 PASS Multiple documents in tabs | 3 documents open as tabs (5s)
+TH-01 PASS Create folder, create file, rename, copy/paste, delete to Trash, restore | folder (accented name), file, rename, copy/paste, Delete to Trash all verified on dis
+TH-02 PASS Properties dialog: change permissions to owner-only and verify mode | Group and Others set to None in Properties > Permissions: mode now 600 (13s)
+TH-03 PASS Set default application via Open With, verify association | Open With chooser opens for .md files (9s)
+TH-04 PASS Removable storage: USB stick appears and mounts from the side pane | stick listed and mounted at /media/kestrel/QASTICK (click) (11s)
+TH-05 FAIL Create an archive from Thunar (Create Archive...) with Xarchiver | 'Create a new archive' dialog is 1124x906 at 121,55: its bottom (with the Create button) is b
+VL-01 PASS Playback, pause, seek, volume, full screen, subtitles (keyboard on the VLC window; state read from VLC) | playing, paused, seek 6->17s, volume 256->282, full sc
+VL-02 PASS Representative formats play (MP4/H.264, WebM/VP9, MKV, MP3, OGG, FLAC, WAV) | all playing: sample.mp4:playing, sample.webm:playing, sample.mkv:playing, sample.m
+AT-01 PASS Open a 3-page PDF; navigate pages; search text; zoom | (second attempt after an accessibility-bus error) navigation and search done (search UI: ); zoom 70% -> 1
+AT-05 PASS Print to file from Atril (GTK print dialog, 'Print to File') | printed to /home/kestrel/Documents/output.pdf (10339 bytes) (12s)
+
+(xarchiver:3701): Gtk-WARNING **: 06:11:17.329: no trigger event for menu popup
+
+(xarchiver:3701): Gtk-WARNING **: 06:11:17.370: no trigger event for menu popup
+XA-01 FAIL Open a ZIP and extract it | inside.txt not extracted to /home/kestrel/qa-func/xa1: []
+
+(xarchiver:3736): Gtk-WARNING **: 06:11:50.706: no trigger event for menu popup
+
+(xarchiver:3736): Gtk-WARNING **: 06:11:50.716: no trigger event for menu popup
+
+(xarchiver:3757): Gtk-WARNING **: 06:11:59.079: no trigger event for menu popup
+
+(xarchiver:3757): Gtk-WARNING **: 06:11:59.090: no trigger event for menu popup
+XA-02 ERROR Password-protected archive: right password extracts, wrong password refused | automation: control Extract has no action
+XA-03 PASS Corrupt archive gives an error, no crash | message/window shown: ['corrupt.zip - xarchiver 0.5.4.25', 'Untitled window']; process alive: True (7s)
+RI-01 FAIL Open each image format; next/previous navigation; zoom; rotate | not shown: ['sample.webp'] (titles ['sample.bmp', 'sample.gif', 'sample.jpg', 'sample.png', 'sa
+TE-01 PASS Run a command, new tab, copy/paste via clipboard, new window | command ran; 3 tabs; paste and copy through the clipboard work (11s)
+TE-02 PASS Preferences dialog changes a setting that is saved | toggled '' (True -> False); xfconf now: /misc-show-unsafe-paste-dialog false (3s)
+[galculator] configuration file: couldn't open configuration file /home/kestrel/.config/galculator/galculator.conf for reading. Nothing to worry about if you are starting galculator for the first time. Using defaults.
+GA-01 PASS Arithmetic, scientific function, division by zero | 12+30=42, 7*6-2=40 (precedence), 1/0 -> 'inf' (8s)
+DE-01 PASS Application search: Super/menu search for 'mousepad' and Enter opens it | menu search found and opened Mousepad (6s)
+DE-02 FAIL Dock: clicking the Writer icon opens Writer; launch pill shows then clears | this launch's pill still running 3 s after Writer opened (pids {'4040'}; earlier on
+DE-03 PASS Rotation lock toggle sends a visible notification and changes the lock state | state False -> True; notification: ['Screen rotation locked'] (8s)
+DE-04 PASS On-screen keyboard toggle shows and hides Onboard | first toggle showed Onboard, second hid it (7s)
+DE-05 PASS Notifications: notify-send is shown; Do Not Disturb suppresses it | notifications shown/suppressed: see screenshots; notifyd settings: /applications/known_appli
+DE-06 PASS Light/dark: switch style to a dark theme and back in Appearance; verify setting and app look | selected Arc-Dark in Appearance; xsettings ThemeName=Arc-Dark; re
+DE-07 PASS Power menu: power dialog opens with Log Out/Restart/Shut Down/Suspend; Cancel (Esc) keeps the session | power dialog with ['Log Out', 'Restart', 'Shut Down', 'S
+DE-08 PASS Screenshot tool saves a PNG | saved Screenshot-qa.png (8s)
+DE-09 PASS Task Manager lists processes and can end one | process list shows 'sleep' (table cell) (3s)
+
+(func_tests.py:2131): dbind-WARNING **: 06:14:38.033: AT-SPI: Error in GetItems, sender=:1.75, error=Object does not exist at path “/org/a11y/atspi/cache”
+DE-10 PASS Volume Control: moving the output slider changes the system volume | Volume: 0.50 -> Volume: 0.25 (4s)
+GParted 1.6.0
+configuration --enable-libparted-dmraid --enable-online-resize
+libparted 3.6
+/usr/share/system-config-printer/system-config-printer.py:325: DeprecationWarning: Gtk.ActionGroup.list_actions is deprecated
+  for action in printer_manager_action_group.list_actions ():
+/usr/share/system-config-printer/system-config-printer.py:326: DeprecationWarning: Gtk.Action.set_sensitive is deprecated
+  action.set_sensitive (False)
+/usr/share/system-config-printer/system-config-printer.py:334: DeprecationWarning: Gtk.ActionGroup.get_action is deprecated
+  act = printer_manager_action_group.get_action (action)
+/usr/share/system-config-printer/system-config-printer.py:364: DeprecationWarning: Gtk.UIManager.ensure_update is deprecated
+  self.ui_manager.ensure_update ()
+/usr/share/system-config-printer/system-config-printer.py:365: DeprecationWarning: Gtk.UIManager.get_accel_group is deprecated
+  self.PrintersWindow.add_accel_group (self.ui_manager.get_accel_group ())
+/usr/share/system-config-printer/system-config-printer.py:374: DeprecationWarning: Gtk.UIManager.get_action is deprecated
+  action = self.ui_manager.get_action ("/new-printer")
+/usr/share/system-config-printer/system-config-printer.py:375: DeprecationWarning: Gtk.Action.create_menu_item is deprecated
+  newprinteritem = action.create_menu_item ()
+/usr/share/system-config-printer/system-config-printer.py:673: DeprecationWarning: Gtk.Action.get_proxies is deprecated
+  for widget in action.get_proxies ():
+/usr/share/system-config-printer/system-config-printer.py:2253: DeprecationWarning: Gdk.threads_enter is deprecated
+  Gdk.threads_enter ()
+/usr/share/system-config-printer/system-config-printer.py:2257: DeprecationWarning: Gdk.threads_leave is deprecated
+  Gdk.threads_leave ()
+
+(func_tests.py:2131): dbind-WARNING **: 06:15:06.013: AT-SPI: Error in GetItems, sender=:1.82, error=Object does not exist at path “/org/a11y/atspi/cache”
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+
+(xfce4-settings-editor:4835): dbind-WARNING **: 06:15:18.753: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-appfinder:4842): dbind-WARNING **: 06:15:22.694: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+DE-11 PASS Other apps open and show their main view: Disks, GParted, Print Settings, Network Connections, Bluetooth Manager, Backups, Bulk Rename, Firewall, Settings Edito
+Warning: failed to launch javaldx - java may not function correctly
+
+(soffice:5057): dbind-WARNING **: 06:15:44.694: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+Warning: failed to launch javaldx - java may not function correctly
+
+(soffice:5103): dbind-WARNING **: 06:15:51.114: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(mousepad:5123): dbind-WARNING **: 06:15:57.431: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+[0000555fbc48c0b0] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
+[0000555fbc51cc80] main playlist: playlist is empty
+
+(atril:5158): dbind-WARNING **: 06:16:10.339: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(ristretto:5173): dbind-WARNING **: 06:16:16.735: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xarchiver:5187): dbind-WARNING **: 06:16:23.144: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-terminal:5213): dbind-WARNING **: 06:16:29.554: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(galculator:5235): dbind-WARNING **: 06:16:36.006: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-settings-manager:5255): dbind-WARNING **: 06:16:42.460: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-power-manager-settings:5274): dbind-WARNING **: 06:16:48.887: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-notifyd-config:5294): dbind-WARNING **: 06:16:55.328: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(nm-connection-editor:5337): dbind-WARNING **: 06:17:08.178: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(blueman-manager:5369): dbind-WARNING **: 06:17:14.669: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-taskmanager:5401): dbind-WARNING **: 06:17:27.445: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(func_tests.py:2131): dbind-WARNING **: 06:17:34.152: AT-SPI: Error in GetItems, sender=:1.86, error=Object does not exist at path “/org/a11y/atspi/cache”
+
+(system-config-printer.py:5441): dbind-WARNING **: 06:17:40.330: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+/usr/share/system-config-printer/system-config-printer.py:325: DeprecationWarning: Gtk.ActionGroup.list_actions is deprecated
+  for action in printer_manager_action_group.list_actions ():
+/usr/share/system-config-printer/system-config-printer.py:326: DeprecationWarning: Gtk.Action.set_sensitive is deprecated
+  action.set_sensitive (False)
+/usr/share/system-config-printer/system-config-printer.py:334: DeprecationWarning: Gtk.ActionGroup.get_action is deprecated
+  act = printer_manager_action_group.get_action (action)
+/usr/share/system-config-printer/system-config-printer.py:364: DeprecationWarning: Gtk.UIManager.ensure_update is deprecated
+  self.ui_manager.ensure_update ()
+/usr/share/system-config-printer/system-config-printer.py:365: DeprecationWarning: Gtk.UIManager.get_accel_group is deprecated
+  self.PrintersWindow.add_accel_group (self.ui_manager.get_accel_group ())
+/usr/share/system-config-printer/system-config-printer.py:374: DeprecationWarning: Gtk.UIManager.get_action is deprecated
+  action = self.ui_manager.get_action ("/new-printer")
+/usr/share/system-config-printer/system-config-printer.py:375: DeprecationWarning: Gtk.Action.create_menu_item is deprecated
+  newprinteritem = action.create_menu_item ()
+/usr/share/system-config-printer/system-config-printer.py:673: DeprecationWarning: Gtk.Action.get_proxies is deprecated
+  for widget in action.get_proxies ():
+/usr/share/system-config-printer/system-config-printer.py:2253: DeprecationWarning: Gdk.threads_enter is deprecated
+  Gdk.threads_enter ()
+/usr/share/system-config-printer/system-config-printer.py:2257: DeprecationWarning: Gdk.threads_leave is deprecated
+  Gdk.threads_leave ()
+
+(func_tests.py:2131): dbind-WARNING **: 06:17:47.330: AT-SPI: Error in GetItems, sender=:1.87, error=Object does not exist at path “/org/a11y/atspi/cache”
+
+(onboard-settings:5491): dbind-WARNING **: 06:17:53.517: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+06:17:53.636 WARNING Config: mousetweaks GSettings schema not found, mousetweaks integration disabled.
+localuser:root being added to access control list
+DE-12 PASS Every application window and its main dialogs fit the 1366x768 screen (visible frame, title bar on screen) | workarea 1366x741+0+27; org.gnome.Software:1200x741
+
+(mousepad:5760): dbind-WARNING **: 06:18:11.103: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+DE-13 FAIL Fonts cover the scripts used in Mauritius (Latin with French accents, Devanagari, Tamil, Telugu, Gujarati, Urdu, Chinese) | no font for ['devanagari', 'tamil', 
