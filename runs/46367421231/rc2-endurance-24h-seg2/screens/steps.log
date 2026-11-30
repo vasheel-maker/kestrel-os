@@ -1,0 +1,7 @@
+12:04:38 start (resume): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device VGA,edid=on,xres=1280,yres=800 -display none -qmp unix:evidence/rc2-endurance-24h-seg2/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick -incoming exec:gzip -dc work/state.gz
+12:04:43 resume: cont -> {'return': {}}
+12:04:43 step: note resumed from the previous segment's saved state
+12:04:43 step: wait 20
+12:05:03 step: shot resumed
+12:05:03 step: segment out/rc2-endurance-24h/endurance/DONE 18000 work/state.gz
+17:05:35 suspend: migrate {'return': {}}, status completed, 30s, 857 MB
