@@ -1,0 +1,5 @@
+added /etc/sudoers.d/zz-qa-harness (NOPASSWD) after the security baseline
+installed gir1.2-atspi-2.0 (introspection for the accessibility-tree inventory)
+installed lynis (audit tool) after the security baseline
+theme set to Adwaita-dark for the persistence test
+installed qa-bootlog.timer/service and /usr/local/sbin/qa-probe for the reboot cycles

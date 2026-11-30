@@ -1,0 +1,11 @@
+$ lsblk -o NAME,SIZE,TRAN,LABEL,MOUNTPOINT
+NAME    SIZE TRAN   LABEL   MOUNTPOINT
+fd0       4K                
+sda     256M usb    QASTICK 
+sr0    1024M ata            
+zram0   1.9G        zram0   [SWAP]
+vda      29G virtio         
+├─vda1  300M virtio         /boot/efi
+└─vda2 28.7G virtio         /
+vdb       3G virtio QAEVID  /mnt
+[exit 0]

@@ -1,0 +1,10 @@
+$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        29G   27G  150M 100% /
+[exit 0]
+$ bash -c echo test > '/home/testu/qa-files/lowdisk.txt'; ls -l '/home/testu/qa-files/lowdisk.txt'
+-rw-rw-r-- 1 testu testu 5 Nov 30 11:44 /home/testu/qa-files/lowdisk.txt
+[exit 0]
+$ bash -c dd if=/dev/zero of='/home/testu/qa-files/over.bin' bs=1M count=400 2>&1 | tail -1
+156508160 bytes (157 MB, 149 MiB) copied, 0.0463099 s, 3.4 GB/s
+[exit 0]

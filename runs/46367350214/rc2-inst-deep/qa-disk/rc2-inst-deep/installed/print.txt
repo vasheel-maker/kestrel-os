@@ -1,0 +1,9 @@
+$ lpstat -r
+scheduler is running
+[exit 0]
+$ lpstat -v
+lpstat: No destinations added.
+[exit 1]
+$ lpstat -a
+lpstat: No destinations added.
+[exit 1]

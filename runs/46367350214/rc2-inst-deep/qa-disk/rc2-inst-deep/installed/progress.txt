@@ -1,0 +1,19 @@
+11:10:19 start
+11:10:19 0 environment
+11:10:19 1 security baseline (before any harness change)
+11:10:22 2 idle performance
+11:15:07 3 logs
+11:15:07 4 inventory
+11:15:07 5 application sweep
+11:43:20 6 network
+11:44:00 7 locale, accessibility
+11:44:00 8 file management
+11:44:18 9 USB storage
+11:44:18 10 multimedia and documents
+11:49:11 11 packages: APT
+11:49:28 12 packages: Flatpak
+11:50:00 13 AppImage, Snap
+11:50:00 14 Lynis
+11:50:42 15 workload
+11:53:01 16 settings changes and persistence setup
+11:53:26 done-installed

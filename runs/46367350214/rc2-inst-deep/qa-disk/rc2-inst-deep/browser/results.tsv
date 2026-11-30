@@ -1,0 +1,2 @@
+BRW-CHROME	browser	FAIL	Google Chrome installed after the first click on the dock browser
+BRW-DEFAULT	browser	FAIL	Chrome is the default web browser after installation

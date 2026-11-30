@@ -1,0 +1,34 @@
+$ sudo -n apt-get update
+Ign:1 http://deb.debian.org/debian trixie InRelease
+Ign:2 http://security.debian.org/debian-security trixie-security InRelease
+Ign:3 http://deb.debian.org/debian trixie-updates InRelease
+Ign:4 http://deb.debian.org/debian trixie-backports InRelease
+Ign:4 http://deb.debian.org/debian trixie-backports InRelease
+Ign:2 http://security.debian.org/debian-security trixie-security InRelease
+Ign:3 http://deb.debian.org/debian trixie-updates InRelease
+Ign:1 http://deb.debian.org/debian trixie InRelease
+Ign:2 http://security.debian.org/debian-security trixie-security InRelease
+Ign:1 http://deb.debian.org/debian trixie InRelease
+Ign:3 http://deb.debian.org/debian trixie-updates InRelease
+Ign:4 http://deb.debian.org/debian trixie-backports InRelease
+Err:2 http://security.debian.org/debian-security trixie-security InRelease
+  Temporary failure resolving 'security.debian.org'
+Err:4 http://deb.debian.org/debian trixie-backports InRelease
+  Temporary failure resolving 'deb.debian.org'
+Err:3 http://deb.debian.org/debian trixie-updates InRelease
+  Temporary failure resolving 'deb.debian.org'
+Err:1 http://deb.debian.org/debian trixie InRelease
+  Temporary failure resolving 'deb.debian.org'
+Reading package lists...
+W: Failed to fetch http://deb.debian.org/debian/dists/trixie/InRelease  Temporary failure resolving 'deb.debian.org'
+W: Failed to fetch http://deb.debian.org/debian/dists/trixie-updates/InRelease  Temporary failure resolving 'deb.debian.org'
+W: Failed to fetch http://security.debian.org/debian-security/dists/trixie-security/InRelease  Temporary failure resolving 'security.debian.org'
+W: Failed to fetch http://deb.debian.org/debian/dists/trixie-backports/InRelease  Temporary failure resolving 'deb.debian.org'
+W: Some index files failed to download. They have been ignored, or old ones used instead.
+[exit 0]
+$ flatpak remote-ls flathub --app
+error: Unable to load summary from remote flathub: While fetching https://dl.flathub.org/repo/summary.idx: [6] Could not resolve hostname
+[exit 1]
+$ curl -sS -m 10 https://deb.debian.org/
+curl: (6) Could not resolve host: deb.debian.org
+[exit 6]

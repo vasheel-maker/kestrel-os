@@ -1,0 +1,12 @@
+# DNS names the guest looked up (count, name), whole session
+      2 2.debian.pool.ntp.org.
+
+# First 200 DNS lookups with time
+2026-11-30 08:31:50.012825 IP 10.0.2.15.41506 > 10.0.2.3.53: 23213+ A? 2.debian.pool.ntp.org. (39)
+2026-11-30 08:31:50.013020 IP 10.0.2.15.41506 > 10.0.2.3.53: 45999+ AAAA? 2.debian.pool.ntp.org. (39)
+
+# TCP/UDP destinations (count, ip.port)
+      3 23.157.160.168.123
+      2 10.0.2.3.53
+      2 10.0.2.15.41506
+      1 255.255.255.255.68
