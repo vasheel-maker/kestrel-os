@@ -1,0 +1,6 @@
+{
+ "failures": [
+  "QA marker out/rc-interrupted-detect/func-interrupted/progress.txt not written within 300s"
+ ],
+ "metrics": {}
+}
