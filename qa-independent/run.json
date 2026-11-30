@@ -3,7 +3,7 @@
   "static": false,
   "vms": [
     {
-      "name": "p2-func-live-r4",
+      "name": "p2-func-live-r5",
       "steps": "func-live.txt",
       "mem": 4096,
       "firmware": "uefi",
@@ -12,6 +12,18 @@
       "disk": "none",
       "gb": 0,
       "minutes": 200
+    },
+    {
+      "name": "p2-usb-creator-r4",
+      "steps": "usb-creator-live.txt",
+      "mem": 6144,
+      "firmware": "uefi",
+      "res": "1366x768",
+      "net": "on",
+      "disk": "none",
+      "gb": 0,
+      "blank_usb_gb": 8,
+      "minutes": 150
     }
   ]
 }
