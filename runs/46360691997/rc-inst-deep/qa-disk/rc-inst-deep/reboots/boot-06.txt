@@ -1,0 +1,16 @@
+boot_index=6
+boot_id=2c063f1d-9cee-4fa6-b1c9-c4d61864e04e
+date=2026-11-30T11:17:40+04:00
+uptime=126.30
+Startup finished in 1.624s (kernel) + 1.917s (userspace) = 3.542s 
+failed_units=0
+journal_err_count=2
+kernel_err_count=0
+fs_recovery=0
+persist_sha_ok=yes
+user_exists=testu
+wallpaper_setting=qa-wallpaper.png
+theme_setting=name="ThemeName" type="string" value="Adwaita-dark"
+mem_available_mb=3453
+root_used=3236M
+journal_size=Archived and active journals take up 19M in the file system.

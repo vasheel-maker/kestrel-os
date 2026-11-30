@@ -1,0 +1,97 @@
+{
+ "xfce4-session": [],
+ "xfwm4": [],
+ "xfsettingsd": [],
+ "xfce4-panel": [
+  [
+   "toggle button",
+   "Applications"
+  ],
+  [
+   "toggle button",
+   "2026-11-30"
+  ],
+  [
+   "toggle button",
+   "Open launcher menu"
+  ],
+  [
+   "toggle button",
+   "Open launcher menu"
+  ],
+  [
+   "toggle button",
+   ""
+  ],
+  [
+   "toggle button",
+   "Test User"
+  ]
+ ],
+ "Thunar": [],
+ "xfdesktop": [],
+ "wrapper-2.0": [],
+ "xfce4-notifyd": [],
+ "polkit-mate-authentication-agent-1": [],
+ "xfce4-power-manager": [],
+ "xfce4-screensaver": [],
+ "nm-applet": [],
+ "blueman-applet": [],
+ "xfce4-terminal": [
+  [
+   "menu",
+   "File"
+  ],
+  [
+   "menu",
+   "Edit"
+  ],
+  [
+   "menu",
+   "View"
+  ],
+  [
+   "menu",
+   "Terminal"
+  ],
+  [
+   "menu",
+   "Tabs"
+  ],
+  [
+   "menu item",
+   "Previous Tab"
+  ],
+  [
+   "menu item",
+   "Next Tab"
+  ],
+  [
+   "menu item",
+   "Last Active Tab"
+  ],
+  [
+   "menu item",
+   "Move Tab Left"
+  ],
+  [
+   "menu item",
+   "Move Tab Right"
+  ],
+  [
+   "check menu item",
+   "testu@test-ubuntu2404pcv2: ~"
+  ],
+  [
+   "menu",
+   "Help"
+  ],
+  [
+   "page tab",
+   ""
+  ]
+ ],
+ "xdg-desktop-portal-gtk": [],
+ "gnome-software": [],
+ "xfce4-appfinder": []
+}

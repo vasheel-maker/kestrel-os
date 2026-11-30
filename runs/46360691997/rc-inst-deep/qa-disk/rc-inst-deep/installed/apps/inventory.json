@@ -1,0 +1,700 @@
+[
+ {
+  "file": "/usr/local/share/applications/libreoffice-calc.desktop",
+  "name": "LibreOffice Calc",
+  "exec": "/usr/local/bin/kestrel-launch /usr/share/applications/libreoffice-calc.desktop %U",
+  "categories": "Office;Spreadsheet;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/local/share/applications/libreoffice-writer.desktop",
+  "name": "LibreOffice Writer",
+  "exec": "/usr/local/bin/kestrel-launch /usr/share/applications/libreoffice-writer.desktop %U",
+  "categories": "Office;WordProcessor;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/local/share/applications/org.gnome.Software.desktop",
+  "name": "Software",
+  "exec": "/usr/local/bin/kestrel-launch /usr/share/applications/org.gnome.Software.desktop %U",
+  "categories": "GNOME;GTK;System;PackageManager;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/local/share/applications/thunar.desktop",
+  "name": "Thunar File Manager",
+  "exec": "/usr/local/bin/kestrel-launch /usr/share/applications/thunar.desktop %U",
+  "categories": "System;Core;GTK;FileTools;FileManager;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/local/share/applications/xfce-settings-manager.desktop",
+  "name": "Settings Manager",
+  "exec": "/usr/local/bin/kestrel-launch /usr/share/applications/xfce-settings-manager.desktop %U",
+  "categories": "X-XFCE;Settings;DesktopSettings;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/local/share/applications/xfce4-file-manager.desktop",
+  "name": "File Manager",
+  "exec": "exo-open --launch FileManager",
+  "categories": "",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/local/share/applications/xfce4-mail-reader.desktop",
+  "name": "Mail Reader",
+  "exec": "exo-open --launch MailReader",
+  "categories": "",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/local/share/applications/xfce4-terminal-emulator.desktop",
+  "name": "Terminal Emulator",
+  "exec": "exo-open --launch TerminalEmulator",
+  "categories": "",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/local/share/applications/xfce4-terminal.desktop",
+  "name": "Xfce Terminal",
+  "exec": "/usr/local/bin/kestrel-launch /usr/share/applications/xfce4-terminal.desktop %U",
+  "categories": "GTK;System;TerminalEmulator;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/local/share/applications/xfce4-web-browser.desktop",
+  "name": "Web Browser",
+  "exec": "exo-open --launch WebBrowser",
+  "categories": "",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/atril.desktop",
+  "name": "Atril Document Viewer",
+  "exec": "atril %U",
+  "categories": "GTK;Office;Viewer;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/blueman-adapters.desktop",
+  "name": "Bluetooth Adapters",
+  "exec": "blueman-adapters",
+  "categories": "X-XFCE;Settings;HardwareSettings;X-XFCE-SettingsDialog;GTK;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/blueman-manager.desktop",
+  "name": "Bluetooth Manager",
+  "exec": "blueman-manager",
+  "categories": "GTK;GNOME;Settings;HardwareSettings;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/galculator.desktop",
+  "name": "Galculator",
+  "exec": "galculator",
+  "categories": "Utility;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/gcr-prompter.desktop",
+  "name": "Access Prompt",
+  "exec": "/usr/libexec/gcr-prompter",
+  "categories": "",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/gcr-viewer.desktop",
+  "name": "View file",
+  "exec": "/usr/bin/gcr-viewer",
+  "categories": "",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/gnome-disk-image-mounter.desktop",
+  "name": "Disk Image Mounter",
+  "exec": "gnome-disk-image-mounter %U",
+  "categories": "",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/gnome-disk-image-writer.desktop",
+  "name": "Disk Image Writer",
+  "exec": "gnome-disks --restore-disk-image %U",
+  "categories": "",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/gnome-software-local-file-flatpak.desktop",
+  "name": "Software Install",
+  "exec": "gnome-software --local-filename %f",
+  "categories": "System;",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/gnome-software-local-file-packagekit.desktop",
+  "name": "Software Install",
+  "exec": "gnome-software --local-filename %f",
+  "categories": "System;",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/gparted.desktop",
+  "name": "GParted",
+  "exec": "/usr/sbin/gparted %f",
+  "categories": "GNOME;System;Filesystem;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/gufw.desktop",
+  "name": "Firewall Configuration",
+  "exec": "gufw",
+  "categories": "GNOME;GTK;Settings;Security;X-GNOME-Settings-Panel;X-GNOME-SystemSettings;X-Unity-Settings-Panel;X-XFCE-SettingsDialog;X-XFCE-SystemSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/kestrel-chrome.desktop",
+  "name": "Google Chrome",
+  "exec": "/usr/local/bin/kestrel-app chrome %U",
+  "categories": "Network;WebBrowser;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/kestrel-keyboard-toggle.desktop",
+  "name": "On-screen keyboard",
+  "exec": "/usr/local/bin/kestrel-keyboard-toggle",
+  "categories": "Utility;Accessibility;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/kestrel-rotation-lock.desktop",
+  "name": "Rotation lock",
+  "exec": "/usr/local/bin/kestrel-rotation-lock",
+  "categories": "Utility;Settings;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/kestrel-usb-creator.desktop",
+  "name": "USB Creator",
+  "exec": "/usr/local/bin/kestrel-usb-creator",
+  "categories": "System;Utility;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/kestrel-zoom.desktop",
+  "name": "Zoom",
+  "exec": "/usr/local/bin/kestrel-app zoom %U",
+  "categories": "Network;VideoConference;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/libreoffice-startcenter.desktop",
+  "name": "LibreOffice",
+  "exec": "libreoffice %F",
+  "categories": "Office;X-Red-Hat-Base;X-SuSE-Core-Office;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/libreoffice-xsltfilter.desktop",
+  "name": "LibreOffice XSLT based filters",
+  "exec": "libreoffice %F",
+  "categories": "",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/lightdm-gtk-greeter-settings.desktop",
+  "name": "LightDM GTK Greeter settings",
+  "exec": "lightdm-gtk-greeter-settings-pkexec",
+  "categories": "GNOME;GTK;Settings;System;Utility;X-XFCE-SettingsDialog;X-XFCE-SystemSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/nm-applet.desktop",
+  "name": "NetworkManager Applet",
+  "exec": "nm-applet",
+  "categories": "",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/nm-connection-editor.desktop",
+  "name": "Advanced Network Configuration",
+  "exec": "nm-connection-editor",
+  "categories": "GNOME;GTK;Settings;X-GNOME-NetworkSettings;X-GNOME-Utilities;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/onboard-settings.desktop",
+  "name": "Onboard Settings",
+  "exec": "onboard-settings",
+  "categories": "Settings;Accessibility;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/onboard.desktop",
+  "name": "Onboard",
+  "exec": "onboard",
+  "categories": "Utility;Accessibility;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/org.gnome.DejaDup.desktop",
+  "name": "Backups",
+  "exec": "deja-dup %u",
+  "categories": "Utility;Archiving;GNOME;GTK;X-GNOME-Utilities;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/org.gnome.DiskUtility.desktop",
+  "name": "Disks",
+  "exec": "gnome-disks",
+  "categories": "GNOME;GTK;Utility;X-GNOME-Utilities;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/org.gnome.Zenity.desktop",
+  "name": "Zenity",
+  "exec": "zenity",
+  "categories": "",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/org.pulseaudio.pavucontrol.desktop",
+  "name": "Volume Control",
+  "exec": "pavucontrol",
+  "categories": "AudioVideo;Audio;Mixer;GTK;Settings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/org.xfce.mousepad-settings.desktop",
+  "name": "Text Editor Settings",
+  "exec": "mousepad --preferences",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/org.xfce.mousepad.desktop",
+  "name": "Mousepad",
+  "exec": "mousepad %U",
+  "categories": "Utility;TextEditor;GTK;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/org.xfce.ristretto.desktop",
+  "name": "Ristretto Image Viewer",
+  "exec": "ristretto %U",
+  "categories": "GTK;Graphics;Viewer;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/panel-desktop-handler.desktop",
+  "name": "Create Launcher on the panel",
+  "exec": "xfce4-panel --add=launcher %u",
+  "categories": "",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/panel-preferences.desktop",
+  "name": "Panel",
+  "exec": "xfce4-panel --preferences",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/python3.13.desktop",
+  "name": "Python (v3.13)",
+  "exec": "/usr/bin/python3.13",
+  "categories": "Development;",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/system-config-printer.desktop",
+  "name": "Print Settings",
+  "exec": "system-config-printer",
+  "categories": "GNOME;GTK;Settings;HardwareSettings;X-GNOME-Settings-Panel;X-Unity-Settings-Panel;System;Printing;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/thunar-bulk-rename.desktop",
+  "name": "Bulk Rename",
+  "exec": "thunar --bulk-rename %F",
+  "categories": "Utility;Core;GTK;Filesystem;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/thunar-settings.desktop",
+  "name": "Thunar Preferences",
+  "exec": "thunar-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/thunar-volman-settings.desktop",
+  "name": "Removable Drives and Media",
+  "exec": "thunar-volman-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/vim.desktop",
+  "visible": false,
+  "invalid": true
+ },
+ {
+  "file": "/usr/share/applications/vlc-openbd.desktop",
+  "name": "VLC media player (Blu-ray)",
+  "exec": "/usr/bin/vlc --started-from-file bluray://%f",
+  "categories": "",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/vlc-opencda.desktop",
+  "name": "VLC media player (Audio CD)",
+  "exec": "/usr/bin/vlc --started-from-file cdda://%f",
+  "categories": "",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/vlc-opendvd.desktop",
+  "name": "VLC media player (DVD)",
+  "exec": "/usr/bin/vlc --started-from-file dvd://%f",
+  "categories": "",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/vlc-openvcd.desktop",
+  "name": "VLC media player (VCD)",
+  "exec": "/usr/bin/vlc --started-from-file vcd://%f",
+  "categories": "",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/vlc.desktop",
+  "name": "VLC media player",
+  "exec": "/usr/bin/vlc --started-from-file %U",
+  "categories": "AudioVideo;Player;Recorder;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xarchiver.desktop",
+  "name": "Xarchiver",
+  "exec": "xarchiver %f",
+  "categories": "GTK;Utility;Archiving;Compression;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xdg-desktop-portal-gtk.desktop",
+  "name": "Portal",
+  "exec": "/usr/libexec/xdg-desktop-portal-gtk",
+  "categories": "",
+  "visible": false,
+  "settings": false,
+  "nodisplay": true
+ },
+ {
+  "file": "/usr/share/applications/xfce-backdrop-settings.desktop",
+  "name": "Desktop",
+  "exec": "xfdesktop-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce-display-settings.desktop",
+  "name": "Display",
+  "exec": "xfce4-display-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce-keyboard-settings.desktop",
+  "name": "Keyboard",
+  "exec": "xfce4-keyboard-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce-mouse-settings.desktop",
+  "name": "Mouse and Touchpad",
+  "exec": "xfce4-mouse-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce-session-settings.desktop",
+  "name": "Session and Startup",
+  "exec": "xfce4-session-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-SystemSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce-ui-settings.desktop",
+  "name": "Appearance",
+  "exec": "xfce4-appearance-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce-wm-settings.desktop",
+  "name": "Window Manager",
+  "exec": "xfwm4-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce-wmtweaks-settings.desktop",
+  "name": "Window Manager Tweaks",
+  "exec": "xfwm4-tweaks-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce-workspaces-settings.desktop",
+  "name": "Workspaces",
+  "exec": "xfwm4-workspace-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce4-accessibility-settings.desktop",
+  "name": "Accessibility",
+  "exec": "xfce4-accessibility-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-SystemSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce4-appfinder.desktop",
+  "name": "Application Finder",
+  "exec": "xfce4-appfinder",
+  "categories": "Utility;X-XFCE;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce4-color-settings.desktop",
+  "name": "Color Profiles",
+  "exec": "xfce4-color-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce4-mime-settings.desktop",
+  "name": "Default Applications",
+  "exec": "xfce4-mime-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-SystemSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce4-notifyd-config.desktop",
+  "name": "Notifications",
+  "exec": "xfce4-notifyd-config",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce4-power-manager-settings.desktop",
+  "name": "Power Manager",
+  "exec": "xfce4-power-manager-settings",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce4-run.desktop",
+  "name": "Run Program...",
+  "exec": "xfce4-appfinder --collapsed",
+  "categories": "Utility;X-XFCE;X-Xfce-Toplevel;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce4-screensaver-preferences.desktop",
+  "name": "Xfce Screensaver",
+  "exec": "xfce4-screensaver-preferences",
+  "categories": "GTK;Settings;DesktopSettings;X-XFCE-PersonalSettings;X-XFCE-SettingsDialog;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce4-screenshooter.desktop",
+  "name": "Screenshot",
+  "exec": "xfce4-screenshooter",
+  "categories": "GTK;Utility;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce4-session-logout.desktop",
+  "name": "Log Out",
+  "exec": "xfce4-session-logout",
+  "categories": "System;X-XFCE;X-Xfce-Toplevel;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce4-settings-editor.desktop",
+  "name": "Settings Editor",
+  "exec": "xfce4-settings-editor",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce4-taskmanager.desktop",
+  "name": "Task Manager",
+  "exec": "xfce4-taskmanager",
+  "categories": "System;Utility;",
+  "visible": true,
+  "settings": false,
+  "nodisplay": false
+ },
+ {
+  "file": "/usr/share/applications/xfce4-terminal-settings.desktop",
+  "name": "Xfce Terminal Settings",
+  "exec": "xfce4-terminal --preferences",
+  "categories": "XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;",
+  "visible": true,
+  "settings": true,
+  "nodisplay": false
+ }
+]

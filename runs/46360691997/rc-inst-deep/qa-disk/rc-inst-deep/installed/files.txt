@@ -1,0 +1,13 @@
+$ bash -c ls -la '/home/testu/qa-files'
+total 36
+drwxrwxr-x  4 testu testu 4096 Nov 30 10:45 .
+drwx------ 16 testu testu 4096 Nov 30 10:45 ..
+-rw-rw-r--  1 testu testu    0 Nov 30 10:45 .hidden
+drwxrwxr-x  2 testu testu 4096 Nov 30 10:45 dir 1
+-rw-rw-r--  1 testu testu    5 Nov 30 10:45 lowdisk.txt
+-rw-------  1 testu testu    3 Nov 30 10:45 renamed file.txt
+-rw-rw-r--  1 testu testu  113 Nov 30 10:45 t.tgz
+-rw-rw-r--  1 testu testu  162 Nov 30 10:45 t.zip
+drwxrwxr-x  3 testu testu 4096 Nov 30 10:45 x
+-rw-rw-r--  1 testu testu    2 Nov 30 10:45 Été déjà vu – ñ 中文 ✓.txt
+[exit 0]
