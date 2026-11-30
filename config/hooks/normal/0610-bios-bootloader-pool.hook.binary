@@ -1,0 +1,42 @@
+#!/bin/sh
+# =============================================================================
+# Kestrel OS (QA-001): legacy-BIOS installations need grub-pc in the ISO's
+# package pool, because Debian's installer step "bootloader-config" runs
+# `apt-get install grub-pc` in the new system with the USB stick as its only
+# source. grub-pc conflicts with grub-efi-amd64 (also needed, DEF-032), and
+# live-build downloads the whole pool list in one apt call, which then fails.
+# So the two BIOS packages are fetched separately here and the pool index is
+# rebuilt. Runs in the build environment (Debian 13), after the pool exists.
+# =============================================================================
+set -eu
+if [ -d binary/pool ]; then B=binary; elif [ -d pool ]; then B=.; else
+    echo "E: 0610: no package pool found (cwd $(pwd))" >&2; exit 1; fi
+B=$(cd "$B" && pwd)
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq
+command -v apt-ftparchive >/dev/null || apt-get install -y -qq apt-utils >/dev/null
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+( cd "$tmp" && apt-get download grub-pc grub-pc-bin )
+dest="$B/pool/main/g/grub2"; mkdir -p "$dest"
+cp "$tmp"/grub-pc_*.deb "$tmp"/grub-pc-bin_*.deb "$dest/"
+# The pool's grub packages must all be the same version (shared grub2 source).
+vers=$(for f in "$B"/pool/main/g/grub2/*.deb; do dpkg-deb -f "$f" Version; done | sort -u)
+[ "$(echo "$vers" | wc -l)" = 1 ] || { echo "E: 0610: mixed grub2 versions in pool: $vers" >&2; exit 1; }
+cd "$B"
+for rel in dists/*/Release; do
+    d=$(dirname "$rel")
+    for pk in "$d"/main/binary-*/Packages; do
+        arch=${pk%/Packages}; arch=${arch##*binary-}
+        apt-ftparchive --arch "$arch" packages pool/main > "$pk"
+        [ -f "$pk.gz" ] && gzip -9nc "$pk" > "$pk.gz"
+        [ -f "$pk.xz" ] && xz -9c "$pk" > "$pk.xz"
+        grep -q '^Package: grub-pc$' "$pk" || { echo "E: 0610: grub-pc not in $pk" >&2; exit 1; }
+    done
+    # Rebuild Release with the old header fields (Origin, Suite, Codename...)
+    # and fresh checksums of the rewritten indices.
+    hdr=$(sed -n '/^\(MD5Sum\|SHA1\|SHA256\|SHA512\):/q;p' "$rel" | grep -v '^Date:')
+    { echo "$hdr"; echo "Date: $(LC_ALL=C date -u -R ${SOURCE_DATE_EPOCH:+-d @$SOURCE_DATE_EPOCH})"
+      apt-ftparchive release "$d" | sed -n '/^\(MD5Sum\|SHA1\|SHA256\|SHA512\):/,$p'; } > "$rel.new"
+    mv "$rel.new" "$rel"
+done
+echo "I: 0610: added $(ls "$dest"/grub-pc*_*.deb | xargs -n1 basename | tr '\n' ' ')to the pool; grub2 $vers"

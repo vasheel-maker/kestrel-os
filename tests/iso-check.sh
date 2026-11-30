@@ -114,6 +114,7 @@ SNAPD=$(grep -cE 'usr/lib/snapd/snapd$' "$WORK/sq.list"); [ "$SNAPD" -eq 0 ] && 
 POOL="$(xorriso -indev "$ISO" -find /pool -name '*.deb' 2>/dev/null | tr -d "'")"
 echo "$POOL" | grep -qE '/grub-efi-amd64_[^/]*\.deb$' && ok "ISO pool has grub-efi-amd64 (installer bootloader step)" || bad "ISO pool has grub-efi-amd64 (installer bootloader step)" "$(echo "$POOL" | grep -c .) packages in pool"
 echo "$POOL" | grep -qE '/grub-efi_[^/]*\.deb$' && ok "ISO pool has grub-efi" || bad "ISO pool has grub-efi"
+echo "$POOL" | grep -qE '/grub-pc_[^/]*\.deb$' && echo "$POOL" | grep -qE '/grub-pc-bin_[^/]*\.deb$' && ok "ISO pool has grub-pc and grub-pc-bin (legacy BIOS installs, QA-001)" || bad "ISO pool has grub-pc and grub-pc-bin (legacy BIOS installs, QA-001)"
 xorriso -indev "$ISO" -find /dists -name 'Packages*' 2>/dev/null | grep -q . && ok "ISO pool has a package index" || bad "ISO pool has a package index"
 
 # --- 7. initramfs can boot from USB ------------------------------------------
