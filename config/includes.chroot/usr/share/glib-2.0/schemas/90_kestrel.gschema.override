@@ -1,0 +1,8 @@
+# Kestrel OS defaults for GTK settings.
+# QA-031: GTK 3 file dialogs open at their natural size unless a size is saved.
+# Xarchiver's "Create a new archive" dialog came out 1124x906 on the
+# 1366x768 screen, with its Create button below the bottom edge. A saved
+# default size that fits the screen; people can still resize, and GTK keeps
+# their size from then on.
+[org.gtk.Settings.FileChooser]
+window-size=(900, 600)

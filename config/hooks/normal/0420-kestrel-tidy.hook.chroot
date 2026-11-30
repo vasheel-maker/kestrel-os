@@ -14,6 +14,8 @@ if dpkg -s avahi-daemon >/dev/null 2>&1; then
     systemctl mask avahi-daemon.service avahi-daemon.socket
 fi
 find /etc/ssl/certs -xtype l -print -delete
+# Kestrel's GTK setting defaults (90_kestrel.gschema.override, QA-031).
+glib-compile-schemas /usr/share/glib-2.0/schemas
 # QA-021: ntfs-3g is installed set-user-ID root. Disks are mounted through
 # udisks2 (as root), so the SUID bit is not needed by the file manager and only
 # widens the attack surface. Recorded with dpkg-statoverride so upgrades keep it.
