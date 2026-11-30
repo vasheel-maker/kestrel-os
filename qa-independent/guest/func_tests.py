@@ -784,6 +784,7 @@ def _():
 @test("DE-02", "desktop", "Dock: clicking the Writer icon opens Writer; launch pill shows then clears")
 def _():
     ui.kill_app("soffice.bin"); ui.pump(2)
+    old_pills = set(ui.sh("pgrep -f launch-feedback.py").stdout.split())
     xs = dock_icons()
     idx = 3 if os.path.exists("/run/live") else 2          # K installer only in the live session
     check(len(xs) > idx, "dock icons found at %s" % xs)
@@ -793,9 +794,9 @@ def _():
     ui.pump(1.0); a = ui.shot("dock-click-pill")
     w = ui.wait_window(r"LibreOffice Writer|Untitled", 60)
     ui.pump(3); b = ui.shot("dock-writer-open")
-    pill = ui.sh("pgrep -f launch-feedback.py").returncode == 0
+    pill = set(ui.sh("pgrep -f launch-feedback.py").stdout.split()) - old_pills
     lo_close_discard(w)
-    check(not pill, "launch pill still running 3 s after Writer opened")
+    check(not pill, "this launch's pill still running 3 s after Writer opened (pids %s; earlier ones ignored: %s)" % (pill, old_pills))
     return "Writer opened from the dock; pill process ended after the window appeared"
 
 
@@ -1503,7 +1504,12 @@ def uc_flow(source):
         opt = ui.atspi_find(r"zenity", None, r"Use an image file", 10, showing=True)
         radios = ui.atspi_all(r"zenity", "radio button") + ui.atspi_all(r"zenity", "check box")
         oy = ui.Atspi.Component.get_extents(opt, ui.Atspi.CoordType.SCREEN).y
-        ui.click_node(min(radios, key=lambda n: abs(ui.Atspi.Component.get_extents(n, ui.Atspi.CoordType.SCREEN).y - oy)) if radios else opt, d)
+        target = min(radios, key=lambda n: abs(ui.Atspi.Component.get_extents(n, ui.Atspi.CoordType.SCREEN).y - oy)) if radios else opt
+        try:
+            ui.atspi_do(target, "click|toggle|activate|press")
+        except UIError:
+            ui.click_node(target, d)
+        ui.pump(1); ui.shot("uc-1b-image-file-chosen")
     ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^_?OK$", 10, showing=True))
     if source != "download":
         ui.wait_window(r"Choose a disk image", 20); ui.pump(1.5)
@@ -1536,7 +1542,12 @@ def uc_flow(source):
     ui.shot("uc-4-confirm")
     ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^_?Erase and write$", 10, showing=True)); ui.pump(2)
     ui.atspi_find(r"zenity", None, r"type ERASE", 10); ew = ui.wait_window(r"^USB Creator$", 10); ui.activate(ew)
-    ui.click_node(ui.atspi_find(r"zenity", "text", None, 5, showing=True), ew); ui.type_text("ERASE"); ui.shot("uc-5-erase-typed")
+    ent = ui.atspi_find(r"zenity", "text", None, 5, showing=True)
+    try:
+        ui.Atspi.EditableText.set_text_contents(ent, "ERASE")
+    except Exception:  # noqa: BLE001
+        ui.click_node(ent, ew); ui.type_text("ERASE")
+    ui.pump(0.5); ui.shot("uc-5-erase-typed")
     ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^_?OK$", 5, showing=True))
     msg = None; end = time.time() + 1800
     while time.time() < end:
