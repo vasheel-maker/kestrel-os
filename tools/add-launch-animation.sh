@@ -328,15 +328,24 @@ if ! curl -fsI --max-time 10 "$probe" >/dev/null 2>&1; then
 fi
 
 log="$HOME/kestrel-app-install.log"
-st=$(mktemp)
 if sudo -n true 2>/dev/null; then priv=(sudo -n); else priv=(pkexec); fi
-{
-    "${priv[@]}" /usr/local/sbin/kestrel-install-app "$app" >"$log" 2>&1
-    echo $? >"$st"
-    echo 100
-} | zenity --progress --pulsate --auto-close --no-cancel --width=380 \
-        --title="Installing $name" --text="Installing $name. This can take several minutes..."
-rc=$(cat "$st" 2>/dev/null || echo 1); rm -f "$st"
+# QA-026: ask for the password first, with no other window opening. The
+# progress window used to open at the same moment as the password dialog and
+# took the keyboard focus, so a typed password went nowhere. The helper says
+# "started" once it runs as root; only then does the progress window appear.
+fifo=$(mktemp -u); mkfifo -m 600 "$fifo"
+"${priv[@]}" /usr/local/sbin/kestrel-install-app "$app" >"$fifo" 2>"$log" &
+pid=$!
+exec 4<"$fifo"; rm -f "$fifo"
+first=""; read -r first <&4 || true
+if [ "$first" = started ]; then
+    { while kill -0 "$pid" 2>/dev/null; do sleep 1; done; echo 100; } \
+        | zenity --progress --pulsate --auto-close --no-cancel --width=380 \
+            --title="Installing $name" --text="Installing $name. This can take several minutes..."
+fi
+exec 4<&-
+wait "$pid"; rc=$?
+case "$rc" in 126|127) [ "$first" = started ] || exit 0 ;; esac   # password dialog cancelled: nothing to report
 
 if [ "$rc" != 0 ] || ! is_installed; then
     zenity --error --width=400 --title="Installation did not finish" \
@@ -363,6 +372,9 @@ cat > "/usr/local/sbin/kestrel-install-app" <<'KESTREL_EOF_USR_LOCAL_SBIN_KESTRE
 set -euo pipefail
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 [ "$(id -u)" -eq 0 ] || { echo "kestrel-install-app: must run as root" >&2; exit 1; }
+# Tell kestrel-app that authentication is over (QA-026); all other output goes
+# to the log (stderr).
+echo started; exec 1>&2
 
 case "${1:-}" in
 chrome)
