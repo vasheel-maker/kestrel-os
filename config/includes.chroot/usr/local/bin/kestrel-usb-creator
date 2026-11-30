@@ -185,8 +185,12 @@ word=$(zenity --entry --title="$TITLE" --width=420 \
 # --- 4. Write -----------------------------------------------------------------
 if sudo -n true 2>/dev/null; then priv=(sudo -n); else priv=(pkexec); fi
 log="$HOME/kestrel-usb-creator.log"
+# QA-026: open the progress window only when the helper prints its first line,
+# i.e. after the password was accepted, so the password dialog keeps the focus.
 "${priv[@]}" "$HELPER" write "$img" "$dev" 2>"$log" \
-    | zenity --progress --title="$TITLE" --width=480 --auto-close --no-cancel --text="Starting..." 2>/dev/null
+    | { IFS= read -r first || exit 0
+        { printf '%s\n' "$first"; cat; } \
+            | zenity --progress --title="$TITLE" --width=480 --auto-close --no-cancel --text="Starting..." 2>/dev/null; }
 rc=${PIPESTATUS[0]}
 case "$rc" in
     0)   info "Your USB stick is ready.\n\n$desc now contains $(basename "$img"), and the copy was checked.\nYou can remove it." ;;
