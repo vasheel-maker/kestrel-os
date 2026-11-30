@@ -1,0 +1,19 @@
+ENV-RES	display	INFO	active mode 1366x768
+INS-ROOTDISK	install	PASS	root filesystem is on the installed virtual disk (vda), not live media
+INS-NOMEDIA	install	PASS	no installation medium in any drive (QEMU's empty CD drive allowed)
+SEC-PWLOG	security	PASS	test password not found in plain text in /etc /var /root /home
+SEC-SHADOW	security	PASS	/etc/shadow not world-readable
+SEC-SUDOPW	security	PASS	the user's sudo asks for a password (no NOPASSWD rule before the harness)
+SEC-UFW	security	PASS	firewall active
+SEC-NOSSH	security	PASS	no SSH server installed
+SEC-LISTEN	security	INFO	non-loopback listeners: none
+PERF-IDLE-WRITES	performance	INFO	idle disk writes over 120 s: 108 KiB
+PERF-BOOT	performance	INFO	Startup finished in 7.187s (kernel) + 12.556s (userspace) = 19.744s 
+PERF-IDLE-RAM	performance	INFO	used 806 MiB of 3915, available 3109
+PERF-IDLE-CPU	performance	INFO	vmstat idle%: 100
+PERF-PROCS	performance	INFO	153 processes, 17 running services
+LOG-FAILED	services	PASS	no failed systemd units
+LOG-ERR	logs	INFO	0 priority<=3 journal lines; kernel: 0
+INV-PKGS	inventory	INFO	1107 packages
+PERF-WORKLOAD	performance	INFO	before t=0 used 816 MiB avail 3099 swap 0; open t=0 used 1127 MiB avail 2788 swap 0; open t=110 used 1173 MiB avail 2742 swap 0; after-close t=136 used 923 MiB avail 2992 swap 0
+NET-DNS	network	PASS	DNS resolution (deb.debian.org)
