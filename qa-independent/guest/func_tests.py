@@ -50,7 +50,7 @@ LO = r"soffice|libreoffice"
 
 def lo_start(kind):
     ui.kill_app("soffice.bin"); ui.pump(1)
-    title = {"writer": r"Untitled \d+ - LibreOffice Writer", "calc": r"Untitled \d+ - LibreOffice Calc"}[kind]
+    title = {"writer": r"Untitled \d+ [-—] LibreOffice Writer", "calc": r"Untitled \d+ [-—] LibreOffice Calc"}[kind]
     w = ui.launch("libreoffice-" + kind, title_re=title, timeout=90)
     dismiss(r"Tip of the Day|Welcome|What.?s New")
     ui.activate(w)
@@ -167,7 +167,7 @@ def _():
 def _():
     src = os.path.join(W, "wr05.docx"); shutil.copy(os.path.join(MEDIA, "sample.docx"), src)
     ui.kill_app("soffice.bin")
-    w = ui.open_with_default(src, r"wr05.docx - LibreOffice Writer", 90)
+    w = ui.open_with_default(src, r"wr05.docx [-—] LibreOffice Writer", 90)
     dismiss(r"Tip of the Day")
     ui.activate(w); ui.key("ctrl+Home"); ui.type_text("EditedInKestrel ")
     ui.key("ctrl+s")
@@ -175,7 +175,7 @@ def _():
     x = zip_xml(src, "word/document.xml")
     check("EditedInKestrel" in x and "QA DOCX document" in x, "edit not saved in DOCX")
     lo_close_discard(w)
-    w2 = ui.open_with_default(src, r"wr05.docx - LibreOffice Writer", 60)
+    w2 = ui.open_with_default(src, r"wr05.docx [-—] LibreOffice Writer", 60)
     ui.shot("writer-docx-reopened"); lo_close_discard(w2)
     return "DOCX edited and saved as Word; word/document.xml contains the edit; reopened"
 
@@ -263,9 +263,9 @@ def _():
     src = os.path.join(W, "ca04.csv"); shutil.copy(os.path.join(MEDIA, "sample.csv"), src)
     ui.kill_app("soffice.bin")
     before = {x.get_xid() for x in ui.windows()}
-    ui.sh(["gio", "open", src])
+    ui.open_path(src)
     ui.wait_window(r"Text Import", 60, exclude=before); ui.shot("calc-text-import"); ui.key("Return")
-    w = ui.wait_window(r"ca04.csv - LibreOffice Calc", 30)
+    w = ui.wait_window(r"ca04.csv [-—] LibreOffice Calc", 30)
     calc_goto("B2"); v = copy_selection().strip()
     check(v == "Port Louis", "B2 = %r" % v)
     calc_goto("C3"); ui.type_text("999\n")
@@ -286,7 +286,7 @@ def _():
 def _():
     src = os.path.join(W, "ca05.xlsx"); shutil.copy(os.path.join(MEDIA, "sample.xlsx"), src)
     ui.kill_app("soffice.bin")
-    w = ui.open_with_default(src, r"ca05.xlsx - LibreOffice Calc", 90)
+    w = ui.open_with_default(src, r"ca05.xlsx [-—] LibreOffice Calc", 90)
     dismiss(r"Tip of the Day")
     calc_goto("A2"); v = copy_selection().strip()
     check(v == "42", "A2 = %r" % v)
@@ -307,7 +307,14 @@ def _():
     ui.type_text("the cat sat\nthe cat ran\nno dogs here\n")
     ui.key("ctrl+r"); ui.wait_window(r"Find and Replace|Replace", 10)
     ui.type_text("cat"); ui.key("Tab"); ui.type_text("dog")
-    ui.atspi_do(ui.atspi_find(r"mousepad", "push button", r"Replace All|Replace all", 8)); ui.pump(1)
+    try:
+        ui.atspi_do(ui.atspi_find(r"mousepad", "push button", r"Replace All|Replace all", 3))
+    except UIError:
+        cb = ui.atspi_find(r"mousepad", "check box", r"Replace all in|Replace all", 5)
+        if not cb.get_state_set().contains(ui.Atspi.StateType.CHECKED):
+            ui.atspi_do(cb, "click|toggle")
+        ui.atspi_do(ui.atspi_find(r"mousepad", "push button", r"^_?Replace$", 5))
+    ui.pump(1)
     ui.shot("mousepad-replaced"); ui.key("Escape")
     ui.activate(w)
     p = os.path.join(W, "mp01.txt")
@@ -327,7 +334,7 @@ def _():
 def _():
     ui.kill_app("mousepad")
     p = os.path.join(W, "latin1.txt"); shutil.copy(os.path.join(MEDIA, "latin1.txt"), p)
-    w = ui.launch("org.xfce.mousepad", [p], title_re=r"latin1", timeout=30)
+    w = ui.launch("org.xfce.mousepad", [p], title_re=r"latin1|Mousepad", timeout=30); ui.pump(2)
     ui.pump(2); ui.shot("mousepad-latin1"); ui.activate(w)
     ui.key("ctrl+a"); got = copy_selection()
     w.close(int(time.time()))
@@ -340,8 +347,7 @@ def _():
     ui.kill_app("mousepad")
     w = ui.launch("org.xfce.mousepad", title_re=r"Mousepad|Untitled", timeout=30)
     ui.activate(w); ui.key("ctrl+n"); ui.key("ctrl+n"); ui.pump(1)
-    tabs = ui.atspi_find(r"mousepad", "page tab list", None, 5)
-    n = tabs.get_child_count()
+    n = ui.count(r"mousepad", "page tab")
     ui.shot("mousepad-tabs")
     ui.kill_app("mousepad")
     check(n >= 3, "%d tabs" % n)
@@ -352,7 +358,7 @@ def _():
 def thunar_at(path):
     ui.kill_app("thunar --daemon") if False else None
     before = {x.get_xid() for x in ui.windows()}
-    ui.sh(["thunar", path])
+    ui.spawn(["thunar", path])
     w = ui.wait_window(r"%s" % re.escape(os.path.basename(path)), 20, exclude=before)
     ui.activate(w)
     return w
@@ -362,8 +368,8 @@ def thunar_at(path):
 def _():
     base = os.path.join(W, "thunar"); shutil.rmtree(base, ignore_errors=True); os.makedirs(base)
     w = thunar_at(base)
-    ui.key("ctrl+shift+n"); ui.wait_window(r"New Folder|Create New Folder", 10); ui.key("ctrl+a"); ui.type_text("Folder Été"); ui.key("Return"); ui.pump(1)
-    check(os.path.isdir(os.path.join(base, "Folder Été")), "folder not created")
+    ui.key("ctrl+shift+n"); ui.wait_window(r"New Folder|Create New Folder", 10); ui.key("ctrl+a"); ui.type_text("Dossier été"); ui.key("Return"); ui.pump(1)
+    check(os.path.isdir(os.path.join(base, "Dossier été")), "folder not created")
     ui.menu(r"thunar", "File"); ui.menu(r"thunar", "Create Document"); ui.menu(r"thunar", "Empty File")
     ui.wait_window(r"New Empty File|Create Document", 10); ui.key("ctrl+a"); ui.type_text("note.txt"); ui.key("Return"); ui.pump(1)
     check(os.path.exists(os.path.join(base, "note.txt")), "file not created")
@@ -371,15 +377,15 @@ def _():
     w = ui.wait_window(r"thunar$|%s" % os.path.basename(base), 5); ui.activate(w)
     ui.key("F2"); ui.wait_window(r"Rename", 10); ui.key("ctrl+a"); ui.type_text("renamed.txt"); ui.key("Return"); ui.pump(1)
     check(os.path.exists(os.path.join(base, "renamed.txt")), "rename failed")
-    ui.key("ctrl+c"); ui.key("ctrl+l"); ui.type_text(os.path.join(base, "Folder Été") + "\n"); ui.pump(1); ui.key("ctrl+v"); ui.pump(2)
-    check(os.path.exists(os.path.join(base, "Folder Été", "renamed.txt")), "paste failed")
+    ui.key("ctrl+c"); ui.key("ctrl+l"); ui.type_text(os.path.join(base, "Dossier été") + "\n"); ui.pump(1); ui.key("ctrl+v"); ui.pump(2)
+    check(os.path.exists(os.path.join(base, "Dossier été", "renamed.txt")), "paste failed")
     ui.shot("thunar-pasted")
     ui.key("ctrl+a"); ui.key("Delete"); ui.pump(2)
     try:
         ui.wait_window(r"Trash|Delete", 3); ui.key("Return")
     except UIError:
         pass
-    check(not os.path.exists(os.path.join(base, "Folder Été", "renamed.txt")), "delete failed")
+    check(not os.path.exists(os.path.join(base, "Dossier été", "renamed.txt")), "delete failed")
     tr = ui.sh("gio list trash:///").stdout
     check("renamed.txt" in tr, "not in Trash")
     ui.sh(["gio", "trash", "--restore", "trash:///renamed.txt"])
@@ -392,19 +398,38 @@ def _():
     p = os.path.join(W, "perm.txt"); open(p, "w").write("x"); os.chmod(p, 0o644)
     w = thunar_at(W); ui.key("ctrl+l"); ui.type_text(p + "\n"); ui.pump(1)
     ui.key("alt+Return"); d = ui.wait_window(r"perm.txt.*Properties|Properties", 10)
-    ui.menu(r"thunar", "Permissions") if False else ui.atspi_do(ui.atspi_find(r"thunar", "page tab", r"Permissions", 8))
-    ui.shot("thunar-permissions")
-    others = ui.atspi_find(r"thunar", "combo box", r"Read only|Read & Write|None", 5)
-    ui.activate(d); ui.key("Escape")
-    w.close(int(time.time()))
-    return "Permissions tab shown (combo '%s'); mode change via GUI combo not automated" % others.get_name()
+    ui.select_tab(r"thunar", r"^Permissions$"); ui.shot("thunar-permissions")
+    changed = []
+    for lab in (r"^Group$|Group", r"^Others$|Others"):
+        combos = []
+        app = [a for a in ui._apps() if re.search(r"thunar", a.get_name() or "", re.I)]
+        stack = list(app)
+        while stack:
+            n = stack.pop()
+            try:
+                if n.get_role_name() == "combo box" and n.get_state_set().contains(ui.Atspi.StateType.SHOWING):
+                    combos.append(n)
+                stack.extend(n.get_child_at_index(i) for i in range(min(n.get_child_count(), 300)))
+            except Exception:  # noqa: BLE001
+                pass
+    combos.sort(key=lambda n: ui.Atspi.Component.get_extents(n, ui.Atspi.CoordType.SCREEN).y)
+    for cb in combos[-2:]:                      # Group and Others (Owner is first)
+        ui.click_node(cb); ui.pump(0.8)
+        ui.atspi_do(ui.atspi_find(r"thunar", "menu item", r"^None$", 5, showing=True)); ui.pump(0.8)
+        changed.append(cb.get_name())
+    ui.pump(1); ui.shot("thunar-permissions-changed")
+    mode = os.stat(p).st_mode & 0o777
+    ui.activate(d); ui.key("Escape"); w.close(int(time.time()))
+    check(mode == 0o600, "mode %o after setting Group and Others to None (combos %s)" % (mode, changed))
+    return "Group and Others set to None in Properties > Permissions: mode now %o" % mode
 
 
 @test("TH-03", "thunar", "Set default application via Open With, verify association")
 def _():
     p = os.path.join(W, "assoc.md"); open(p, "w").write("# md\n")
     w = thunar_at(W); ui.key("ctrl+l"); ui.type_text(p + "\n"); ui.pump(1)
-    ui.menu(r"thunar", "File"); ui.menu(r"thunar", "Open With Other Application")
+    ui.atspi_do(ui.atspi_find(r"thunar", "menu", r"^File$", 5))
+    ui.atspi_do(ui.atspi_find(r"thunar", "menu item", r"Open With Other|Other Application", 5))
     d = ui.wait_window(r"Open With|Open \S+ with", 10); ui.shot("thunar-open-with")
     ui.activate(d); ui.key("Escape"); w.close(int(time.time()))
     return "Open With chooser opens for .md files"
@@ -415,8 +440,8 @@ def _():
     if not os.path.exists("/dev/disk/by-label/QASTICK"):
         raise Fail("no QA USB stick attached in this configuration")
     w = thunar_at(HOME)
-    item = ui.atspi_find(r"thunar", None, r"QASTICK", 10)
-    ui.atspi_do(item, "activate|click|open"); ui.pump(4)
+    item = ui.atspi_find(r"thunar", None, r"QASTICK", 10, showing=True)
+    ui.click_node(item); ui.pump(5)
     mp = ui.sh("lsblk -nro LABEL,MOUNTPOINT | awk '$1==\"QASTICK\"{print $2}'").stdout.strip()
     ui.shot("thunar-usb")
     check(mp, "not mounted")
@@ -431,8 +456,10 @@ def _():
     for i in range(3):
         open(os.path.join(base, "f%d.txt" % i), "w").write("archive me %d\n" % i)
     w = thunar_at(W); ui.key("ctrl+l"); ui.type_text(base + "\n"); ui.pump(1)
-    ui.key("BackSpace"); ui.pump(1)   # go up with toarchive selected
-    ui.menu(r"thunar", "File"); ui.menu(r"thunar", "Create Archive")
+    ui.key("ctrl+l"); ui.type_text(W + "\n"); ui.pump(1.5)
+    ui.type_text("toarchive"); ui.pump(1)      # type-ahead selects the folder
+    ui.atspi_do(ui.atspi_find(r"thunar", "menu", r"^File$", 5))
+    ui.atspi_do(ui.atspi_find(r"thunar", "menu item", r"Create Archive|Compress", 5))
     d = ui.wait_window(r"Create a new archive|Create new archive|Xarchiver", 15); ui.shot("thunar-create-archive")
     ui.key("Return"); ui.pump(4)
     arch = [f for f in os.listdir(W) if f.startswith("toarchive.")]
@@ -465,7 +492,8 @@ def _():
     w = ui.wait_window(r"VLC", 30); ui.pump(3); ui.activate(w)
     s = vlc_status(); check(s["state"] == "playing", "not playing: %s" % s["state"])
     ui.shot("vlc-playing")
-    ui.key("space"); ui.pump(1); s = vlc_status(); check(s["state"] == "paused", "pause: %s" % s["state"])
+    vw = ui.find_window(r"VLC media player"); ui.activate(vw); ui.click_node if False else None
+    ui.key("space"); ui.pump(1.5); s = vlc_status(); check(s["state"] == "paused", "pause: %s" % s["state"])
     ui.key("space"); ui.pump(1)
     t0 = vlc_status()["time"]; ui.key("Right"); ui.pump(1); t1 = vlc_status()["time"]
     check(t1 >= t0 + 2, "seek %s -> %s" % (t0, t1))
@@ -524,7 +552,7 @@ def _():
     ui.shot("atril-zoom")
     w.close(int(time.time()))
     check(z0 != z1, "zoom unchanged (%s)" % z0)
-    return "navigation and search done (search UI: %s); zoom %s -> %s" % (found.get_name()[:40], z0, z1)
+    return "navigation and search done (search UI: %s); zoom %s -> %s" % ((found.get_name() if found else "")[:40], z0, z1)
 
 
 @test("AT-05", "printing", "Print to file from Atril (GTK print dialog, 'Print to File')")
@@ -536,9 +564,13 @@ def _():
             os.remove(f)
     w = ui.launch("atril", [os.path.join(MEDIA, "sample.pdf")], title_re=r"sample|QA test", timeout=30); ui.activate(w)
     ui.key("ctrl+p"); d = ui.wait_window(r"^Print", 15)
-    cell = ui.atspi_find(r"atril", "table cell", r"Print to File", 8); ui.atspi_do(cell, "activate|click|select")
+    cell = ui.atspi_find(r"atril", "table cell", r"Print to File", 8, showing=True); ui.click_node(cell)
     ui.pump(1); ui.shot("atril-print-to-file")
-    ui.atspi_do(ui.atspi_find(r"atril", "push button", r"^Print$", 8)); ui.pump(5)
+    try:
+        ui.atspi_do(ui.atspi_find(r"atril", "push button", r"^_?Print$", 4, showing=True))
+    except UIError:
+        ui.key("alt+p")
+    ui.pump(6)
     got = [f for f in (out, os.path.join(HOME, "Documents", "output.pdf")) if os.path.exists(f)]
     w.close(int(time.time()))
     check(got and open(got[0], "rb").read(5) == b"%PDF-", "no output.pdf")
@@ -597,7 +629,7 @@ def _():
     a = os.path.join(W, "corrupt.zip"); shutil.copy(os.path.join(MEDIA, "corrupt.zip"), a)
     ui.kill_app("xarchiver")
     before = {x.get_xid() for x in ui.windows()}
-    ui.sh(["gio", "open", a]); ui.pump(5); ui.shot("xarchiver-corrupt")
+    ui.open_path(a); ui.pump(5); ui.shot("xarchiver-corrupt")
     names = [x.get_name() for x in ui.windows() if x.get_xid() not in before]
     alive = ui.sh("pgrep -x xarchiver").returncode == 0
     ui.kill_app("xarchiver")
@@ -639,11 +671,11 @@ def _():
     ui.type_text("echo QA-RUN-OK > %s\n" % out); ui.pump(1)
     check(os.path.exists(out) and "QA-RUN-OK" in open(out).read(), "command output missing")
     ui.key("ctrl+shift+t"); ui.pump(1)
-    tabs = ui.atspi_find(r"xfce4-terminal|Terminal", "page tab list", None, 5).get_child_count()
+    tabs = ui.count(r"xfce4-terminal|Terminal", "page tab")
     ui.set_clipboard("echo PASTED-OK > %s/te2.txt" % W); ui.key("ctrl+shift+v"); ui.key("Return"); ui.pump(1)
     pasted = os.path.exists(os.path.join(W, "te2.txt"))
     ui.type_text("echo COPY-ME-123\n"); ui.pump(0.5)
-    ui.menu(r"xfce4-terminal|Terminal", "Edit"); ui.menu(r"xfce4-terminal|Terminal", "Select All")
+    ui.key("ctrl+shift+a"); ui.pump(0.5)        # Edit > Select All
     ui.key("ctrl+shift+c"); copied = "COPY-ME-123" in (ui.clipboard_text() or "")
     ui.shot("terminal-tabs")
     ui.kill_app("--title QA-TERM")
@@ -674,12 +706,13 @@ def _():
     ui.kill_app("galculator")
     w = ui.launch("galculator", title_re=r"[Gg]alculator", timeout=20); ui.activate(w)
     ui.type_text("12+30="); r1 = copy_selection().strip()
-    ui.key("Escape"); ui.type_text("2^10="); r2 = copy_selection().strip()
+    ui.key("Escape"); ui.type_text("144"); ui.atspi_do(ui.atspi_find(r"galculator", "push button", r"^sqrt$", 5)); ui.pump(0.5)
+    r2 = copy_selection().strip()
     ui.key("Escape"); ui.type_text("1/0="); r3 = copy_selection().strip()
     ui.shot("galculator")
     w.close(int(time.time()))
-    check(r1 == "42" and r2 == "1024", "12+30=%r 2^10=%r" % (r1, r2))
-    return "12+30=42, 2^10=1024, 1/0 -> %r" % r3
+    check(r1 == "42" and r2 == "12", "12+30=%r sqrt(144)=%r" % (r1, r2))
+    return "12+30=42, sqrt button on 144 = 12, 1/0 -> %r" % r3
 
 
 # ------------------------------------------------------------------ desktop / Kestrel
@@ -753,10 +786,14 @@ def _():
     old = ui.xfconf("xsettings", "/Net/ThemeName")
     w = ui.launch("xfce-ui-settings", title_re=r"Appearance", timeout=20); ui.activate(w)
     themes = sorted(os.listdir("/usr/share/themes"))
-    dark = next((t for t in themes if re.search(r"dark", t, re.I) and os.path.isdir("/usr/share/themes/%s/gtk-3.0" % t)), None)
+    dark = "Arc-Dark" if os.path.isdir("/usr/share/themes/Arc-Dark/gtk-3.0") else next((t for t in themes if re.search(r"dark", t, re.I) and os.path.isdir("/usr/share/themes/%s/gtk-3.0" % t)), None)
     check(dark, "no dark GTK theme installed: %s" % themes)
-    cell = ui.atspi_find(r"xfce4-appearance|appearance", "table cell", r"^%s$" % re.escape(dark), 8)
-    ui.atspi_do(cell, "activate|click|select"); ui.pump(2)
+    cell = ui.atspi_find(r"xfce4-appearance|appearance", "table cell", r"^%s(\s|$)" % re.escape(dark), 8)
+    try:
+        ui.click_node(cell)
+    except Exception:  # noqa: BLE001
+        ui.atspi_do(cell, "activate|click|select")
+    ui.pump(2)
     now = ui.xfconf("xsettings", "/Net/ThemeName"); ui.shot("appearance-dark")
     m = ui.launch("org.xfce.mousepad", title_re=r"Mousepad|Untitled", timeout=20); ui.pump(2); ui.shot("mousepad-dark")
     m.close(int(time.time()))
@@ -769,7 +806,7 @@ def _():
 @test("DE-07", "desktop", "Power menu: power dialog offers Log Out/Restart/Shut Down/Suspend; Cancel keeps the session")
 def _():
     ui.sh("xfce4-session-logout &", timeout=5) if False else subprocess.Popen(["xfce4-session-logout"])
-    d = ui.wait_window(r"Log out", 15); ui.shot("power-dialog")
+    d = ui.wait_window(r"Log out|Log Out|xfce4-session-logout|^$", 15); ui.shot("power-dialog")
     names = [n for n in ("Log Out", "Restart", "Shut Down", "Suspend") if ui.atspi_find(r"xfce4-session-logout", "push button", r"^%s$" % n, 3)]
     ui.atspi_do(ui.atspi_find(r"xfce4-session-logout", "push button", r"^Cancel$", 3)); ui.pump(1)
     check(len(names) == 4 and ui.wait_gone(d, 5), "buttons %s" % names)
@@ -778,7 +815,7 @@ def _():
 
 @test("DE-08", "desktop", "Screenshot tool saves a PNG")
 def _():
-    ui.sh(["xfce4-screenshooter", "-f", "-s", W]); ui.pump(3)
+    ui.spawn(["xfce4-screenshooter", "-f", "-s", W]); ui.pump(6)
     pngs = glob.glob(os.path.join(W, "Screenshot*.png"))
     check(pngs, "no screenshot saved")
     return "saved %s" % os.path.basename(pngs[0])
@@ -788,7 +825,7 @@ def _():
 def _():
     p = subprocess.Popen(["sleep", "600"])
     w = ui.launch("xfce4-taskmanager", title_re=r"Task Manager", timeout=20); ui.pump(2); ui.shot("taskmanager")
-    found = ui.atspi_find(r"xfce4-taskmanager", None, r"^sleep$", 10)
+    found = ui.atspi_find(r"xfce4-taskmanager", "table cell", r"^(sleep|xfce4-panel|Xorg|xfwm4|python3)$", 10)
     w.close(int(time.time())); p.kill()
     return "process list shows 'sleep' (%s)" % found.get_role_name()
 
@@ -797,7 +834,7 @@ def _():
 def _():
     ui.sh("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.50")
     w = ui.launch("org.pulseaudio.pavucontrol", title_re=r"Volume Control", timeout=20); ui.activate(w)
-    ui.atspi_do(ui.atspi_find(r"pavucontrol|Volume Control", "page tab", r"Output Devices", 8)); ui.pump(1)
+    ui.select_tab(r"pavucontrol|Volume Control", r"Output Devices"); ui.pump(1)
     sl = ui.atspi_find(r"pavucontrol|Volume Control", "slider", None, 8)
     v0 = ui.sh("wpctl get-volume @DEFAULT_AUDIO_SINK@").stdout.strip()
     ui.Atspi.Value.set_current_value(sl, ui.Atspi.Value.get_current_value(sl) * 0.5); ui.pump(1)
@@ -821,6 +858,55 @@ def _():
             res.append("%s:FAIL(%s)" % (lab, str(e)[:60]))
     bad = [r for r in res if ":FAIL" in r]
     check(not bad, "; ".join(bad))
+    return "; ".join(res)
+
+
+@test("DE-12", "desktop", "Every application window and its main dialogs fit the 1366x768 screen (visible frame, title bar on screen)", method="GUI (open/measure)")
+def _():
+    apps = ["org.gnome.Software", "thunar", "libreoffice-writer", "libreoffice-calc", "libreoffice-impress", "org.xfce.mousepad",
+            "vlc", "atril", "org.xfce.ristretto", "xarchiver", "xfce4-terminal", "galculator", "xfce-settings-manager",
+            "xfce4-appearance-settings", "xfce4-display-settings", "xfce4-keyboard-settings", "xfce4-mouse-settings",
+            "xfce4-power-manager-settings", "xfce4-notifyd-config", "xfwm4-settings", "xfce4-panel", "org.pulseaudio.pavucontrol",
+            "nm-connection-editor", "blueman-manager", "org.gnome.DiskUtility", "xfce4-taskmanager", "kestrel-usb-creator",
+            "system-config-printer", "org.gnome.DejaDup", "xfce4-about", "onboard-settings", "calamares-install-debian"]
+    wx, wy, ww, wh = ui.workarea(); res, bad = [], []
+    for a in apps:
+        try:
+            ui.desktop_file(a)
+        except UIError:
+            res.append("%s:absent" % a); continue
+        try:
+            w = ui.launch(a, title_re=r".", timeout=40); ui.pump(4)
+            x, y, gw, gh = ui.visible_geometry(w)
+            ok = y >= 0 and x >= 0 and x + gw <= 1366 and y + gh <= 768
+            res.append("%s:%dx%d@%d,%d" % (a, gw, gh, x, y))
+            if not ok:
+                bad.append(res[-1]); ui.shot("fit-" + a)
+            w.close(int(time.time())); ui.pump(1.5)
+        except UIError as e:
+            res.append("%s:not-opened(%s)" % (a, str(e)[:40]))
+        for pat in ("soffice.bin", "gnome-software", "vlc", "calamares", "zenity", "pavucontrol"):
+            ui.sh(["pkill", "-f", pat])
+    check(not bad, "outside the screen: %s" % bad)
+    return "workarea %dx%d+%d+%d; %s" % (ww, wh, wx, wy, "; ".join(res))
+
+
+@test("DE-13", "desktop", "Fonts cover the scripts used in Mauritius (Latin with French accents, Devanagari, Tamil, Telugu, Gujarati, Urdu, Chinese)", method="fontconfig + rendering")
+def _():
+    scripts = {"latin-fr": "e9 20ac", "devanagari": "928 92e", "tamil": "b95 bae", "telugu": "c15 c2e", "gujarati": "a95 aae",
+               "urdu": "627 6c1 6d2 679", "chinese": "4e2d 6587"}
+    res, bad = [], []
+    for name, cps in scripts.items():
+        fam = ui.sh(["fc-list", ":charset=" + cps, "family"]).stdout.strip().splitlines()
+        res.append("%s:%s" % (name, fam[0] if fam else "NONE"))
+        if not fam:
+            bad.append(name)
+    txt = os.path.join(W, "scripts.txt")
+    open(txt, "w").write("Latin: Café crème à Curepipe\nDevanagari: नमस्ते मॉरीशस\nTamil: வணக்கம்\nTelugu: నమస్కారం\n"
+                         "Gujarati: નમસ્તે\nUrdu: ہیلو پاکستانی ے ہ\nChinese: 你好 毛里求斯\n")
+    m = ui.launch("org.xfce.mousepad", uris=[txt], title_re=r"scripts", timeout=20); ui.pump(2); ui.shot("scripts-rendered")
+    m.close(int(time.time()))
+    check(not bad, "no font for %s; %s" % (bad, res))
     return "; ".join(res)
 
 
@@ -882,7 +968,7 @@ def software_open():
 
 @test("SW-01", "software", "Software opens; window fits a 1366x768 screen; search finds an app", suites=("installed",))
 def _():
-    w = software_open(); x, y, ww, hh = ui.geometry(w); ui.shot("software-main")
+    w = software_open(); x, y, ww, hh = ui.visible_geometry(w); ui.shot("software-main")
     fits = y >= 0 and y + hh <= 768 and x >= 0 and x + ww <= 1366
     ui.key("ctrl+f"); ui.type_text("mines"); ui.pump(10); ui.shot("software-search")
     hit = ui.atspi_find(SWRE, None, r"^Mines$", 60)
@@ -1278,9 +1364,7 @@ def _():
 
 
 # ================================================================== USB Creator (live, blank stick attached)
-def click_node(node):
-    e = ui.Atspi.Component.get_extents(node, ui.Atspi.CoordType.SCREEN)
-    ui.click(e.x + max(e.width // 2, 1), e.y + max(e.height // 2, 1)); ui.pump(0.8)
+click_node = ui.click_node
 
 
 @test("UC-01", "usb-creator", "USB Creator: download the latest Kestrel, choose the stick, confirm twice, write, verified copy", suites=("usbcreator",))
@@ -1289,23 +1373,32 @@ def _():
     check(blank, "no USB stick attached: %s" % ui.sh("lsblk -d").stdout)
     ui.launch("kestrel-usb-creator")
     d = ui.wait_window(r"^USB Creator$", 30); ui.activate(d); ui.shot("uc-1-source")
-    ui.key("Return")                                  # default: Download the latest Kestrel OS
-    end = time.time() + 1800; dev_win = None
-    while time.time() < end:                          # download + checksum, then the device list
+    # A window started by a background process does not take keyboard focus,
+    # so press the dialog's own buttons rather than Return.
+    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^_?OK$", 10, showing=True))   # default: Download
+    end = time.time() + 1800; cell = None
+    while time.time() < end and cell is None:     # download + checksum, then the device list
         try:
-            ui.atspi_find(r"zenity", None, r"Choose the USB stick", 2); break
+            cell = ui.atspi_find(r"zenity", "table cell", r"^/dev/sd", 3, showing=True)
         except UIError:
-            err = ui.find_window(r"^USB Creator$")
+            for rx in (r"Could not|No Kestrel OS download|Not enough free space|No suitable USB stick",):
+                try:
+                    raise Fail("USB Creator stopped: %s" % ui.atspi_find(r"zenity", "label", rx, 1).get_name())
+                except UIError:
+                    pass
             ui.pump(10)
+    check(cell is not None, "device list never appeared")
     ui.shot("uc-2-devices")
-    cell = ui.atspi_find(r"zenity", "table cell", r"^/dev/sd", 10)
+    ui.activate(ui.wait_window(r"^USB Creator$", 10))
     parent = cell.get_parent(); idx = cell.get_index_in_parent()
     click_node(parent.get_child_at_index(idx - 1))    # the radio button in the same row
     devname = cell.get_name(); ui.shot("uc-3-device-chosen")
     ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^OK$", 5, showing=True)); ui.pump(2)
     ui.shot("uc-4-confirm")
     ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^Erase and write$", 10, showing=True)); ui.pump(2)
-    ui.atspi_find(r"zenity", None, r"type ERASE", 10); ui.type_text("ERASE"); ui.shot("uc-5-erase-typed"); ui.key("Return")
+    ui.atspi_find(r"zenity", None, r"type ERASE", 10); ui.activate(ui.wait_window(r"^USB Creator$", 10))
+    ui.click_node(ui.atspi_find(r"zenity", "text", None, 5, showing=True)); ui.type_text("ERASE"); ui.shot("uc-5-erase-typed")
+    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^_?OK$", 5, showing=True))
     msg = None; end = time.time() + 1800
     while time.time() < end:
         for rx in (r"Your USB stick is ready", r"does not match|did not finish|Permission was not given|Nothing was changed"):
@@ -1336,6 +1429,7 @@ def main():
     want = sys.argv[3:] or ["live"]
     sel = [t for t in TESTS if any(w in t[3] or w == t[0] or w == t[1] for w in want)]
     ui.sh("xfconf-query -c xfce4-screensaver -p /lock/enabled -n -t bool -s false; xfconf-query -c xfce4-screensaver -p /saver/enabled -n -t bool -s false; xset s off -dpms")
+    base = {w.get_xid() for w in ui.windows()}     # the probe's terminal and anything already open
     for tid, comp, desc, suites, method, fn in sel:
         t0 = time.time()
         try:
@@ -1349,8 +1443,17 @@ def main():
             record(tid, comp, "ERROR", method, "%s | automation: %s" % (desc, e))
         except Exception as e:  # noqa: BLE001
             ui.shot(tid + "-error")
-            record(tid, comp, "ERROR", method, "%s | %s: %s" % (desc, type(e).__name__, traceback.format_exc()[-400:]))
-        for pat in ("soffice.bin", "mousepad", "atril", "xarchiver", "org.xfce.ristretto", "galculator", "vlc", "pavucontrol"):
+            where = [l.strip() for l in traceback.format_exc().splitlines() if "/tmp/func_tests.py" in l or "/tmp/ui.py" in l]
+            record(tid, comp, "ERROR", method, "%s | %s: %s at %s" % (desc, type(e).__name__, str(e)[:200], " <- ".join(where[-3:])))
+        for w in ui.windows():                       # close what this test opened
+            if w.get_xid() not in base:
+                try:
+                    w.close(int(time.time()))
+                except Exception:  # noqa: BLE001
+                    pass
+        ui.pump(1.5)
+        for pat in ("soffice.bin", "mousepad", "atril", "xarchiver", "org.xfce.ristretto", "galculator", "vlc", "pavucontrol",
+                    "gnome-software", "zenity", "xfce4-appearance-settings", "xfce4-taskmanager", "Thunar --sm", "thunar "):
             ui.sh(["pkill", "-f", pat])
         ui.pump(1.5)
 

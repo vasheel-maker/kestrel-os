@@ -3,18 +3,7 @@
   "static": false,
   "vms": [
     {
-      "name": "p2-investigate",
-      "steps": "investigate-live.txt",
-      "mem": 4096,
-      "firmware": "uefi",
-      "res": "1366x768",
-      "net": "on",
-      "disk": "none",
-      "gb": 0,
-      "minutes": 60
-    },
-    {
-      "name": "p2-func-live",
+      "name": "p2-func-live-r2",
       "steps": "func-live.txt",
       "mem": 4096,
       "firmware": "uefi",
@@ -25,18 +14,7 @@
       "minutes": 200
     },
     {
-      "name": "p2-func-installed",
-      "steps": "install-functional.txt",
-      "mem": 4096,
-      "firmware": "uefi",
-      "res": "1366x768",
-      "net": "on",
-      "disk": "blank",
-      "gb": 29,
-      "minutes": 330
-    },
-    {
-      "name": "p2-usb-creator",
+      "name": "p2-usb-creator-r2",
       "steps": "usb-creator-live.txt",
       "mem": 6144,
       "firmware": "uefi",

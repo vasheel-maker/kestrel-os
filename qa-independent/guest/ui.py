@@ -41,7 +41,8 @@ def pump(secs=0.0):
 
 
 def sh(cmd, timeout=60, check=False, inp=None):
-    r = subprocess.run(cmd, shell=isinstance(cmd, str), capture_output=True, text=True, timeout=timeout, input=inp)
+    r = subprocess.run(cmd, shell=isinstance(cmd, str), capture_output=True, text=True, timeout=timeout, input=inp,
+                       stdin=None if inp is not None else subprocess.DEVNULL)
     if check and r.returncode:
         raise UIError("command failed (%s): %s %s" % (r.returncode, cmd, r.stderr.strip()[:300]))
     return r
@@ -96,6 +97,24 @@ def title(win):
 
 def geometry(win):
     return win.get_client_window_geometry()
+
+
+def visible_geometry(win):
+    """Geometry a person sees: client-side-decorated (GTK4/libadwaita) windows
+    carry invisible shadow margins, published in _GTK_FRAME_EXTENTS
+    (left, right, top, bottom). Phase I measured the X window including them."""
+    x, y, w, h = geometry(win)
+    out = sh(["xprop", "-id", str(win.get_xid()), "_GTK_FRAME_EXTENTS"]).stdout
+    m = re.search(r"=\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)", out)
+    if m:
+        l, r, t, b = map(int, m.groups())
+        return x + l, y + t, w - l - r, h - t - b
+    return x, y, w, h
+
+
+def workarea():
+    m = re.search(r"=\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)", sh(["xprop", "-root", "_NET_WORKAREA"]).stdout)
+    return tuple(map(int, m.groups())) if m else (0, 0, 1366, 768)
 
 
 def close(win, timeout=10):
@@ -191,10 +210,61 @@ def launch(name, uris=(), title_re=None, timeout=60):
     return None
 
 
+def open_path(path):
+    """Open a file in its default app, as a double-click in Thunar does (in-process
+    GIO launch: no child holding our pipes, which made 'gio open' time out)."""
+    ctx = Gdk.Display.get_default().get_app_launch_context()
+    Gio.AppInfo.launch_default_for_uri(Gio.File.new_for_path(path).get_uri(), ctx)
+
+
+def spawn(cmd):
+    return subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL, start_new_session=True)
+
+
 def open_with_default(path, title_re, timeout=60):
     before = {w.get_xid() for w in windows()}
-    sh(["gio", "open", path])
+    open_path(path)
     return wait_window(title_re, timeout, exclude=before)
+
+
+def click_node(node):
+    """A real pointer click in the middle of an accessible element."""
+    e = Atspi.Component.get_extents(node, Atspi.CoordType.SCREEN)
+    click(e.x + max(e.width // 2, 1), e.y + max(e.height // 2, 1)); pump(0.8)
+
+
+def select_tab(app_re, name_re, timeout=8):
+    """Switch a notebook to the tab named name_re (the tab list's own selection)."""
+    tab = atspi_find(app_re, "page tab", name_re, timeout)
+    parent = tab.get_parent()
+    try:
+        Atspi.Selection.select_child(parent, tab.get_index_in_parent()); pump(0.8)
+    except Exception:  # noqa: BLE001
+        click_node(tab)
+    return tab
+
+
+def count(app_re, role, name_re=None, timeout=5):
+    """Number of accessibles with this role (and name) in the app."""
+    rxa = re.compile(app_re, re.I); rxn = re.compile(name_re, re.I) if name_re else None
+    n = 0
+    for app in _apps():
+        try:
+            if not rxa.search(app.get_name() or ""):
+                continue
+        except Exception:  # noqa: BLE001
+            continue
+        stack = [app]
+        while stack:
+            node = stack.pop()
+            try:
+                if node.get_role_name() == role and (rxn is None or rxn.search(node.get_name() or "")):
+                    n += 1
+                stack.extend(node.get_child_at_index(i) for i in range(min(node.get_child_count(), 500)))
+            except Exception:  # noqa: BLE001
+                pass
+    return n
 
 
 # ---------------------------------------------------------------- AT-SPI
