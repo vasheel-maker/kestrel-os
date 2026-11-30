@@ -4,6 +4,9 @@
 set -euo pipefail
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 [ "$(id -u)" -eq 0 ] || { echo "kestrel-install-app: must run as root" >&2; exit 1; }
+# Tell kestrel-app that authentication is over (QA-026); all other output goes
+# to the log (stderr).
+echo started; exec 1>&2
 
 case "${1:-}" in
 chrome)

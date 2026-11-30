@@ -11,7 +11,7 @@ t() { if eval "$2"; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL: $1
 w=$(mktemp -d); trap 'rm -rf "$w"' EXIT
 mkdir -p "$w/bin" "$w/home" "$w/sys"
 # Isolated PATH: only the stubs plus basic tools, never real Chrome/flatpak.
-for c in bash cat rm mktemp sed grep chmod printf echo id dirname; do
+for c in bash cat rm mktemp mkfifo sed grep chmod printf echo id dirname sleep kill; do
     p=$(command -v "$c") && [ -x "$p" ] && ln -sf "$p" "$w/sys/$c"
 done
 log="$w/calls"
@@ -47,6 +47,7 @@ echo "pinned=/usr/share/applications/kestrel-zoom.desktop;" > "$w/home/.config/x
 cat > "$w/bin/pkexec" <<STUB
 #!/bin/bash
 echo "pkexec \$*" >> "$log"
+echo started
 printf '#!/bin/bash\necho "flatpak \$*" >> "$log"\n' > "$w/bin/flatpak"; chmod +x "$w/bin/flatpak"
 STUB
 chmod +x "$w/bin/pkexec"
@@ -58,10 +59,23 @@ t "zoom launched after install" 'grep -q "^flatpak run us.zoom.Zoom" "$log"'
 t "dock re-pin attempted only if desktop file exists" 'grep -q "kestrel-zoom.desktop" "$w/home/.config/xfce4/panel/docklike-20.rc"'
 
 # 6. Live session (passwordless sudo) uses sudo -n, not pkexec.
-reset; stub sudo 'exit 0'; stub curl; stub pkexec; stub flatpak 'exit 1'
+reset; stub sudo 'echo started; exit 0'; stub curl; stub pkexec; stub flatpak 'exit 1'
 run_app zoom >/dev/null
 t "live session uses sudo -n" 'grep -q "^sudo -n /usr/local/sbin/kestrel-install-app zoom$" "$log"'
 t "failed install shows error" 'grep -q "^zenity --error" "$log"'
+
+t "progress window only after the helper started (password first)" '[ "$(grep -nE "^(pkexec|sudo -n /usr)" "$log" | head -1 | cut -d: -f1)" -lt "$(grep -n "^zenity --progress" "$log" | cut -d: -f1)" ]'
+
+# 6b. Password dialog cancelled (pkexec 126): no progress window, no error dialog.
+reset; stub curl; stub pkexec 'exit 126'; stub flatpak 'exit 1'
+rc=$(run_app zoom)
+t "password dialog cancelled, quiet exit" '[ "$rc" = 0 ] && ! grep -q "^zenity --progress" "$log" && ! grep -q "^zenity --error" "$log"'
+
+# 6c. Helper fails after starting: error dialog.
+reset; stub curl; stub flatpak 'exit 1'
+printf '#!/bin/bash\necho "pkexec $*" >> "%s"\necho started\nexit 1\n' "$log" > "$w/bin/pkexec"; chmod +x "$w/bin/pkexec"
+run_app zoom >/dev/null
+t "failure after start shows error" 'grep -q "^zenity --progress" "$log" && grep -q "^zenity --error" "$log"'
 
 # 7. Root helper refuses non-root and unknown apps.
 t "helper refuses non-root" '[ "$(id -u)" = 0 ] || ! bash "$inst" chrome 2>/dev/null'
