@@ -1425,7 +1425,9 @@ def _():
         except UIError:
             for rx in (r"Could not|No Kestrel OS download|Not enough free space|No suitable USB stick",):
                 try:
-                    raise Fail("USB Creator stopped: %s" % ui.atspi_find(r"zenity", "label", rx, 1).get_name())
+                    msg = ui.atspi_find(r"zenity", "label", rx, 1).get_name()
+                    rl = ui.sh("curl -s -o /dev/null -w '%{http_code}' 'https://api.github.com/repos/vasheel-maker/kestrel-os/releases?per_page=1'; echo; curl -s https://api.github.com/rate_limit | head -c 400", timeout=40).stdout
+                    raise Fail("USB Creator stopped: %s | GitHub API from this VM: %s" % (msg, " ".join(rl.split())))
                 except UIError:
                     pass
             ui.pump(10)
