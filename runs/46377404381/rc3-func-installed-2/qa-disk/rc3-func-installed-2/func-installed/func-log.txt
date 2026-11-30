@@ -1,0 +1,60 @@
+08:31:36:597 Gs  Only 0 apps for curated list, hiding
+SW-01 PASS Software opens; window fits a 1366x768 screen; search finds an app | geometry 1200x741 at 166,27 (fits=True); search result 'Mines' (23s)
+
+(func_tests.py:1665): dbind-WARNING **: 12:31:51.600: AT-SPI: Error in GetItems, sender=:1.29, error=Object does not exist at path “/org/a11y/atspi/cache”
+08:31:54:721 Gs  Only 0 apps for curated list, hiding
+08:32:32:865 Gs  cannot set 102% for system/flatpak/flathub/org.gtk.Gtk3theme.Arc/3.22, setting instead: 100%
+08:33:07:703 Gs  Only 0 apps for curated list, hiding
+SW-02 ERROR Install an app from Software (Mines) with the password dialog | automation: no window matching /^Authenticate$|Authentication/ within 90s; open: ['Terminal - te
+SW-03 FAIL Remove the app from Software (Uninstall, confirm, password) | precondition: gnome-mines not installed (SW-02)
+
+(func_tests.py:1665): dbind-WARNING **: 12:34:03.271: AT-SPI: Error in GetItems, sender=:1.31, error=Object does not exist at path “/org/a11y/atspi/cache”
+08:34:06:412 Gs  Only 0 apps for curated list, hiding
+SW-04 PASS Updates page opens and lists updates or says the system is up to date | Updates page: ['Up to Date'] (46s)
+
+(func_tests.py:1665): dbind-WARNING **: 12:34:56.264: AT-SPI: Error in GetItems, sender=:1.33, error=Object does not exist at path “/org/a11y/atspi/cache”
+08:34:58:793 Gs  Only 0 apps for curated list, hiding
+08:35:03:272 flatpak Warning: Treating remote fetch error as non-fatal since runtime/org.gtk.Gtk3theme.Arc/x86_64/3.22 is already installed: No such ref 'runtime/org.gtk.Gtk3theme.Arc/x86_64/3.22' in remote flathub
+08:35:03:272 flatpak Warning: Treating remote fetch error as non-fatal since runtime/org.gnome.Platform/x86_64/50 is already installed: No such ref 'runtime/org.gnome.Platform/x86_64/50' in remote flathub
+08:35:03:272 flatpak Warning: Treating remote fetch error as non-fatal since runtime/org.gnome.Platform.Locale/x86_64/50 is already installed: No such ref 'runtime/org.gnome.Platform.Locale/x86_64/50' in remote flathub
+08:35:03:272 flatpak Warning: Treating remote fetch error as non-fatal since runtime/org.gnome.Mines.Locale/x86_64/stable is already installed: No such ref 'runtime/org.gnome.Mines.Locale/x86_64/stable' in remote flathub
+08:35:03:272 flatpak Warning: Treating remote fetch error as non-fatal since runtime/org.freedesktop.Platform.codecs-extra/x86_64/25.08-extra is already installed: No such ref 'runtime/org.freedesktop.Platform.codecs-extra/x86_64/25.08-extra' in remote flathub
+08:35:03:273 flatpak Warning: Treating remote fetch error as non-fatal since runtime/org.freedesktop.Platform.GL.default/x86_64/25.08-extra is already installed: No such ref 'runtime/org.freedesktop.Platform.GL.default/x86_64/25.08-extra' in remote flathub
+08:35:03:273 flatpak Warning: Treating remote fetch error as non-fatal since runtime/org.freedesktop.Platform.GL.default/x86_64/25.08 is already installed: No such ref 'runtime/org.freedesktop.Platform.GL.default/x86_64/25.08' in remote flathub
+08:35:03:273 flatpak Warning: Treating remote fetch error as non-fatal since app/org.gnome.Mines/x86_64/stable is already installed: No such ref 'app/org.gnome.Mines/x86_64/stable' in remote flathub
+
+(func_tests.py:1665): dbind-WARNING **: 12:35:51.279: AT-SPI: Error in GetItems, sender=:1.35, error=Object does not exist at path “/org/a11y/atspi/cache”
+08:35:54:430 Gs  Only 0 apps for curated list, hiding
+SW-05 PASS Offline: Software explains there is no internet; recovers when the network returns | offline: cached catalogue shown, no error; search works again after reconne
+UP-01 FAIL Kestrel's own update channel is configured, signed and reachable | sources=[] keys=[] policy=(no candidate)
+UP-02 PASS Debian updates: package lists refresh and unattended-upgrades is enabled | apt update ok; APT::Periodic::Update-Package-Lists "1";; APT::Periodic::Unattended-Up
+
+(func_tests.py:1665): dbind-WARNING **: 12:36:19.518: AT-SPI: Error in GetItems, sender=:1.36, error=Object does not exist at path “/org/a11y/atspi/cache”
+
+(func_tests.py:1665): dbind-WARNING **: 12:36:24.137: AT-SPI: Error in GetItems, sender=:1.37, error=Object does not exist at path “/org/a11y/atspi/cache”
+CH-01 PASS First use: Chrome is offered, installed after the password, and opens | Google Chrome 158.0.8127.88 installed and opened; auth {'dialog_active': True, 'field_fo
+[3743:3743:1130/123657.168310:ERROR:components/os_crypt/async/browser/freedesktop_secret_key_provider.cc:315] Get(Label) failed.
+[3743:3743:1130/123657.180214:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+Created TensorFlow Lite XNNPACK delegate for CPU.
+CH-02 FAIL First-run screens can be completed; a normal browser window results | title never matched /QA page two/: 'Google Chrome'
+[3743:3743:1130/123751.769023:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[3743:3743:1130/123751.769174:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[3743:3743:1130/123751.987143:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[3743:3743:1130/123752.062004:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[3743:3743:1130/123752.437108:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+CH-03 PASS JavaScript, fetch() and localStorage work (local test page) | page title 'JSOK 500500 fetch-ok ok - Google Chrome' after 0.05s (2s)
+CH-04 ERROR Real web pages load over HTTPS (example.com, wikipedia.org) | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-05 ERROR Tabs: new tab, switch, close | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-06 ERROR Download a file: it lands in Downloads, complete | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-07 ERROR Bookmark, per-site zoom, history: saved in the profile after closing Chrome | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubu
+[4390:4390:1130/124011.484402:ERROR:components/os_crypt/async/browser/freedesktop_secret_key_provider.cc:315] Get(Label) failed.
+[4500:9:1130/124011.484657:ERROR:gpu/ipc/client/command_buffer_proxy_impl.cc:277] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+Created TensorFlow Lite XNNPACK delegate for CPU.
+[4390:4390:1130/124011.540845:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+[4390:4390:1130/124015.157608:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[4390:4390:1130/124015.157729:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[4390:4390:1130/124015.409849:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[4390:4390:1130/124015.541197:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[4390:4390:1130/124015.854621:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+CH-08 PASS Media: a WebM video plays in a page; settings page opens | 'MEDIA PLAYING 640x360 - Google Chrome' after 1.3s; chrome://settings opened (8s)
+CH-09 ERROR Responsiveness and memory: 5 tabs (local and real pages) | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
