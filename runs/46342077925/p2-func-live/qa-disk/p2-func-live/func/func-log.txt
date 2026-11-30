@@ -1,0 +1,7 @@
+Warning: failed to launch javaldx - java may not function correctly
+WR-01 ERROR New document: type, bold, heading, save as ODT, verify content and formatting | automation: no window matching /Untitled \d+ - LibreOffice Writer/ within 90s; o
+Warning: failed to launch javaldx - java may not function correctly
+WR-02 ERROR Insert a table (Ctrl+F12), fill cells, save, verify table in file | automation: no window matching /Untitled \d+ - LibreOffice Writer/ within 90s; open: ['Termi
+Warning: failed to launch javaldx - java may not function correctly
+WR-03 ERROR Insert an image (Insert > Image), save, verify embedded picture | automation: no window matching /Untitled \d+ - LibreOffice Writer/ within 90s; open: ['Termina
+Warning: failed to launch javaldx - java may not function correctly

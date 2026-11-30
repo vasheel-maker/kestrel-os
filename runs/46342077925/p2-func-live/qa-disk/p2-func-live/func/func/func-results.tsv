@@ -1,0 +1,3 @@
+WR-01	writer	ERROR	GUI	New document: type, bold, heading, save as ODT, verify content and formatting | automation: no window matching /Untitled \d+ - LibreOffice Writer/ within 90s; open: ['Terminal - kestrel@kestrel: ~', 'Untitled 1 — LibreOffice Writer']
+WR-02	writer	ERROR	GUI	Insert a table (Ctrl+F12), fill cells, save, verify table in file | automation: no window matching /Untitled \d+ - LibreOffice Writer/ within 90s; open: ['Terminal - kestrel@kestrel: ~', 'Untitled 1 — LibreOffice Writer', 'Tip of the Day: 1/225']
+WR-03	writer	ERROR	GUI	Insert an image (Insert > Image), save, verify embedded picture | automation: no window matching /Untitled \d+ - LibreOffice Writer/ within 90s; open: ['Terminal - kestrel@kestrel: ~', 'Untitled 1 — LibreOffice Writer']
