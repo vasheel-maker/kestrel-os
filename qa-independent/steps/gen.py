@@ -171,6 +171,23 @@ FUNC_INSTALLED = (LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS + INSTALL + LO
                   + LOGIN.replace("boot-disk", "start-disk", 1) + probe("func-persist2", 15))
 write("install-functional.txt", FUNC_INSTALLED)
 
+# Segmented endurance (Phase II): segment 1 installs, starts the endurance probe
+# and runs until the job's budget, then suspends the VM; later segments resume it.
+ENDURANCE_START = """key ctrl-alt-t
+wait 8
+type mountpoint -q /mnt || sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh endurance || { lsblk; sudo blkid; }
+key ret
+wait 4
+type %s
+key ret
+waitqa out/{{CFG}}/endurance/progress.txt 300
+wait 60
+shot endurance-started
+""" % PW
+SEGMENT = "segment out/{{CFG}}/endurance/DONE {{SEG_SECS}} work/state.gz\n"
+write("endurance-seg1.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS + INSTALL + LOGIN + ENDURANCE_START + SEGMENT)
+write("endurance-resume.txt", "note resumed from the previous segment's saved state\nwait 20\nshot resumed\n" + SEGMENT)
+
 write("install-deep.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS + INSTALL + LOGIN
       + probe("installed", 200) + BROWSER_GUI + REBOOTS)
 write("install-quick.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS + INSTALL + LOGIN + probe("quick", 60)

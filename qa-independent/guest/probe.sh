@@ -215,17 +215,21 @@ if [ "$MODE" = compare ]; then
 fi
 if [ "$MODE" = endurance ]; then
     secs=$(cat "$MNT/endurance-seconds" 2>/dev/null || echo 14400)
-    E="$OUT/endurance.tsv"; echo -e "t_s\tcycle\tmem_used_mb\tmem_avail_mb\tswap_mb\tload1\tprocs\tfailed_units\tjournal_err\tcoredumps\tjournal_mb\troot_used_mb\txorg_rss_mb\txfwm4_rss_mb" > "$E"
-    t0=$(date +%s); c=0; err0=$(journalctl -b -p 3 -q --no-pager | wc -l)
+    E="$OUT/endurance.tsv"; echo -e "t_s\tcycle\tmem_used_mb\tmem_avail_mb\tswap_mb\tload1\tprocs\tfailed_units\tjournal_err\tcoredumps\tjournal_mb\troot_used_mb\txorg_rss_mb\txfwm4_rss_mb\twall" > "$E"
+    # Time is the guest's own running time (uptime), so a segmented run whose VM
+    # was suspended between GitHub jobs counts only the time the system ran;
+    # the wall clock is recorded alongside (column wall) to show any gaps.
+    up() { cut -d. -f1 /proc/uptime; }
+    t0=$(up); c=0; err0=$(journalctl -b -p 3 -q --no-pager | wc -l)
     sample() {
         local m; m=$(awk '/MemTotal/{t=$2}/MemAvailable/{a=$2}/SwapTotal/{st=$2}/SwapFree/{sf=$2} END{printf "%d\t%d\t%d", (t-a)/1024, a/1024, (st-sf)/1024}' /proc/meminfo)
-        printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(( $(date +%s) - t0 ))" "$c" "$m" "$(cut -d' ' -f1 /proc/loadavg)" \
+        printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(( $(up) - t0 ))" "$c" "$m" "$(cut -d' ' -f1 /proc/loadavg)" \
             "$(ps -e --no-headers | wc -l)" "$(systemctl --failed --no-legend | wc -l)" "$(( $(journalctl -b -p 3 -q --no-pager | wc -l) - err0 ))" \
             "$(coredumpctl list --no-legend 2>/dev/null | wc -l)" "$(du -sm /var/log/journal 2>/dev/null | cut -f1)" \
             "$(df --output=used -BM / | tail -1 | tr -dc 0-9)" "$(ps -C Xorg -o rss= | awk '{s+=$1} END{print int(s/1024)}')" \
-            "$(ps -C xfwm4 -o rss= | awk '{s+=$1} END{print int(s/1024)}')" >> "$E"; sync; }
+            "$(ps -C xfwm4 -o rss= | awk '{s+=$1} END{print int(s/1024)}')" "$(date -u +%FT%TZ)" >> "$E"; sync; }
     sample
-    while [ $(( $(date +%s) - t0 )) -lt "$secs" ]; do
+    while [ $(( $(up) - t0 )) -lt "$secs" ]; do
         c=$((c + 1))
         for f in sample.odt sample.pdf sample.jpg sample.txt sample.docx; do
             python3 /tmp/apptest.py open "$OUT/apps" "e$c-${f%%.*}" "$HOME/qa-media/$f" >/dev/null 2>&1

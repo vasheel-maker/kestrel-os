@@ -80,7 +80,7 @@ class VM:
         if a.firmware == "uefi":
             self.code = "/usr/share/OVMF/OVMF_CODE_4M.fd"
             self.vars_tpl = "/usr/share/OVMF/OVMF_VARS_4M.fd"
-            self.vars = os.path.join(self.work, "vars.fd")
+            self.vars = a.vars or os.path.join(self.work, "vars.fd")
             if not os.path.exists(self.vars):
                 shutil.copy(self.vars_tpl, self.vars)
 
@@ -131,12 +131,16 @@ class VM:
                     "-device", "usb-storage,bus=xhci.0,drive=bootstick,bootindex=0"]
             if a.qa_disk and a.qa_live:
                 cmd += ["-drive", "file=%s,if=virtio,format=raw,cache=directsync" % a.qa_disk]
-        else:
+        else:   # "disk" and "resume"
             if a.qa_disk:
                 cmd += ["-drive", "file=%s,if=virtio,format=raw,cache=directsync" % a.qa_disk]
             if a.usb:
                 cmd += ["-drive", "if=none,id=stick,format=raw,file=" + a.usb,
                         "-device", "usb-storage,bus=xhci.0,drive=stick"]
+        if media == "resume":
+            # Restore a VM suspended by the "suspend" step (segmented endurance):
+            # same disks, firmware variables and machine; RAM and devices from the file.
+            cmd += ["-incoming", "exec:gzip -dc %s" % self.a.incoming]
         if os.path.exists(self.sock):
             os.remove(self.sock)
         self.say("start (%s): %s" % (media, " ".join(cmd)))
@@ -246,8 +250,31 @@ class VM:
         return r.returncode == 0
 
     # ---------------------------------------------------------------- steps
+    def suspend(self, path):
+        """Pause the VM and save RAM and device state to path (gzip); the disks
+        stay as they are. Resumed later with --boot resume --incoming path."""
+        self.qmp("stop")
+        r = self.qmp("migrate", {"uri": "exec:gzip -1 > %s" % path})
+        t0 = time.time()
+        while time.time() - t0 < 1800:
+            st = (self.qmp("query-migrate") or {}).get("return", {})
+            if st.get("status") in ("completed", "failed", "cancelled"):
+                break
+            time.sleep(2)
+        self.say("suspend: migrate %s, status %s, %.0fs, %d MB" % (r, st.get("status"), time.time() - t0,
+                 os.path.getsize(path) // 1048576 if os.path.exists(path) else -1))
+        if st.get("status") != "completed":
+            self.fail("suspend failed: %s" % st)
+        self.qmp("quit"); time.sleep(2)
+        if self.alive():
+            self.proc.kill()
+        self.proc = None
+
     def run(self, steps):
         self.start(self.a.boot)
+        if self.a.boot == "resume":
+            time.sleep(3)
+            r = self.qmp("cont"); self.say("resume: cont -> %s" % r)
         for raw in open(steps):
             line = raw.split("#", 1)[0].rstrip() if not raw.lstrip().startswith("type ") else raw.rstrip("\n")
             if not line.strip():
@@ -255,7 +282,7 @@ class VM:
             cmd, _, arg = line.strip().partition(" ")
             if cmd == "type":
                 arg = raw.rstrip("\n").split("type ", 1)[1]
-            arg = arg.replace("{{CFG}}", os.environ.get("QA_CFG", "unknown"))
+            arg = arg.replace("{{CFG}}", os.environ.get("QA_CFG", "unknown")).replace("{{SEG_SECS}}", os.environ.get("QA_SEG_SECS", "3600"))
             self.say("step: %s %s" % (cmd, arg if cmd != "type" else repr(arg)))
             try:
                 if cmd == "wait":
@@ -339,6 +366,28 @@ class VM:
                     if not self.alive():
                         self.fail("VM not running (%s)" % arg)
                         break
+                elif cmd == "suspend":
+                    self.suspend(arg)
+                elif cmd == "segment":
+                    # One segment of a segmented endurance run: wait for the guest's
+                    # DONE marker up to SECS; if the run is not finished, suspend
+                    # the VM to STATE for the next GitHub job. Not a failure.
+                    path, secs, state = arg.split()
+                    t0 = time.time(); last = t0
+                    while time.time() - t0 < float(secs) and self.alive() and not self.qa_exists(path):
+                        if time.time() - last > 1800:
+                            self.shot("segment-%dmin" % ((time.time() - t0) // 60)); last = time.time()
+                        time.sleep(15)
+                    if self.qa_exists(path):
+                        self.say("segment: endurance finished (%s) after %.0fs" % (path, time.time() - t0))
+                        open(os.path.join(self.out, "segment-status.txt"), "w").write("done\n")
+                    elif not self.alive():
+                        self.fail("segment: VM stopped unexpectedly")
+                        open(os.path.join(self.out, "segment-status.txt"), "w").write("vm-died\n")
+                    else:
+                        self.shot("segment-end")
+                        self.suspend(state)
+                        open(os.path.join(self.out, "segment-status.txt"), "w").write("suspended\n")
                 elif cmd == "note":
                     pass
                 elif cmd == "host":
@@ -363,7 +412,9 @@ def main():
     p.add_argument("--iso"); p.add_argument("--disk"); p.add_argument("--qa-disk")
     p.add_argument("--qa-live", action="store_true", help="attach the QA disk in the live session too")
     p.add_argument("--usb"); p.add_argument("--pcap")
-    p.add_argument("--boot", default="cdrom", choices=["cdrom", "disk", "usb"])
+    p.add_argument("--boot", default="cdrom", choices=["cdrom", "disk", "usb", "resume"])
+    p.add_argument("--incoming", help="state file written by the suspend step (with --boot resume)")
+    p.add_argument("--vars", help="persistent UEFI variables file (kept across suspend/resume)")
     p.add_argument("--boot-usb", help="stick image to boot from with --boot usb")
     p.add_argument("--usb2", help="second (blank) USB stick image, e.g. for the USB Creator")
     p.add_argument("--mem", type=int, default=4096)

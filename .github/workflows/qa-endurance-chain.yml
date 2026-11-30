@@ -1,0 +1,98 @@
+# Segmented endurance run (Phase II). GitHub-hosted jobs stop after 6 hours,
+# so an 8- or 24-hour run is split into segments: the VM is suspended to a
+# file at the end of each job and restored in the next. Endurance time is the
+# guest's own running time; suspended time is not counted. Results are always
+# reported as segmented, never as one continuous run.
+# Configuration: qa-independent/endurance.json (changing it starts a run).
+name: qa-endurance-chain
+on:
+  push:
+    branches: [qa-independent]
+    paths: [qa-independent/endurance.json]
+permissions:
+  contents: read
+concurrency: { group: "endurance-${{ github.sha }}", cancel-in-progress: false }
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.c.outputs.tag }}
+      name: ${{ steps.c.outputs.name }}
+      seconds: ${{ steps.c.outputs.seconds }}
+      segments: ${{ steps.c.outputs.segments }}
+      seg1_secs: ${{ steps.c.outputs.seg1_secs }}
+      seg_secs: ${{ steps.c.outputs.seg_secs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json; c = json.load(open("qa-independent/endurance.json"))
+          print("tag=%s\nname=%s\nseconds=%d\nsegments=%d" % (c["iso_tag"], c["name"], int(c["hours"] * 3600), c["max_segments"]))
+          print("seg1_secs=%d\nseg_secs=%d" % (c.get("seg1_secs", 16200), c.get("seg_secs", 18000)))
+          PY
+  seg1:
+    needs: [setup]
+    permissions: { contents: write }
+    uses: ./.github/workflows/qa-endurance-segment.yml
+    with:
+      n: 1
+      tag: ${{ needs.setup.outputs.tag }}
+      name: ${{ needs.setup.outputs.name }}
+      seconds: ${{ needs.setup.outputs.seconds }}
+      seg_secs: ${{ needs.setup.outputs.seg1_secs }}
+  seg2:
+    needs: [setup, seg1]
+    if: needs.seg1.outputs.status == 'suspended' && fromJSON(needs.setup.outputs.segments) >= 2
+    permissions: { contents: write }
+    uses: ./.github/workflows/qa-endurance-segment.yml
+    with:
+      n: 2
+      tag: ${{ needs.setup.outputs.tag }}
+      name: ${{ needs.setup.outputs.name }}
+      seconds: ${{ needs.setup.outputs.seconds }}
+      seg_secs: ${{ needs.setup.outputs.seg_secs }}
+  seg3:
+    needs: [setup, seg2]
+    if: needs.seg2.outputs.status == 'suspended' && fromJSON(needs.setup.outputs.segments) >= 3
+    permissions: { contents: write }
+    uses: ./.github/workflows/qa-endurance-segment.yml
+    with:
+      n: 3
+      tag: ${{ needs.setup.outputs.tag }}
+      name: ${{ needs.setup.outputs.name }}
+      seconds: ${{ needs.setup.outputs.seconds }}
+      seg_secs: ${{ needs.setup.outputs.seg_secs }}
+  seg4:
+    needs: [setup, seg3]
+    if: needs.seg3.outputs.status == 'suspended' && fromJSON(needs.setup.outputs.segments) >= 4
+    permissions: { contents: write }
+    uses: ./.github/workflows/qa-endurance-segment.yml
+    with:
+      n: 4
+      tag: ${{ needs.setup.outputs.tag }}
+      name: ${{ needs.setup.outputs.name }}
+      seconds: ${{ needs.setup.outputs.seconds }}
+      seg_secs: ${{ needs.setup.outputs.seg_secs }}
+  seg5:
+    needs: [setup, seg4]
+    if: needs.seg4.outputs.status == 'suspended' && fromJSON(needs.setup.outputs.segments) >= 5
+    permissions: { contents: write }
+    uses: ./.github/workflows/qa-endurance-segment.yml
+    with:
+      n: 5
+      tag: ${{ needs.setup.outputs.tag }}
+      name: ${{ needs.setup.outputs.name }}
+      seconds: ${{ needs.setup.outputs.seconds }}
+      seg_secs: ${{ needs.setup.outputs.seg_secs }}
+  seg6:
+    needs: [setup, seg5]
+    if: needs.seg5.outputs.status == 'suspended' && fromJSON(needs.setup.outputs.segments) >= 6
+    permissions: { contents: write }
+    uses: ./.github/workflows/qa-endurance-segment.yml
+    with:
+      n: 6
+      tag: ${{ needs.setup.outputs.tag }}
+      name: ${{ needs.setup.outputs.name }}
+      seconds: ${{ needs.setup.outputs.seconds }}
+      seg_secs: ${{ needs.setup.outputs.seg_secs }}

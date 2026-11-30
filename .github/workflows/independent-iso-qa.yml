@@ -8,7 +8,7 @@ name: independent-iso-qa
 on:
   push:
     branches: [qa-independent]
-    paths: ['qa-independent/**', '.github/workflows/independent-iso-qa.yml']
+    paths: ['qa-independent/**', '.github/workflows/independent-iso-qa.yml', '!qa-independent/endurance.json']
   workflow_dispatch: {}
 
 permissions:
