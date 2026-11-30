@@ -1,0 +1,15 @@
+# Phase II: functional tests in the live session (applications and desktop functions).
+wait 12
+shot boot-menu
+key ret
+wait 140
+shot live-desktop
+expect-alive live boot
+key ctrl-alt-t
+wait 8
+type sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh func || { lsblk; sudo blkid; }
+key ret
+waitqa out/{{CFG}}/func/progress.txt 300
+gshot func-started
+waitqa out/{{CFG}}/func/DONE 9000
+gshot func-finished

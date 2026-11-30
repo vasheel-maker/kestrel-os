@@ -51,6 +51,19 @@ R="$OUT/results.tsv"; CH="$OUT/harness-changes.txt"
 
 phase start
 cp "$MNT/apptest.py" /tmp/apptest.py
+if [ "$MODE" = func ] || [ "$MODE" = func-installed ]; then
+    [ "$MODE" = func-installed ] && echo "$PW" | sudo -S -v 2>/dev/null
+    bash "$MNT/qa-setup.sh" >> "$CH" 2>&1
+    mkdir -p "$HOME/qa-media"; cp "$MNT"/media/* "$HOME/qa-media/" 2>/dev/null
+    for p in xdotool gir1.2-atspi-2.0 x11-utils; do
+        dpkg -s "$p" >/dev/null 2>&1 || { S apt-get install -y -q "$p" > /dev/null 2>&1 && echo "installed $p (test automation)" >> "$CH"; }
+    done
+    gsettings set org.gnome.desktop.interface toolkit-accessibility true 2>/dev/null
+    cp "$MNT/ui.py" "$MNT/func_tests.py" /tmp/
+    suite=live; [ "$MODE" = func-installed ] && suite=installed
+    (cd /tmp && timeout 9000 python3 /tmp/func_tests.py "$OUT/func" "$HOME/qa-media" $suite ${QA_TESTS:-}) > "$OUT/func-log.txt" 2>&1
+    phase "done-$MODE"; touch "$OUT/DONE"; sync; exit 0
+fi
 if [ "$MODE" = gui ]; then
     # gui mode runs before the baseline phase, so authenticate sudo here (disposable VM password).
     echo "$PW" | sudo -S -v 2>/dev/null

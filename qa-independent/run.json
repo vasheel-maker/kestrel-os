@@ -1,5 +1,7 @@
 {
   "iso_tag": "v0.1.9-pre-9d69356",
   "static": false,
-  "vms": []
+  "vms": [
+    {"name": "p2-func-live", "steps": "func-live.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "none", "gb": 0, "minutes": 200}
+  ]
 }

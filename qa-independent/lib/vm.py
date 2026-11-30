@@ -10,7 +10,8 @@ tests. One VM per invocation, driven by a step file:
   click X Y [right]      click at screen pixel X,Y (screen = --res)
   dclick X Y             double-click
   move X Y               move the pointer
-  shot NAME              screenshot NAME.png
+  shot NAME              QEMU screenshot NAME.png (pre-session screens)
+  gshot NAME             exact in-guest screenshot (after qa-setup.sh in the session)
   boot-disk              power off (hard) and start from the target disk,
                          without the ISO attached; QA disk and USB stick attached
   poweroff               ACPI power button, wait for the VM to exit, record time
@@ -118,6 +119,16 @@ class VM:
             cmd += ["-drive", "file=%s,media=cdrom,readonly=on" % a.iso, "-boot", "d"]
             if a.qa_disk and a.qa_live:
                 cmd += ["-drive", "file=%s,if=virtio,format=raw,cache=directsync" % a.qa_disk]
+            if a.usb and a.qa_live:
+                cmd += ["-drive", "if=none,id=stick,format=raw,file=" + a.usb,
+                        "-device", "usb-storage,bus=xhci.0,drive=stick"]
+            if a.usb2:
+                cmd += ["-drive", "if=none,id=stick2,format=raw,file=" + a.usb2,
+                        "-device", "usb-storage,bus=xhci.0,drive=stick2,removable=on"]
+        elif media == "usb":
+            # Boot from a USB stick image (e.g. one written by Kestrel's USB Creator).
+            cmd += ["-drive", "if=none,id=bootstick,format=raw,file=" + a.boot_usb,
+                    "-device", "usb-storage,bus=xhci.0,drive=bootstick,bootindex=0"]
         else:
             if a.qa_disk:
                 cmd += ["-drive", "file=%s,if=virtio,format=raw,cache=directsync" % a.qa_disk]
@@ -234,7 +245,7 @@ class VM:
 
     # ---------------------------------------------------------------- steps
     def run(self, steps):
-        self.start("cdrom" if self.a.boot == "cdrom" else "disk")
+        self.start(self.a.boot)
         for raw in open(steps):
             line = raw.split("#", 1)[0].rstrip() if not raw.lstrip().startswith("type ") else raw.rstrip("\n")
             if not line.strip():
@@ -260,6 +271,10 @@ class VM:
                         self.click(x, y, p[2] if len(p) > 2 else "left", 2 if cmd == "dclick" else 1)
                 elif cmd == "shot":
                     self.shot(arg)
+                elif cmd == "gshot":
+                    # Exact in-guest screenshot via the hotkey bound by qa-setup.sh.
+                    self.key("ctrl-alt-shift-f12"); time.sleep(1.5)
+                    self.say("gshot %s at %.3f" % (arg, time.time()))
                 elif cmd == "boot-disk":
                     self.stop(); self.start("disk")
                 elif cmd == "start-disk":
@@ -344,7 +359,9 @@ def main():
     p.add_argument("--iso"); p.add_argument("--disk"); p.add_argument("--qa-disk")
     p.add_argument("--qa-live", action="store_true", help="attach the QA disk in the live session too")
     p.add_argument("--usb"); p.add_argument("--pcap")
-    p.add_argument("--boot", default="cdrom", choices=["cdrom", "disk"])
+    p.add_argument("--boot", default="cdrom", choices=["cdrom", "disk", "usb"])
+    p.add_argument("--boot-usb", help="stick image to boot from with --boot usb")
+    p.add_argument("--usb2", help="second (blank) USB stick image, e.g. for the USB Creator")
     p.add_argument("--mem", type=int, default=4096)
     p.add_argument("--cpu", default="Westmere", help="N3060-like: x86-64-v2, no AVX")
     p.add_argument("--firmware", default="uefi", choices=["uefi", "bios"])
