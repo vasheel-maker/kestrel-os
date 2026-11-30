@@ -113,7 +113,7 @@ ok = [F.window_matches(Win("Gnome-software", "gnome-software"), tok),
       F.app_tokens(None) == set()]
 print(ok); sys.exit(0 if all(ok) else 1)
 PY
-python3 "$w/lf.py" "$here/config/includes.chroot/usr/local/lib/kestrel/launch-feedback.py" >/dev/null 2>&1; rc=$?
+python3 -B "$w/lf.py" "$here/config/includes.chroot/usr/local/lib/kestrel/launch-feedback.py" >/dev/null 2>&1; rc=$?
 t "pill: matches the app's existing window by class, ignores other apps and docks" '[ "$rc" = 0 ]'
 
 echo "launch feedback tests: $pass passed, $fail failed"

@@ -11,6 +11,8 @@ hyphen-fr
 atril
 mousepad
 ristretto
+# QA-027: WebP pictures (common from phones and the web) open in Ristretto and show thumbnails
+webp-pixbuf-loader
 xarchiver
 galculator
 vlc

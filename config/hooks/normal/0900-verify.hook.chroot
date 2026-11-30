@@ -130,6 +130,7 @@ for s in deva:928,92e tamil:b95,bae telugu:c15,c2e gujarati:a95,aae urdu:627,6c1
     name=${s%%:*}; cps=$(echo "${s#*:}" | tr , ' ')
     [ -n "$(fc-list ":charset=$cps" family | head -1)" ] || err "no font covers $name ($cps) (QA-006)"
 done
+ls /usr/lib/*/gdk-pixbuf-2.0/2.10.0/loaders/*webp* >/dev/null 2>&1 || err "no WebP image loader (QA-027)"
 for t in HighContrast HighContrastInverse; do
     [ -f /usr/share/themes/$t/gtk-3.0/gtk.css ] || err "$t theme entry missing (QA-017)"
 done
