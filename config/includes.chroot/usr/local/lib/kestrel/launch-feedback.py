@@ -84,10 +84,40 @@ class Feedback:
         self.screen.force_update()
         self.known = {w.get_xid() for w in self.screen.get_windows()}
         self.screen.connect("window-opened", self.on_window_opened)
+        # QA-005: an app that opens in a fraction of a second (or is already
+        # open, e.g. Software running as a background service) can show its
+        # window before this helper has started, so no "new" window ever
+        # arrives and the pill stayed up to TIMEOUT_MS. If the app already has
+        # a window, there is nothing to wait for.
+        tokens = self.app_tokens(info)
+        if tokens and any(self.window_matches(w, tokens) for w in self.screen.get_windows()):
+            GLib.idle_add(self.finish)
 
         self.name, self.icon = name, icon
         GLib.timeout_add(SHOW_DELAY_MS, self.show)
         GLib.timeout_add(TIMEOUT_MS, self.finish)
+
+    @staticmethod
+    def app_tokens(info):
+        """Lower-case names a window of this app is likely to carry in WM_CLASS."""
+        if info is None:
+            return set()
+        t = set()
+        for v in (info.get_id() or "", info.get_executable() or "", info.get_string("StartupWMClass") or ""):
+            v = v.rsplit("/", 1)[-1].lower()
+            for suffix in (".desktop",):
+                v = v[: -len(suffix)] if v.endswith(suffix) else v
+            if v and v not in ("kestrel-launch", "env", "sh", "bash", "python3", "flatpak"):
+                t.add(v)
+                t.add(v.rsplit(".", 1)[-1])     # org.gnome.Software -> software
+        return {x for x in t if len(x) > 2}
+
+    @staticmethod
+    def window_matches(win, tokens):
+        if win.get_window_type() not in (Wnck.WindowType.NORMAL, Wnck.WindowType.DIALOG):
+            return False
+        names = " ".join(filter(None, (win.get_class_group_name(), win.get_class_instance_name()))).lower()
+        return any(tok in names for tok in tokens)
 
     def on_window_opened(self, _screen, win):
         if win.get_xid() in self.known:

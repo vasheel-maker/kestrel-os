@@ -39,3 +39,5 @@ ipp-usb
 system-config-printer
 # Firewall front-end
 gufw
+# QA-019: create .zip archives (unzip and 7zip were already present)
+zip

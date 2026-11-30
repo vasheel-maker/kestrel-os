@@ -118,6 +118,18 @@ done
 [ -f /usr/share/initramfs-tools/hooks/cryptroot ] || err "cryptsetup-initramfs missing: encrypted installs could not start"
 grep -q '^initialSwapChoice: *none' /etc/calamares/modules/partition.conf || err "installer would create a swap partition"
 grep -q -- '- dictcheck=0' /etc/calamares/modules/users.conf || err "installer dictionary check not disabled (DEF-025)"
+grep -qE '^ *minLength: 8' /etc/calamares/modules/users.conf || err "installer password minimum not set (QA-013)"
+[ -L /etc/systemd/system/avahi-daemon.service ] && [ "$(readlink /etc/systemd/system/avahi-daemon.service)" = /dev/null ] || ! dpkg -s avahi-daemon >/dev/null 2>&1 || err "avahi-daemon not masked (D-14, QA-002)"
+[ -z "$(find /etc/ssl/certs -xtype l 2>/dev/null)" ] || err "dangling links in /etc/ssl/certs (QA-025)"
+for id in xfce4-mail-reader xfce4-web-browser xfce4-file-manager xfce4-terminal-emulator; do
+    grep -qx 'Hidden=true' "/usr/local/share/applications/$id.desktop" || err "$id not hidden (QA-003/QA-009)"
+done
+grep -q '^text/plain=org.xfce.mousepad.desktop' /etc/xdg/mimeapps.list || err "text/plain default not Mousepad (QA-010)"
+[ -x /usr/local/bin/kestrel-install-check ] && [ -f /etc/xdg/autostart/kestrel-install-check.desktop ] || err "incomplete-installation check missing (QA-012)"
+# The finish helper's package list must match the installer's removal list.
+inst=$(sed -n 's/^ *- \([a-z0-9.+-]*\)$/\1/p' /etc/calamares/modules/packages.conf | sort | tr '\n' ' ')
+helper=$(sed -n 's/^PKGS="\(.*\)"$/\1/p' /usr/local/sbin/kestrel-finish-install | tr ' ' '\n' | sort | tr '\n' ' ')
+[ "$inst" = "$helper" ] || err "kestrel-finish-install list ($helper) differs from packages.conf ($inst) (QA-012)"
 ls /var/cache/cracklib/cracklib_dict.pwd* >/dev/null 2>&1 || err "cracklib dictionary missing (DEF-025)"
 grep -q '^Name=Install Kestrel OS' /usr/share/applications/calamares-install-debian.desktop || err "installer launcher not renamed"
 [ -x /usr/lib/live/config/9000-kestrel-live ] || err "live dock script missing"

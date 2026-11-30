@@ -1,0 +1,6 @@
+# Kestrel OS (QA-024): do not ask the privacy/network question on first start;
+# keep VLC from fetching metadata from the internet.
+[qt]
+qt-privacy-ask=0
+[core]
+metadata-network-access=0

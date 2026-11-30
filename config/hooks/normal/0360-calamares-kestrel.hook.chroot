@@ -15,6 +15,15 @@ grep -q '^efiBootloaderId:' "$c/modules/bootloader.conf" || \
 u="$c/modules/users.conf"
 grep -q 'dictcheck=' "$u" || sed -i 's/^\( *\)- minclass=0$/&\n\1- dictcheck=0/' "$u"
 grep -q -- '- dictcheck=0' "$u" || { echo "E: could not set dictcheck=0 in $u" >&2; exit 1; }
+# QA-013: at least 8 characters unless the person unticks "Require strong
+# passwords" (Calamares' own checkbox); previously any non-empty password passed.
+if grep -qE '^ *minLength:' "$u"; then sed -i -E 's/^( *)minLength:.*/\1minLength: 8/' "$u"
+else sed -i -E 's/^( *)nonempty: *true/&\n\1minLength: 8/' "$u"; fi
+for k in allowWeakPasswords:true allowWeakPasswordsDefault:false; do
+    key=${k%%:*}; val=${k#*:}
+    if grep -qE "^$key:" "$u"; then sed -i -E "s/^$key:.*/$key: $val/" "$u"; else echo "$key: $val" >> "$u"; fi
+done
+grep -qE '^ *minLength: 8' "$u" || { echo "E: could not set minLength in $u" >&2; exit 1; }
 # Live-only packages to remove from the installed system (DEF-034). Debian's
 # list names packages Kestrel doesn't ship (live-tools, live-task-*, *-doc);
 # apt-get then fails with error 100 and every later installer step (initramfs,

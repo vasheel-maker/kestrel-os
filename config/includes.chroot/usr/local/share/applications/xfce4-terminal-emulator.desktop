@@ -1,0 +1,7 @@
+[Desktop Entry]
+# Kestrel OS: hides the menu entry of the same name (QA-003: duplicate of Xfce Terminal).
+# Hidden=true marks the entry as deleted for menus; exo-open --launch TerminalEmulator still works.
+Type=Application
+Name=Terminal Emulator
+Exec=exo-open --launch TerminalEmulator
+Hidden=true

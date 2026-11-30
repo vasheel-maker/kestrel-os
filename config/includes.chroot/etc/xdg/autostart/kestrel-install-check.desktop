@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Kestrel installation check
+Comment=Offers to finish an installation that was interrupted (QA-012)
+Exec=/usr/local/bin/kestrel-install-check
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-GNOME-Autostart-Delay=15

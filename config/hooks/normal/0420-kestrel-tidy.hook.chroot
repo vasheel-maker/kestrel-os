@@ -1,0 +1,14 @@
+#!/bin/sh
+# =============================================================================
+# Kestrel OS Phase II fixes applied at build time.
+#  - QA-002 / D-14: avahi-daemon (mDNS) stays off: it listened on UDP 5353 and
+#    announced the computer on every network. Masked, not removed, so it can be
+#    turned back on (sudo systemctl unmask --now avahi-daemon.socket
+#    avahi-daemon.service) if network printer discovery is ever wanted.
+#  - QA-025: remove links left dangling by earlier clean-up (snakeoil cert).
+# =============================================================================
+set -e
+if dpkg -s avahi-daemon >/dev/null 2>&1; then
+    systemctl mask avahi-daemon.service avahi-daemon.socket
+fi
+find /etc/ssl/certs -xtype l -print -delete

@@ -1,0 +1,7 @@
+[Desktop Entry]
+# Kestrel OS: hides the menu entry of the same name (QA-003: duplicate of Thunar File Manager).
+# Hidden=true marks the entry as deleted for menus; exo-open --launch FileManager still works.
+Type=Application
+Name=File Manager
+Exec=exo-open --launch FileManager
+Hidden=true

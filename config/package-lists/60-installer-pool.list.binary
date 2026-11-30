@@ -5,3 +5,8 @@
 # "Package grub-efi is not available" and left an unbootable disk (DEF-032).
 grub-efi
 grub-efi-amd64
+# Legacy BIOS installs (QA-001): Debian's bootloader-config step runs
+# `apt-get install grub-pc` on BIOS machines. Without it in the pool a BIOS
+# install erased the disk and then failed, leaving it unbootable.
+grub-pc
+grub-pc-bin

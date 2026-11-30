@@ -39,7 +39,16 @@
     </property>
   </property>
   <property name="plugins" type="empty">
-    <property name="plugin-1" type="string" value="whiskermenu"/>
+    <property name="plugin-1" type="string" value="whiskermenu">
+      <!-- QA-009/QA-003: favourites point at real apps (the defaults were Web
+           Browser, Mail Reader with no mail program, File Manager, Terminal Emulator). -->
+      <property name="favorites" type="array">
+        <value type="string" value="kestrel-chrome.desktop"/>
+        <value type="string" value="thunar.desktop"/>
+        <value type="string" value="libreoffice-writer.desktop"/>
+        <value type="string" value="xfce4-terminal.desktop"/>
+      </property>
+    </property>
     <property name="plugin-2" type="string" value="separator">
       <property name="expand" type="bool" value="true"/>
       <property name="style" type="uint" value="0"/>

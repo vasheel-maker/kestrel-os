@@ -1,0 +1,24 @@
+#!/bin/bash
+# =============================================================================
+# kestrel-install-check (QA-012): runs at login. If the installer stopped
+# before its last steps (e.g. power lost at "Install packages"), the system
+# still starts but carries the live-session and installer packages and an
+# initramfs that was never regenerated. Offer to finish the job.
+# Silent in the live session and on a complete installation.
+# =============================================================================
+set -u
+[ -d /run/live ] && exit 0
+grep -qw 'boot=live' /proc/cmdline && exit 0
+left=$(/usr/local/sbin/kestrel-finish-install --list 2>/dev/null)
+[ -n "$left" ] || exit 0
+zenity --question --title="Finish installing Kestrel OS" --width=460 \
+    --ok-label="Finish now" --cancel-label="Later" \
+    --text="The installation of Kestrel OS did not finish (the computer may have lost power).\n\nKestrel can finish it now: it removes the installer and live-session tools and updates the start-up files. It takes about a minute and asks for your password." \
+    2>/dev/null || exit 0
+if pkexec /usr/local/sbin/kestrel-finish-install 2>"$HOME/kestrel-finish-install.log"; then
+    zenity --info --title="Finish installing Kestrel OS" --width=420 \
+        --text="Installation finished. Restart the computer when convenient." 2>/dev/null
+else
+    zenity --error --title="Finish installing Kestrel OS" --width=420 \
+        --text="It could not be finished.\n\nDetails: $HOME/kestrel-finish-install.log" 2>/dev/null
+fi

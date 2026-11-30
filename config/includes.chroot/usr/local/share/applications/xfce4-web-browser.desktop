@@ -1,0 +1,7 @@
+[Desktop Entry]
+# Kestrel OS: hides the menu entry of the same name (QA-003: duplicate of Google Chrome (kestrel-chrome.desktop)).
+# Hidden=true marks the entry as deleted for menus; exo-open --launch WebBrowser still works.
+Type=Application
+Name=Web Browser
+Exec=exo-open --launch WebBrowser
+Hidden=true

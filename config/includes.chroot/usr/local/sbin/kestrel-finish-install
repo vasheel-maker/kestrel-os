@@ -1,0 +1,17 @@
+#!/bin/bash
+# Kestrel OS (QA-012): complete an interrupted installation. Run via pkexec.
+#   kestrel-finish-install --list   print the installer packages still present
+#   kestrel-finish-install          remove them and regenerate the initramfs
+# The package list mirrors the installer's own removal step (packages.conf,
+# written by hook 0360; the verify hook checks they match).
+set -euo pipefail
+PKGS="live-boot live-boot-initramfs-tools live-config live-config-systemd user-setup calamares-settings-debian calamares"
+present() { dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' $PKGS 2>/dev/null | awk '$1 ~ /^i/ {print $2}'; }
+if [ "${1:-}" = --list ]; then present; exit 0; fi
+[ "$(id -u)" = 0 ] || { echo "run as root (pkexec)" >&2; exit 1; }
+if [ -d /run/live ] || grep -qw 'boot=live' /proc/cmdline; then echo "this is the live session" >&2; exit 1; fi
+p=$(present | tr '\n' ' ')
+[ -n "$p" ] && DEBIAN_FRONTEND=noninteractive apt-get purge -y -q $p
+update-initramfs -u -k all
+command -v update-grub >/dev/null && update-grub || true
+echo "finished: removed ${p:-nothing}"

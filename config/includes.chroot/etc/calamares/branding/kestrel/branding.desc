@@ -1,7 +1,7 @@
 ---
 # Kestrel OS installer branding (D-25). Images rendered by tools/render-branding.py.
 componentName:   kestrel
-welcomeStyleCalamares: true
+welcomeStyleCalamares: false   # QA-018: "Welcome to the Kestrel OS installer", not the upstream tool name
 welcomeExpandingLogo: true
 windowExpanding: normal
 windowSize: 800px,580px

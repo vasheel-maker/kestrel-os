@@ -1,0 +1,7 @@
+[Desktop Entry]
+# Kestrel OS: hides the menu entry of the same name (QA-009: no mail program is installed, so this was a dead end).
+# Hidden=true marks the entry as deleted for menus; exo-open --launch MailReader still works.
+Type=Application
+Name=Mail Reader
+Exec=exo-open --launch MailReader
+Hidden=true
