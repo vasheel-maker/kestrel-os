@@ -1,0 +1,16 @@
+SW-01	software	PASS	GUI	Software opens; window fits a 1366x768 screen; search finds an app | geometry 1200x741 at 166,27 (fits=True); search result 'Mines' (24s)
+SW-02	software	ERROR	GUI	Install an app from Software (Mines) with the password dialog | automation: no accessible push button /^Install$/ in /gnome-software|Software/
+SW-03	software	FAIL	GUI	Remove the app from Software (Uninstall, confirm, password) | precondition: gnome-mines not installed (SW-02)
+SW-04	software	FAIL	GUI	Updates page opens and lists updates or says the system is up to date | Updates page shows neither updates nor an up-to-date message
+SW-05	software	PASS	GUI	Offline: Software explains there is no internet; recovers when the network returns | offline: cached catalogue shown, no error; search works again after reconnecting (81s)
+UP-01	updates	FAIL	CLI	Kestrel's own update channel is configured, signed and reachable | sources=[] keys=[] policy=(no candidate)
+UP-02	updates	PASS	CLI	Debian updates: package lists refresh and unattended-upgrades is enabled | apt update ok; APT::Periodic::Update-Package-Lists "1";; APT::Periodic::Unattended-Upgrade "1";; timers ['enabled', 'enabled']; 0 upgradable (3s)
+CH-01	chrome	ERROR	GUI	First use: Chrome is offered, installed after the password, and opens | automation: no window matching /^Authenticate$|Authentication/ within 60s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~', 'Google Chrome and ChromeOS additional terms of service']
+CH-02	chrome	ERROR	GUI	First-run screens can be completed; a normal browser window results | automation: no window matching /Google Chrome$|- Google Chrome/ within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~', 'Google Chrome and ChromeOS additional terms of service']
+CH-03	chrome	ERROR	GUI	JavaScript, fetch() and localStorage work (local test page) | automation: no window matching /Google Chrome$|- Google Chrome/ within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-04	chrome	ERROR	GUI	Real web pages load over HTTPS (example.com, wikipedia.org) | automation: no window matching /Google Chrome$|- Google Chrome/ within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-05	chrome	ERROR	GUI	Tabs: new tab, switch, close | automation: no window matching /Google Chrome$|- Google Chrome/ within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-06	chrome	ERROR	GUI	Download a file: it lands in Downloads, complete | automation: no window matching /Google Chrome$|- Google Chrome/ within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-07	chrome	ERROR	GUI	Bookmark, per-site zoom, history: saved in the profile after closing Chrome | automation: no window matching /Google Chrome$|- Google Chrome/ within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-08	chrome	ERROR	GUI	Media: a WebM video plays in a page; settings page opens | automation: no window matching /Google Chrome$|- Google Chrome/ within 60s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~', 'Google Chrome and ChromeOS additional terms of service']
+CH-09	chrome	ERROR	GUI + measurement	Responsiveness and memory: 5 tabs (local and real pages) | automation: no window matching /Google Chrome$|- Google Chrome/ within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
