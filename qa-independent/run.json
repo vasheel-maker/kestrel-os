@@ -1,35 +1,24 @@
 {
-  "iso_tag": "v0.2.0-rc-70e5e26",
-  "static": true,
+  "iso_tag": "v0.1.9-pre-9d69356",
+  "static": false,
   "vms": [
     {
       "mem": 4096,
       "firmware": "uefi",
       "res": "1366x768",
       "net": "on",
-      "name": "rc-func-live",
+      "name": "base-func-live-final",
       "steps": "func-live.txt",
       "disk": "none",
       "gb": 0,
       "minutes": 200
     },
     {
-      "mem": 4096,
-      "firmware": "uefi",
-      "res": "1366x768",
-      "net": "on",
-      "name": "rc-func-installed",
-      "steps": "install-functional.txt",
-      "disk": "blank",
-      "gb": 29,
-      "minutes": 330
-    },
-    {
       "mem": 6144,
       "firmware": "uefi",
       "res": "1366x768",
       "net": "on",
-      "name": "rc-usb-creator",
+      "name": "base-usb-creator-final",
       "steps": "usb-creator-live.txt",
       "disk": "none",
       "gb": 0,
@@ -39,48 +28,14 @@
     },
     {
       "mem": 4096,
-      "firmware": "bios",
-      "res": "1366x768",
-      "net": "on",
-      "name": "rc-inst-bios",
-      "steps": "install-quick.txt",
-      "disk": "blank",
-      "gb": 29,
-      "minutes": 120
-    },
-    {
-      "mem": 4096,
       "firmware": "uefi",
       "res": "1366x768",
       "net": "on",
-      "name": "rc-interrupted-detect",
+      "name": "base-interrupted-detect",
       "steps": "install-interrupted-detect.txt",
       "disk": "blank",
       "gb": 29,
       "minutes": 150
-    },
-    {
-      "mem": 4096,
-      "firmware": "uefi",
-      "res": "1366x768",
-      "net": "on",
-      "name": "rc-inst-encrypted",
-      "steps": "install-encrypted.txt",
-      "disk": "blank",
-      "gb": 29,
-      "minutes": 120
-    },
-    {
-      "mem": 4096,
-      "firmware": "uefi",
-      "res": "1366x768",
-      "net": "on",
-      "name": "rc-inst-deep",
-      "steps": "install-deep.txt",
-      "disk": "blank",
-      "gb": 29,
-      "minutes": 320,
-      "pcap": true
     }
   ]
 }
