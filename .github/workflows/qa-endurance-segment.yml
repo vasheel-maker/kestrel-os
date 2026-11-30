@@ -5,6 +5,9 @@
 # The guest counts endurance time in its own running time, so the time the
 # VM spent suspended between jobs is NOT counted. Segments are reported as
 # segments, never as one continuous run.
+# Display: standard VGA at 1280x800. virtio-vga at 1366x768 (used elsewhere)
+# did not survive suspend/resume in the smoke test (blank display; the guest's
+# endurance log stopped); standard VGA cannot drive a 1366-wide mode.
 name: qa-endurance-segment
 on:
   workflow_call:
@@ -50,7 +53,7 @@ jobs:
         env: { QA_CFG: "${{ inputs.name }}", QA_SEG_SECS: "${{ inputs.seg_secs }}" }
         run: |
           ls -la work; cat qemu-version.txt
-          a=(--iso iso/*.iso --qa-disk work/qa.img --usb work/stick.img --mem 4096 --firmware uefi --res 1366x768 \
+          a=(--iso iso/*.iso --qa-disk work/qa.img --usb work/stick.img --mem 4096 --firmware uefi --res 1280x800 --vga std \
              --net on --disk work/disk.qcow2 --vars work/vars.fd --out "evidence/${{ inputs.name }}-seg${{ inputs.n }}/screens")
           if [ "${{ inputs.n }}" = 1 ]; then a+=(--steps qa-independent/steps/endurance-seg1.txt)
           else a+=(--boot resume --incoming work/state.gz --steps qa-independent/steps/endurance-resume.txt); rm -f work/state.gz.next; fi

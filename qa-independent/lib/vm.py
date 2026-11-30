@@ -99,7 +99,7 @@ class VM:
         cmd = ["qemu-system-x86_64", "-accel", "kvm" if os.access("/dev/kvm", os.W_OK) else "tcg",
                "-m", str(a.mem), "-smp", "2", "-cpu", a.cpu,
                # virtio-vga: arbitrary EDID modes incl. 1366 wide (std VGA needs width % 8 == 0)
-               "-device", "virtio-vga,edid=on,xres=%d,yres=%d" % (self.w, self.h),
+               "-device", ("virtio-vga,edid=on,xres=%d,yres=%d" if a.vga == "virtio" else "VGA,edid=on,xres=%d,yres=%d") % (self.w, self.h),
                "-display", "none", "-qmp", "unix:%s,server,nowait" % self.sock,
                "-device", "qemu-xhci,id=xhci", "-device", "usb-tablet",
                "-audiodev", "none,id=snd0", "-device", "intel-hda", "-device", "hda-duplex,audiodev=snd0",
@@ -415,6 +415,8 @@ def main():
     p.add_argument("--boot", default="cdrom", choices=["cdrom", "disk", "usb", "resume"])
     p.add_argument("--incoming", help="state file written by the suspend step (with --boot resume)")
     p.add_argument("--vars", help="persistent UEFI variables file (kept across suspend/resume)")
+    p.add_argument("--vga", default="virtio", choices=["virtio", "std"],
+                   help="std: standard VGA, whose state survives suspend/resume (virtio-gpu's did not: blank display, X stalled)")
     p.add_argument("--boot-usb", help="stick image to boot from with --boot usb")
     p.add_argument("--usb2", help="second (blank) USB stick image, e.g. for the USB Creator")
     p.add_argument("--mem", type=int, default=4096)

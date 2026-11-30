@@ -5,7 +5,7 @@ key ret
 wait 140
 shot live-desktop
 expect-alive live boot
-click 467 744
+click 424 776
 wait 40
 shot installer-welcome
 key alt-n
@@ -17,7 +17,7 @@ shot installer-keyboard
 key alt-n
 wait 10
 shot installer-partitions
-click 355 198
+click 316 214
 wait 4
 shot partitions-erase
 key alt-n
@@ -35,7 +35,7 @@ shot users-filled
 key alt-n
 wait 5
 shot summary
-click 1050 698
+click 1011 714
 wait 15
 shot installing-start
 expect-alive installing
@@ -63,7 +63,7 @@ wait 300
 key shift
 wait 2
 shot install-finished
-click 1050 698
+click 1011 714
 wait 25
 boot-disk
 wait 20

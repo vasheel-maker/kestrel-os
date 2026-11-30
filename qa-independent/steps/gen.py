@@ -199,7 +199,21 @@ wait 60
 shot endurance-started
 """ % PW
 SEGMENT = "segment out/{{CFG}}/endurance/DONE {{SEG_SECS}} work/state.gz\n"
-write("endurance-seg1.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS + INSTALL + LOGIN + ENDURANCE_START + SEGMENT)
+def to1280(text):
+    """The same steps for a 1280x800 screen (standard VGA in the endurance
+    chain): installer window shifted by (-39, +16), dock re-centred."""
+    out = []
+    for line in text.splitlines():
+        p = line.split()
+        if len(p) == 3 and p[0] in ("click", "dclick", "move"):
+            x, y = int(p[1]), int(p[2])
+            x, y = (x - 43, 776) if y == DOCK_Y else (x - 39, y + 16)
+            line = "%s %d %d" % (p[0], x, y)
+        out.append(line)
+    return "\n".join(out) + "\n"
+
+
+write("endurance-seg1.txt", to1280(LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS + INSTALL + LOGIN + ENDURANCE_START + SEGMENT))
 write("endurance-resume.txt", "note resumed from the previous segment's saved state\nwait 20\nshot resumed\n" + SEGMENT)
 
 write("install-deep.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS + INSTALL + LOGIN
