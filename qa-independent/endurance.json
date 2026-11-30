@@ -1,9 +1,9 @@
 {
-  "comment": "8 hours of guest running time on the release candidate, in segments (VM suspended between GitHub jobs; standard VGA 1280x800).",
+  "comment": "24 hours of guest running time on the release candidate, in segments (VM suspended between GitHub jobs; standard VGA 1280x800).",
   "iso_tag": "v0.2.0-rc-de051b0",
-  "name": "rc2-endurance-8h",
-  "hours": 8.0,
-  "max_segments": 3,
+  "name": "rc2-endurance-24h",
+  "hours": 24.0,
+  "max_segments": 6,
   "seg1_secs": 16200,
   "seg_secs": 18000
 }
