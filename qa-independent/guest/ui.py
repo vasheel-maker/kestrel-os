@@ -138,7 +138,14 @@ def key(*combos, delay=0.25):
 
 
 def type_text(text, delay_ms=25):
-    sh(["xdotool", "type", "--clearmodifiers", "--delay", str(delay_ms), text], timeout=120)
+    """Type text; a newline is pressed as the Return key (xdotool types it as a
+    line-feed character, which spreadsheets and dialogs ignore)."""
+    parts = text.split("\n")
+    for i, part in enumerate(parts):
+        if part:
+            sh(["xdotool", "type", "--clearmodifiers", "--delay", str(delay_ms), part], timeout=120)
+        if i < len(parts) - 1:
+            key("Return", delay=0.15)
     pump(0.3)
 
 

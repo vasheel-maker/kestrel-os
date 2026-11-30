@@ -89,6 +89,25 @@ def zip_xml(path, member):
         return z.read(member).decode("utf-8", "replace")
 
 
+def open_office(path, title_re, timeout=90):
+    """Double-click equivalent; if another application opens the file, that is a
+    product failure (wrong default application), not an automation error."""
+    before = {x.get_xid() for x in ui.windows()}
+    ui.open_path(path)
+    end = time.time() + timeout
+    while time.time() < end:
+        for x in ui.windows():
+            if x.get_xid() in before:
+                continue
+            t = x.get_name() or ""
+            if re.search(title_re, t):
+                ui.pump(0.5); return x
+            if re.search(r"xarchiver|Mousepad|Ristretto|Atril", t, re.I):
+                raise Fail("%s opened in the wrong application: '%s'" % (os.path.basename(path), t))
+        ui.pump(0.5)
+    raise UIError("no window /%s/ within %ss" % (title_re, timeout))
+
+
 def lo_close_discard(win):
     ui.activate(win)
     win.close(int(time.time()))
@@ -167,7 +186,7 @@ def _():
 def _():
     src = os.path.join(W, "wr05.docx"); shutil.copy(os.path.join(MEDIA, "sample.docx"), src)
     ui.kill_app("soffice.bin")
-    w = ui.open_with_default(src, r"wr05.docx [-—] LibreOffice Writer", 90)
+    w = open_office(src, r"wr05.docx [-—] LibreOffice Writer", 90)
     dismiss(r"Tip of the Day")
     ui.activate(w); ui.key("ctrl+Home"); ui.type_text("EditedInKestrel ")
     ui.key("ctrl+s")
@@ -262,9 +281,7 @@ def _():
 def _():
     src = os.path.join(W, "ca04.csv"); shutil.copy(os.path.join(MEDIA, "sample.csv"), src)
     ui.kill_app("soffice.bin")
-    before = {x.get_xid() for x in ui.windows()}
-    ui.open_path(src)
-    ui.wait_window(r"Text Import", 60, exclude=before); ui.shot("calc-text-import"); ui.key("Return")
+    open_office(src, r"Text Import", 60); ui.shot("calc-text-import"); ui.key("Return")
     w = ui.wait_window(r"ca04.csv [-—] LibreOffice Calc", 30)
     calc_goto("B2"); v = copy_selection().strip()
     check(v == "Port Louis", "B2 = %r" % v)
@@ -286,7 +303,7 @@ def _():
 def _():
     src = os.path.join(W, "ca05.xlsx"); shutil.copy(os.path.join(MEDIA, "sample.xlsx"), src)
     ui.kill_app("soffice.bin")
-    w = ui.open_with_default(src, r"ca05.xlsx [-—] LibreOffice Calc", 90)
+    w = open_office(src, r"ca05.xlsx [-—] LibreOffice Calc", 90)
     dismiss(r"Tip of the Day")
     calc_goto("A2"); v = copy_selection().strip()
     check(v == "42", "A2 = %r" % v)
@@ -373,11 +390,11 @@ def _():
     ui.menu(r"thunar", "File"); ui.menu(r"thunar", "Create Document"); ui.menu(r"thunar", "Empty File")
     ui.wait_window(r"New Empty File|Create Document", 10); ui.key("ctrl+a"); ui.type_text("note.txt"); ui.key("Return"); ui.pump(1)
     check(os.path.exists(os.path.join(base, "note.txt")), "file not created")
-    ui.activate(w); ui.key("ctrl+l"); ui.type_text(base + "/note.txt"); ui.key("Return"); ui.pump(1)
-    w = ui.wait_window(r"thunar$|%s" % os.path.basename(base), 5); ui.activate(w)
+    ui.activate(w); ui.key("Escape"); ui.type_text("note"); ui.pump(0.8); ui.key("Escape"); ui.pump(0.5)  # type-ahead selects note.txt only
     ui.key("F2"); ui.wait_window(r"Rename", 10); ui.key("ctrl+a"); ui.type_text("renamed.txt"); ui.key("Return"); ui.pump(1)
     check(os.path.exists(os.path.join(base, "renamed.txt")), "rename failed")
-    ui.key("ctrl+c"); ui.key("ctrl+l"); ui.type_text(os.path.join(base, "Dossier été") + "\n"); ui.pump(1); ui.key("ctrl+v"); ui.pump(2)
+    ui.type_text("renamed"); ui.pump(0.8); ui.key("Escape"); ui.key("ctrl+c")
+    ui.key("ctrl+l"); ui.type_text(os.path.join(base, "Dossier été") + "\n"); ui.pump(1.5); ui.key("Escape"); ui.key("ctrl+v"); ui.pump(2)
     check(os.path.exists(os.path.join(base, "Dossier été", "renamed.txt")), "paste failed")
     ui.shot("thunar-pasted")
     ui.key("ctrl+a"); ui.key("Delete"); ui.pump(2)
@@ -427,9 +444,13 @@ def _():
 @test("TH-03", "thunar", "Set default application via Open With, verify association")
 def _():
     p = os.path.join(W, "assoc.md"); open(p, "w").write("# md\n")
-    w = thunar_at(W); ui.key("ctrl+l"); ui.type_text(p + "\n"); ui.pump(1)
-    ui.atspi_do(ui.atspi_find(r"thunar", "menu", r"^File$", 5))
-    ui.atspi_do(ui.atspi_find(r"thunar", "menu item", r"Open With Other|Other Application", 5))
+    w = thunar_at(W); ui.key("Escape"); ui.type_text("assoc"); ui.pump(0.8); ui.key("Escape")
+    ui.key("shift+F10"); ui.pump(1); ui.shot("thunar-context-menu")
+    try:
+        ui.atspi_do(ui.atspi_find(r"thunar", "menu", r"^Open With$", 3, showing=True)); ui.pump(0.8)
+    except UIError:
+        pass
+    ui.atspi_do(ui.atspi_find(r"thunar", "menu item", r"Open With Other|Other Application", 5, showing=True))
     d = ui.wait_window(r"Open With|Open \S+ with", 10); ui.shot("thunar-open-with")
     ui.activate(d); ui.key("Escape"); w.close(int(time.time()))
     return "Open With chooser opens for .md files"
@@ -441,13 +462,17 @@ def _():
         raise Fail("no QA USB stick attached in this configuration")
     w = thunar_at(HOME)
     item = ui.atspi_find(r"thunar", None, r"QASTICK", 10, showing=True)
-    ui.click_node(item); ui.pump(5)
-    mp = ui.sh("lsblk -nro LABEL,MOUNTPOINT | awk '$1==\"QASTICK\"{print $2}'").stdout.strip()
+    ui.click_node(item); ui.pump(8)
+    mounted = lambda: ui.sh("findmnt -rno TARGET -S LABEL=QASTICK").stdout.strip()
+    how = "click"
+    if not mounted():
+        ui.key("Return"); ui.pump(8); how = "click, then Enter"
+    mp = mounted()
     ui.shot("thunar-usb")
     check(mp, "not mounted")
     w.close(int(time.time()))
     ui.sh(["udisksctl", "unmount", "-b", "/dev/disk/by-label/QASTICK", "--no-user-interaction"])
-    return "stick listed and mounted at %s by clicking it" % mp
+    return "stick listed and mounted at %s (%s)" % (mp, how)
 
 
 @test("TH-05", "thunar", "Create an archive from Thunar (Create Archive...) with Xarchiver", method="GUI integration")
@@ -458,8 +483,8 @@ def _():
     w = thunar_at(W); ui.key("ctrl+l"); ui.type_text(base + "\n"); ui.pump(1)
     ui.key("ctrl+l"); ui.type_text(W + "\n"); ui.pump(1.5)
     ui.type_text("toarchive"); ui.pump(1)      # type-ahead selects the folder
-    ui.atspi_do(ui.atspi_find(r"thunar", "menu", r"^File$", 5))
-    ui.atspi_do(ui.atspi_find(r"thunar", "menu item", r"Create Archive|Compress", 5))
+    ui.key("Escape"); ui.key("shift+F10"); ui.pump(1); ui.shot("thunar-context-menu-archive")
+    ui.atspi_do(ui.atspi_find(r"thunar", "menu item", r"Create Archive|Compress", 5, showing=True))
     d = ui.wait_window(r"Create a new archive|Create new archive|Xarchiver", 15); ui.shot("thunar-create-archive")
     ui.key("Return"); ui.pump(4)
     arch = [f for f in os.listdir(W) if f.startswith("toarchive.")]
@@ -492,7 +517,8 @@ def _():
     w = ui.wait_window(r"VLC", 30); ui.pump(3); ui.activate(w)
     s = vlc_status(); check(s["state"] == "playing", "not playing: %s" % s["state"])
     ui.shot("vlc-playing")
-    vw = ui.find_window(r"VLC media player"); ui.activate(vw); ui.click_node if False else None
+    vw = ui.find_window(r"VLC media player"); ui.activate(vw)
+    gx, gy, gw, gh = ui.geometry(vw); ui.click(gx + gw // 2, gy + gh // 3); ui.pump(0.8)
     ui.key("space"); ui.pump(1.5); s = vlc_status(); check(s["state"] == "paused", "pause: %s" % s["state"])
     ui.key("space"); ui.pump(1)
     t0 = vlc_status()["time"]; ui.key("Right"); ui.pump(1); t1 = vlc_status()["time"]
@@ -580,7 +606,11 @@ def _():
 # ------------------------------------------------------------------ Xarchiver
 def xa_extract(arch, dest, password=None):
     ui.kill_app("xarchiver")
-    w = ui.open_with_default(arch, r"Xarchiver|%s" % re.escape(os.path.basename(arch)), 30); ui.activate(w)
+    w = ui.open_with_default(arch, r"Xarchiver|xarchiver|%s" % re.escape(os.path.basename(arch)), 30)
+    try:
+        ui.activate(w)
+    except Exception:  # noqa: BLE001
+        pass
     ui.key("ctrl+e"); ui.wait_window(r"Extract", 10)
     pathf = ui.atspi_find(r"xarchiver", "text", None, 5)
     ui.key("ctrl+a") if False else None
@@ -589,7 +619,11 @@ def xa_extract(arch, dest, password=None):
         Atspi.EditableText.set_text_contents(pathf, dest)
     except Exception:  # noqa: BLE001
         pass
-    ui.atspi_do(ui.atspi_find(r"xarchiver", "push button", r"^Extract$|^OK$", 5)); ui.pump(2)
+    try:
+        ui.atspi_do(ui.atspi_find(r"xarchiver", "push button", r"^_?Extract$|^_?OK$", 5, showing=True))
+    except UIError:
+        ui.key("Return")
+    ui.pump(2)
     if password is not None:
         ui.wait_window(r"password|Password", 10); ui.type_text(password); ui.key("Return"); ui.pump(3)
     return w
@@ -706,7 +740,7 @@ def _():
     ui.kill_app("galculator")
     w = ui.launch("galculator", title_re=r"[Gg]alculator", timeout=20); ui.activate(w)
     ui.type_text("12+30="); r1 = copy_selection().strip()
-    ui.key("Escape"); ui.type_text("144"); ui.atspi_do(ui.atspi_find(r"galculator", "push button", r"^sqrt$", 5)); ui.pump(0.5)
+    ui.key("Escape"); ui.type_text("144"); ui.atspi_do(ui.atspi_find(r"galculator", "push button", r"sqrt|√", 5)); ui.pump(0.5)
     r2 = copy_selection().strip()
     ui.key("Escape"); ui.type_text("1/0="); r3 = copy_selection().strip()
     ui.shot("galculator")
@@ -805,17 +839,18 @@ def _():
 
 @test("DE-07", "desktop", "Power menu: power dialog offers Log Out/Restart/Shut Down/Suspend; Cancel keeps the session")
 def _():
-    ui.sh("xfce4-session-logout &", timeout=5) if False else subprocess.Popen(["xfce4-session-logout"])
-    d = ui.wait_window(r"Log out|Log Out|xfce4-session-logout|^$", 15); ui.shot("power-dialog")
-    names = [n for n in ("Log Out", "Restart", "Shut Down", "Suspend") if ui.atspi_find(r"xfce4-session-logout", "push button", r"^%s$" % n, 3)]
-    ui.atspi_do(ui.atspi_find(r"xfce4-session-logout", "push button", r"^Cancel$", 3)); ui.pump(1)
-    check(len(names) == 4 and ui.wait_gone(d, 5), "buttons %s" % names)
-    return "dialog with %s; Cancel closed it" % names
+    ui.spawn(["xfce4-session-logout"])
+    ui.atspi_find(r"xfce4-session-logout", "push button", r"Log Out", 15, showing=True); ui.pump(1); ui.shot("power-dialog")
+    names = [n for n in ("Log Out", "Restart", "Shut Down", "Suspend") if ui.atspi_all(r"xfce4-session-logout", "push button", r"^_?%s$" % n)]
+    ui.atspi_do(ui.atspi_find(r"xfce4-session-logout", "push button", r"^_?Cancel$", 5, showing=True)); ui.pump(2)
+    gone = not ui.sh("pgrep -x xfce4-session-logout").stdout.strip()
+    check(len(names) == 4 and gone, "buttons %s; dialog closed after Cancel: %s" % (names, gone))
+    return "dialog with %s; Cancel closed it, session kept" % names
 
 
 @test("DE-08", "desktop", "Screenshot tool saves a PNG")
 def _():
-    ui.spawn(["xfce4-screenshooter", "-f", "-s", W]); ui.pump(6)
+    ui.spawn(["xfce4-screenshooter", "-f", "-s", os.path.join(W, "Screenshot-qa.png")]); ui.pump(8)
     pngs = glob.glob(os.path.join(W, "Screenshot*.png"))
     check(pngs, "no screenshot saved")
     return "saved %s" % os.path.basename(pngs[0])
