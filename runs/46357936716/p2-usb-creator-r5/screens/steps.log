@@ -1,0 +1,36 @@
+05:15:54 start (cdrom): qemu-system-x86_64 -accel kvm -m 6144 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/p2-usb-creator-r5/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/p2-usb-creator-r5/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick -drive if=none,id=stick2,format=raw,file=work/blank-usb.img -device usb-storage,bus=xhci.0,drive=stick2,removable=on
+05:15:56 step: wait 12
+05:16:08 step: shot boot-menu
+05:16:08 step: key ret
+05:16:08 step: wait 140
+05:18:28 step: shot live-desktop
+05:18:28 step: expect-alive live boot
+05:18:28 step: key ctrl-alt-t
+05:18:29 step: wait 8
+05:18:37 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh func-usbcreator || { lsblk; sudo blkid; }'
+05:18:43 step: key ret
+05:18:43 step: waitqa out/p2-usb-creator-r5/func-usbcreator/progress.txt 300
+05:18:43 qa marker out/p2-usb-creator-r5/func-usbcreator/progress.txt after 0s
+05:18:43 step: gshot uc-started
+05:18:44 gshot uc-started at 1796015924.977
+05:18:44 step: waitqa out/p2-usb-creator-r5/func-usbcreator/DONE 7200
+05:19:54 qa marker out/p2-usb-creator-r5/func-usbcreator/DONE after 70s
+05:19:54 step: gshot uc-finished
+05:19:56 gshot uc-finished at 1796015996.622
+05:19:56 step: note now start the VM from the stick the USB Creator wrote (no CD attached)
+05:19:56 step: boot-usb 
+05:19:57 start (usb): qemu-system-x86_64 -accel kvm -m 6144 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/p2-usb-creator-r5/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/p2-usb-creator-r5/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive if=none,id=bootstick,format=raw,file=work/blank-usb.img -device usb-storage,bus=xhci.0,drive=bootstick,bootindex=0 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync
+05:19:58 step: wait 12
+05:20:10 step: shot usbstick-boot-menu
+05:20:10 step: key ret
+05:20:10 step: wait 150
+05:22:40 step: shot usbstick-live-desktop
+05:22:40 step: expect-alive booted from written stick
+05:22:40 step: key ctrl-alt-t
+05:22:40 step: wait 8
+05:22:48 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh usbboot'
+05:22:52 step: key ret
+05:22:52 step: waitqa out/p2-usb-creator-r5/usbboot/DONE 300
+05:27:52 FAIL: QA marker out/p2-usb-creator-r5/usbboot/DONE not written within 300s
+05:27:52 step: gshot usbstick-probe
+05:27:54 gshot usbstick-probe at 1796016474.582
