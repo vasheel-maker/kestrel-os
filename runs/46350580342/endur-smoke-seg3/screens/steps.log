@@ -1,0 +1,6 @@
+06:04:14 start (resume): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/endur-smoke-seg3/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick -incoming exec:gzip -dc work/state.gz
+06:04:19 resume: cont -> {'return': {}}
+06:04:19 step: note resumed from the previous segment's saved state
+06:04:19 step: wait 20
+06:04:39 step: shot resumed
+06:04:39 step: segment out/endur-smoke/endurance/DONE 2400 work/state.gz
