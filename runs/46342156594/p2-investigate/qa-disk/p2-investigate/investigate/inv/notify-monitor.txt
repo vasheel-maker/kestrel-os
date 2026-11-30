@@ -1,0 +1,49 @@
+signal time=1796006705.679717 sender=org.freedesktop.DBus -> destination=:1.73 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.73"
+signal time=1796006705.679743 sender=org.freedesktop.DBus -> destination=:1.73 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.73"
+method call time=1796006706.694430 sender=:1.74 -> destination=:1.36 serial=7 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=GetServerInformation
+method call time=1796006706.695022 sender=:1.74 -> destination=:1.36 serial=8 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=GetServerInformation
+method call time=1796006706.695552 sender=:1.74 -> destination=:1.36 serial=9 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=Notify
+   string "notify-send"
+   uint32 0
+   string "rotation-allowed-symbolic"
+   string "Kestrel"
+   string "Screen rotation locked"
+   array [
+   ]
+   array [
+      dict entry(
+         string "urgency"
+         variant             byte 1
+      )
+      dict entry(
+         string "sender-pid"
+         variant             int64 2207
+      )
+   ]
+   int32 2000
+method call time=1796006708.656198 sender=:1.75 -> destination=:1.36 serial=7 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=GetServerInformation
+method call time=1796006708.656576 sender=:1.75 -> destination=:1.36 serial=8 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=GetServerInformation
+method call time=1796006708.656944 sender=:1.75 -> destination=:1.36 serial=9 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=Notify
+   string "notify-send"
+   uint32 0
+   string "rotation-allowed-symbolic"
+   string "Kestrel"
+   string "Screen rotation unlocked"
+   array [
+   ]
+   array [
+      dict entry(
+         string "urgency"
+         variant             byte 1
+      )
+      dict entry(
+         string "sender-pid"
+         variant             int64 2219
+      )
+   ]
+   int32 2000
+signal time=1796006708.760558 sender=:1.36 -> destination=(null destination) serial=60 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=NotificationClosed
+   uint32 2
+   uint32 1

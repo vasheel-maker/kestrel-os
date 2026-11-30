@@ -1,0 +1,56 @@
+$ bash -c apt-cache rdepends --installed avahi-daemon; systemctl is-enabled avahi-daemon.service avahi-daemon.socket; systemctl status avahi-daemon --no-pager | head -5
+avahi-daemon
+Reverse Depends:
+  flatpak
+  cups-ipp-utils
+  cups-daemon
+  cups-core-drivers
+  cups
+  ipp-usb
+  flatpak
+  cups-ipp-utils
+  cups-daemon
+  cups-core-drivers
+  cups
+enabled
+enabled
+● avahi-daemon.service - Avahi mDNS/DNS-SD Stack
+     Loaded: loaded (/usr/lib/systemd/system/avahi-daemon.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-11-30 02:42:20 UTC; 3min 46s ago
+ Invocation: df3336d7e4ed416e84f6140557e0ca5e
+TriggeredBy: ● avahi-daemon.socket
+[exit 0]
+
+$ bash -c aptitude why avahi-daemon 2>/dev/null || apt-cache rdepends --installed --recurse avahi-daemon | head -30
+avahi-daemon
+Reverse Depends:
+  flatpak
+  cups-ipp-utils
+  cups-daemon
+  cups-core-drivers
+  cups
+  ipp-usb
+  flatpak
+  cups-ipp-utils
+  cups-daemon
+  cups-core-drivers
+  cups
+flatpak
+Reverse Depends:
+  gnome-software-plugin-flatpak
+cups-ipp-utils
+Reverse Depends:
+ |cups-filters-core-drivers
+cups-daemon
+Reverse Depends:
+  cups
+  cups-core-drivers
+  cups
+  cups-core-drivers
+cups-core-drivers
+Reverse Depends:
+  cups
+  cups
+cups
+[exit 0]
+

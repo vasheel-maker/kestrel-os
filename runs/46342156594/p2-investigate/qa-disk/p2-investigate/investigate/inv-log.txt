@@ -1,0 +1,4 @@
+/mnt/investigate.sh: line 26: xdotool: command not found
+/mnt/investigate.sh: line 32: xdotool: command not found
+/mnt/investigate.sh: line 35: xdotool: command not found
+/mnt/investigate.sh: line 36: xdotool: command not found

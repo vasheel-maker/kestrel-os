@@ -1,0 +1,60 @@
+$ gsettings list-recursively org.gnome.software
+org.gnome.software allow-updates true
+org.gnome.software check-timestamp int64 0
+org.gnome.software compatible-projects ['GNOME', 'KDE', 'XFCE']
+org.gnome.software download-updates true
+org.gnome.software download-updates-notify true
+org.gnome.software enable-repos-dialog true
+org.gnome.software external-appstream-system-wide false
+org.gnome.software external-appstream-urls @as []
+org.gnome.software filter-default-branch true
+org.gnome.software first-run true
+org.gnome.software flatpak-purge-timestamp int64 0
+org.gnome.software free-repos ['debian-*-main']
+org.gnome.software free-repos-url 'https://www.debian.org/social_contract#guidelines'
+org.gnome.software install-bundles-system-wide true
+org.gnome.software install-timestamp int64 0
+org.gnome.software installed-page-show-size true
+org.gnome.software nonfree-software-uri 'https://en.wikipedia.org/wiki/Proprietary_software'
+org.gnome.software official-repos ['debian-*']
+org.gnome.software packagekit-historical-updates-timestamp uint64 0
+org.gnome.software packaging-format-preference ['']
+org.gnome.software prompt-for-nonfree true
+org.gnome.software refresh-when-metered false
+org.gnome.software required-repos @as []
+org.gnome.software review-karma-required 0
+org.gnome.software review-server 'https://odrs.gnome.org/1.0/reviews/api'
+org.gnome.software screenshot-cache-age-maximum uint32 2592000
+org.gnome.software security-timestamp int64 0
+org.gnome.software show-nonfree-ui true
+org.gnome.software show-only-free-apps false
+org.gnome.software show-only-verified-apps false
+org.gnome.software show-ratings false
+org.gnome.software show-upgrade-prerelease false
+org.gnome.software update-notification-timestamp int64 0
+org.gnome.software upgrade-notification-timestamp int64 0
+org.gnome.software.auth account-id ''
+[exit 0]
+
+$ bash -c ls -la ~/.config/gnome-software ~/.local/share/gnome-software 2>&1; dpkg -l gnome-software | tail -1
+ls: cannot access '/home/kestrel/.config/gnome-software': No such file or directory
+ls: cannot access '/home/kestrel/.local/share/gnome-software': No such file or directory
+ii  gnome-software 48.3-2       amd64        Software Center for GNOME
+[exit 0]
+
+$ xprop -id  WM_NORMAL_HINTS _NET_WM_STATE _GTK_FRAME_EXTENTS WM_CLASS
+timeout: failed to run command ‘xprop’: No such file or directory
+[exit 127]
+
+$ xwininfo -id 
+timeout: failed to run command ‘xwininfo’: No such file or directory
+[exit 127]
+
+$ xprop -root _NET_WORKAREA
+timeout: failed to run command ‘xprop’: No such file or directory
+[exit 127]
+
+$ xwininfo -id 
+timeout: failed to run command ‘xwininfo’: No such file or directory
+[exit 127]
+
