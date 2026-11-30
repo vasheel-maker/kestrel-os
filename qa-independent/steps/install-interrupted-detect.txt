@@ -5,6 +5,14 @@ key ret
 wait 140
 shot live-desktop
 expect-alive live boot
+key ctrl-alt-t
+wait 8
+type sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh watchinstall
+key ret
+waitqa out/{{CFG}}/watchinstall/progress.txt 120
+type exit
+key ret
+wait 3
 click 467 744
 wait 40
 shot installer-welcome
@@ -36,10 +44,12 @@ key alt-n
 wait 5
 shot summary
 click 1050 698
-wait 75
-shot interrupted-at-75s
+wait 10
+shot installing
+waitqa out/{{CFG}}/watchinstall/at-packages 2400
+shot at-package-step
 kill
-note power cut during installation
+note power cut at the installer's package step (after the bootloader)
 start-disk
 wait 20
 shot disk-boot-20s

@@ -353,7 +353,7 @@ class VM:
                             break
                         if time.time() - last > 600:
                             self.shot("waiting-%dmin" % ((time.time() - t0) // 60)); last = time.time()
-                        time.sleep(10)
+                        time.sleep(2 if "at-packages" in path else 10)
                     if self.qa_exists(path):
                         self.say("qa marker %s after %.0fs" % (path, time.time() - t0))
                     else:

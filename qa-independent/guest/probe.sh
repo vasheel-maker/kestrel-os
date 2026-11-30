@@ -46,6 +46,17 @@ bootlog() {   # root, from qa-bootlog.timer, ~100 s after each boot
     sync; umount "$MNT" 2>/dev/null
 }
 [ "$MODE" = bootlog ] && { bootlog; exit 0; }
+if [ "$MODE" = watchinstall ]; then     # live session: mark when the installer reaches its package step
+    o="$MNT/out/$CFG/watchinstall"; mkdir -p "$o"
+    setsid -f bash -c '
+        log=$HOME/.cache/calamares/session.log
+        until [ -f "$log" ]; do sleep 1; done
+        tail -n +1 -F "$log" 2>/dev/null | while IFS= read -r l; do
+            case "$l" in *[Ss]tarting\ job*) echo "$(date +%T) $l" >> "'"$o"'/jobs.txt"; sync ;; esac
+            case "$l" in *[Ss]tarting\ job*[Pp]ackage*) touch "'"$o"'/at-packages"; sync; exit 0 ;; esac
+        done' >/dev/null 2>&1 < /dev/null
+    echo started > "$o/progress.txt"; sync; exit 0
+fi
 if [ "$MODE" = usbboot ]; then          # live session started from the stick the USB Creator wrote
     o="$MNT/out/$CFG/usbboot"; mkdir -p "$o"
     { echo "cmdline: $(cat /proc/cmdline)"; echo "live medium:"; findmnt -no SOURCE,FSTYPE,LABEL /run/live/medium

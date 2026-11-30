@@ -174,8 +174,12 @@ write("install-functional.txt", FUNC_INSTALLED)
 # QA-012 regression: power cut late in the installation (Phase I: 75 s = 78%),
 # then start the half-installed system, log in and answer the new
 # "Finish installing" prompt; finally restart and check it starts cleanly.
-write("install-interrupted-detect.txt", LIVE_BOOT + OPEN_INSTALLER + ERASE_DISK + USERS
-      + "click %d %d\nwait 75\nshot interrupted-at-75s\nkill\nnote power cut during installation\n" % NEXT
+write("install-interrupted-detect.txt", LIVE_BOOT
+      + "key ctrl-alt-t\nwait 8\ntype sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh watchinstall\nkey ret\n"
+      + "waitqa out/{{CFG}}/watchinstall/progress.txt 120\ntype exit\nkey ret\nwait 3\n"
+      + OPEN_INSTALLER + ERASE_DISK + USERS
+      + "click %d %d\nwait 10\nshot installing\n" % NEXT
+      + "waitqa out/{{CFG}}/watchinstall/at-packages 2400\nshot at-package-step\nkill\nnote power cut at the installer's package step (after the bootloader)\n"
       + LOGIN.replace("boot-disk", "start-disk", 1) + "wait 20\nshot finish-install-prompt\n"
       + probe("func-interrupted", 30)
       + "key ctrl-alt-t\nwait 6\ntype sudo systemctl poweroff\nkey ret\nwait 4\ntype %s\nkey ret\nwait 60\n" % PW
