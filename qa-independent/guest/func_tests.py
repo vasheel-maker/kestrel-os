@@ -48,21 +48,31 @@ def check(cond, msg):
 LO = r"soffice|libreoffice"
 
 
+def lo_forget_recovery():
+    """Remove LibreOffice's crash-recovery list (left when a test kills it), so
+    the next start opens the document, not the Document Recovery dialog."""
+    reg = os.path.expanduser("~/.config/libreoffice/4/user/registrymodifications.xcu")
+    if os.path.exists(reg):
+        lines = open(reg, encoding="utf-8", errors="replace").read().splitlines(True)
+        open(reg, "w", encoding="utf-8").writelines(l for l in lines if "RecoveryList" not in l)
+    shutil.rmtree(os.path.expanduser("~/.config/libreoffice/4/user/backup"), ignore_errors=True)
+
+
 def lo_recovery_discard():
     """After a test kills LibreOffice, it offers Document Recovery next time."""
     w = ui.find_window(r"Document Recovery")
     if w:
         try:
-            ui.atspi_do(ui.atspi_find(LO, "push button", r"^_?Discard", 5, showing=True))
-        except UIError:
-            ui.activate(w); ui.key("Escape")
+            ui.atspi_do(ui.atspi_find(LO, "push button", r"^_?Discard", 5, showing=True)); ui.pump(1)
+            ui.atspi_do(ui.atspi_find(LO, "push button", r"^_?Yes$", 3, showing=True))
+        except Exception:  # noqa: BLE001
+            pass
         ui.pump(2)
 
 
 def lo_start(kind):
     ui.kill_app("soffice.bin"); ui.pump(1)
-    # Recovery data from a killed session would make LibreOffice open its recovery dialog first.
-    shutil.rmtree(os.path.expanduser("~/.config/libreoffice/4/user/backup"), ignore_errors=True)
+    lo_forget_recovery()
     title = {"writer": r"Untitled \d+ [-—] LibreOffice Writer", "calc": r"Untitled \d+ [-—] LibreOffice Calc"}[kind]
     ui.launch("libreoffice-" + kind)
     w = None; end = time.time() + 90
@@ -113,6 +123,7 @@ def zip_xml(path, member):
 def open_office(path, title_re, timeout=90):
     """Double-click equivalent; if another application opens the file, that is a
     product failure (wrong default application), not an automation error."""
+    ui.kill_app("soffice.bin"); lo_forget_recovery()
     before = {x.get_xid() for x in ui.windows()}
     ui.open_path(path)
     end = time.time() + timeout
@@ -328,7 +339,7 @@ def _():
     check(v == "Port Louis", "B2 = %r" % v)
     calc_goto("C3"); ui.type_text("999\n")
     ui.key("ctrl+s")
-    ui.wait_window(r"Keep current format", 15); ui.key("Return"); ui.pump(2)
+    ui.wait_window(r"Keep current format|Keep Current Format|Confirm File Format", 15); ui.key("Return"); ui.pump(2)
     try:
         ui.wait_window(r"Warning|only the active sheet", 4); ui.key("Return")
     except UIError:
@@ -349,7 +360,7 @@ def _():
     calc_goto("A2"); v = copy_selection().strip()
     check(v == "42", "A2 = %r" % v)
     calc_goto("B2"); ui.type_text("=A2*2\n")
-    ui.key("ctrl+s"); ui.wait_window(r"Keep current format", 15); ui.key("Return"); ui.pump(3)
+    ui.key("ctrl+s"); ui.wait_window(r"Keep current format|Keep Current Format|Confirm File Format", 15); ui.key("Return"); ui.pump(3)
     x = zip_xml(src, "xl/worksheets/sheet1.xml")
     check("A2*2" in x and "<v>84</v>" in x, "formula/value not saved")
     lo_close_discard(w)
@@ -833,7 +844,7 @@ def _():
 @test("DE-02", "desktop", "Dock: clicking the Writer icon opens Writer; launch pill shows then clears")
 def _():
     ui.kill_app("soffice.bin"); ui.pump(2)
-    shutil.rmtree(os.path.expanduser("~/.config/libreoffice/4/user/backup"), ignore_errors=True)
+    ui.kill_app("soffice.bin"); lo_forget_recovery()
     old_pills = set(ui.sh("pgrep -f launch-feedback.py").stdout.split())
     xs = dock_icons()
     idx = 3 if os.path.exists("/run/live") else 2          # K installer only in the live session
@@ -1037,6 +1048,35 @@ def _():
     m = ui.launch("org.xfce.mousepad", uris=[txt], title_re=r"scripts", timeout=20); ui.pump(2); ui.shot("scripts-rendered")
     m.close(int(time.time()))
     check(not bad, "no font for %s; %s" % (bad, res))
+    return "; ".join(res)
+
+
+@test("DE-14", "desktop", "Launch pill ends when the app's window appears (kestrel-launch, several apps, helper lifetime measured)", method="GUI + process timing")
+def _():
+    res, bad = [], []
+    for app, rx in (("org.xfce.mousepad", r"Mousepad"), ("galculator", r"[Gg]alculator"), ("org.xfce.ristretto", r"Image Viewer|Ristretto"),
+                    ("xfce4-taskmanager", r"Task Manager")):
+        src = None
+        for d in ("/usr/share/applications", "/usr/local/share/applications"):
+            if os.path.exists("%s/%s.desktop" % (d, app)):
+                src = "%s/%s.desktop" % (d, app)
+        if not src:
+            res.append("%s:absent" % app); continue
+        before = set(ui.sh("pgrep -f launch-feedback.py").stdout.split())
+        t0 = time.time()
+        ui.spawn(["/usr/local/bin/kestrel-launch", src])
+        w = ui.wait_window(rx, 30); tw = time.time() - t0
+        ui.pump(0.3)
+        new = set(ui.sh("pgrep -f launch-feedback.py").stdout.split()) - before
+        end = time.time() + 35
+        while time.time() < end and set(ui.sh("pgrep -f launch-feedback.py").stdout.split()) & new:
+            ui.pump(0.2)
+        th = time.time() - t0
+        res.append("%s: window %.1fs, pill gone %.1fs" % (app, tw, th))
+        if th - tw > 3:
+            bad.append(res[-1])
+        w.close(int(time.time())); ui.pump(1)
+    check(not bad, "pill outlived the window by more than 3 s: %s" % bad)
     return "; ".join(res)
 
 
