@@ -1,0 +1,7 @@
+{
+ "failures": [
+  "QA marker out/rc3-interrupted-detect-2/watchinstall/at-packages not written within 2400s",
+  "QA marker out/rc3-interrupted-detect-2/func-interrupted/progress.txt not written within 300s"
+ ],
+ "metrics": {}
+}
