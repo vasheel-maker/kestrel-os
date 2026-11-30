@@ -180,10 +180,11 @@ def _():
     ui.atspi_do(ui.atspi_find(LO, "menu item", r"^Insert Table", 8, showing=True))
     ui.wait_window(r"Insert Table", 15); ui.key("Return"); ui.pump(1.5)
     ui.activate(w); ui.pump(0.5)
+    ui.sh("xdotool keyup Control_L Control_R Shift_L Shift_R Alt_L Alt_R Super_L")
     for i, txt in enumerate(("A1cell", "B1cell", "A2cell")):
         if i:
-            ui.key("Tab")
-        ui.type_text(txt, delay_ms=60)
+            ui.sh(["xdotool", "key", "Tab"]); ui.pump(0.3)
+        ui.sh(["xdotool", "type", "--delay", "80", txt]); ui.pump(0.3)
     ui.shot("writer-table")
     p = os.path.join(W, "wr02.odt"); save_as(p, keep_format=False)
     x = zip_xml(p, "content.xml")
@@ -289,22 +290,20 @@ def _():
     return "SUM=60, AVERAGE=20, A1*A2-A3/3=190, 1/0 -> %s" % vals[3]
 
 
-@test("CA-02", "calc", "Sort ascending and AutoFilter")
+@test("CA-02", "calc", "Sort ascending and AutoFilter (result checked in the saved file)")
 def _():
     w = lo_start("calc")
     ui.type_text("Fruit\npear\napple\nfig\nkiwi\n")
     calc_goto("A2:A5")
     ui.menu(LO, "Data"); ui.menu(LO, "Sort Ascending"); ui.pump(1); ui.key("Escape"); ui.pump(0.5)
-    got = []
-    for c in ("A2", "A3", "A4", "A5"):
-        calc_goto(c); got.append(copy_selection().strip())
-    check(got == ["apple", "fig", "kiwi", "pear"], "sorted: %s" % got)
     calc_goto("A1:A5"); ui.key("ctrl+shift+l"); ui.pump(1); ui.shot("calc-autofilter")
     p = os.path.join(W, "ca02.ods"); save_as(p, keep_format=False)
     x = zip_xml(p, "content.xml")
-    check("display-filter-buttons=\"true\"" in x, "AutoFilter not stored")
+    got = re.findall(r"<text:p>([^<]*)</text:p>", x)[:5]
+    check(got == ["Fruit", "apple", "fig", "kiwi", "pear"], "column A in the file: %s" % got)
+    check('display-filter-buttons="true"' in x, "AutoFilter not stored")
     lo_close_discard(w)
-    return "sorted %s; AutoFilter buttons stored in the file" % got
+    return "sorted %s (from the saved file); AutoFilter buttons stored" % got[1:]
 
 
 @test("CA-03", "calc", "Insert a chart from data (Insert > Chart), save, verify chart object")
@@ -672,7 +671,7 @@ def _():
 def xa_answer_password(password, timeout=6):
     """Xarchiver asks for the password of an encrypted 7z as soon as it opens it."""
     try:
-        ui.atspi_find(r"xarchiver", None, r"Enter password", timeout, showing=True)
+        ui.atspi_find(r"xarchiver", None, r"[Pp]assword", timeout, showing=True)
     except UIError:
         return False
     ent = ui.atspi_find(r"xarchiver", "text", None, 3, showing=True) if False else \
@@ -692,9 +691,10 @@ def xa_extract(arch, dest, password=None):
     ui.atspi_do(ui.atspi_find(r"xarchiver", "menu", r"^Action$", 8, showing=True))
     ui.atspi_do(ui.atspi_find(r"xarchiver", "menu item", r"^Extract", 5, showing=True))
     ui.wait_window(r"Extract", 10); ui.pump(1)
-    ents = [n for n in ui.atspi_all(r"xarchiver", "text") if n.get_state_set().contains(ui.Atspi.StateType.EDITABLE)]
-    if ents:
-        ui.Atspi.EditableText.set_text_contents(ents[0], dest)
+    ents = [n for n in ui.atspi_all(r"xarchiver", "text") if n.get_state_set().contains(ui.Atspi.StateType.EDITABLE)
+            and ui.text_of(n).startswith("/")]
+    check(ents, "Extract dialog has no path field")
+    ui.Atspi.EditableText.set_text_contents(ents[0], dest); ui.pump(0.5)
     ui.shot("xarchiver-extract-dialog")
     try:
         ui.atspi_do(ui.atspi_find(r"xarchiver", "push button", r"^_?Extract$|^_?OK$", 5, showing=True))
@@ -1078,6 +1078,36 @@ def _():
         w.close(int(time.time())); ui.pump(1)
     check(not bad, "pill outlived the window by more than 3 s: %s" % bad)
     return "; ".join(res)
+
+
+@test("DE-15", "desktop", "Diagnostic: window events seen by the launch-pill helper while Writer starts", method="diagnostic (instrumented copy of the helper)")
+def _():
+    src = "/usr/local/lib/kestrel/launch-feedback.py"
+    code = open(src).read()
+    code = code.replace("    def on_window_opened(self, _screen, win):\n",
+        "    def on_window_opened(self, _screen, win):\n        print('opened', win.get_xid(), win.get_window_type(), repr(win.get_name()), win.get_class_group_name(), win.get_xid() in self.known, flush=True)\n", 1)
+    code = code.replace("    def finish(self):\n", "    def finish(self):\n        print('finish', flush=True)\n", 1)
+    open("/tmp/lf-debug.py", "w").write(code)
+    ui.kill_app("soffice.bin"); lo_forget_recovery()
+    desk = "/usr/share/applications/libreoffice-writer.desktop"
+    log = open(os.path.join(OUT, "pill-debug.txt"), "w")
+    ui.spawn(["gio", "launch", desk])
+    p = subprocess.Popen(["python3", "/tmp/lf-debug.py", desk], stdout=log, stderr=subprocess.STDOUT)
+    t0 = time.time(); w = None
+    while time.time() - t0 < 60 and w is None:
+        w = ui.find_window(r"LibreOffice Writer"); ui.pump(0.5)
+    tw = time.time() - t0
+    end = time.time() + 35
+    while time.time() < end and p.poll() is None:
+        ui.pump(0.5)
+    th = time.time() - t0
+    if p.poll() is None:
+        p.kill()
+    log.close()
+    txt = open(os.path.join(OUT, "pill-debug.txt")).read()
+    if w:
+        lo_close_discard(w)
+    return "Writer window after %.1fs; helper ended after %.1fs; helper saw: %s" % (tw, th, " / ".join(txt.splitlines())[:400])
 
 
 # ================================================================== installed suite

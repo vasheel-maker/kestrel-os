@@ -1,0 +1,2 @@
+before: runs/46284340235/inst-uefi-4g-deep/screens/003-installer-welcome.jpg
+after: runs/46367350214/rc2-inst-bios/screens/003-installer-welcome.jpg

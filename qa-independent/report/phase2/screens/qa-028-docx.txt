@@ -1,0 +1,2 @@
+before: runs/46363001120/base-func-live-final/qa-disk/base-func-live-final/func/func/shots/006-WR-05-fail.jpg
+after: runs/46367350214/rc2-func-live/qa-disk/rc2-func-live/func/func/shots/006-writer-docx-reopened.jpg
