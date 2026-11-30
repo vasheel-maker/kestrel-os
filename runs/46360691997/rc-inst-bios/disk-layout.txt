@@ -1,0 +1,4 @@
+Name       Type        VFS   Label  MBR  Size  Parent
+/dev/sda1  filesystem  ext4  -      -    28G   -
+/dev/sda1  partition   -     -      83   29G   /dev/sda
+/dev/sda   device      -     -      -    29G   -

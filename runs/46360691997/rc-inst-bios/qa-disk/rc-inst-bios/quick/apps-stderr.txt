@@ -1,0 +1,3 @@
+Warning: failed to launch javaldx - java may not function correctly
+[0000563e08899ca0] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
+[0000563e0892b000] main playlist: playlist is empty

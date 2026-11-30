@@ -1,0 +1,96 @@
+05:39:31 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/rc-inst-bios/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=iso/kestrel-os-0.2.0-202611300516-70e5e26830da-amd64.iso,media=cdrom,readonly=on -boot d
+05:39:32 step: wait 12
+05:39:44 step: shot live-boot-menu
+05:39:44 step: key ret
+05:39:44 step: wait 140
+05:42:04 step: shot live-desktop
+05:42:05 step: expect-alive live boot
+05:42:05 step: click 467 744
+05:42:05 step: wait 40
+05:42:45 step: shot installer-welcome
+05:42:45 step: key alt-n
+05:42:45 step: wait 5
+05:42:50 step: shot installer-location
+05:42:50 step: key alt-n
+05:42:50 step: wait 5
+05:42:55 step: shot installer-keyboard
+05:42:56 step: key alt-n
+05:42:56 step: wait 10
+05:43:06 step: shot installer-partitions
+05:43:06 step: click 355 198
+05:43:06 step: wait 4
+05:43:10 step: shot partitions-erase
+05:43:10 step: key alt-n
+05:43:10 step: wait 5
+05:43:15 step: shot users-empty
+05:43:16 step: type 'Test User'
+05:43:16 step: key tab
+05:43:16 step: key tab
+05:43:16 step: key tab
+05:43:16 step: type 'kestreltest26'
+05:43:17 step: key tab
+05:43:17 step: type 'kestreltest26'
+05:43:18 step: wait 2
+05:43:20 step: shot users-filled
+05:43:20 step: key alt-n
+05:43:20 step: wait 5
+05:43:25 step: shot summary
+05:43:26 step: click 1050 698
+05:43:26 step: wait 15
+05:43:41 step: shot installing-start
+05:43:41 step: expect-alive installing
+05:43:41 step: wait 240
+05:47:41 step: key shift
+05:47:41 step: wait 2
+05:47:43 step: shot installing-4min
+05:47:43 step: wait 240
+05:51:43 step: key shift
+05:51:43 step: wait 2
+05:51:45 step: shot installing-8min
+05:51:46 step: wait 240
+05:55:46 step: key shift
+05:55:46 step: wait 2
+05:55:48 step: shot installing-12min
+05:55:48 step: wait 240
+05:59:48 step: key shift
+05:59:48 step: wait 2
+05:59:50 step: shot installing-16min
+05:59:50 step: wait 240
+06:03:50 step: key shift
+06:03:50 step: wait 2
+06:03:52 step: shot installing-20min
+06:03:52 step: wait 300
+06:08:52 step: key shift
+06:08:52 step: wait 2
+06:08:54 step: shot install-finished
+06:08:54 step: click 1050 698
+06:08:55 step: wait 25
+06:09:20 step: boot-disk 
+06:09:20 start (disk): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/rc-inst-bios/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick
+06:09:22 step: wait 20
+06:09:42 step: shot disk-boot-20s
+06:09:42 step: wait 70
+06:10:52 step: shot disk-login
+06:10:52 step: type 'kestreltest26'
+06:10:53 step: key ret
+06:10:53 step: wait 50
+06:11:43 step: shot disk-desktop
+06:11:43 step: key ctrl-alt-t
+06:11:43 step: wait 8
+06:11:51 step: type 'mountpoint -q /mnt || sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh quick || { lsblk; sudo blkid; }'
+06:11:58 step: key ret
+06:11:58 step: wait 4
+06:12:02 step: type 'kestreltest26'
+06:12:03 step: key ret
+06:12:03 step: waitqa out/rc-inst-bios/quick/progress.txt 300
+06:12:03 qa marker out/rc-inst-bios/quick/progress.txt after 0s
+06:12:03 step: wait 30
+06:12:33 step: shot probe-quick-started
+06:12:33 step: waitqa out/rc-inst-bios/quick/DONE 3600
+06:19:13 qa marker out/rc-inst-bios/quick/DONE after 400s
+06:19:13 step: shot probe-quick-finished
+06:19:13 step: key ctrl-alt-t
+06:19:13 step: wait 6
+06:19:19 step: type 'sudo systemctl reboot'
+06:19:20 step: key ret
+06:19:21 step: wait 5
