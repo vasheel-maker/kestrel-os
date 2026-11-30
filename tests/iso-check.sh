@@ -44,12 +44,12 @@ case "$FT" in *"DOS/MBR boot sector"*|*"bootable"*) ok "Hybrid MBR boot sector p
 
 # --- 2. Boot records ---------------------------------------------------------
 ELT="$(xorriso -indev "$ISO" -report_el_torito plain 2>/dev/null)"
-echo "$ELT" | grep -qi "El Torito boot img.*BIOS" && ok "El Torito BIOS boot entry" || bad "El Torito BIOS boot entry"
-echo "$ELT" | grep -qi "El Torito boot img.*UEFI" && ok "El Torito UEFI boot entry" || bad "El Torito UEFI boot entry"
+grep -qi "El Torito boot img.*BIOS" <<< "$ELT" && ok "El Torito BIOS boot entry" || bad "El Torito BIOS boot entry"
+grep -qi "El Torito boot img.*UEFI" <<< "$ELT" && ok "El Torito UEFI boot entry" || bad "El Torito UEFI boot entry"
 SYS="$(xorriso -indev "$ISO" -report_system_area plain 2>/dev/null)"
-echo "$SYS" | grep -qiE "MBR|isohybrid" && ok "System area: MBR/isohybrid structure" || bad "System area: MBR/isohybrid structure"
+grep -qiE "MBR|isohybrid" <<< "$SYS" && ok "System area: MBR/isohybrid structure" || bad "System area: MBR/isohybrid structure"
 PT="$(fdisk -l "$ISO" 2>/dev/null)"
-echo "$PT" | grep -qE "EFI|ef " && ok "Partition table exposes EFI partition" || warn "Partition table exposes EFI partition" "not found by fdisk; UEFI boot via El Torito only"
+grep -qE "EFI|ef " <<< "$PT" && ok "Partition table exposes EFI partition" || warn "Partition table exposes EFI partition" "not found by fdisk; UEFI boot via El Torito only"
 
 # --- 3. Required files ---------------------------------------------------------
 for f in live/filesystem.squashfs EFI/boot/bootx64.efi boot/grub/grub.cfg isolinux/isolinux.bin isolinux/isolinux.cfg; do
@@ -112,12 +112,15 @@ SNAPD=$(grep -cE 'usr/lib/snapd/snapd$' "$WORK/sq.list"); [ "$SNAPD" -eq 0 ] && 
 
 # --- 6b. Package pool the installer needs offline (DEF-032) --------------------
 POOL="$(xorriso -indev "$ISO" -find /pool -name '*.deb' 2>/dev/null | tr -d "'")"
-echo "$POOL" | grep -qE '/grub-efi-amd64_[^/]*\.deb$' && ok "ISO pool has grub-efi-amd64 (installer bootloader step)" || bad "ISO pool has grub-efi-amd64 (installer bootloader step)" "$(echo "$POOL" | grep -c .) packages in pool"
-echo "$POOL" | grep -qE '/grub-efi_[^/]*\.deb$' && ok "ISO pool has grub-efi" || bad "ISO pool has grub-efi"
-echo "$POOL" | grep -qE '/grub-pc_[^/]*\.deb$' && echo "$POOL" | grep -qE '/grub-pc-bin_[^/]*\.deb$' && ok "ISO pool has grub-pc and grub-pc-bin (legacy BIOS installs, QA-001)" || bad "ISO pool has grub-pc and grub-pc-bin (legacy BIOS installs, QA-001)"
+grep -qE '/grub-efi-amd64_[^/]*\.deb$' <<< "$POOL" && ok "ISO pool has grub-efi-amd64 (installer bootloader step)" || bad "ISO pool has grub-efi-amd64 (installer bootloader step)" "$(echo "$POOL" | grep -c .) packages in pool"
+grep -qE '/grub-efi_[^/]*\.deb$' <<< "$POOL" && ok "ISO pool has grub-efi" || bad "ISO pool has grub-efi"
+grep -qE '/grub-pc_[^/]*\.deb$' <<< "$POOL" && grep -qE '/grub-pc-bin_[^/]*\.deb$' <<< "$POOL" && ok "ISO pool has grub-pc and grub-pc-bin (legacy BIOS installs, QA-001)" || bad "ISO pool has grub-pc and grub-pc-bin (legacy BIOS installs, QA-001)"
 xorriso -indev "$ISO" -find /dists -name 'Packages*' 2>/dev/null | grep -q . && ok "ISO pool has a package index" || bad "ISO pool has a package index"
 
 # --- 7. initramfs can boot from USB ------------------------------------------
+# (Here-strings, not "echo | grep -q": with pipefail, grep -q stopping early
+# makes echo die of SIGPIPE on long input and the check fail although the
+# file is there. That was DEF-031, seen again in build 06f16de.)
 FIRST_INITRD="$(echo "$INITRDS" | head -n1)"
 if command -v lsinitramfs >/dev/null && [ -n "$FIRST_INITRD" ]; then
     iso_get "${FIRST_INITRD#/}"
@@ -125,10 +128,10 @@ if command -v lsinitramfs >/dev/null && [ -n "$FIRST_INITRD" ]; then
     IL="$(lsinitramfs "$IRD" 2>"$WORK/lsi.err")"
     # On failure, say why (file type, size, tool error) instead of guessing.
     IDIAG="type: $(file -b "$IRD" 2>/dev/null | cut -c1-80); size: $(stat -c %s "$IRD" 2>/dev/null); files listed: $(echo "$IL" | grep -c .); error: $(head -c 300 "$WORK/lsi.err" | tr '\n|' '  ')"
-    echo "$IL" | grep -q 'scripts/live'   && ok "initramfs contains live-boot scripts" || bad "initramfs contains live-boot scripts" "$IDIAG"
-    echo "$IL" | grep -qE 'usb-storage|uas' && ok "initramfs has USB storage drivers" || warn "initramfs has USB storage drivers" "may be built-in; verify by boot test"
-    echo "$IL" | grep -qE 'squashfs'      && ok "initramfs has squashfs support" || warn "initramfs has squashfs support" "may be built-in"
-    echo "$IL" | grep -q 'plymouth/themes/kestrel/kestrel.script' && ok "initramfs has the Kestrel boot splash (D-28)" || bad "initramfs has the Kestrel boot splash (D-28)" "$IDIAG"
+    grep -q 'scripts/live' <<< "$IL"   && ok "initramfs contains live-boot scripts" || bad "initramfs contains live-boot scripts" "$IDIAG"
+    grep -qE 'usb-storage|uas' <<< "$IL" && ok "initramfs has USB storage drivers" || warn "initramfs has USB storage drivers" "may be built-in; verify by boot test"
+    grep -qE 'squashfs' <<< "$IL"      && ok "initramfs has squashfs support" || warn "initramfs has squashfs support" "may be built-in"
+    grep -q 'plymouth/themes/kestrel/kestrel.script' <<< "$IL" && ok "initramfs has the Kestrel boot splash (D-28)" || bad "initramfs has the Kestrel boot splash (D-28)" "$IDIAG"
 else
     warn "initramfs content check" "lsinitramfs unavailable"
 fi
