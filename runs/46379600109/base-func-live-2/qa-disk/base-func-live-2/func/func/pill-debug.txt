@@ -1,0 +1,4 @@
+
+(lf-debug.py:5916): dbind-WARNING **: 08:33:11.085: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+opened 75497508 <enum WNCK_WINDOW_NORMAL of type Wnck.WindowType> 'Untitled 1 — LibreOffice Writer' Soffice False
+finish
