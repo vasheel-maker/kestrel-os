@@ -1,0 +1,103 @@
+Warning: failed to launch javaldx - java may not function correctly
+WR-01 ERROR New document: type, bold, heading, save as ODT, verify content and formatting | automation: no window matching /Untitled \d+ - LibreOffice Writer/ within 90s; o
+Warning: failed to launch javaldx - java may not function correctly
+WR-02 ERROR Insert a table (Ctrl+F12), fill cells, save, verify table in file | automation: no window matching /Untitled \d+ - LibreOffice Writer/ within 90s; open: ['Termi
+Warning: failed to launch javaldx - java may not function correctly
+WR-03 ERROR Insert an image (Insert > Image), save, verify embedded picture | automation: no window matching /Untitled \d+ - LibreOffice Writer/ within 90s; open: ['Termina
+Warning: failed to launch javaldx - java may not function correctly
+WR-04 ERROR Spelling: misspelt words flagged and the Spelling dialog offers a correction | automation: no window matching /Untitled \d+ - LibreOffice Writer/ within 90s; op
+WR-05 ERROR Open a DOCX, edit, save in Word format (Keep current format), reopen and verify | TimeoutExpired: ndtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^
+Warning: failed to launch javaldx - java may not function correctly
+WR-06 ERROR Export as PDF (File > Export As > Export as PDF) | automation: no window matching /Untitled \d+ - LibreOffice Writer/ within 90s; open: ['Terminal - kestrel@kes
+Warning: failed to launch javaldx - java may not function correctly
+WR-07 ERROR Print dialog opens; printing to a file produces output | automation: no window matching /Untitled \d+ - LibreOffice Writer/ within 90s; open: ['Terminal - kestr
+Warning: failed to launch javaldx - java may not function correctly
+CA-01 ERROR Formulas: SUM, AVERAGE, arithmetic and an error case | automation: no window matching /Untitled \d+ - LibreOffice Calc/ within 90s; open: ['Terminal - kestrel@k
+Warning: failed to launch javaldx - java may not function correctly
+CA-02 ERROR Sort ascending and AutoFilter | automation: no window matching /Untitled \d+ - LibreOffice Calc/ within 90s; open: ['Terminal - kestrel@kestrel: ~', 'Untitled 1
+Warning: failed to launch javaldx - java may not function correctly
+CA-03 ERROR Insert a chart from data (Insert > Chart), save, verify chart object | automation: no window matching /Untitled \d+ - LibreOffice Calc/ within 90s; open: ['Term
+CA-04 ERROR CSV import (Text Import dialog), edit, save as CSV (Keep format), verify file | TimeoutExpired: endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^
+CA-05 ERROR Open XLSX, read value, edit, save as Excel, verify | TimeoutExpired: ndtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+MP-01 ERROR Type, find and replace all, save, reopen | automation: no accessible push button /Replace All|Replace all/ in /mousepad/
+MP-02 ERROR Encoding: ISO-8859-1 file shown correctly; UTF-8 accents kept | automation: no window matching /latin1/ within 30s; open: ['Terminal - kestrel@kestrel: ~', 'Mou
+MP-03 ERROR Multiple documents in tabs | automation: no accessible page tab list /None/ in /mousepad/
+TH-01 FAIL Create folder, create file, rename, copy/paste, delete to Trash, restore | folder not created
+TH-02 ERROR Properties dialog: change permissions to owner-only and verify mode | automation: action failed on Permissions: atspi_error: Get failed (1)
+TH-03 ERROR Set default application via Open With, verify association | automation: no accessible None /^Open\ With\ Other\ Application(\.\.\.|…)?$/ in /thunar/
+TH-04 FAIL Removable storage: USB stick appears and mounts from the side pane | not mounted
+TH-05 ERROR Create an archive from Thunar (Create Archive...) with Xarchiver | automation: no accessible None /^Create\ Archive(\.\.\.|…)?$/ in /thunar/
+VL-01 FAIL Playback, pause, seek, volume, full screen, subtitles (keyboard on the VLC window; state read from VLC) | pause: playing
+VL-02 PASS Representative formats play (MP4/H.264, WebM/VP9, MKV, MP3, OGG, FLAC, WAV) | all playing: sample.mp4:playing, sample.webm:playing, sample.mkv:playing, sample.m
+AT-01 ERROR Open a 3-page PDF; navigate pages; search text; zoom | Error:     return "navigation and search done (search UI: %s); zoom %s -> %s" % (found.get_name()[:40], z
+AT-05 ERROR Print to file from Atril (GTK print dialog, 'Print to File') | automation: no accessible push button /^Print$/ in /atril/
+XA-01 ERROR Open a ZIP and extract it | TimeoutExpired: dtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib
+XA-02 ERROR Password-protected archive: right password extracts, wrong password refused | TimeoutExpired: t(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^
+XA-03 ERROR Corrupt archive gives an error, no crash | TimeoutExpired: time, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  
+RI-01 FAIL Open each image format; next/previous navigation; zoom; rotate | not shown: ['sample.webp'] (titles ['sample.bmp', 'sample.gif', 'sample.jpg', 'sample.png', 'sa
+TE-01 FAIL Run a command, new tab, copy/paste via clipboard, new window | tabs=1 pasted=True copied=False
+TE-02 PASS Preferences dialog changes a setting that is saved | toggled '' (True -> False); xfconf now: /misc-show-unsafe-paste-dialog false (3s)
+[galculator] configuration file: couldn't open configuration file /home/kestrel/.config/galculator/galculator.conf for reading. Nothing to worry about if you are starting galculator for the first time. Using defaults.
+GA-01 FAIL Arithmetic, scientific function, division by zero | 12+30='42' 2^10='210'
+DE-01 PASS Application search: Super/menu search for 'mousepad' and Enter opens it | menu search found and opened Mousepad (6s)
+
+(func_tests.py:2123): dbind-WARNING **: 03:21:37.346: AT-SPI: Error in GetItems, sender=:1.63, error=Object does not exist at path “/org/a11y/atspi/cache”
+DE-02 ERROR Dock: clicking the Writer icon opens Writer; launch pill shows then clears | automation: no window matching /LibreOffice Writer|Untitled/ within 60s; open: ['Te
+DE-03 PASS Rotation lock toggle sends a visible notification and changes the lock state | state False -> True; notification: ['Screen rotation locked'] (8s)
+DE-04 PASS On-screen keyboard toggle shows and hides Onboard | first toggle showed Onboard, second hid it (7s)
+DE-05 PASS Notifications: notify-send is shown; Do Not Disturb suppresses it | notifications shown/suppressed: see screenshots; notifyd settings: /applications/known_appli
+DE-06 ERROR Light/dark: switch style to a dark theme and back in Appearance; verify setting and app look | automation: no accessible table cell /^Adwaita\-dark$/ in /xfce4-
+DE-07 ERROR Power menu: power dialog offers Log Out/Restart/Shut Down/Suspend; Cancel keeps the session | automation: no window matching /Log out/ within 15s; open: ['Termi
+DE-08 ERROR Screenshot tool saves a PNG | TimeoutExpired: ig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python
+DE-09 ERROR Task Manager lists processes and can end one | automation: no accessible None /^sleep$/ in /xfce4-taskmanager/
+
+(func_tests.py:2123): dbind-WARNING **: 03:24:47.483: AT-SPI: Error in GetItems, sender=:1.69, error=Object does not exist at path “/org/a11y/atspi/cache”
+DE-10 ERROR Volume Control: moving the output slider changes the system volume | automation: control Output Devices has no action
+GParted 1.6.0
+configuration --enable-libparted-dmraid --enable-online-resize
+libparted 3.6
+/usr/share/system-config-printer/system-config-printer.py:325: DeprecationWarning: Gtk.ActionGroup.list_actions is deprecated
+  for action in printer_manager_action_group.list_actions ():
+/usr/share/system-config-printer/system-config-printer.py:326: DeprecationWarning: Gtk.Action.set_sensitive is deprecated
+  action.set_sensitive (False)
+/usr/share/system-config-printer/system-config-printer.py:334: DeprecationWarning: Gtk.ActionGroup.get_action is deprecated
+  act = printer_manager_action_group.get_action (action)
+/usr/share/system-config-printer/system-config-printer.py:364: DeprecationWarning: Gtk.UIManager.ensure_update is deprecated
+  self.ui_manager.ensure_update ()
+/usr/share/system-config-printer/system-config-printer.py:365: DeprecationWarning: Gtk.UIManager.get_accel_group is deprecated
+  self.PrintersWindow.add_accel_group (self.ui_manager.get_accel_group ())
+/usr/share/system-config-printer/system-config-printer.py:374: DeprecationWarning: Gtk.UIManager.get_action is deprecated
+  action = self.ui_manager.get_action ("/new-printer")
+/usr/share/system-config-printer/system-config-printer.py:375: DeprecationWarning: Gtk.Action.create_menu_item is deprecated
+  newprinteritem = action.create_menu_item ()
+/usr/share/system-config-printer/system-config-printer.py:673: DeprecationWarning: Gtk.Action.get_proxies is deprecated
+  for widget in action.get_proxies ():
+/usr/share/system-config-printer/system-config-printer.py:2253: DeprecationWarning: Gdk.threads_enter is deprecated
+  Gdk.threads_enter ()
+/usr/share/system-config-printer/system-config-printer.py:2257: DeprecationWarning: Gdk.threads_leave is deprecated
+  Gdk.threads_leave ()
+
+(func_tests.py:2123): dbind-WARNING **: 03:25:11.047: AT-SPI: Error in GetItems, sender=:1.76, error=Object does not exist at path “/org/a11y/atspi/cache”
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: DRI2: failed to create screen
+
+(xfce4-settings-editor:4254): dbind-WARNING **: 03:25:24.052: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+
+(xfce4-appfinder:4261): dbind-WARNING **: 03:25:27.954: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied
+DE-11 PASS Other apps open and show their main view: Disks, GParted, Print Settings, Network Connections, Bluetooth Manager, Backups, Bulk Rename, Firewall, Settings Edito
