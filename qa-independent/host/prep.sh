@@ -105,7 +105,7 @@ with zipfile.ZipFile(os.path.join(m, "sample.xlsx"), "w", zipfile.ZIP_DEFLATED) 
     z.writestr("xl/worksheets/sheet1.xml", '<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>Answer</t></is></c></row><row r="2"><c r="A2"><v>42</v></c></row></sheetData></worksheet>')
 PY
 echo "$NAME" > "$W/config"
-mcopy -i "$W/qa.img" "$here/guest/probe.sh" "$here/guest/apptest.py" "$here/guest/ui.py" "$here/guest/func_tests.py" "$here/guest/qa-setup.sh" "$here/guest/qa-shot.sh" "$W/config" ::/
+mcopy -i "$W/qa.img" "$here/guest/probe.sh" "$here/guest/apptest.py" "$here/guest/ui.py" "$here/guest/func_tests.py" "$here/guest/qa-setup.sh" "$here/guest/qa-shot.sh" "$here/guest/investigate.sh" "$W/config" ::/
 if [ -n "${QA_ENDURANCE_SECONDS:-}" ]; then echo "$QA_ENDURANCE_SECONDS" > "$W/endurance-seconds"; mcopy -i "$W/qa.img" "$W/endurance-seconds" ::/; fi
 mmd -i "$W/qa.img" ::/media ::/out
 mcopy -i "$W/qa.img" "$M"/* ::/media/

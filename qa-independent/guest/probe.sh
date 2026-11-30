@@ -51,6 +51,12 @@ R="$OUT/results.tsv"; CH="$OUT/harness-changes.txt"
 
 phase start
 cp "$MNT/apptest.py" /tmp/apptest.py
+if [ "$MODE" = investigate ]; then
+    bash "$MNT/qa-setup.sh" >> "$CH" 2>&1
+    for p in xdotool x11-utils mesa-utils; do dpkg -s "$p" >/dev/null 2>&1 || S apt-get install -y -q "$p" >/dev/null 2>&1; done
+    bash "$MNT/investigate.sh" "$OUT/inv" > "$OUT/inv-log.txt" 2>&1
+    phase done-investigate; touch "$OUT/DONE"; sync; exit 0
+fi
 if [ "$MODE" = func ] || [ "$MODE" = func-installed ]; then
     [ "$MODE" = func-installed ] && echo "$PW" | sudo -S -v 2>/dev/null
     bash "$MNT/qa-setup.sh" >> "$CH" 2>&1
