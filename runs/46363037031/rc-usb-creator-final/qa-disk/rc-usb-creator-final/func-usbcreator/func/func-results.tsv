@@ -1,0 +1,2 @@
+UC-01	usb-creator	PASS	GUI	USB Creator: download the latest Kestrel, choose the stick, confirm twice, write, verified copy | wrote kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso to /dev/sdb; stick = image (9fd0e7040fe511f8); published checksum (no .sha256) (47s)
+UC-02	usb-creator	ERROR	GUI	USB Creator: an .iso already downloaded (with its .sha256), choose the stick, confirm twice, write, verified copy | automation: no window matching /Choose a disk image/ within 20s; open: ['Terminal - kestrel@kestrel: ~', 'USB Creator']

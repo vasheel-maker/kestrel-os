@@ -1,0 +1,24 @@
+cmdline: BOOT_IMAGE=/live/vmlinuz-6.12.118+deb13-amd64 boot=live components quiet splash locales=en_GB.UTF-8 keyboard-layouts=us username=kestrel user-fullname=Kestrel hostname=kestrel findiso=
+live medium:
+/dev/sda1 iso9660 KESTREL_OS
+NAME     SIZE TRAN   RM LABEL      FSTYPE
+fd0        4K         1            
+loop0  951.5M         0            squashfs
+sda        8G usb     0 KESTREL_OS iso9660
+├─sda1     1G         0 KESTREL_OS iso9660
+└─sda2   3.3M         0            vfat
+zram0    2.9G         0 zram0      swap
+vda        3G virtio  0 QAEVID     vfat
+os-release:
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.8
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+IMAGE_ID=live
+BUILD_ID=20261129T133705Z

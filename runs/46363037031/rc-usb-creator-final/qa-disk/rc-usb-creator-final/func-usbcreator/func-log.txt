@@ -1,0 +1,20 @@
+
+(func_tests.py:2128): dbind-WARNING **: 06:03:31.946: AT-SPI: Error in GetItems, sender=:1.27, error=Object does not exist at path “/org/a11y/atspi/cache”
+
+(func_tests.py:2128): dbind-WARNING **: 06:03:38.106: AT-SPI: Error in GetItems, sender=:1.28, error=Object does not exist at path “/org/a11y/atspi/cache”
+
+(func_tests.py:2128): dbind-WARNING **: 06:03:41.180: AT-SPI: Error in GetItems, sender=:1.29, error=Object does not exist at path “/org/a11y/atspi/cache”
+
+(func_tests.py:2128): dbind-WARNING **: 06:03:48.336: AT-SPI: Error in GetItems, sender=:1.30, error=Object does not exist at path “/org/a11y/atspi/cache”
+
+(func_tests.py:2128): dbind-WARNING **: 06:03:50.928: AT-SPI: Error in GetItems, sender=:1.31, error=Object does not exist at path “/org/a11y/atspi/cache”
+
+(func_tests.py:2128): dbind-WARNING **: 06:03:55.054: AT-SPI: Error in GetItems, sender=:1.32, error=Object does not exist at path “/org/a11y/atspi/cache”
+
+(func_tests.py:2128): dbind-WARNING **: 06:04:04.025: AT-SPI: Error in GetItems, sender=:1.35, error=Object does not exist at path “/org/a11y/atspi/cache”
+UC-01 PASS USB Creator: download the latest Kestrel, choose the stick, confirm twice, write, verified copy | wrote kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso to 
+
+(func_tests.py:2128): dbind-WARNING **: 06:04:21.350: AT-SPI: Error in GetItems, sender=:1.36, error=Object does not exist at path “/org/a11y/atspi/cache”
+
+(func_tests.py:2128): dbind-WARNING **: 06:04:29.176: AT-SPI: Error in GetItems, sender=:1.38, error=Object does not exist at path “/org/a11y/atspi/cache”
+UC-02 ERROR USB Creator: an .iso already downloaded (with its .sha256), choose the stick, confirm twice, write, verified copy | automation: no window matching /Choose a dis
