@@ -85,5 +85,39 @@ rc=$(run "0|Use an image file (.iso) on this computer" "0|$img" "0|/dev/sdb" "0|
 t "verification failure surfaces as error" '[ "$rc" = 6 ] && grep -q "does not match the image" "$log"'
 unset HELPER_RC
 
+# latest_release (QA-029): API refused -> public release feed and asset page.
+sed -n '/^latest_release() {/,/^}/p' "$app" > "$w/lr.sh"
+cat > "$w/bin/curl" <<'S'
+#!/bin/bash
+u="${*: -1}"
+case "$u" in
+  *api.github.com*) [ "${API_OK:-0}" = 1 ] && cat "$FIX/api.json" && exit 0; exit 22 ;;
+  *releases.atom) cat "$FIX/feed.xml" ;;
+  *expanded_assets/v0.2.0-pre-abc) cat "$FIX/assets-new.html" ;;
+  *expanded_assets/*) cat "$FIX/assets-old.html" ;;
+  *.iso) printf 'HTTP/2 302\r\nlocation: x\r\n\r\nHTTP/2 200\r\ncontent-length: 1109803008\r\n\r\n' ;;
+  *) exit 6 ;;
+esac
+S
+chmod +x "$w/bin/curl"; mkdir -p "$w/fix"
+cat > "$w/fix/feed.xml" <<'X'
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<entry><link rel="alternate" type="text/html" href="https://github.com/vasheel-maker/kestrel-os/releases/tag/v0.2.0-pre-abc"/></entry>
+<entry><link rel="alternate" type="text/html" href="https://github.com/vasheel-maker/kestrel-os/releases/tag/v0.1.9-pre-9d69356"/></entry>
+</feed>
+X
+printf '<a href="/vasheel-maker/kestrel-os/releases/download/v0.2.0-pre-abc/kestrel-os-0.2.0-x-amd64.iso" rel="nofollow">\n<a href="/vasheel-maker/kestrel-os/releases/download/v0.2.0-pre-abc/kestrel-os-0.2.0-x-amd64.iso.sha256" rel="nofollow">\n' > "$w/fix/assets-new.html"
+printf '<a href="/vasheel-maker/kestrel-os/releases/download/v0.1.9-pre-9d69356/old.iso" rel="nofollow">\n' > "$w/fix/assets-old.html"
+out=$(REPO=vasheel-maker/kestrel-os FIX="$w/fix" PATH="$w/bin:/usr/bin:/bin" bash -c ". '$w/lr.sh'; latest_release")
+t "API refused: newest release found from the feed" '[ "$out" = "kestrel-os-0.2.0-x-amd64.iso https://github.com/vasheel-maker/kestrel-os/releases/download/v0.2.0-pre-abc/kestrel-os-0.2.0-x-amd64.iso 1109803008 https://github.com/vasheel-maker/kestrel-os/releases/download/v0.2.0-pre-abc/kestrel-os-0.2.0-x-amd64.iso.sha256" ]'
+printf '<a href="/vasheel-maker/kestrel-os/releases/download/v0.2.0-pre-abc/k.iso" rel="nofollow">\n' > "$w/fix/assets-new.html"
+printf '<a href="/vasheel-maker/kestrel-os/releases/download/v0.1.9-pre-9d69356/old.iso" rel="nofollow">\n<a href="/vasheel-maker/kestrel-os/releases/download/v0.1.9-pre-9d69356/old.iso.sha256" rel="nofollow">\n' > "$w/fix/assets-old.html"
+out=$(REPO=vasheel-maker/kestrel-os FIX="$w/fix" PATH="$w/bin:/usr/bin:/bin" bash -c ". '$w/lr.sh'; latest_release")
+t "release without a checksum file skipped" 'grep -q "^old.iso .*/v0.1.9-pre-9d69356/old.iso 1109803008 " <<< "$out"'
+echo '[{"draft":false,"published_at":"2026-11-30T01:00:00Z","assets":[{"name":"a.iso","browser_download_url":"https://x/a.iso","size":5},{"name":"a.iso.sha256","browser_download_url":"https://x/a.iso.sha256","size":1}]}]' > "$w/fix/api.json"
+out=$(API_OK=1 REPO=vasheel-maker/kestrel-os FIX="$w/fix" PATH="$w/bin:/usr/bin:/bin" bash -c ". '$w/lr.sh'; latest_release")
+t "API answer used when available" '[ "$out" = "a.iso https://x/a.iso 5 https://x/a.iso.sha256" ]'
+
 echo "usb creator tests: $pass passed, $fail failed"
 [ "$fail" = 0 ]

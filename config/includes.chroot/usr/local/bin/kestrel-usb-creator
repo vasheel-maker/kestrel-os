@@ -37,18 +37,14 @@ system_disks() {
     done | sort -u
 }
 
-# --- 1. Choose the image -----------------------------------------------------
-choice=$(zenity --list --radiolist --title="$TITLE" --width=560 --height=300 \
-    --text="Make a USB stick that can start a computer.\nEverything already on the stick will be erased.\n\nWhat do you want to put on it?" \
-    --column="" --column="Source" --hide-header \
-    TRUE "Download the latest Kestrel OS" \
-    FALSE "Use an image file (.iso) on this computer" 2>/dev/null) || exit 0
-
-verified=""
-if [[ "$choice" == Download* ]]; then
-    meta=$(curl -fsSL --max-time 20 "https://api.github.com/repos/$REPO/releases?per_page=30" 2>/dev/null) || {
-        error "Could not reach GitHub to find the latest Kestrel OS.\n\nCheck your internet connection (network icon, top right)."; exit 1; }
-    read -r iso_name iso_url iso_size sum_url < <(python3 -c '
+# Newest published release with an .iso and its .sha256: "name url size sum-url".
+# GitHub's API allows 60 anonymous requests an hour per address, and a whole
+# shared network (mobile data, an office) shares one address. When the API
+# refuses (QA-029), the public release feed and asset pages are used instead.
+latest_release() {
+    local api; api=$(curl -fsSL --max-time 20 "https://api.github.com/repos/$REPO/releases?per_page=30" 2>/dev/null)
+    if [ -n "$api" ]; then
+        python3 -c '
 import json, sys
 # GitHub does not reliably list releases newest-first: sort by publish date.
 rels = [r for r in json.load(sys.stdin) if not r.get("draft") and r.get("published_at")]
@@ -58,8 +54,44 @@ for r in sorted(rels, key=lambda r: r["published_at"], reverse=True):
     if isos and isos[0] + ".sha256" in a:
         i = isos[0]
         print(i, a[i]["browser_download_url"], a[i]["size"], a[i + ".sha256"]["browser_download_url"]); break
-' <<< "$meta")
-    [ -n "${iso_url:-}" ] || { error "No Kestrel OS download was found on GitHub."; exit 1; }
+' <<< "$api" 2>/dev/null && return 0
+    fi
+    local feed tag page iso size
+    feed=$(curl -fsSL --max-time 20 "https://github.com/$REPO/releases.atom" 2>/dev/null) || return 0
+    for tag in $(python3 -c '
+import re, sys, xml.etree.ElementTree as ET
+ns = {"a": "http://www.w3.org/2005/Atom"}
+for e in ET.fromstring(sys.stdin.read()).findall("a:entry", ns)[:10]:
+    m = re.search(r"/releases/tag/([^/?#]+)$", e.find("a:link", ns).get("href", ""))
+    if m and re.fullmatch(r"[A-Za-z0-9._-]+", m.group(1)): print(m.group(1))
+' <<< "$feed" 2>/dev/null); do
+        page=$(curl -fsSL --max-time 20 "https://github.com/$REPO/releases/expanded_assets/$tag" 2>/dev/null) || continue
+        iso=$(grep -oE "/$REPO/releases/download/$tag/[A-Za-z0-9._+-]+\.iso\"" <<< "$page" | head -n1 | tr -d '"')
+        [ -n "$iso" ] && grep -q "${iso}.sha256\"" <<< "$page" || continue
+        size=$(curl -fsSIL --max-time 20 "https://github.com$iso" 2>/dev/null | tr -d '\r' | awk 'tolower($1)=="content-length:"{v=$2} END{print v}')
+        [[ "$size" =~ ^[0-9]+$ ]] || continue
+        echo "${iso##*/} https://github.com$iso $size https://github.com$iso.sha256"; return 0
+    done
+}
+
+# --- 1. Choose the image -----------------------------------------------------
+choice=$(zenity --list --radiolist --title="$TITLE" --width=560 --height=300 \
+    --text="Make a USB stick that can start a computer.\nEverything already on the stick will be erased.\n\nWhat do you want to put on it?" \
+    --column="" --column="Source" --hide-header \
+    TRUE "Download the latest Kestrel OS" \
+    FALSE "Use an image file (.iso) on this computer" 2>/dev/null) || exit 0
+
+verified=""
+if [[ "$choice" == Download* ]]; then
+    read -r iso_name iso_url iso_size sum_url < <(latest_release)
+    if [ -z "${iso_url:-}" ]; then
+        if curl -fsSI --max-time 15 https://github.com/ >/dev/null 2>&1; then
+            error "GitHub did not give the list of Kestrel OS downloads (it may be limiting requests from your network).\n\nTry again in an hour, or choose \"Use an image file\"."
+        else
+            error "Could not reach GitHub to find the latest Kestrel OS.\n\nCheck your internet connection (network icon, top right)."
+        fi
+        exit 1
+    fi
     img="$DL_DIR/$iso_name"
     expected=$(curl -fsSL --max-time 20 "$sum_url" 2>/dev/null | awk '{print $1}')
     [[ "$expected" =~ ^[0-9a-f]{64}$ ]] || { error "Could not download the checksum for $iso_name."; exit 1; }
