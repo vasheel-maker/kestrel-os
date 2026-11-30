@@ -1,0 +1,3 @@
+
+(func_tests.py:2126): dbind-WARNING **: 04:14:21.303: AT-SPI: Error in GetItems, sender=:1.27, error=Object does not exist at path “/org/a11y/atspi/cache”
+UC-01 FAIL USB Creator: download the latest Kestrel, choose the stick, confirm twice, write, verified copy | USB Creator stopped: Could not reach GitHub to find the latest
