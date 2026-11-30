@@ -1,0 +1,1 @@
+UC-01 ERROR USB Creator: download the latest Kestrel, choose the stick, confirm twice, write, verified copy | automation: no accessible table cell /^/dev/sd/ in /zenity/
