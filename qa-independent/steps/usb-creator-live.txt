@@ -1,0 +1,30 @@
+# Phase II: USB Creator end to end. Live session with a blank 8 GB stick:
+# download the latest Kestrel through the app, write it, verify, then boot from that stick.
+wait 12
+shot boot-menu
+key ret
+wait 140
+shot live-desktop
+expect-alive live boot
+key ctrl-alt-t
+wait 8
+type sudo mount -o uid=1000 -L QAEVID /mnt && QA_TESTS=UC-01 bash /mnt/probe.sh func-usbcreator || { lsblk; sudo blkid; }
+key ret
+waitqa out/{{CFG}}/func-usbcreator/progress.txt 300
+gshot uc-started
+waitqa out/{{CFG}}/func-usbcreator/DONE 5400
+gshot uc-finished
+note now start the VM from the stick the USB Creator wrote (no CD attached)
+boot-usb
+wait 12
+shot usbstick-boot-menu
+key ret
+wait 150
+shot usbstick-live-desktop
+expect-alive booted from written stick
+key ctrl-alt-t
+wait 8
+type sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh usbboot
+key ret
+waitqa out/{{CFG}}/usbboot/DONE 300
+gshot usbstick-probe

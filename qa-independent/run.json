@@ -2,6 +2,7 @@
   "iso_tag": "v0.1.9-pre-9d69356",
   "static": false,
   "vms": [
-    {"name": "p2-investigate", "steps": "investigate-live.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "none", "gb": 0, "minutes": 60}
+    {"name": "p2-func-installed", "steps": "install-functional.txt", "mem": 4096, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "blank", "gb": 29, "minutes": 330},
+    {"name": "p2-usb-creator", "steps": "usb-creator-live.txt", "mem": 6144, "firmware": "uefi", "res": "1366x768", "net": "on", "disk": "none", "gb": 0, "blank_usb_gb": 8, "minutes": 150}
   ]
 }

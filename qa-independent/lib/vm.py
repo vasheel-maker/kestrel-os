@@ -127,8 +127,10 @@ class VM:
                         "-device", "usb-storage,bus=xhci.0,drive=stick2,removable=on"]
         elif media == "usb":
             # Boot from a USB stick image (e.g. one written by Kestrel's USB Creator).
-            cmd += ["-drive", "if=none,id=bootstick,format=raw,file=" + a.boot_usb,
+            cmd += ["-drive", "if=none,id=bootstick,format=raw,file=" + (a.boot_usb or a.usb2),
                     "-device", "usb-storage,bus=xhci.0,drive=bootstick,bootindex=0"]
+            if a.qa_disk and a.qa_live:
+                cmd += ["-drive", "file=%s,if=virtio,format=raw,cache=directsync" % a.qa_disk]
         else:
             if a.qa_disk:
                 cmd += ["-drive", "file=%s,if=virtio,format=raw,cache=directsync" % a.qa_disk]
@@ -279,6 +281,8 @@ class VM:
                     self.stop(); self.start("disk")
                 elif cmd == "start-disk":
                     self.start("disk")
+                elif cmd == "boot-usb":       # start from the stick (e.g. the one the USB Creator wrote)
+                    self.stop(); self.start("usb")
                 elif cmd == "boot-cdrom":
                     self.stop(); self.start("cdrom")
                 elif cmd == "poweroff":

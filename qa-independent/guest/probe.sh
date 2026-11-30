@@ -46,6 +46,12 @@ bootlog() {   # root, from qa-bootlog.timer, ~100 s after each boot
     sync; umount "$MNT" 2>/dev/null
 }
 [ "$MODE" = bootlog ] && { bootlog; exit 0; }
+if [ "$MODE" = usbboot ]; then          # live session started from the stick the USB Creator wrote
+    o="$MNT/out/$CFG/usbboot"; mkdir -p "$o"
+    { echo "cmdline: $(cat /proc/cmdline)"; echo "live medium:"; findmnt -no SOURCE,FSTYPE,LABEL /run/live/medium
+      lsblk -o NAME,SIZE,TRAN,RM,LABEL,FSTYPE; echo "os-release:"; cat /etc/os-release; } > "$o/usbboot.txt" 2>&1
+    touch "$o/DONE"; sync; exit 0
+fi
 OUT="$MNT/out/$CFG/$MODE"; mkdir -p "$OUT"
 R="$OUT/results.tsv"; CH="$OUT/harness-changes.txt"
 
@@ -57,8 +63,8 @@ if [ "$MODE" = investigate ]; then
     bash "$MNT/investigate.sh" "$OUT/inv" > "$OUT/inv-log.txt" 2>&1
     phase done-investigate; touch "$OUT/DONE"; sync; exit 0
 fi
-if [ "$MODE" = func ] || [ "$MODE" = func-installed ]; then
-    [ "$MODE" = func-installed ] && echo "$PW" | sudo -S -v 2>/dev/null
+if [ "$MODE" = func ] || [[ "$MODE" == func-* ]]; then
+    [ "$MODE" != func ] && echo "$PW" | sudo -S -v 2>/dev/null
     bash "$MNT/qa-setup.sh" >> "$CH" 2>&1
     mkdir -p "$HOME/qa-media"; cp "$MNT"/media/* "$HOME/qa-media/" 2>/dev/null
     for p in xdotool gir1.2-atspi-2.0 x11-utils; do
@@ -66,7 +72,7 @@ if [ "$MODE" = func ] || [ "$MODE" = func-installed ]; then
     done
     gsettings set org.gnome.desktop.interface toolkit-accessibility true 2>/dev/null
     cp "$MNT/ui.py" "$MNT/func_tests.py" /tmp/
-    suite=live; [ "$MODE" = func-installed ] && suite=installed
+    suite=live; [ "$MODE" != func ] && suite=${MODE#func-}     # func-installed, func-persist1, func-persist2
     (cd /tmp && timeout 9000 python3 /tmp/func_tests.py "$OUT/func" "$HOME/qa-media" $suite ${QA_TESTS:-}) > "$OUT/func-log.txt" 2>&1
     phase "done-$MODE"; touch "$OUT/DONE"; sync; exit 0
 fi

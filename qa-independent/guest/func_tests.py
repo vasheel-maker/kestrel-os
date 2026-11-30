@@ -824,6 +824,513 @@ def _():
     return "; ".join(res)
 
 
+# ================================================================== installed suite
+# Runs on an installed system with internet (QEMU user networking). The
+# password is the disposable VM account's.
+PW = "kestreltest26"
+AUTH_LOG = []
+
+
+def polkit_auth(timeout=60):
+    """Answer the polkit password dialog like a person: type straight away.
+    Records whether the dialog had keyboard focus (QA-026). If the first attempt
+    is lost, click into the password field and type again (what a user does)."""
+    d = ui.wait_window(r"^Authenticate$|Authentication", timeout)
+    ui.pump(1.5); ui.shot("auth-dialog")
+    active = ui.sh("xdotool getactivewindow").stdout.strip()
+    focused_win = active == str(d.get_xid())
+    try:
+        pw = ui.atspi_find(r"polkit|mate-polkit|authentication", "password text", None, 5)
+        focused_field = pw.get_state_set().contains(ui.Atspi.StateType.FOCUSED)
+    except UIError:
+        pw, focused_field = None, None
+    ui.type_text(PW); ui.key("Return"); ui.pump(4)
+    first_ok = ui.wait_gone(d, 6)
+    second = None
+    if not first_ok:
+        if pw is not None:
+            try:
+                ui.Atspi.Component.grab_focus(pw)
+            except Exception:  # noqa: BLE001
+                pass
+        gx, gy, gw, gh = ui.geometry(d)
+        ui.click(gx + gw // 2 + 60, gy + gh // 2 + 10); ui.pump(0.5)
+        ui.key("ctrl+a"); ui.type_text(PW); ui.key("Return"); ui.pump(4)
+        second = ui.wait_gone(d, 8)
+    rec = {"dialog_active": focused_win, "field_focused": focused_field, "typed_first_try": first_ok,
+           "after_click": second}
+    AUTH_LOG.append(rec)
+    if not first_ok and not second:
+        raise Fail("password dialog did not accept the password: %s" % rec)
+    return rec
+
+
+def dpkg_installed(pkg):
+    return ui.sh(["dpkg-query", "-W", "-f=${db:Status-Abbrev}", pkg]).stdout.startswith("ii")
+
+
+# ---------------------------------------------------------------- Software
+SWRE = r"gnome-software|Software"
+
+
+def software_open():
+    ui.sh("gnome-software --quit"); ui.pump(2)
+    w = ui.launch("org.gnome.Software", title_re=r"^Software$", timeout=60); ui.pump(6)
+    ui.activate(w)
+    return w
+
+
+@test("SW-01", "software", "Software opens; window fits a 1366x768 screen; search finds an app", suites=("installed",))
+def _():
+    w = software_open(); x, y, ww, hh = ui.geometry(w); ui.shot("software-main")
+    fits = y >= 0 and y + hh <= 768 and x >= 0 and x + ww <= 1366
+    ui.key("ctrl+f"); ui.type_text("mines"); ui.pump(10); ui.shot("software-search")
+    hit = ui.atspi_find(SWRE, None, r"^Mines$", 60)
+    detail = "geometry %dx%d at %d,%d (fits=%s); search result '%s'" % (ww, hh, x, y, fits, hit.get_name())
+    check(fits, detail)
+    return detail
+
+
+@test("SW-02", "software", "Install an app from Software (Mines) with the password dialog", suites=("installed",))
+def _():
+    w = software_open(); ui.key("ctrl+f"); ui.type_text("mines"); ui.pump(10)
+    ui.atspi_do(ui.atspi_find(SWRE, None, r"^Mines$", 60)); ui.pump(6); ui.shot("software-details")
+    ui.atspi_do(ui.atspi_find(SWRE, "push button", r"^Install$", 30))
+    rec = polkit_auth(90)
+    end = time.time() + 900
+    while time.time() < end and not dpkg_installed("gnome-mines"):
+        ui.pump(5)
+    ui.shot("software-installed")
+    check(dpkg_installed("gnome-mines"), "gnome-mines not installed after 15 min")
+    m = ui.launch("org.gnome.Mines", title_re=r"Mines", timeout=30); ui.shot("mines-running"); m.close(int(time.time()))
+    return "installed gnome-mines and started it; auth %s" % rec
+
+
+@test("SW-03", "software", "Remove the app from Software (Uninstall, confirm, password)", suites=("installed",))
+def _():
+    check(dpkg_installed("gnome-mines"), "precondition: gnome-mines not installed (SW-02)")
+    w = software_open(); ui.key("ctrl+f"); ui.type_text("mines"); ui.pump(10)
+    ui.atspi_do(ui.atspi_find(SWRE, None, r"^Mines$", 60)); ui.pump(6)
+    ui.atspi_do(ui.atspi_find(SWRE, "push button", r"^Uninstall$", 30)); ui.pump(2); ui.shot("software-uninstall-confirm")
+    try:
+        btns = []
+        end = time.time() + 10
+        while time.time() < end and len(btns) < 2:
+            app = None
+            for a in ui._apps():
+                if re.search(SWRE, a.get_name() or "", re.I):
+                    app = a
+            btns = []
+            stack = [app] if app else []
+            while stack:
+                n = stack.pop()
+                try:
+                    if n.get_role_name() == "push button" and re.match(r"^Uninstall$", n.get_name() or ""):
+                        btns.append(n)
+                    stack.extend(n.get_child_at_index(i) for i in range(min(n.get_child_count(), 300)))
+                except Exception:  # noqa: BLE001
+                    pass
+            ui.pump(0.5)
+        ui.atspi_do(btns[-1])
+    except (IndexError, UIError):
+        ui.key("Return")
+    rec = polkit_auth(90)
+    end = time.time() + 600
+    while time.time() < end and dpkg_installed("gnome-mines"):
+        ui.pump(5)
+    ui.shot("software-removed")
+    check(not dpkg_installed("gnome-mines"), "gnome-mines still installed")
+    return "removed; auth %s" % rec
+
+
+@test("SW-04", "software", "Updates page opens and lists updates or says the system is up to date", suites=("installed",))
+def _():
+    w = software_open()
+    ui.atspi_do(ui.atspi_find(SWRE, None, r"^Updates", 20)); ui.pump(20); ui.shot("software-updates")
+    labels = []
+    try:
+        for nm in (r"up to date|Up to Date", r"Restart|Download|Update All|System Updates", r"Checking"):
+            try:
+                labels.append(ui.atspi_find(SWRE, None, nm, 3).get_name())
+            except UIError:
+                pass
+    finally:
+        pass
+    check(labels, "Updates page shows neither updates nor an up-to-date message")
+    return "Updates page: %s" % labels
+
+
+@test("SW-05", "software", "Offline: Software explains there is no internet; recovers when the network returns", suites=("installed",))
+def _():
+    ui.sh("nmcli networking off"); ui.pump(4)
+    try:
+        w = software_open(); ui.pump(10); ui.shot("software-offline")
+        texts = []
+        for rx in (r"internet|offline|network|connection", r"went wrong|Sorry"):
+            try:
+                texts.append(ui.atspi_find(SWRE, None, rx, 5).get_name())
+            except UIError:
+                pass
+        ui.key("ctrl+f"); ui.type_text("mines"); ui.pump(8); ui.shot("software-offline-search")
+    finally:
+        ui.sh("nmcli networking on"); ui.pump(15)
+    w = software_open(); ui.key("ctrl+f"); ui.type_text("mines"); ui.pump(10)
+    recovered = bool(ui.atspi_find(SWRE, None, r"^Mines$", 90))
+    ui.shot("software-online-again")
+    explains = any(re.search(r"internet|offline|network|connection", t, re.I) for t in texts)
+    check(explains, "offline messages seen: %s (none mentions the connection); recovered=%s" % (texts, recovered))
+    return "offline message %s; search works again after reconnecting" % texts
+
+
+# ---------------------------------------------------------------- update mechanism
+@test("UP-01", "updates", "Kestrel's own update channel is configured, signed and reachable", suites=("installed",), method="CLI")
+def _():
+    src = ui.sh("grep -rl -i kestrel /etc/apt/sources.list.d/ /etc/apt/sources.list 2>/dev/null").stdout.split()
+    keys = glob.glob("/usr/share/keyrings/*kestrel*") + glob.glob("/etc/apt/keyrings/*kestrel*")
+    pol = ui.sh("apt-cache policy kestrel-core").stdout.strip()
+    detail = "sources=%s keys=%s policy=%s" % (src, keys, pol[:200] or "(no candidate)")
+    check(src and keys and "Candidate: (none)" not in pol and pol, detail)
+    return detail
+
+
+@test("UP-02", "updates", "Debian updates: package lists refresh and unattended-upgrades is enabled", suites=("installed",), method="CLI")
+def _():
+    r = ui.sh("sudo -n apt-get update -q 2>&1 | tail -3", timeout=300)
+    en = ui.sh("apt-config dump | grep -E 'APT::Periodic::(Update-Package-Lists|Unattended-Upgrade)'").stdout.strip()
+    t = ui.sh("systemctl is-enabled apt-daily.timer apt-daily-upgrade.timer").stdout.split()
+    up = ui.sh("apt-get -s -q upgrade | grep -c ^Inst").stdout.strip()
+    check("Err" not in r.stdout and '"1"' in en and t.count("enabled") == 2, "update=%s periodic=%s timers=%s" % (r.stdout[-150:], en, t))
+    return "apt update ok; %s; timers %s; %s upgradable" % (en.replace("\n", "; "), t, up)
+
+
+# ---------------------------------------------------------------- Chrome
+CH_PORT = 8765
+CHRE = r"Google Chrome|Chromium|chrome"
+CHROME_LOG = {}
+
+
+def http_server():
+    root = os.path.join(W, "www"); os.makedirs(root, exist_ok=True)
+    open(os.path.join(root, "js.html"), "w").write("""<!doctype html><title>loading</title><body>
+<p id=p></p><script>
+let n=0; for(let i=1;i<=1000;i++) n+=i;            // 500500
+localStorage.setItem('qa','ok');
+fetch('/data.json').then(r=>r.json()).then(d=>{ document.title='JSOK '+n+' '+d.v+' '+localStorage.getItem('qa'); });
+</script>""")
+    open(os.path.join(root, "data.json"), "w").write('{"v": "fetch-ok"}')
+    open(os.path.join(root, "page2.html"), "w").write("<!doctype html><title>QA page two</title><h1>two</h1>")
+    shutil.copy(os.path.join(MEDIA, "sample.webm"), os.path.join(root, "v.webm")) if os.path.exists(os.path.join(MEDIA, "sample.webm")) else None
+    open(os.path.join(root, "media.html"), "w").write("""<!doctype html><title>media loading</title>
+<video id=v src=v.webm muted autoplay controls width=320></video><script>
+const v=document.getElementById('v');
+v.addEventListener('timeupdate',()=>{ if(v.currentTime>1) document.title='MEDIA PLAYING '+v.videoWidth+'x'+v.videoHeight; });
+v.addEventListener('error',()=>{ document.title='MEDIA ERROR '+(v.error&&v.error.code); });
+</script>""")
+    with open(os.path.join(root, "qa-download.zip"), "wb") as f:
+        f.write(os.urandom(300000))
+    subprocess.Popen(["python3", "-m", "http.server", str(CH_PORT), "--bind", "127.0.0.1", "--directory", root],
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    ui.pump(1.5)
+
+
+def ensure_srv():
+    if not CHROME_LOG.get("srv"):
+        http_server(); CHROME_LOG["srv"] = True
+
+
+def chrome_window(timeout=60):
+    return ui.wait_window(r"Google Chrome$|- Google Chrome", timeout)
+
+
+def chrome_go(w, url, title_re, timeout=40):
+    ui.activate(w); ui.key("ctrl+l"); ui.type_text(url, 10); ui.key("Return")
+    t0 = time.time(); end = t0 + timeout
+    while time.time() < end:
+        if re.search(title_re, ui.title(w)):
+            return time.time() - t0
+        ui.pump(0.2)
+    raise Fail("title never matched /%s/: '%s'" % (title_re, ui.title(w)))
+
+
+def chrome_quit(w):
+    ui.activate(w); w.close(int(time.time()))
+    ok = ui.wait_gone(w, 20)
+    for _ in range(20):
+        if not ui.sh("pgrep -x chrome").stdout.strip():
+            break
+        ui.pump(0.5)
+    return ok
+
+
+@test("CH-01", "chrome", "First use: Chrome is offered, installed after the password, and opens", suites=("installed",))
+def _():
+    if dpkg_installed("google-chrome-stable"):
+        return "already installed (skipped install path)"
+    ui.launch("kestrel-chrome")
+    q = ui.wait_window(r"Install Google Chrome", 30); ui.shot("chrome-offer")
+    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^Install$", 10))
+    rec = polkit_auth(60)
+    w = chrome_window(900)
+    ui.pump(5); ui.shot("chrome-first-window")
+    CHROME_LOG["auth"] = rec
+    ver = ui.sh("google-chrome-stable --version").stdout.strip()
+    return "%s installed and opened; auth %s" % (ver, rec)
+
+
+@test("CH-02", "chrome", "First-run screens can be completed; a normal browser window results", suites=("installed",))
+def _():
+    if not ui.find_window(r"Google Chrome"):
+        ui.launch("kestrel-chrome")
+    seen = []
+    end = time.time() + 120
+    w = None
+    while time.time() < end:
+        w = ui.find_window(r"Google Chrome")
+        if w:
+            seen.append(ui.title(w)); ui.shot("chrome-firstrun-%d" % len(seen))
+            done = False
+            for lab in (r"^(Don.t sign in|No thanks|Skip|Not now|Continue without an account|Use basic|Got it|OK|Done)$",):
+                try:
+                    b = ui.atspi_find(r"Google Chrome|chrome", "push button", lab, 4, showing=True)
+                    seen.append("button:" + b.get_name()); ui.atspi_do(b); ui.pump(3); done = True
+                except UIError:
+                    pass
+            if not done:
+                break
+        ui.pump(1)
+    w = chrome_window(30)
+    ensure_srv()
+    t = chrome_go(w, "http://127.0.0.1:%d/page2.html" % CH_PORT, r"QA page two", 30)
+    return "first-run windows/buttons: %s; then loaded a page in %.1fs" % (seen[:8], t)
+
+
+@test("CH-03", "chrome", "JavaScript, fetch() and localStorage work (local test page)", suites=("installed",))
+def _():
+    ensure_srv()
+    w = chrome_window(30)
+    t = chrome_go(w, "http://127.0.0.1:%d/js.html" % CH_PORT, r"JSOK 500500 fetch-ok ok", 30)
+    ui.shot("chrome-js")
+    return "page title '%s' after %.2fs" % (ui.title(w), t)
+
+
+@test("CH-04", "chrome", "Real web pages load over HTTPS (example.com, wikipedia.org)", suites=("installed",))
+def _():
+    ensure_srv()
+    w = chrome_window(30)
+    t1 = chrome_go(w, "https://example.com/", r"Example Domain", 45); ui.shot("chrome-example")
+    t2 = chrome_go(w, "https://www.wikipedia.org/", r"Wikipedia", 45); ui.shot("chrome-wikipedia")
+    return "example.com %.1fs, wikipedia.org %.1fs" % (t1, t2)
+
+
+@test("CH-05", "chrome", "Tabs: new tab, switch, close", suites=("installed",))
+def _():
+    w = chrome_window(30)
+    chrome_go(w, "http://127.0.0.1:%d/page2.html" % CH_PORT, r"QA page two")
+    ui.key("ctrl+t"); ui.pump(1.5)
+    chrome_go(w, "https://example.com/", r"Example Domain", 45)
+    ui.key("ctrl+1"); ui.pump(1.5); a = ui.title(w)
+    ui.key("ctrl+2"); ui.pump(1.5); b = ui.title(w)
+    ui.key("ctrl+w"); ui.pump(1.5); c = ui.title(w); ui.shot("chrome-tabs")
+    check("QA page two" in a and "Example" in b and "QA page two" in c, "titles %s / %s / %s" % (a, b, c))
+    return "tab1 '%s', tab2 '%s', after closing tab2 '%s'" % (a, b, c)
+
+
+@test("CH-06", "chrome", "Download a file: it lands in Downloads, complete", suites=("installed",))
+def _():
+    w = chrome_window(30); dl = os.path.join(HOME, "Downloads", "qa-download.zip")
+    for p in glob.glob(dl + "*"):
+        os.remove(p)
+    ui.activate(w); ui.key("ctrl+l"); ui.type_text("http://127.0.0.1:%d/qa-download.zip" % CH_PORT, 10); ui.key("Return")
+    ok = ui.wait_file(dl, 30, 300000); ui.pump(2); ui.shot("chrome-download")
+    check(ok and not glob.glob(dl + ".crdownload"), "download missing or incomplete: %s" % glob.glob(dl + "*"))
+    return "%s (%d bytes)" % (dl, os.path.getsize(dl))
+
+
+@test("CH-07", "chrome", "Bookmark, per-site zoom, history: saved in the profile after closing Chrome", suites=("installed",))
+def _():
+    w = chrome_window(30)
+    chrome_go(w, "https://example.com/", r"Example Domain", 45)
+    ui.key("ctrl+d"); ui.pump(2); ui.shot("chrome-bookmark"); ui.key("Return"); ui.pump(1)
+    ui.key("ctrl+plus", "ctrl+plus"); ui.pump(1); ui.shot("chrome-zoom")
+    check(chrome_quit(w), "Chrome did not close")
+    prof = os.path.join(HOME, ".config/google-chrome/Default")
+    bm = open(os.path.join(prof, "Bookmarks")).read() if os.path.exists(os.path.join(prof, "Bookmarks")) else ""
+    prefs = open(os.path.join(prof, "Preferences")).read()
+    shutil.copy(os.path.join(prof, "History"), "/tmp/qa-hist")
+    urls = [r[0] for r in sqlite3.connect("/tmp/qa-hist").execute("select url from urls")]
+    zoom = "example.com" in prefs and "zoom_level" in prefs.replace("zoom_levels", "")
+    res = {"bookmark": "example.com" in bm, "zoom": "example.com" in prefs and "per_host_zoom_levels" in prefs,
+           "history": any("example.com" in u for u in urls) and any("127.0.0.1" in u for u in urls)}
+    check(all(res.values()), "%s (history: %s)" % (res, urls[:10]))
+    return "%s; %d history entries" % (res, len(urls))
+
+
+@test("CH-08", "chrome", "Media: a WebM video plays in a page; settings page opens", suites=("installed",))
+def _():
+    ui.launch("kestrel-chrome"); w = chrome_window(60); ui.pump(3)
+    r = chrome_go(w, "http://127.0.0.1:%d/media.html" % CH_PORT, r"MEDIA (PLAYING|ERROR)", 40); ui.shot("chrome-media")
+    t = ui.title(w)
+    s = chrome_go(w, "chrome://settings/", r"^Settings", 20); ui.shot("chrome-settings")
+    check("PLAYING" in t, t)
+    return "'%s' after %.1fs; chrome://settings opened" % (t, r)
+
+
+@test("CH-09", "chrome", "Responsiveness and memory: 5 tabs (local and real pages)", suites=("installed",), method="GUI + measurement")
+def _():
+    w = chrome_window(30); times = []
+    pages = [("http://127.0.0.1:%d/js.html" % CH_PORT, r"JSOK"), ("https://example.com/", r"Example"),
+             ("https://www.wikipedia.org/", r"Wikipedia"), ("https://www.debian.org/", r"Debian"),
+             ("http://127.0.0.1:%d/media.html" % CH_PORT, r"MEDIA")]
+    for i, (u, rx) in enumerate(pages):
+        if i:
+            ui.key("ctrl+t"); ui.pump(1)
+        times.append(round(chrome_go(w, u, rx, 60), 2))
+    ui.pump(10); ui.shot("chrome-5-tabs")
+    rss = sum(int(x) for x in ui.sh("ps -C chrome -o rss=").stdout.split()) // 1024
+    pss = ui.sh("smem -c pss -P chrome -t 2>/dev/null | tail -1").stdout.strip()
+    avail = ui.sh("awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo").stdout.strip()
+    CHROME_LOG["perf"] = {"load_s": times, "rss_sum_mib": rss, "mem_available_mib": avail}
+    chrome_quit(w)
+    return "load times %s s; chrome summed RSS %d MiB (over-counts shared pages); MemAvailable %s MiB" % (times, rss, avail)
+
+
+# ---------------------------------------------------------------- persistence across a reboot
+STATE = os.path.join(HOME, ".qa-persist.json")
+PERSIST = [
+    # (id, what, set-command or None (GUI elsewhere), verify-command, expected substring)
+    ("PS-01", "Appearance: dark style", ["xfconf-query", "-c", "xsettings", "-p", "/Net/ThemeName", "-s", "Arc-Dark"],
+     "xfconf-query -c xsettings -p /Net/ThemeName", "Arc-Dark"),
+    ("PS-02", "Appearance: default font size 11", ["xfconf-query", "-c", "xsettings", "-p", "/Gtk/FontName", "-s", "Inter 11"],
+     "xfconf-query -c xsettings -p /Gtk/FontName", "11"),
+    ("PS-03", "Window manager: theme Default", ["xfconf-query", "-c", "xfwm4", "-p", "/general/theme", "-s", "Default"],
+     "xfconf-query -c xfwm4 -p /general/theme", "Default"),
+    ("PS-04", "Workspaces: 3", ["xfconf-query", "-c", "xfwm4", "-p", "/general/workspace_count", "-s", "3"],
+     "xdotool get_num_desktops", "3"),
+    ("PS-05", "Keyboard: add French layout", "xfconf-query -c keyboard-layout -p /Default/XkbDisable -n -t bool -s false; "
+     "xfconf-query -c keyboard-layout -p /Default/XkbLayout -n -t string -s us,fr; xfconf-query -c keyboard-layout -p /Default/XkbVariant -n -t string -s ,",
+     "setxkbmap -query", "us,fr"),
+    ("PS-06", "Notifications: do not disturb", ["xfconf-query", "-c", "xfce4-notifyd", "-p", "/do-not-disturb", "-n", "-t", "bool", "-s", "true"],
+     "xfconf-query -c xfce4-notifyd -p /do-not-disturb", "true"),
+    ("PS-07", "Panel clock: 24-hour custom format", "xfconf-query -c xfce4-panel -p /plugins/plugin-3/digital-layout -n -t int -s 3; "
+     "xfconf-query -c xfce4-panel -p /plugins/plugin-3/digital-time-format -n -t string -s '%H:%M QA'",
+     "xfconf-query -c xfce4-panel -p /plugins/plugin-3/digital-time-format", "QA"),
+    ("PS-08", "Power: blank screen after 7 min on mains", ["xfconf-query", "-c", "xfce4-power-manager", "-p", "/xfce4-power-manager/blank-on-ac", "-n", "-t", "int", "-s", "7"],
+     "xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/blank-on-ac", "7"),
+    ("PS-09", "Mouse/touchpad: reverse scrolling", "for d in $(xfconf-query -c pointers -l | grep -o '^/[^/]*' | sort -u); do xfconf-query -c pointers -p $d/ReverseScrolling -n -t bool -s true; done; "
+     "xfconf-query -c pointers -p /QA_Pointer/ReverseScrolling -n -t bool -s true",
+     "xfconf-query -c pointers -p /QA_Pointer/ReverseScrolling", "true"),
+    ("PS-10", "Keyboard shortcut: Super+Shift+M opens Mousepad", ["xfconf-query", "-c", "xfce4-keyboard-shortcuts", "-p", "/commands/custom/<Super><Shift>m", "-n", "-t", "string", "-s", "mousepad"],
+     "xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Super><Shift>m'", "mousepad"),
+    ("PS-11", "Default application: .txt opens in Mousepad (user choice)", "xdg-mime default org.xfce.mousepad.desktop text/plain",
+     "xdg-mime query default text/plain", "mousepad"),
+    ("PS-12", "Rotation lock on", "f=$HOME/.config/kestrel/rotation-lock; [ -e $f ] || /usr/local/bin/kestrel-rotation-lock",
+     "test -e $HOME/.config/kestrel/rotation-lock && echo locked", "locked"),
+    ("PS-13", "Desktop: wallpaper changed", "xfconf-query -c xfce4-desktop -l | grep last-image | while read p; do xfconf-query -c xfce4-desktop -p $p -s /usr/share/backgrounds/xfce/xfce-shapes.svg; done",
+     "xfconf-query -c xfce4-desktop -l -v | grep last-image", "xfce-shapes"),
+    ("PS-14", "Time zone Europe/London (system)", "echo %s | sudo -S timedatectl set-timezone Europe/London" % PW,
+     "timedatectl show -p Timezone --value", "Europe/London"),
+]
+
+
+def persist_rows(stage):
+    rows = []
+    for pid, what, setc, ver, exp in PERSIST:
+        if stage == 1 and setc:
+            ui.sh(setc, timeout=30)
+        ui.pump(0.5)
+        out = ui.sh(ver, timeout=30).stdout.strip()
+        rows.append((pid, what, exp in out, out[:120]))
+    return rows
+
+
+@test("PS-SET", "settings", "Change 14 settings (appearance, window manager, workspaces, keyboard, notifications, clock, power, pointer, shortcut, default app, rotation lock, wallpaper, time zone) and check each takes effect now", suites=("persist1",), method="xfconf/system tools + effect check")
+def _():
+    rows = persist_rows(1)
+    ui.pump(3); ui.shot("persist-after-changes")
+    json.dump(rows, open(STATE, "w"))
+    for pid, what, ok, out in rows:
+        record(pid + "-now", "settings", "PASS" if ok else "FAIL", "CLI set + effect", "%s | now: %s" % (what, out))
+    bad = [r for r in rows if not r[2]]
+    check(not bad, "not in effect: %s" % bad)
+    return "%d settings changed and in effect" % len(rows)
+
+
+@test("PS-CHK", "settings", "After a restart, every changed setting is still in effect", suites=("persist2",), method="CLI after reboot")
+def _():
+    rows = persist_rows(2); ui.shot("persist-after-reboot")
+    for pid, what, ok, out in rows:
+        record(pid, "settings", "PASS" if ok else "FAIL", "set, rebooted, verified", "%s | after reboot: %s" % (what, out))
+    bad = [r for r in rows if not r[2]]
+    check(not bad, "lost after reboot: %s" % bad)
+    return "%d of %d settings kept" % (len(rows) - len(bad), len(rows))
+
+
+@test("SE-01", "session", "Lock screen and unlock with the password", suites=("persist2",))
+def _():
+    ui.sh("xfconf-query -c xfce4-screensaver -p /lock/enabled -n -t bool -s true")
+    subprocess.Popen(["xflock4"]); ui.pump(6)
+    locked = "is active" in ui.sh("xfce4-screensaver-command -q").stdout
+    ui.key("Return"); ui.pump(2); ui.type_text(PW); ui.key("Return"); ui.pump(5)
+    after = ui.sh("xfce4-screensaver-command -q").stdout.strip()
+    ui.sh("xfconf-query -c xfce4-screensaver -p /lock/enabled -s false")
+    check(locked and "inactive" in after, "locked=%s after=%s" % (locked, after))
+    return "locked, then unlocked with the password (%s)" % after
+
+
+# ================================================================== USB Creator (live, blank stick attached)
+def click_node(node):
+    e = ui.Atspi.Component.get_extents(node, ui.Atspi.CoordType.SCREEN)
+    ui.click(e.x + max(e.width // 2, 1), e.y + max(e.height // 2, 1)); ui.pump(0.8)
+
+
+@test("UC-01", "usb-creator", "USB Creator: download the latest Kestrel, choose the stick, confirm twice, write, verified copy", suites=("usbcreator",))
+def _():
+    blank = [l.split() for l in ui.sh("lsblk -dnbo NAME,SIZE,TRAN,RM").stdout.splitlines() if l.startswith("sd")]
+    check(blank, "no USB stick attached: %s" % ui.sh("lsblk -d").stdout)
+    ui.launch("kestrel-usb-creator")
+    d = ui.wait_window(r"^USB Creator$", 30); ui.activate(d); ui.shot("uc-1-source")
+    ui.key("Return")                                  # default: Download the latest Kestrel OS
+    end = time.time() + 1800; dev_win = None
+    while time.time() < end:                          # download + checksum, then the device list
+        try:
+            ui.atspi_find(r"zenity", None, r"Choose the USB stick", 2); break
+        except UIError:
+            err = ui.find_window(r"^USB Creator$")
+            ui.pump(10)
+    ui.shot("uc-2-devices")
+    cell = ui.atspi_find(r"zenity", "table cell", r"^/dev/sd", 10)
+    parent = cell.get_parent(); idx = cell.get_index_in_parent()
+    click_node(parent.get_child_at_index(idx - 1))    # the radio button in the same row
+    devname = cell.get_name(); ui.shot("uc-3-device-chosen")
+    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^OK$", 5, showing=True)); ui.pump(2)
+    ui.shot("uc-4-confirm")
+    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^Erase and write$", 10, showing=True)); ui.pump(2)
+    ui.atspi_find(r"zenity", None, r"type ERASE", 10); ui.type_text("ERASE"); ui.shot("uc-5-erase-typed"); ui.key("Return")
+    msg = None; end = time.time() + 1800
+    while time.time() < end:
+        for rx in (r"Your USB stick is ready", r"does not match|did not finish|Permission was not given|Nothing was changed"):
+            try:
+                msg = ui.atspi_find(r"zenity", None, rx, 1).get_name(); break
+            except UIError:
+                pass
+        if msg:
+            break
+        ui.pump(10)
+    ui.shot("uc-6-result")
+    check(msg and "ready" in msg, "result: %s" % msg)
+    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^OK$", 5, showing=True))
+    dl = os.path.join(HOME, "Downloads")
+    isos = sorted(glob.glob(os.path.join(dl, "*.iso")), key=os.path.getmtime)
+    check(isos, "no downloaded image in %s" % dl)
+    iso = isos[-1]; size = os.path.getsize(iso)
+    want = ui.sh(["sha256sum", iso], timeout=600).stdout.split()[0]
+    got = ui.sh("sudo -n head -c %d %s | sha256sum" % (size, devname), timeout=900).stdout.split()[0]
+    pub = open(iso + ".sha256").read().split()[0] if os.path.exists(iso + ".sha256") else "(no .sha256 kept)"
+    open(os.path.join(OUT, "usb-written.txt"), "w").write("%s\n%s %d\nimage %s\nstick %s\npublished %s\n" % (devname, iso, size, want, got, pub))
+    check(want == got, "stick %s != image %s" % (got, want))
+    return "wrote %s (%d bytes) to %s; stick sha256 = image sha256 = %s" % (os.path.basename(iso), size, devname, want[:16])
+
+
 # ------------------------------------------------------------------ runner
 def main():
     want = sys.argv[3:] or ["live"]
