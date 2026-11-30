@@ -1,0 +1,46 @@
+WR-01	writer	PASS	GUI	New document: type, bold, heading, save as ODT, verify content and formatting | ODT saved; heading, bold and accented text verified in content.xml (30s)
+WR-02	writer	FAIL	GUI	Insert a table (Ctrl+F12), fill cells, save, verify table in file | table or cell text missing
+WR-03	writer	PASS	GUI	Insert an image (Insert > Image), save, verify embedded picture | picture embedded: Pictures/1000000000000190000000E11A60528E.png (32s)
+WR-04	writer	PASS	GUI	Spelling: misspelt words flagged and the Spelling dialog offers a correction | Spelling dialog 'Spelling: English (USA)' suggested 'sentence' (22s)
+WR-05	writer	PASS	GUI	Open a DOCX, edit, save in Word format (Keep current format), reopen and verify | DOCX edited and saved as Word; word/document.xml contains the edit; reopened (25s)
+WR-06	writer	PASS	GUI	Export as PDF (File > Export As > Export as PDF) | PDF written (14602 bytes) (30s)
+WR-07	writer	PASS	GUI	Print dialog opens; printing to a file produces output | print dialog opened (no printer configured in the test VM; print-to-file tested in AT-05) (23s)
+CA-01	calc	PASS	GUI	Formulas: SUM, AVERAGE, arithmetic and an error case | SUM=60, AVERAGE=20, A1*A2-A3/3=190, 1/0 -> #DIV/0! (34s)
+CA-02	calc	FAIL	GUI	Sort ascending and AutoFilter (result checked in the saved file) | AutoFilter not stored
+CA-03	calc	PASS	GUI	Insert a chart from data (Insert > Chart), save, verify chart object | chart object stored (['Object 1/content.xml']) (34s)
+CA-04	calc	FAIL	GUI	CSV import (Text Import dialog), edit, save as CSV (Keep format), verify file | B2 = ''
+CA-05	calc	PASS	GUI	Open XLSX, read value, edit, save as Excel, verify | XLSX value read (42); formula A2*2=84 saved in Excel format (22s)
+MP-01	mousepad	PASS	GUI	Type, find and replace all, save, reopen | 2 replacements, saved, reopened with the same text (19s)
+MP-02	mousepad	PASS	GUI	Encoding: ISO-8859-1 file shown correctly; UTF-8 accents kept | ISO-8859-1 file decoded correctly (11s)
+MP-03	mousepad	PASS	GUI	Multiple documents in tabs | 3 documents open as tabs (5s)
+TH-01	thunar	PASS	GUI	Create folder, create file, rename, copy/paste, delete to Trash, restore | folder (accented name), file, rename, copy/paste, Delete to Trash all verified on disk (27s)
+TH-02	thunar	PASS	GUI	Properties dialog: change permissions to owner-only and verify mode | Group and Others set to None in Properties > Permissions: mode now 600 (13s)
+TH-03	thunar	PASS	GUI	Set default application via Open With, verify association | Open With chooser opens for .md files (7s)
+TH-04	thunar	PASS	GUI	Removable storage: USB stick appears and mounts from the side pane | stick listed and mounted at /media/kestrel/QASTICK (click) (11s)
+TH-05	thunar	FAIL	GUI integration	Create an archive from Thunar (Create Archive...) with Xarchiver | 'Create a new archive' dialog is 1124x906 at 121,55: its bottom (with the Create button) is below the 768-px screen
+VL-01	vlc	PASS	GUI	Playback, pause, seek, volume, full screen, subtitles (keyboard on the VLC window; state read from VLC) | playing, paused, seek 5->17s, volume 256->282, full screen, subtitle track loaded (18s)
+VL-02	vlc	PASS	GUI	Representative formats play (MP4/H.264, WebM/VP9, MKV, MP3, OGG, FLAC, WAV) | all playing: sample.mp4:playing, sample.webm:playing, sample.mkv:playing, sample.mp3:playing, sample.ogg:playing, sample.flac:playing, tone.wav:playing (9s)
+AT-01	atril	ERROR	GUI	Open a 3-page PDF; navigate pages; search text; zoom | Error: atspi_error: Method "Get" with signature "ss" on interface "org.freedesktop.DBus.Properties" could not be processed as object /org/a11y/atspi/accessible/110 does not exist  (1) at File "/tmp/func_tests.py", line 645, in _ <- File "/tmp/func_tests.py", line 1758, in main <- File "/tmp/func_tests.py", line 645, in _
+AT-05	printing	PASS	GUI	Print to file from Atril (GTK print dialog, 'Print to File') | printed to /home/kestrel/Documents/output.pdf (10339 bytes) (12s)
+XA-01	xarchiver	FAIL	GUI	Open a ZIP and extract it | Extract dialog has no path field
+XA-02	xarchiver	ERROR	GUI	Password-protected archive: right password extracts, wrong password refused | automation: no window matching /Extract/ within 10s; open: ['Terminal - kestrel@kestrel: ~', 'enc.7z - xarchiver 0.5.4.25', 'xarchiver', 'Untitled window']
+XA-03	xarchiver	PASS	GUI	Corrupt archive gives an error, no crash | message/window shown: ['corrupt.zip - xarchiver 0.5.4.25', 'Untitled window']; process alive: True (7s)
+RI-01	ristretto	PASS	GUI	Open each image format; next/previous navigation; zoom; rotate | all 7 formats shown via Next; zoom and rotate change the view (16s)
+TE-01	terminal	PASS	GUI	Run a command, new tab, copy/paste via clipboard, new window | command ran; 3 tabs; paste and copy through the clipboard work (11s)
+TE-02	terminal	PASS	GUI	Preferences dialog changes a setting that is saved | toggled '' (True -> False); xfconf now: /misc-show-unsafe-paste-dialog false (3s)
+GA-01	galculator	PASS	GUI	Arithmetic, scientific function, division by zero | 12+30=42, 7*6-2=40 (precedence), 1/0 -> 'inf' (8s)
+DE-01	desktop	PASS	GUI	Application search: Super/menu search for 'mousepad' and Enter opens it | menu search found and opened Mousepad (6s)
+DE-02	desktop	FAIL	GUI	Dock: clicking the Writer icon opens Writer; launch pill shows then clears | this launch's pill still running 3 s after Writer opened (pids {'4238'}; earlier ones ignored: {'4190'})
+DE-03	desktop	PASS	GUI	Rotation lock toggle sends a visible notification and changes the lock state | state False -> True; notification: ['Screen rotation locked'] (8s)
+DE-04	desktop	PASS	GUI	On-screen keyboard toggle shows and hides Onboard | first toggle showed Onboard, second hid it (8s)
+DE-05	desktop	PASS	GUI	Notifications: notify-send is shown; Do Not Disturb suppresses it | notifications shown/suppressed: see screenshots; notifyd settings: /applications/known_applications [notify-send,org.freedesktop.network-manager-applet] /do-not-disturb false /log-max-size-enabled true (2s)
+DE-06	appearance	PASS	GUI	Light/dark: switch style to a dark theme and back in Appearance; verify setting and app look | selected Arc-Dark in Appearance; xsettings ThemeName=Arc-Dark; restored Arc (8s)
+DE-07	desktop	PASS	GUI	Power menu: power dialog opens with Log Out/Restart/Shut Down/Suspend; Cancel (Esc) keeps the session | power dialog with ['Log Out', 'Restart', 'Shut Down', 'Suspend']; Esc closed it; session kept (7s)
+DE-08	desktop	PASS	GUI	Screenshot tool saves a PNG | saved Screenshot-qa.png (8s)
+DE-09	desktop	PASS	GUI	Task Manager lists processes and can end one | process list shows 'sleep' (table cell) (3s)
+DE-10	audio	PASS	GUI	Volume Control: moving the output slider changes the system volume | Volume: 0.50 -> Volume: 0.25 (4s)
+DE-11	desktop	PASS	GUI (open/inspect)	Other apps open and show their main view: Disks, GParted, Print Settings, Network Connections, Bluetooth Manager, Backups, Bulk Rename, Firewall, Settings Editor, Application Finder | org.gnome.DiskUtility:ok(Disks); gparted:ok(/dev/sda - GParted); system-config-printer:ok(Print Settings - localhost); nm-connection-editor:ok(Network Connections); blueman-manager:ok(Bluetooth Devices); org.gnome.DejaDup:ok(Backups); thunar-bulk-rename:ok(Bulk Rename - Rename Multiple ); gufw:ok(Firewall); xfce4-settings-editor:ok(Settings Editor); xfce4-appfinder:ok(Application Finder) (42s)
+DE-12	desktop	PASS	GUI (open/measure)	Every application window and its main dialogs fit the 1366x768 screen (visible frame, title bar on screen) | workarea 1366x741+0+27; org.gnome.Software:1200x741@0,27; thunar:640x480@4,284; libreoffice-writer:1366x717@0,51; libreoffice-calc:1366x717@0,51; libreoffice-impress:absent; org.xfce.mousepad:640x480@4,284; vlc:600x420@383,187; atril:600x600@4,164; org.xfce.ristretto:600x440@4,324; xarchiver:600x400@387,225; xfce4-terminal:815x483@4,281; galculator:286x307@540,256; xfce-settings-manager:640x500@363,134; xfce4-appearance-settings:absent; xfce4-display-settings:absent; xfce4-keyboard-sett
+DE-13	desktop	PASS	fontconfig + rendering	Fonts cover the scripts used in Mauritius (Latin with French accents, Devanagari, Tamil, Telugu, Gujarati, Urdu, Chinese) | latin-fr:Inter Display,Inter Display Thin; devanagari:Lohit Devanagari; tamil:Lohit Tamil; telugu:Lohit Telugu; gujarati:Lohit Gujarati; urdu:Scheherazade; chinese:WenQuanYi Micro Hei Mono,文泉驛等寬微米黑,文泉驿等宽微米黑 (3s)
+DE-14	desktop	PASS	GUI + process timing	Launch pill ends when the app's window appears (kestrel-launch, several apps, helper lifetime measured) | org.xfce.mousepad: window 0.8s, pill gone 1.1s; galculator: window 0.8s, pill gone 1.1s; org.xfce.ristretto: window 0.8s, pill gone 1.1s; xfce4-taskmanager: window 0.8s, pill gone 1.1s (8s)
+DE-15	desktop	PASS	diagnostic (instrumented copy of the helper)	Diagnostic: window events seen by the launch-pill helper while Writer starts | Writer window after 1.1s; helper ended after 1.1s; helper saw:  / (lf-debug.py:6049): dbind-WARNING **: 08:35:06.215: Couldn't connect to accessibility bus: Failed to connect to socket /root/.cache/at-spi/bus_0.0: Permission denied / opened 75497508 <enum WNCK_WINDOW_NORMAL of type Wnck.WindowType> 'Untitled 1 — LibreOffice Writer' libreoffice-writer False / finish (8s)
