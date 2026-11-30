@@ -1,5 +1,5 @@
 {
-  "iso_tag": "v0.2.0-rc-48c7984",
+  "iso_tag": "v0.1.9-pre-9d69356",
   "static": false,
   "vms": [
     {
@@ -7,7 +7,7 @@
       "firmware": "uefi",
       "res": "1366x768",
       "net": "on",
-      "name": "rc3-func-live-2",
+      "name": "base-func-live-2",
       "steps": "func-live.txt",
       "disk": "none",
       "gb": 0,
