@@ -1,0 +1,1 @@
+qa-setup: screen lock and blanking off; screenshot hotkey Ctrl+Alt+Shift+F12 bound

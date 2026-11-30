@@ -1,0 +1,40 @@
+03:27:02:590 Gs  Only 0 apps for curated list, hiding
+SW-01 FAIL Software opens; window fits a 1366x768 screen; search finds an app | geometry 1322x863 at 105,-28 (fits=False); search result 'Mines'
+
+(func_tests.py:1669): dbind-WARNING **: 07:27:15.126: AT-SPI: Error in GetItems, sender=:1.29, error=Object does not exist at path “/org/a11y/atspi/cache”
+03:27:18:754 Gs  Only 0 apps for curated list, hiding
+SW-02 ERROR Install an app from Software (Mines) with the password dialog | automation: no accessible push button /^Install$/ in /gnome-software|Software/
+SW-03 FAIL Remove the app from Software (Uninstall, confirm, password) | precondition: gnome-mines not installed (SW-02)
+
+(func_tests.py:1669): dbind-WARNING **: 07:28:16.658: AT-SPI: Error in GetItems, sender=:1.31, error=Object does not exist at path “/org/a11y/atspi/cache”
+03:28:20:276 Gs  Only 0 apps for curated list, hiding
+SW-04 PASS Updates page opens and lists updates or says the system is up to date | Updates page: ['Up to Date'] (42s)
+
+(func_tests.py:1669): dbind-WARNING **: 07:29:04.086: AT-SPI: Error in GetItems, sender=:1.33, error=Object does not exist at path “/org/a11y/atspi/cache”
+03:29:06:870 Gs  Only 0 apps for curated list, hiding
+
+(func_tests.py:1669): dbind-WARNING **: 07:29:59.687: AT-SPI: Error in GetItems, sender=:1.35, error=Object does not exist at path “/org/a11y/atspi/cache”
+03:30:03:680 Gs  Only 0 apps for curated list, hiding
+SW-05 FAIL Offline: Software explains there is no internet; recovers when the network returns | offline messages seen: [] (none mentions the connection); recovered=True
+UP-01 FAIL Kestrel's own update channel is configured, signed and reachable | sources=[] keys=[] policy=(no candidate)
+UP-02 PASS Debian updates: package lists refresh and unattended-upgrades is enabled | apt update ok; APT::Periodic::Update-Package-Lists "1";; APT::Periodic::Unattended-Up
+
+(func_tests.py:1669): dbind-WARNING **: 07:30:24.937: AT-SPI: Error in GetItems, sender=:1.36, error=Object does not exist at path “/org/a11y/atspi/cache”
+CH-01 ERROR First use: Chrome is offered, installed after the password, and opens | automation: no accessible push button /^Install$/ in /zenity/
+
+(func_tests.py:1669): dbind-WARNING **: 07:30:45.019: AT-SPI: Error in GetItems, sender=:1.37, error=Object does not exist at path “/org/a11y/atspi/cache”
+03:31:02:063 PackageKit internal error: failed, but no error code: cancelled-priority
+03:31:04:890 PackageKit internal error: failed, but no error code: cancelled-priority
+CH-02 FAIL First-run screens can be completed; a normal browser window results | title never matched /QA page two/: 'Install Google Chrome'
+CH-03 ERROR JavaScript, fetch() and localStorage work (local test page) | automation: no window matching /Google Chrome$|- Google Chrome/ within 30s; open: ['Terminal - tes
+CH-04 ERROR Real web pages load over HTTPS (example.com, wikipedia.org) | automation: no window matching /Google Chrome$|- Google Chrome/ within 30s; open: ['Terminal - tes
+CH-05 ERROR Tabs: new tab, switch, close | automation: no window matching /Google Chrome$|- Google Chrome/ within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~', 'So
+CH-06 ERROR Download a file: it lands in Downloads, complete | automation: no window matching /Google Chrome$|- Google Chrome/ within 30s; open: ['Terminal - testu@test-ubu
+CH-07 ERROR Bookmark, per-site zoom, history: saved in the profile after closing Chrome | automation: no window matching /Google Chrome$|- Google Chrome/ within 30s; open: 
+Opening in existing browser session.
+[3554:3554:0100/000000.948783:ERROR:content/zygote/zygote_linux.cc:662] write: Broken pipe (32)
+[1:1:0100/000000.958169:ERROR:content/zygote/zygote_main_linux.cc:197] Failed sending zygote boot message: Broken pipe (32)
+CH-08 ERROR Media: a WebM video plays in a page; settings page opens | automation: no window matching /Google Chrome$|- Google Chrome/ within 60s; open: ['Terminal - testu@
+CH-09 ERROR Responsiveness and memory: 5 tabs (local and real pages) | automation: no window matching /Google Chrome$|- Google Chrome/ within 30s; open: ['Terminal - testu@
+03:35:57:484 GsPluginMalcontent Failed to reload changed app filter: App filtering is globally disabled
+03:35:57:732 GsPluginMalcontent Failed to reload changed app filter: App filtering is globally disabled
