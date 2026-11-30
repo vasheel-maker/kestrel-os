@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=HighContrast
+Comment=High-contrast theme built into GTK 3 (Kestrel OS, QA-017)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=HighContrast

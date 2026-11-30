@@ -73,8 +73,6 @@ fonts-lohit-telu
 fonts-lohit-gujr
 fonts-sil-scheherazade
 fonts-wqy-microhei
-# QA-017: high-contrast GTK theme (Settings > Appearance > HighContrast).
-gnome-themes-extra
 # Boot splash (D-28): base package only - its script plugin draws the Kestrel
 # theme; plymouth-themes/plymouth-label (Pango, fonts in the initramfs) not needed.
 plymouth

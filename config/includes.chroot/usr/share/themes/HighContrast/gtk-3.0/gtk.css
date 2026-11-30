@@ -1,0 +1,2 @@
+/* Kestrel OS (QA-017): lists GTK's built-in HighContrast theme in Settings > Appearance. */
+@import url("resource:///org/gtk/libgtk/theme/HighContrast/gtk-contained.css");
