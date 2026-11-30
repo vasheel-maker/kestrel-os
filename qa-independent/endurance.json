@@ -1,9 +1,9 @@
 {
-  "comment": "Smoke test of the suspend/resume mechanism on the baseline ISO: 1 hour of guest running time in two segments.",
-  "iso_tag": "v0.1.9-pre-9d69356",
-  "name": "endur-smoke",
-  "hours": 1.0,
+  "comment": "8 hours of guest running time on the release candidate, in segments (VM suspended between GitHub jobs; standard VGA 1280x800).",
+  "iso_tag": "v0.2.0-rc-de051b0",
+  "name": "rc2-endurance-8h",
+  "hours": 8.0,
   "max_segments": 3,
-  "seg1_secs": 1800,
-  "seg_secs": 2400
+  "seg1_secs": 16200,
+  "seg_secs": 18000
 }
