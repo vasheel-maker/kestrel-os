@@ -1,0 +1,90 @@
+06:39:04 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device VGA,edid=on,xres=1280,yres=800 -display none -qmp unix:evidence/rc2-endurance-24h-seg1/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=iso/kestrel-os-0.2.0-202611300618-de051b067e51-amd64.iso,media=cdrom,readonly=on -boot d
+06:39:05 step: wait 12
+06:39:17 step: shot live-boot-menu
+06:39:17 step: key ret
+06:39:17 step: wait 140
+06:41:37 step: shot live-desktop
+06:41:37 step: expect-alive live boot
+06:41:37 step: click 424 776
+06:41:38 step: wait 40
+06:42:18 step: shot installer-welcome
+06:42:18 step: key alt-n
+06:42:18 step: wait 5
+06:42:23 step: shot installer-location
+06:42:23 step: key alt-n
+06:42:23 step: wait 5
+06:42:28 step: shot installer-keyboard
+06:42:28 step: key alt-n
+06:42:28 step: wait 10
+06:42:38 step: shot installer-partitions
+06:42:38 step: click 316 214
+06:42:39 step: wait 4
+06:42:43 step: shot partitions-erase
+06:42:43 step: key alt-n
+06:42:43 step: wait 5
+06:42:48 step: shot users-empty
+06:42:48 step: type 'Test User'
+06:42:49 step: key tab
+06:42:49 step: key tab
+06:42:49 step: key tab
+06:42:49 step: type 'kestreltest26'
+06:42:50 step: key tab
+06:42:50 step: type 'kestreltest26'
+06:42:51 step: wait 2
+06:42:53 step: shot users-filled
+06:42:53 step: key alt-n
+06:42:53 step: wait 5
+06:42:58 step: shot summary
+06:42:58 step: click 1011 714
+06:42:58 step: wait 15
+06:43:13 step: shot installing-start
+06:43:13 step: expect-alive installing
+06:43:13 step: wait 240
+06:47:13 step: key shift
+06:47:13 step: wait 2
+06:47:15 step: shot installing-4min
+06:47:16 step: wait 240
+06:51:16 step: key shift
+06:51:16 step: wait 2
+06:51:18 step: shot installing-8min
+06:51:18 step: wait 240
+06:55:18 step: key shift
+06:55:18 step: wait 2
+06:55:20 step: shot installing-12min
+06:55:20 step: wait 240
+06:59:20 step: key shift
+06:59:20 step: wait 2
+06:59:22 step: shot installing-16min
+06:59:22 step: wait 240
+07:03:22 step: key shift
+07:03:22 step: wait 2
+07:03:24 step: shot installing-20min
+07:03:24 step: wait 300
+07:08:24 step: key shift
+07:08:24 step: wait 2
+07:08:26 step: shot install-finished
+07:08:26 step: click 1011 714
+07:08:27 step: wait 25
+07:08:52 step: boot-disk 
+07:08:52 start (disk): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device VGA,edid=on,xres=1280,yres=800 -display none -qmp unix:evidence/rc2-endurance-24h-seg1/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick
+07:08:54 step: wait 20
+07:09:14 step: shot disk-boot-20s
+07:09:14 step: wait 70
+07:10:24 step: shot disk-login
+07:10:24 step: type 'kestreltest26'
+07:10:24 step: key ret
+07:10:25 step: wait 50
+07:11:15 step: shot disk-desktop
+07:11:15 step: key ctrl-alt-t
+07:11:15 step: wait 8
+07:11:23 step: type 'mountpoint -q /mnt || sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh endurance || { lsblk; sudo blkid; }'
+07:11:30 step: key ret
+07:11:30 step: wait 4
+07:11:34 step: type 'kestreltest26'
+07:11:35 step: key ret
+07:11:35 step: waitqa out/rc2-endurance-24h/endurance/progress.txt 300
+07:11:35 qa marker out/rc2-endurance-24h/endurance/progress.txt after 0s
+07:11:35 step: wait 60
+07:12:35 step: shot endurance-started
+07:12:35 step: segment out/rc2-endurance-24h/endurance/DONE 16200 work/state.gz
+11:43:08 suspend: migrate {'return': {}}, status completed, 30s, 857 MB
