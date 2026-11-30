@@ -48,10 +48,30 @@ def check(cond, msg):
 LO = r"soffice|libreoffice"
 
 
+def lo_recovery_discard():
+    """After a test kills LibreOffice, it offers Document Recovery next time."""
+    w = ui.find_window(r"Document Recovery")
+    if w:
+        try:
+            ui.atspi_do(ui.atspi_find(LO, "push button", r"^_?Discard", 5, showing=True))
+        except UIError:
+            ui.activate(w); ui.key("Escape")
+        ui.pump(2)
+
+
 def lo_start(kind):
     ui.kill_app("soffice.bin"); ui.pump(1)
+    # Recovery data from a killed session would make LibreOffice open its recovery dialog first.
+    shutil.rmtree(os.path.expanduser("~/.config/libreoffice/4/user/backup"), ignore_errors=True)
     title = {"writer": r"Untitled \d+ [-—] LibreOffice Writer", "calc": r"Untitled \d+ [-—] LibreOffice Calc"}[kind]
-    w = ui.launch("libreoffice-" + kind, title_re=title, timeout=90)
+    ui.launch("libreoffice-" + kind)
+    w = None; end = time.time() + 90
+    while time.time() < end and w is None:
+        lo_recovery_discard()
+        w = ui.find_window(title)
+        ui.pump(1)
+    if w is None:
+        raise UIError("no window /%s/ within 90s; open: %s" % (title, [x.get_name() for x in ui.windows()]))
     dismiss(r"Tip of the Day|Welcome|What.?s New")
     ui.activate(w)
     return w
@@ -79,7 +99,7 @@ def save_as(path, keep_format=True):
         pass
     if keep_format:
         try:
-            ui.wait_window(r"Keep current format|Keep Current Format", 6); ui.key("Return")
+            ui.wait_window(r"Keep current format|Keep Current Format|Confirm File Format", 6); ui.key("Return")
         except UIError:
             pass
     ui.wait_file(path, 30)
@@ -97,6 +117,7 @@ def open_office(path, title_re, timeout=90):
     ui.open_path(path)
     end = time.time() + timeout
     while time.time() < end:
+        lo_recovery_discard()
         for x in ui.windows():
             if x.get_xid() in before:
                 continue
@@ -199,7 +220,7 @@ def _():
     dismiss(r"Tip of the Day")
     ui.activate(w); ui.key("ctrl+Home"); ui.type_text("EditedInKestrel ")
     ui.key("ctrl+s")
-    ui.wait_window(r"Keep current format|Keep Current Format", 15); ui.key("Return"); ui.pump(3)
+    ui.wait_window(r"Keep current format|Keep Current Format|Confirm File Format", 15); ui.key("Return"); ui.pump(3)
     x = zip_xml(src, "word/document.xml")
     check("EditedInKestrel" in x and "QA DOCX document" in x, "edit not saved in DOCX")
     lo_close_discard(w)
@@ -808,6 +829,7 @@ def _():
 @test("DE-02", "desktop", "Dock: clicking the Writer icon opens Writer; launch pill shows then clears")
 def _():
     ui.kill_app("soffice.bin"); ui.pump(2)
+    shutil.rmtree(os.path.expanduser("~/.config/libreoffice/4/user/backup"), ignore_errors=True)
     old_pills = set(ui.sh("pgrep -f launch-feedback.py").stdout.split())
     xs = dock_icons()
     idx = 3 if os.path.exists("/run/live") else 2          # K installer only in the live session
@@ -816,7 +838,11 @@ def _():
     ui.sh(["xdotool", "mousemove", str(xs[idx]), "767"]); ui.pump(1.5)       # dock shows when the pointer reaches it
     ui.click(xs[idx], 744)
     ui.pump(1.0); a = ui.shot("dock-click-pill")
-    w = ui.wait_window(r"LibreOffice Writer|Untitled", 60)
+    w = None; end = time.time() + 60
+    while time.time() < end and w is None:
+        lo_recovery_discard(); w = ui.find_window(r"LibreOffice Writer|Untitled"); ui.pump(1)
+    if w is None:
+        raise UIError("Writer did not open from the dock; icons %s; windows %s" % (xs, [x.get_name() for x in ui.windows()]))
     ui.pump(3); b = ui.shot("dock-writer-open")
     pill = set(ui.sh("pgrep -f launch-feedback.py").stdout.split()) - old_pills
     lo_close_discard(w)
