@@ -1379,8 +1379,8 @@ def _():
                     seen.append("button:" + b.get_name()); ui.atspi_do(b); ui.pump(3); done = True
                 except UIError:
                     pass
-            if not done and re.search(r"terms of service", ui.title(w), re.I):
-                ui.activate(w); ui.key("Return"); ui.pump(3); seen.append("terms: Accept (Enter)"); done = True
+            if not done and re.search(r"terms of service|Welcome to Google Chrome", ui.title(w), re.I):
+                ui.activate(w); ui.key("Return"); ui.pump(3); seen.append("%s: default button (Enter)" % ui.title(w)[:40]); done = True
             if not done:
                 break
         ui.pump(1)

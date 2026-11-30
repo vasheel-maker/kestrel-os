@@ -48,9 +48,13 @@ bootlog() {   # root, from qa-bootlog.timer, ~100 s after each boot
 [ "$MODE" = bootlog ] && { bootlog; exit 0; }
 if [ "$MODE" = watchinstall ]; then     # live session: mark when the installer reaches its package step
     o="$MNT/out/$CFG/watchinstall"; mkdir -p "$o"
-    setsid -f bash -c '
-        log=$HOME/.cache/calamares/session.log
-        until [ -f "$log" ]; do sleep 1; done
+    # The installer runs as root, so its log is root's; the watcher runs as root too.
+    sudo -n setsid -f bash -c '
+        log=""
+        until [ -n "$log" ]; do
+            for f in /root/.cache/calamares/session.log /home/*/.cache/calamares/session.log; do [ -f "$f" ] && log=$f; done
+            sleep 1
+        done
         tail -n +1 -F "$log" 2>/dev/null | while IFS= read -r l; do
             case "$l" in *[Ss]tarting\ job*) echo "$(date +%T) $l" >> "'"$o"'/jobs.txt"; sync ;; esac
             case "$l" in *[Ss]tarting\ job*[Pp]ackage*) touch "'"$o"'/at-packages"; sync; exit 0 ;; esac
