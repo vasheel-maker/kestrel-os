@@ -1,0 +1,487 @@
+[
+ {
+  "id": "QA-001",
+  "title": "Legacy-BIOS installation erases the disk, then fails at the bootloader step",
+  "p1": "P0",
+  "p2": "P1",
+  "context": "The Chromebook runs MrChromebox UEFI firmware, so it cannot hit this; any BIOS computer (or a VM) loses its disk contents. Kept high because the failure is destructive and silent until the end.",
+  "verified_cause": "Confirmed (Phase I log: 'Package grub-pc is not available'). First fix attempt (grub-pc in the pool list) broke the build: grub-pc conflicts with grub-efi-amd64 and live-build resolves the pool in one apt call (build 46346852591).",
+  "fix": "grub-pc and grub-pc-bin added to the ISO pool by a binary hook that rebuilds the pool index and Release file; iso-check requires both",
+  "commits": [
+   "e230788",
+   "68935e1"
+  ],
+  "regression": [
+   "rc-inst-bios",
+   "rc2-inst-bios"
+  ]
+ },
+ {
+  "id": "QA-002",
+  "title": "avahi-daemon (mDNS) running and listening on UDP 5353, contrary to D-14",
+  "p1": "P2",
+  "p2": "P2",
+  "context": "Announces the laptop on every network it joins (caf\u00e9s, offices). No Kestrel feature needs it.",
+  "verified_cause": "Confirmed: enabled by Debian's package preset; reverse dependencies are cups/flatpak recommends only.",
+  "fix": "Units disabled and masked at build (reversible with systemctl unmask); verify hook checks the mask",
+  "commits": [
+   "e230788",
+   "6a7f2b5"
+  ],
+  "regression": [
+   "static enabled-units",
+   "SEC-LISTEN in rc installs"
+  ]
+ },
+ {
+  "id": "QA-003",
+  "title": "Duplicate menu entries (Web Browser, File Manager, Terminal Emulator)",
+  "p1": "P4",
+  "p2": "P4",
+  "context": "Clutter; a newcomer cannot tell which entry is the real app.",
+  "verified_cause": "Confirmed: Xfce's generic exo launchers shown next to the real apps.",
+  "fix": "Hidden=true copies in /usr/local/share/applications",
+  "commits": [
+   "e230788"
+  ],
+  "regression": [
+   "static desktop-entries",
+   "verify hook"
+  ]
+ },
+ {
+  "id": "QA-004",
+  "title": "Software window taller than the screen",
+  "p1": "P2",
+  "p2": "Not a defect",
+  "context": "The brief asked to treat this as major. Root-cause work showed the Phase I measurement was wrong.",
+  "verified_cause": "Disproved: the X window is 1322x863 because GTK 4 draws invisible shadow margins (_GTK_FRAME_EXTENTS 61,61,55,67). The visible window is 1200x741 at y=27: exactly the work area below the top panel, title bar on screen. Phase I read the X geometry and its screenshot was corrupted.",
+  "fix": "None needed. Tests now measure the visible frame (DE-12 checks 30 apps).",
+  "commits": [],
+  "regression": [
+   "SW-01",
+   "DE-12"
+  ]
+ },
+ {
+  "id": "QA-005",
+  "title": "'Opening ...' pill lingers after the app has opened",
+  "p1": "P3",
+  "p2": "P3",
+  "context": "Cosmetic but visible on every launch of an app that is already running or starts very fast; the pill stayed up to 30 s.",
+  "verified_cause": "Confirmed by test DE-02 on the baseline (this launch's helper still running 3 s after Writer opened) and by code reading: a window that appears before the helper starts is never seen as new.",
+  "fix": "Helper finishes at once if the app already has a window (matched by desktop id, executable or StartupWMClass)",
+  "commits": [
+   "e230788"
+  ],
+  "regression": [
+   "DE-02",
+   "test_launch_feedback.sh"
+  ]
+ },
+ {
+  "id": "QA-006",
+  "title": "No fonts for Devanagari, Tamil, Telugu, Gujarati, Urdu or Chinese",
+  "p1": "P2",
+  "p2": "P2",
+  "context": "Scripts used daily in Mauritius render as empty boxes, including in the installer's language list.",
+  "verified_cause": "Confirmed (DE-13 baseline: no font for any of the six scripts; DejaVu lacks the Urdu letters U+06C1 and U+06D2).",
+  "fix": "fonts-lohit-deva/taml/telu/gujr, fonts-sil-scheherazade, fonts-wqy-microhei: about 3 MB, against 57 MB for Noto CJK alone",
+  "commits": [
+   "f9dcfb0"
+  ],
+  "regression": [
+   "DE-13",
+   "verify hook fc-list coverage"
+  ]
+ },
+ {
+  "id": "QA-007",
+  "title": "xfwm4 uses about 90 MB more than in stock Debian",
+  "p1": "P3",
+  "p2": "P3",
+  "context": "4 GB machine; the brief asked whether it can be reduced without changing the look.",
+  "verified_cause": "Confirmed by measurement: the GL vblank path loads Mesa and LLVM (llvmpipe in the VM). xfwm4 RSS: GLX 105 MiB, XPresent 37 MiB, compositor off 37 MiB; shadows and theme make no difference. Screenshots with XPresent are pixel-identical to the default.",
+  "fix": "vblank_mode=xpresent (compositing and shadows kept)",
+  "commits": [
+   "f9dcfb0"
+  ],
+  "regression": [
+   "investigation run 46343322980",
+   "rc idle memory"
+  ],
+  "note": "The VM uses llvmpipe; on the Chromebook's Intel GPU the GLX cost is likely smaller. Check tearing and xfwm4 memory on the hardware (physical checklist)."
+ },
+ {
+  "id": "QA-008",
+  "title": "No guided dual-boot option",
+  "p1": "P3",
+  "p2": "P4 (owner decision)",
+  "context": "The owner's plan is a single-boot Chromebook; the install guide uses Erase disk.",
+  "verified_cause": "Not confirmed. Calamares offers 'alongside' only for resizable partitions with enough free space; partition.conf has no setting that hides it.",
+  "fix": "None. Documented as a limitation.",
+  "commits": [],
+  "regression": []
+ },
+ {
+  "id": "QA-009",
+  "title": "Menu favourite 'Mail Reader' opens nothing",
+  "p1": "P3",
+  "p2": "P3",
+  "context": "First item a newcomer may click; dead end.",
+  "verified_cause": "Confirmed (installed-system screenshot shows Web Browser, Mail Reader, File Manager, Terminal Emulator as favourites; no mail program installed).",
+  "fix": "Favourites set to Chrome, Thunar, Writer, Terminal; Mail Reader launcher hidden",
+  "commits": [
+   "e230788"
+  ],
+  "regression": [
+   "static",
+   "screenshots"
+  ]
+ },
+ {
+  "id": "QA-010",
+  "title": "Plain-text files open in LibreOffice Writer",
+  "p1": "P3",
+  "p2": "P3",
+  "context": "Slow (Writer takes seconds on the N3060) and the wrong tool.",
+  "verified_cause": "Confirmed: no text/plain default.",
+  "fix": "text/plain, text/markdown, text/x-log to Mousepad",
+  "commits": [
+   "e230788"
+  ],
+  "regression": [
+   "verify hook gio check",
+   "PS-11"
+  ]
+ },
+ {
+  "id": "QA-011",
+  "title": "Software shows 'Sorry, something went wrong' and an empty page offline",
+  "p1": "P3",
+  "p2": "P3",
+  "context": "Only before the first online package-list download (live session, fresh install offline). With a catalogue present, Software works offline from it (SW-05 PASS on the baseline installed system).",
+  "verified_cause": "Confirmed: the image ships without package lists, so the catalogue links dangle.",
+  "fix": "Launcher pre-check: without lists and without internet, a clear message instead of opening Software",
+  "commits": [
+   "1aeadbc"
+  ],
+  "regression": [
+   "test_launch_feedback.sh",
+   "SW-05"
+  ]
+ },
+ {
+  "id": "QA-012",
+  "title": "Installation cut late boots silently into a half-finished system",
+  "p1": "P3",
+  "p2": "P2",
+  "context": "Raised: the system looks fine but keeps the installer and live-session packages, and its initramfs was not regenerated (an encrypted system may not unlock). The person has no way to know.",
+  "verified_cause": "Confirmed in Phase I (cut at 78%).",
+  "fix": "Login check offers 'Finish installing'; a polkit-protected helper removes the same packages the installer would and regenerates the initramfs; verify hook keeps the two lists equal",
+  "commits": [
+   "e230788"
+  ],
+  "regression": [
+   "IC-01 (interrupted-detect scenario)"
+  ]
+ },
+ {
+  "id": "QA-013",
+  "title": "Any non-empty password accepted",
+  "p1": "P3",
+  "p2": "P3",
+  "context": "Single-user laptop that leaves the house.",
+  "verified_cause": "Confirmed in users.conf.",
+  "fix": "Minimum 8 characters unless 'Require strong passwords' is unticked",
+  "commits": [
+   "e230788"
+  ],
+  "regression": [
+   "verify hook"
+  ]
+ },
+ {
+  "id": "QA-014",
+  "title": "ISO not signed",
+  "p1": "P2",
+  "p2": "P2 (owner action)",
+  "context": "Integrity is checked against the published SHA-256, which comes from the same place as the ISO.",
+  "verified_cause": "Confirmed.",
+  "fix": "Not done: needs the owner's signing key (not to be created or held by the auditor).",
+  "commits": [],
+  "regression": [
+   "ISO-SIGNED static check"
+  ]
+ },
+ {
+  "id": "QA-015",
+  "title": "Documentation out of date",
+  "p1": "P3",
+  "p2": "P3",
+  "context": "Guides told the owner to use Disks on Lubuntu and a KODAK card; hardware profile described the wrong audio driver.",
+  "verified_cause": "Confirmed.",
+  "fix": "Live-USB guide uses the USB Creator; install guide no longer assumes Lubuntu; MrChromebox prerequisite stated; audio corrected to SST; README status",
+  "commits": [
+   "83d9cdd"
+  ],
+  "regression": [
+   "review"
+  ]
+ },
+ {
+  "id": "QA-016",
+  "title": "Unhandled Alt+letter types into the installer's focused field",
+  "p1": "P4",
+  "p2": "P4",
+  "context": "Calamares/Qt behaviour; affects keyboard-only users.",
+  "verified_cause": "Upstream behaviour (not Kestrel code).",
+  "fix": "None (known limitation)",
+  "commits": [],
+  "regression": []
+ },
+ {
+  "id": "QA-017",
+  "title": "No screen reader and no high-contrast theme",
+  "p1": "P3",
+  "p2": "P3",
+  "context": "No current user needs them; still a basic accessibility gap.",
+  "verified_cause": "Confirmed. gnome-themes-extra in Debian 13 no longer ships the HighContrast theme (GTK 3 has it built in).",
+  "fix": "HighContrast and HighContrastInverse listed in Appearance (no package). Orca not added: owner decision (about 16 MB plus speech packages).",
+  "commits": [
+   "84ec6df"
+  ],
+  "regression": [
+   "verify hook"
+  ]
+ },
+ {
+  "id": "QA-018",
+  "title": "Installer welcome says 'Calamares'",
+  "p1": "P4",
+  "p2": "P4",
+  "context": "Branding.",
+  "verified_cause": "Confirmed (welcomeStyleCalamares: true).",
+  "fix": "welcomeStyleCalamares: false",
+  "commits": [
+   "e230788"
+  ],
+  "regression": [
+   "installer screenshots"
+  ]
+ },
+ {
+  "id": "QA-019",
+  "title": "No zip command",
+  "p1": "P4",
+  "p2": "P4",
+  "context": "Creating .zip from Thunar/terminal.",
+  "verified_cause": "Confirmed.",
+  "fix": "zip added (0.6 MB)",
+  "commits": [
+   "e230788"
+  ],
+  "regression": [
+   "package manifest"
+  ]
+ },
+ {
+  "id": "QA-020",
+  "title": "Update guide promised an update channel the ISO does not have",
+  "p1": "P2",
+  "p2": "P1 (release readiness)",
+  "context": "Raised per the brief: without the channel, Kestrel's own fixes reach the laptop only by reinstalling.",
+  "verified_cause": "Confirmed (UP-01 FAIL: no Kestrel source, no key).",
+  "fix": "Guide now says 'not active yet'. Activating it needs the owner's one-time key setup; not done by the auditor.",
+  "commits": [
+   "83d9cdd"
+  ],
+  "regression": [
+   "UP-01"
+  ]
+ },
+ {
+  "id": "QA-021",
+  "title": "ntfs-3g installed set-user-ID root",
+  "p1": "P4",
+  "p2": "P4",
+  "context": "Disks are mounted through udisks2; the SUID bit only widens attack surface.",
+  "verified_cause": "Confirmed (Debian default).",
+  "fix": "dpkg-statoverride 0755",
+  "commits": [
+   "83d9cdd"
+  ],
+  "regression": [
+   "static SUID list"
+  ]
+ },
+ {
+  "id": "QA-022",
+  "title": "Rotation-lock toggle gives no feedback",
+  "p1": "P4",
+  "p2": "Not a defect",
+  "context": "",
+  "verified_cause": "Disproved: the notification is sent (dbus-monitor) and shown on screen (in-guest screenshot).",
+  "fix": "None",
+  "commits": [],
+  "regression": [
+   "DE-03"
+  ]
+ },
+ {
+  "id": "QA-023",
+  "title": "obexd logs two errors at every login",
+  "p1": "P4",
+  "p2": "P4",
+  "context": "Log noise that hides real problems.",
+  "verified_cause": "Confirmed: phonebook plugins expect Evolution's address book.",
+  "fix": "obexd started without the pbap and irmc plugins (file transfer unaffected)",
+  "commits": [
+   "f9dcfb0"
+  ],
+  "regression": [
+   "LOG-ERR in rc installs"
+  ]
+ },
+ {
+  "id": "QA-024",
+  "title": "VLC asks a privacy question on first start",
+  "p1": "P4",
+  "p2": "P4",
+  "context": "",
+  "verified_cause": "Confirmed.",
+  "fix": "skel vlcrc: no question, no network metadata",
+  "commits": [
+   "e230788"
+  ],
+  "regression": [
+   "VL-01"
+  ]
+ },
+ {
+  "id": "QA-025",
+  "title": "Dangling links in /etc/ssl/certs",
+  "p1": "P4",
+  "p2": "P4",
+  "context": "",
+  "verified_cause": "Confirmed.",
+  "fix": "Removed at build; verify hook",
+  "commits": [
+   "e230788"
+  ],
+  "regression": [
+   "static"
+  ]
+ },
+ {
+  "id": "QA-026",
+  "title": "Password dialog for installing an app opens without keyboard focus",
+  "p1": "P3",
+  "p2": "P2",
+  "context": "Raised per the brief: the typed password goes nowhere and a newcomer cannot tell why.",
+  "verified_cause": "Confirmed with window properties: kestrel-app opened its progress window at the same moment as the password dialog; the progress window ('Installing Google Chrome') was active, the polkit dialog (modal, above) was not. xfwm4 focus-stealing prevention is off, so it is not the window manager.",
+  "fix": "kestrel-app waits for authentication before opening the progress window (helper prints 'started'); same change in the USB Creator",
+  "commits": [
+   "16a7fb9",
+   "0fe1734",
+   "de051b0"
+  ],
+  "regression": [
+   "CH-01 auth record",
+   "test_kestrel_app.sh"
+  ]
+ },
+ {
+  "id": "QA-027",
+  "title": "WebP pictures cannot be opened in the image viewer",
+  "p1": "-",
+  "p2": "P3",
+  "context": "New in Phase II. WebP is common from phones and the web.",
+  "verified_cause": "Confirmed (RI-01: Ristretto skipped sample.webp; no GdkPixbuf WebP loader).",
+  "fix": "webp-pixbuf-loader",
+  "commits": [
+   "9c6980e"
+  ],
+  "regression": [
+   "RI-01"
+  ]
+ },
+ {
+  "id": "QA-028",
+  "title": "Double-clicked .docx/.xlsx open in Xarchiver; .csv in Mousepad",
+  "p1": "-",
+  "p2": "P2",
+  "context": "New in Phase II. Office files are the owner's daily work; the archive manager showing a document's XML parts is baffling.",
+  "verified_cause": "Confirmed: the launch-animation copies of the LibreOffice launchers (D-26) hide the originals, and GLib then ignores the originals' file-type associations; the copies had no MIME cache.",
+  "fix": "update-desktop-database for the copies; explicit defaults for office documents and pictures; verify hook checks with gio",
+  "commits": [
+   "282b43e"
+  ],
+  "regression": [
+   "WR-05",
+   "CA-04",
+   "CA-05"
+  ]
+ },
+ {
+  "id": "QA-029",
+  "title": "USB Creator 'Download the latest' fails when GitHub's API refuses, and blames the internet connection",
+  "p1": "-",
+  "p2": "P3",
+  "context": "New in Phase II. Measured from the test VM: api.github.com 403, github.com 200. Anonymous API use is limited per address, and a mobile or office network shares one address.",
+  "verified_cause": "Confirmed (baseline UC-01: 'Could not reach GitHub' while github.com answered 200).",
+  "fix": "Fallback to the public release feed and asset page; accurate message",
+  "commits": [
+   "70e5e26"
+  ],
+  "regression": [
+   "UC-01",
+   "test_usb_creator.sh"
+  ]
+ },
+ {
+  "id": "QA-030",
+  "title": "Vim menu entry without the vim program",
+  "p1": "-",
+  "p2": "P4",
+  "context": "New in Phase II (static check).",
+  "verified_cause": "Confirmed: vim-common ships vim.desktop; only vim-tiny is installed.",
+  "fix": "Entry hidden",
+  "commits": [
+   "6a7f2b5"
+  ],
+  "regression": [
+   "static APP-STATIC-EXEC"
+  ]
+ },
+ {
+  "id": "QA-031",
+  "title": "Xarchiver's 'Create a new archive' dialog is taller than the screen",
+  "p1": "-",
+  "p2": "P3",
+  "context": "New in Phase II. 1124x906 on a 1366x768 screen: the Create button is below the edge (Enter still works).",
+  "verified_cause": "Confirmed (TH-05 measured the dialog; GTK opens file dialogs at their natural size when no size is saved).",
+  "fix": "Default file-dialog size 900x600 (gsettings override)",
+  "commits": [
+   "06f16de"
+  ],
+  "regression": [
+   "TH-05"
+  ]
+ },
+ {
+  "id": "QA-032",
+  "title": "Build check 'initramfs contains live-boot scripts' fails at random (DEF-031)",
+  "p1": "-",
+  "p2": "P3 (process)",
+  "context": "New in Phase II for this audit; logged by the project as DEF-031 'cause unknown, under observation'. A false release blocker stops builds; a check that fails at random also trains people to ignore it.",
+  "verified_cause": "Confirmed: iso-check.sh runs with pipefail; 'echo \"$list\" | grep -q' returns 141 (SIGPIPE) when grep stops at its first match before echo has written a long list. Reproduced locally (seq 200000 | grep -q: status 141). Recurred in build 06f16de.",
+  "fix": "Here-strings instead of pipes into grep -q in iso-check.sh",
+  "commits": [
+   "48c7984"
+  ],
+  "regression": [
+   "every later build's iso-check"
+  ]
+ }
+]
