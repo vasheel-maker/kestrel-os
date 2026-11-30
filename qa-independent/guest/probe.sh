@@ -72,6 +72,9 @@ R="$OUT/results.tsv"; CH="$OUT/harness-changes.txt"
 
 phase start
 cp "$MNT/apptest.py" /tmp/apptest.py
+# Every interactive mode: no screen lock during the run (a locked screen
+# spoiled the browser steps that follow the installed-system probe).
+case "$MODE" in installed|quick|browser|live) bash "$MNT/qa-setup.sh" >> "$CH" 2>&1 ;; esac
 # Test tools come from Debian. The image ships without package lists (they are
 # deleted at build time), so refresh them once before installing anything.
 qa_tools() {
