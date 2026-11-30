@@ -1,0 +1,6 @@
+{
+ "failures": [
+  "QA marker out/base-interrupted-detect/watchinstall/progress.txt not written within 120s"
+ ],
+ "metrics": {}
+}

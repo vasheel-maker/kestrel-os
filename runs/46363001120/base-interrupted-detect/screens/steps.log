@@ -1,0 +1,14 @@
+06:00:13 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/base-interrupted-detect/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/base-interrupted-detect/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=iso/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso,media=cdrom,readonly=on -boot d
+06:00:14 step: wait 12
+06:00:26 step: shot live-boot-menu
+06:00:26 step: key ret
+06:00:26 step: wait 140
+06:02:46 step: shot live-desktop
+06:02:46 step: expect-alive live boot
+06:02:46 step: key ctrl-alt-t
+06:02:46 step: wait 8
+06:02:54 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh watchinstall'
+06:02:59 step: key ret
+06:02:59 step: waitqa out/base-interrupted-detect/watchinstall/progress.txt 120
+06:04:59 FAIL: QA marker out/base-interrupted-detect/watchinstall/progress.txt not written within 120s
+06:04:59 probe did not start: stopping this VM early
