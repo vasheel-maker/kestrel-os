@@ -1,0 +1,256 @@
+$ sudo -n -l
+Matching Defaults entries for testu on test-ubuntu2404pcv2:
+    env_reset, mail_badpass,
+    secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin,
+    use_pty
+
+User testu may run the following commands on test-ubuntu2404pcv2:
+    (ALL : ALL) ALL
+    (ALL) ALL
+[exit 0]
+$ groups
+testu cdrom floppy sudo audio dip video plugdev netdev bluetooth lpadmin scanner
+[exit 0]
+$ sudo -n sh -c ls -l /etc/sudoers.d; cat /etc/sudoers.d/* 2>/dev/null | grep -v "^#"
+total 8
+-r--r----- 1 root root   20 Nov 30 10:42 10-installer
+-r--r----- 1 root root 1068 Sep 29 18:02 README
+%sudo ALL=(ALL) ALL
+[exit 0]
+$ sudo -n sh -c ls -l /etc/polkit-1/rules.d /usr/share/polkit-1/rules.d; cat /etc/polkit-1/rules.d/* /usr/share/polkit-1/rules.d/*kestrel* 2>/dev/null
+/etc/polkit-1/rules.d:
+total 0
+
+/usr/share/polkit-1/rules.d:
+total 28
+-rw-r--r-- 1 root root 325 Jan 17  2025 50-default.rules
+-rw-r--r-- 1 root root 515 Jul 26  2024 blueman.rules
+-rw-r--r-- 1 root root 768 Nov 24 18:26 org.freedesktop.Flatpak.rules
+-rw-r--r-- 1 root root 282 Jul 15  2025 org.freedesktop.NetworkManager.rules
+-rw-r--r-- 1 root root 334 Apr 21  2026 org.freedesktop.packagekit.rules
+-rw-r--r-- 1 root root 594 Mar 29  2026 org.gtk.vfs.file-operations.rules
+-rw-r--r-- 1 root root 527 Mar 13  2026 systemd-networkd.rules
+[exit 1]
+$ bash -c pkaction | grep -i kestrel | while read a; do pkaction --verbose --action-id "$a"; done
+org.kestrel.finish-install:
+  description:       Finish an interrupted Kestrel OS installation
+  message:           Enter your password to finish installing Kestrel OS
+  vendor:            Kestrel OS
+  vendor_url:        
+  icon:              
+  implicit any:      no
+  implicit inactive: no
+  implicit active:   auth_admin
+  annotation:        org.freedesktop.policykit.exec.path -> /usr/local/sbin/kestrel-finish-install
+
+org.kestrel.install-app:
+  description:       Install Google Chrome or Zoom
+  message:           Enter your password to install this app
+  vendor:            
+  vendor_url:        
+  icon:              
+  implicit any:      auth_admin
+  implicit inactive: auth_admin
+  implicit active:   auth_admin_keep
+  annotation:        org.freedesktop.policykit.exec.path -> /usr/local/sbin/kestrel-install-app
+
+org.kestrel.usb-write:
+  description:       Write an image to a USB stick
+  message:           Enter your password to erase and write the USB stick
+  vendor:            
+  vendor_url:        
+  icon:              
+  implicit any:      auth_admin
+  implicit inactive: auth_admin
+  implicit active:   auth_admin
+  annotation:        org.freedesktop.policykit.exec.path -> /usr/local/sbin/kestrel-usb-write
+
+[exit 0]
+$ sudo -n ss -tulpn
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                         
+tcp   LISTEN 0      4096       127.0.0.1:631       0.0.0.0:*    users:(("cupsd",pid=1424,fd=7))
+tcp   LISTEN 0      4096           [::1]:631          [::]:*    users:(("cupsd",pid=1424,fd=6))
+[exit 0]
+$ sudo -n ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+[exit 0]
+$ sudo -n aa-status
+apparmor module is loaded.
+112 profiles are loaded.
+11 profiles are in enforce mode.
+   /usr/lib/cups/backend/cups-pdf
+   /usr/lib/x86_64-linux-gnu/lightdm/lightdm-guest-session
+   /usr/lib/x86_64-linux-gnu/lightdm/lightdm-guest-session//chromium
+   /usr/sbin/cupsd
+   /usr/sbin/cupsd//third_party
+   libreoffice-senddoc
+   libreoffice-soffice//gpg
+   libreoffice-xpdfimport
+   lsb_release
+   nvidia_modprobe
+   nvidia_modprobe//kmod
+25 profiles are in complain mode.
+   Xorg
+   libreoffice-oosplash
+   libreoffice-soffice
+   plasmashell
+   plasmashell//QtWebEngineProcess
+   sbuild
+   sbuild-abort
+   sbuild-adduser
+   sbuild-apt
+   sbuild-checkpackages
+   sbuild-clean
+   sbuild-createchroot
+   sbuild-destroychroot
+   sbuild-distupgrade
+   sbuild-hold
+   sbuild-shell
+   sbuild-unhold
+   sbuild-update
+   sbuild-upgrade
+   transmission-cli
+   transmission-daemon
+   transmission-gtk
+   transmission-qt
+   unix-chkpwd
+   unprivileged_userns
+0 profiles are in prompt mode.
+0 profiles are in kill mode.
+76 profiles are in unconfined mode.
+   1password
+   Discord
+   MongoDB Compass
+   QtWebEngineProcess
+   balena-etcher
+   brave
+   buildah
+   busybox
+   cam
+   ch-checkns
+   ch-run
+   chrome
+   chromium
+   crun
+   devhelp
+   element-desktop
+   epiphany
+   evolution
+   firefox
+   flatpak
+   foliate
+   geary
+   github-desktop
+   goldendict
+   ipa_verify
+   kchmviewer
+   keybase
+   lc-compliance
+   libcamerify
+   linux-sandbox
+   loupe
+   lxc-attach
+   lxc-create
+   lxc-destroy
+   lxc-execute
+   lxc-stop
+   lxc-unshare
+   lxc-usernsexec
+   mmdebstrap
+   msedge
+   nautilus
+   notepadqq
+   obsidian
+   opam
+   opera
+   pageedit
+   polypane
+   privacybrowser
+   qcam
+   qmapshack
+   qutebrowser
+   rootlesskit
+   rpm
+   rssguard
+   runc
+   scide
+   signal-desktop
+   slack
+   slirp4netns
+   steam
+   stress-ng
+   surfshark
+   systemd-coredump
+   toybox
+   trinity
+   tup
+   tuxedo-control-center
+   userbindmount
+   uwsgi-core
+   vdens
+   virtiofsd
+   vivaldi-bin
+   vpnns
+   vscode
+   wike
+   wpcom
+2 processes have profiles defined.
+1 processes are in enforce mode.
+   /usr/sbin/cupsd (1424) 
+1 processes are in complain mode.
+   /usr/lib/xorg/Xorg (970) Xorg
+0 processes are in prompt mode.
+0 processes are in kill mode.
+0 processes are unconfined but have a profile defined.
+0 processes are in mixed mode.
+[exit 0]
+$ sudo -n find / -xdev -perm /6000 -type f -printf %m %u %g %p\n
+4755 root root /usr/bin/newgrp
+4755 root root /usr/bin/chfn
+4755 root root /usr/bin/su
+4755 root root /usr/bin/umount
+4755 root root /usr/bin/gpasswd
+4755 root root /usr/bin/chsh
+2755 root shadow /usr/bin/expiry
+2755 root shadow /usr/bin/chage
+4755 root root /usr/bin/pkexec
+4755 root root /usr/bin/sudo
+4755 root root /usr/bin/fusermount3
+4755 root root /usr/bin/passwd
+4755 root root /usr/bin/mount
+2755 root crontab /usr/bin/crontab
+4755 root root /usr/lib/polkit-1/polkit-agent-helper-1
+2755 root utmp /usr/lib/x86_64-linux-gnu/utempter/utempter
+4754 root messagebus /usr/lib/dbus-1.0/dbus-daemon-launch-helper
+2755 root shadow /usr/sbin/unix_chkpwd
+[exit 0]
+$ sudo -n find / -xdev ( -path /tmp -o -path /var/tmp -o -path /dev/shm ) -prune -o -perm -0002 ! -type l -printf %m %y %p\n
+[exit 0]
+$ stat -c %a %U %n /etc/shadow /etc/sudoers /home/testu /root
+640 root /etc/shadow
+440 root /etc/sudoers
+700 testu /home/testu
+700 root /root
+[exit 0]
+$ bash -c dpkg -l openssh-server 2>&1 | tail -1
+un  openssh-server <none>       <none>       (no description available)
+[exit 0]
+$ systemctl list-timers --all --no-pager
+NEXT                          LEFT LAST PASSED UNIT                         ACTIVATES
+Mon 2026-11-30 11:22:29 +04  12min -         - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Mon 2026-11-30 23:49:48 +04    12h -         - apt-daily.timer              apt-daily.service
+Tue 2026-12-01 00:00:00 +04    12h -         - dpkg-db-backup.timer         dpkg-db-backup.service
+Tue 2026-12-01 00:03:40 +04    12h -         - logrotate.timer              logrotate.service
+Tue 2026-12-01 00:09:09 +04    12h -         - kestrel-flatpak-update.timer kestrel-flatpak-update.service
+Tue 2026-12-01 06:38:24 +04    19h -         - apt-daily-upgrade.timer      apt-daily-upgrade.service
+Sun 2026-12-06 03:10:55 +04 5 days -         - e2scrub_all.timer            e2scrub_all.service
+Mon 2026-12-07 00:44:18 +04 6 days -         - fstrim.timer                 fstrim.service
+
+8 timers listed.
+[exit 0]
+$ sudo -n ss -tnp
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+[exit 0]
