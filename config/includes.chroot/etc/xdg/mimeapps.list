@@ -4,6 +4,23 @@
 text/plain=org.xfce.mousepad.desktop
 text/markdown=org.xfce.mousepad.desktop
 text/x-log=org.xfce.mousepad.desktop
+# QA-028: office documents in LibreOffice, stated explicitly (a .docx or .xlsx
+# is also a zip file, and a .csv is also plain text).
+application/vnd.oasis.opendocument.text=libreoffice-writer.desktop
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=libreoffice-writer.desktop
+application/msword=libreoffice-writer.desktop
+application/rtf=libreoffice-writer.desktop
+application/vnd.oasis.opendocument.spreadsheet=libreoffice-calc.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-calc.desktop
+application/vnd.ms-excel=libreoffice-calc.desktop
+text/csv=libreoffice-calc.desktop
+# Pictures in the image viewer (Chrome also claims some of these types).
+image/jpeg=org.xfce.ristretto.desktop
+image/png=org.xfce.ristretto.desktop
+image/gif=org.xfce.ristretto.desktop
+image/webp=org.xfce.ristretto.desktop
+image/bmp=org.xfce.ristretto.desktop
+image/tiff=org.xfce.ristretto.desktop
 video/mp4=vlc.desktop
 video/x-matroska=vlc.desktop
 video/webm=vlc.desktop

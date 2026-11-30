@@ -18,6 +18,11 @@ for app in thunar Thunar kestrel-chrome libreoffice-writer libreoffice-calc \
     pinned="${pinned}${f};"
 done
 [ -n "$pinned" ] || { echo "E: no dock launchers found" >&2; exit 1; }
+# QA-028: the copies above share their app ids with the originals and hide
+# them, and GLib then ignores the originals' file-type associations. Without a
+# MIME cache for the copies, a double-clicked .docx opened in Xarchiver (a .docx
+# is a zip) and a .csv in Mousepad instead of LibreOffice.
+update-desktop-database /usr/local/share/applications
 printf '[user]\npinned=%s\n' "$pinned" > "$d/docklike-20.rc"
 
 # Top-bar launchers for tablet use: on-screen keyboard (10), rotation lock (11).

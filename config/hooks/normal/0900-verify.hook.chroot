@@ -125,6 +125,11 @@ for id in xfce4-mail-reader xfce4-web-browser xfce4-file-manager xfce4-terminal-
     grep -qx 'Hidden=true' "/usr/local/share/applications/$id.desktop" || err "$id not hidden (QA-003/QA-009)"
 done
 grep -q '^text/plain=org.xfce.mousepad.desktop' /etc/xdg/mimeapps.list || err "text/plain default not Mousepad (QA-010)"
+grep -q 'wordprocessingml.document=.*libreoffice-writer.desktop' /usr/local/share/applications/mimeinfo.cache 2>/dev/null || err "no MIME cache for the launch-animation launchers (QA-028)"
+command -v gio >/dev/null && for t in application/vnd.openxmlformats-officedocument.wordprocessingml.document:libreoffice-writer text/csv:libreoffice-calc text/plain:org.xfce.mousepad image/webp:org.xfce.ristretto; do
+    got=$(XDG_DATA_DIRS=/usr/local/share:/usr/share gio mime "${t%%:*}" 2>/dev/null | sed -n "s/^Default application for .*: //p")
+    [ "$got" = "${t#*:}.desktop" ] || err "default for ${t%%:*} is '$got', not ${t#*:} (QA-028)"
+done
 # QA-006: at least one font for each script (sample letters as code points).
 for s in deva:928,92e tamil:b95,bae telugu:c15,c2e gujarati:a95,aae urdu:627,6c1,6d2,679 chinese:4e2d,6587 latin:e9,20ac; do
     name=${s%%:*}; cps=$(echo "${s#*:}" | tr , ' ')
