@@ -1,0 +1,3 @@
+Name      Type        VFS      Label  MBR  Size  Parent
+/dev/sda  filesystem  unknown  -      -    29G   -
+/dev/sda  device      -        -      -    29G   -
