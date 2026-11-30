@@ -1,0 +1,59 @@
+08:32:00:973 Gs  Only 0 apps for curated list, hiding
+SW-01 PASS Software opens; window fits a 1366x768 screen; search finds an app | geometry 1200x741 at 166,27 (fits=True); search result 'Mines' (22s)
+
+(func_tests.py:1673): dbind-WARNING **: 12:32:15.411: AT-SPI: Error in GetItems, sender=:1.29, error=Object does not exist at path “/org/a11y/atspi/cache”
+08:32:18:569 Gs  Only 0 apps for curated list, hiding
+08:32:58:030 Gs  cannot set 102% for system/flatpak/flathub/org.gtk.Gtk3theme.Arc/3.22, setting instead: 100%
+08:33:30:758 Gs  Only 0 apps for curated list, hiding
+SW-02 ERROR Install an app from Software (Mines) with the password dialog | automation: no window matching /^Authenticate$|Authentication/ within 90s; open: ['Terminal - te
+SW-03 FAIL Remove the app from Software (Uninstall, confirm, password) | precondition: gnome-mines not installed (SW-02)
+
+(func_tests.py:1673): dbind-WARNING **: 12:34:26.459: AT-SPI: Error in GetItems, sender=:1.31, error=Object does not exist at path “/org/a11y/atspi/cache”
+08:34:29:418 Gs  Only 0 apps for curated list, hiding
+SW-04 PASS Updates page opens and lists updates or says the system is up to date | Updates page: ['Up to Date'] (44s)
+
+(func_tests.py:1673): dbind-WARNING **: 12:35:18.142: AT-SPI: Error in GetItems, sender=:1.33, error=Object does not exist at path “/org/a11y/atspi/cache”
+08:35:20:309 Gs  Only 0 apps for curated list, hiding
+08:35:24:211 flatpak Warning: Treating remote fetch error as non-fatal since runtime/org.gtk.Gtk3theme.Arc/x86_64/3.22 is already installed: No such ref 'runtime/org.gtk.Gtk3theme.Arc/x86_64/3.22' in remote flathub
+08:35:24:212 flatpak Warning: Treating remote fetch error as non-fatal since runtime/org.gnome.Platform/x86_64/50 is already installed: No such ref 'runtime/org.gnome.Platform/x86_64/50' in remote flathub
+08:35:24:212 flatpak Warning: Treating remote fetch error as non-fatal since runtime/org.gnome.Platform.Locale/x86_64/50 is already installed: No such ref 'runtime/org.gnome.Platform.Locale/x86_64/50' in remote flathub
+08:35:24:212 flatpak Warning: Treating remote fetch error as non-fatal since runtime/org.gnome.Mines.Locale/x86_64/stable is already installed: No such ref 'runtime/org.gnome.Mines.Locale/x86_64/stable' in remote flathub
+08:35:24:212 flatpak Warning: Treating remote fetch error as non-fatal since runtime/org.freedesktop.Platform.codecs-extra/x86_64/25.08-extra is already installed: No such ref 'runtime/org.freedesktop.Platform.codecs-extra/x86_64/25.08-extra' in remote flathub
+08:35:24:212 flatpak Warning: Treating remote fetch error as non-fatal since runtime/org.freedesktop.Platform.GL.default/x86_64/25.08-extra is already installed: No such ref 'runtime/org.freedesktop.Platform.GL.default/x86_64/25.08-extra' in remote flathub
+08:35:24:212 flatpak Warning: Treating remote fetch error as non-fatal since runtime/org.freedesktop.Platform.GL.default/x86_64/25.08 is already installed: No such ref 'runtime/org.freedesktop.Platform.GL.default/x86_64/25.08' in remote flathub
+08:35:24:212 flatpak Warning: Treating remote fetch error as non-fatal since app/org.gnome.Mines/x86_64/stable is already installed: No such ref 'app/org.gnome.Mines/x86_64/stable' in remote flathub
+
+(func_tests.py:1673): dbind-WARNING **: 12:36:13.148: AT-SPI: Error in GetItems, sender=:1.35, error=Object does not exist at path “/org/a11y/atspi/cache”
+08:36:16:049 Gs  Only 0 apps for curated list, hiding
+SW-05 PASS Offline: Software explains there is no internet; recovers when the network returns | offline: cached catalogue shown, no error; search works again after reconne
+UP-01 FAIL Kestrel's own update channel is configured, signed and reachable | sources=[] keys=[] policy=(no candidate)
+UP-02 PASS Debian updates: package lists refresh and unattended-upgrades is enabled | apt update ok; APT::Periodic::Update-Package-Lists "1";; APT::Periodic::Unattended-Up
+
+(func_tests.py:1673): dbind-WARNING **: 12:36:40.942: AT-SPI: Error in GetItems, sender=:1.36, error=Object does not exist at path “/org/a11y/atspi/cache”
+
+(func_tests.py:1673): dbind-WARNING **: 12:36:42.553: AT-SPI: Error in GetItems, sender=:1.37, error=Object does not exist at path “/org/a11y/atspi/cache”
+CH-01 PASS First use: Chrome is offered, installed after the password, and opens | Google Chrome 158.0.8127.88 installed and opened; auth {'dialog_active': False, 'field_f
+[3756:3756:1130/123730.718548:ERROR:components/os_crypt/async/browser/freedesktop_secret_key_provider.cc:315] Get(Label) failed.
+[3756:3756:1130/123730.724091:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+Created TensorFlow Lite XNNPACK delegate for CPU.
+CH-02 FAIL First-run screens can be completed; a normal browser window results | title never matched /QA page two/: 'Google Chrome'
+[3756:3756:1130/123825.053218:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[3756:3756:1130/123825.053353:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[3756:3756:1130/123825.287360:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[3756:3756:1130/123825.356801:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[3756:3756:1130/123825.729717:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+CH-03 PASS JavaScript, fetch() and localStorage work (local test page) | page title 'JSOK 500500 fetch-ok ok - Google Chrome' after 0.05s (2s)
+CH-04 ERROR Real web pages load over HTTPS (example.com, wikipedia.org) | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-05 ERROR Tabs: new tab, switch, close | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-06 ERROR Download a file: it lands in Downloads, complete | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-07 ERROR Bookmark, per-site zoom, history: saved in the profile after closing Chrome | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubu
+[4406:4406:1130/124044.327508:ERROR:components/os_crypt/async/browser/freedesktop_secret_key_provider.cc:315] Get(Label) failed.
+Created TensorFlow Lite XNNPACK delegate for CPU.
+[4406:4406:1130/124044.360314:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+[4406:4406:1130/124048.036262:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[4406:4406:1130/124048.036590:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[4406:4406:1130/124048.295733:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[4406:4406:1130/124048.426721:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[4406:4406:1130/124048.733741:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+CH-08 PASS Media: a WebM video plays in a page; settings page opens | 'MEDIA PLAYING 640x360 - Google Chrome' after 1.3s; chrome://settings opened (8s)
+CH-09 ERROR Responsiveness and memory: 5 tabs (local and real pages) | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
