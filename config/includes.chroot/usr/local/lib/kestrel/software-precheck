@@ -1,0 +1,12 @@
+#!/bin/sh
+# Kestrel OS (QA-011): run by kestrel-launch before Software opens.
+# Software's catalogue comes from Debian's package lists, which are not stored
+# in the image (they go out of date). Without them and without internet,
+# Software only says "Sorry, something went wrong" and shows an empty page.
+# In that one case, say what is needed instead. Exit 0 = open Software.
+ls /var/lib/apt/lists/*_Packages* >/dev/null 2>&1 && exit 0
+curl -fsI --max-time 6 https://deb.debian.org/ >/dev/null 2>&1 && exit 0
+zenity --warning --title="Software needs the internet" --width=420 \
+    --text="Software needs an internet connection the first time, to download the list of apps.\n\nConnect to Wi-Fi (network icon, top right), then open Software again." \
+    2>/dev/null
+exit 1

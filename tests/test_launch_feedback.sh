@@ -44,6 +44,10 @@ sh "$w/gen" "$w/nope.desktop" >/dev/null 2>&1; rc=$?
 t "missing file refused" '[ "$rc" != 0 ]'
 
 # kestrel-launch: app first, then the animation; nothing if the app fails.
+# The Software pre-check is redirected to a stub (tested separately below).
+pre="$here/config/includes.chroot/usr/local/lib/kestrel/software-precheck"
+printf '#!/bin/sh\nexit ${PRE_RC:-0}\n' > "$w/precheck"; chmod +x "$w/precheck"
+sed "s#/usr/local/lib/kestrel/software-precheck#$w/precheck#" "$launch" > "$w/launch"; launch="$w/launch"
 log="$w/calls"
 printf '#!/bin/sh\necho "gio $*" >> "%s"\nexit ${GIO_RC:-0}\n' "$log" > "$w/bin/gio"
 printf '#!/bin/sh\necho "setsid $*" >> "%s"\n' "$log" > "$w/bin/setsid"
@@ -56,6 +60,61 @@ t "animation started second, detached" 'sed -n 2p "$log" | grep -q "^setsid -f /
 t "failed launch: error returned, no animation" '[ "$rc" = 1 ] && ! grep -q setsid "$log"'
 PATH="$w/bin:/usr/bin:/bin" sh "$launch" >/dev/null 2>&1; rc=$?
 t "no desktop file: usage error" '[ "$rc" = 2 ]'
+
+: > "$log"; PRE_RC=1 PATH="$w/bin:/usr/bin:/bin" sh "$launch" "$src"; rc=$?
+t "Software pre-check says no: Software not started, no error" '[ "$rc" = 0 ] && [ ! -s "$log" ]'
+other="$w/usr/share/applications/other.desktop"; cp "$src" "$other"
+: > "$log"; PRE_RC=1 PATH="$w/bin:/usr/bin:/bin" sh "$launch" "$other"; rc=$?
+t "pre-check applies only to Software" 'grep -q "^gio launch $other" "$log"'
+
+# software-precheck (QA-011): message only when there is neither a catalogue nor internet.
+mkdir -p "$w/lists"
+sed "s#/var/lib/apt/lists#$w/lists#" "$pre" > "$w/pre.sh"
+printf '#!/bin/sh\necho zenity >> "%s"\n' "$log" > "$w/bin/zenity"
+printf '#!/bin/sh\nexit ${CURL_RC:-0}\n' > "$w/bin/curl"; chmod +x "$w/bin/"*
+: > "$log"; CURL_RC=7 PATH="$w/bin:/usr/bin:/bin" sh "$w/pre.sh"; rc=$?
+t "no catalogue, offline: explains and stops" '[ "$rc" = 1 ] && grep -q zenity "$log"'
+: > "$log"; CURL_RC=0 PATH="$w/bin:/usr/bin:/bin" sh "$w/pre.sh"; rc=$?
+t "no catalogue, online: opens Software" '[ "$rc" = 0 ] && [ ! -s "$log" ]'
+touch "$w/lists/deb.debian.org_debian_dists_trixie_main_binary-amd64_Packages"
+: > "$log"; CURL_RC=7 PATH="$w/bin:/usr/bin:/bin" sh "$w/pre.sh"; rc=$?
+t "catalogue present, offline: opens Software (cached list)" '[ "$rc" = 0 ] && [ ! -s "$log" ]'
+
+# launch-feedback (QA-005): an app that already has a window ends the animation at once.
+cat > "$w/lf.py" <<'PY'
+import sys, types, importlib.util
+gi = types.ModuleType("gi"); gi.require_version = lambda *a: None
+repo = types.ModuleType("gi.repository")
+class WT: NORMAL, DIALOG, DOCK = 0, 1, 2
+for n in ("Gtk", "Gdk", "GLib", "Gio", "Wnck", "GdkPixbuf", "Pango", "cairo"):
+    setattr(repo, n, types.SimpleNamespace(WindowType=WT))
+sys.modules.update({"gi": gi, "gi.repository": repo, "cairo": types.ModuleType("cairo")})
+spec = importlib.util.spec_from_file_location("lf", sys.argv[1]); lf = importlib.util.module_from_spec(spec)
+try:
+    spec.loader.exec_module(lf)
+except SystemExit:
+    pass
+F = lf.Feedback
+class Info:
+    def __init__(s, i, e, w=""): s.i, s.e, s.w = i, e, w
+    def get_id(s): return s.i
+    def get_executable(s): return s.e
+    def get_string(s, k): return s.w
+class Win:
+    def __init__(s, g, i, t=WT.NORMAL): s.g, s.i, s.t = g, i, t
+    def get_window_type(s): return s.t
+    def get_class_group_name(s): return s.g
+    def get_class_instance_name(s): return s.i
+tok = F.app_tokens(Info("org.gnome.Software.desktop", "gnome-software"))
+ok = [F.window_matches(Win("Gnome-software", "gnome-software"), tok),
+      not F.window_matches(Win("Xfce4-terminal", "xfce4-terminal"), tok),
+      not F.window_matches(Win("Gnome-software", "gnome-software", WT.DOCK), tok),
+      F.window_matches(Win("Thunar", "thunar"), F.app_tokens(Info("thunar.desktop", "thunar"))),
+      F.app_tokens(None) == set()]
+print(ok); sys.exit(0 if all(ok) else 1)
+PY
+python3 "$w/lf.py" "$here/config/includes.chroot/usr/local/lib/kestrel/launch-feedback.py" >/dev/null 2>&1; rc=$?
+t "pill: matches the app's existing window by class, ignores other apps and docks" '[ "$rc" = 0 ]'
 
 echo "launch feedback tests: $pass passed, $fail failed"
 [ "$fail" = 0 ]

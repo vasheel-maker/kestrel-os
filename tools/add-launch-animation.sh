@@ -26,6 +26,10 @@ cat > "/usr/local/bin/kestrel-launch" <<'KESTREL_EOF_USR_LOCAL_BIN_KESTREL_LAUNC
 desk=$1
 [ -n "$desk" ] && [ -f "$desk" ] || { echo "usage: kestrel-launch DESKTOP-FILE [URI...]" >&2; exit 2; }
 shift
+# App-specific checks that replace an unhelpful first screen with a clear message.
+case "${desk##*/}" in
+    org.gnome.Software.desktop) /usr/local/lib/kestrel/software-precheck || exit 0 ;;
+esac
 gio launch "$desk" "$@" || exit $?
 setsid -f /usr/bin/python3 /usr/local/lib/kestrel/launch-feedback.py "$desk" >/dev/null 2>&1 </dev/null
 exit 0
