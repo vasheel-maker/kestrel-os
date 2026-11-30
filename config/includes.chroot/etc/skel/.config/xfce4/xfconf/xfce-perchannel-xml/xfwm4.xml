@@ -8,6 +8,11 @@
     <property name="title_alignment" type="string" value="center"/>
     <property name="title_font" type="string" value="Inter Semi-Bold 10"/>
     <property name="use_compositing" type="bool" value="true"/>
+    <!-- QA-007: keep compositing (shadows, smooth windows) but sync through the
+         X Present extension instead of OpenGL. In the test VM this cut xfwm4
+         from 105 to 37 MiB, because the GL path loads Mesa and LLVM. The look is
+         unchanged; check for tearing on the Chromebook (physical checklist). -->
+    <property name="vblank_mode" type="string" value="xpresent"/>
     <property name="show_dock_shadow" type="bool" value="false"/>
     <property name="show_popup_shadow" type="bool" value="true"/>
     <property name="frame_opacity" type="int" value="100"/>

@@ -62,6 +62,19 @@ fonts-noto-color-emoji
 fonts-liberation2
 fonts-crosextra-carlito
 fonts-crosextra-caladea
+# QA-006: scripts used in Mauritius beyond Latin, chosen for size (about 3 MB
+# in all, against 57 MB for Noto CJK and 12 MB for Noto core): Devanagari
+# (Hindi, Bhojpuri, Marathi), Tamil, Telugu, Gujarati, Arabic script for Urdu
+# (DejaVu lacks the Urdu letters U+06C1 and U+06D2), and Chinese (Hakka,
+# Cantonese, Mandarin). The verify hook checks every script has a font.
+fonts-lohit-deva
+fonts-lohit-taml
+fonts-lohit-telu
+fonts-lohit-gujr
+fonts-sil-scheherazade
+fonts-wqy-microhei
+# QA-017: high-contrast GTK theme (Settings > Appearance > HighContrast).
+gnome-themes-extra
 # Boot splash (D-28): base package only - its script plugin draws the Kestrel
 # theme; plymouth-themes/plymouth-label (Pango, fonts in the initramfs) not needed.
 plymouth
