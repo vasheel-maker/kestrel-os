@@ -51,7 +51,12 @@ xfconf-query -c xfwm4 -p /general/use_compositing -s true
 xfconf-query -c xfwm4 -p /general/show_popup_shadow -s false; xfconf-query -c xfwm4 -p /general/show_frame_shadow -n -t bool -s false; meas "compositor on, no shadows"
 xfconf-query -c xfwm4 -p /general/show_popup_shadow -s true; xfconf-query -c xfwm4 -p /general/show_frame_shadow -s true
 xfconf-query -c xfwm4 -p /general/vblank_mode -n -t string -s off; meas "vblank off"
+xfconf-query -c xfwm4 -p /general/vblank_mode -s xpresent; meas "vblank xpresent (compositing and shadows kept, no OpenGL)"
+c xfwm4 bash -c 'grep -c -E "libLLVM|libgallium" /proc/$(pgrep -x xfwm4)/maps; echo "(lines mapping LLVM/gallium under xpresent)"'
+mousepad >/dev/null 2>&1 & sleep 4; shot xfwm4-xpresent-look; pkill -x mousepad
+xfconf-query -c xfwm4 -p /general/vblank_mode -s glx; meas "vblank glx"
 xfconf-query -c xfwm4 -p /general/vblank_mode -s auto
+mousepad >/dev/null 2>&1 & sleep 4; shot xfwm4-auto-look; pkill -x mousepad
 xfconf-query -c xfwm4 -p /general/zoom_desktop -n -t bool -s false; meas "zoom_desktop false"
 xfconf-query -c xfwm4 -p /general/zoom_desktop -s true
 xfconf-query -c xfwm4 -p /general/theme -s Default; meas "theme Default"

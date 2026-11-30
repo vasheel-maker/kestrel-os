@@ -57,9 +57,22 @@ R="$OUT/results.tsv"; CH="$OUT/harness-changes.txt"
 
 phase start
 cp "$MNT/apptest.py" /tmp/apptest.py
+# Test tools come from Debian. The image ships without package lists (they are
+# deleted at build time), so refresh them once before installing anything.
+qa_tools() {
+    local need=()
+    for p in "$@"; do dpkg -s "$p" >/dev/null 2>&1 || need+=("$p"); done
+    [ ${#need[@]} = 0 ] && return 0
+    ls /var/lib/apt/lists/*_Packages >/dev/null 2>&1 || S apt-get update -qq >> "$OUT/tool-install.txt" 2>&1
+    if S apt-get install -y -q "${need[@]}" >> "$OUT/tool-install.txt" 2>&1; then
+        echo "installed ${need[*]} (test automation, not part of the product)" >> "$CH"
+    else
+        echo "FAILED to install test tools: ${need[*]} (see tool-install.txt)" >> "$CH"
+    fi
+}
 if [ "$MODE" = investigate ]; then
     bash "$MNT/qa-setup.sh" >> "$CH" 2>&1
-    for p in xdotool x11-utils mesa-utils; do dpkg -s "$p" >/dev/null 2>&1 || S apt-get install -y -q "$p" >/dev/null 2>&1; done
+    qa_tools xdotool x11-utils mesa-utils
     bash "$MNT/investigate.sh" "$OUT/inv" > "$OUT/inv-log.txt" 2>&1
     phase done-investigate; touch "$OUT/DONE"; sync; exit 0
 fi
@@ -67,9 +80,7 @@ if [ "$MODE" = func ] || [[ "$MODE" == func-* ]]; then
     [ "$MODE" != func ] && echo "$PW" | sudo -S -v 2>/dev/null
     bash "$MNT/qa-setup.sh" >> "$CH" 2>&1
     mkdir -p "$HOME/qa-media"; cp "$MNT"/media/* "$HOME/qa-media/" 2>/dev/null
-    for p in xdotool gir1.2-atspi-2.0 x11-utils; do
-        dpkg -s "$p" >/dev/null 2>&1 || { S apt-get install -y -q "$p" > /dev/null 2>&1 && echo "installed $p (test automation)" >> "$CH"; }
-    done
+    qa_tools xdotool gir1.2-atspi-2.0 x11-utils smem
     gsettings set org.gnome.desktop.interface toolkit-accessibility true 2>/dev/null
     cp "$MNT/ui.py" "$MNT/func_tests.py" /tmp/
     suite=live; [ "$MODE" != func ] && suite=${MODE#func-}     # func-installed, func-persist1, func-persist2
