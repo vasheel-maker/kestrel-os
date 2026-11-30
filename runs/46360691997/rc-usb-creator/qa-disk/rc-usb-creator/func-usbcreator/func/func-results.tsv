@@ -1,0 +1,2 @@
+UC-01	usb-creator	FAIL	GUI	USB Creator: download the latest Kestrel, choose the stick, confirm twice, write, verified copy | result: Nothing was changed.
+UC-02	usb-creator	ERROR	GUI	USB Creator: an .iso already downloaded (with its .sha256), choose the stick, confirm twice, write, verified copy | automation: no window matching /Choose a disk image/ within 20s; open: ['Terminal - kestrel@kestrel: ~', 'USB Creator']

@@ -1,0 +1,6 @@
+{
+ "failures": [
+  "QA marker out/rc-usb-creator/usbboot/DONE not written within 300s"
+ ],
+ "metrics": {}
+}
