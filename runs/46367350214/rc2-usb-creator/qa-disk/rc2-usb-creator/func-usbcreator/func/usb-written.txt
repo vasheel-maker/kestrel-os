@@ -1,0 +1,5 @@
+/dev/sda
+/home/kestrel/Downloads/kestrel-os-0.1.9-202611291341-9d693565c5f5-amd64.iso 1109803008
+image 9fd0e7040fe511f8261d65f03c2ed9fe1f52252ad82eef8894b6ee03cb5b72ed
+stick 9fd0e7040fe511f8261d65f03c2ed9fe1f52252ad82eef8894b6ee03cb5b72ed
+published (no .sha256)
