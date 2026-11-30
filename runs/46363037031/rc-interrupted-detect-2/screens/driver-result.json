@@ -1,0 +1,6 @@
+{
+ "failures": [
+  "QA marker out/rc-interrupted-detect-2/watchinstall/progress.txt not written within 120s"
+ ],
+ "metrics": {}
+}
