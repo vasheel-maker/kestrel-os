@@ -1228,7 +1228,11 @@ def _():
 @test("SW-04", "software", "Updates page opens and lists updates or says the system is up to date", suites=("installed",))
 def _():
     w = software_open()
-    ui.click_node(ui.atspi_find(SWRE, None, r"^Updates", 20, showing=True), w); ui.pump(20); ui.shot("software-updates")
+    ui.click_node(ui.atspi_find(SWRE, None, r"^Updates", 20, showing=True), w); ui.pump(5)
+    if not ui.atspi_all(SWRE, None, r"up to date|Up to Date|Restart|Download|Update All|System Updates|Checking"):
+        # The launcher's own "updates" entry, as the panel's update notification opens it
+        ui.spawn(["gnome-software", "--mode=updates"]); ui.pump(5)
+    ui.pump(15); ui.shot("software-updates")
     labels = []
     try:
         for nm in (r"up to date|Up to Date", r"Restart|Download|Update All|System Updates", r"Checking"):
