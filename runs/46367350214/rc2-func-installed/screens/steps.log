@@ -1,0 +1,137 @@
+06:37:37 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/rc2-func-installed/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/rc2-func-installed/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=iso/kestrel-os-0.2.0-202611300618-de051b067e51-amd64.iso,media=cdrom,readonly=on -boot d
+06:37:38 step: wait 12
+06:37:50 step: shot live-boot-menu
+06:37:50 step: key ret
+06:37:50 step: wait 140
+06:40:10 step: shot live-desktop
+06:40:10 step: expect-alive live boot
+06:40:10 step: click 467 744
+06:40:11 step: wait 40
+06:40:51 step: shot installer-welcome
+06:40:51 step: key alt-n
+06:40:51 step: wait 5
+06:40:56 step: shot installer-location
+06:40:56 step: key alt-n
+06:40:56 step: wait 5
+06:41:01 step: shot installer-keyboard
+06:41:02 step: key alt-n
+06:41:02 step: wait 10
+06:41:12 step: shot installer-partitions
+06:41:12 step: click 355 198
+06:41:12 step: wait 4
+06:41:16 step: shot partitions-erase
+06:41:16 step: key alt-n
+06:41:16 step: wait 5
+06:41:21 step: shot users-empty
+06:41:21 step: type 'Test User'
+06:41:22 step: key tab
+06:41:22 step: key tab
+06:41:22 step: key tab
+06:41:22 step: type 'kestreltest26'
+06:41:23 step: key tab
+06:41:23 step: type 'kestreltest26'
+06:41:24 step: wait 2
+06:41:26 step: shot users-filled
+06:41:26 step: key alt-n
+06:41:26 step: wait 5
+06:41:31 step: shot summary
+06:41:31 step: click 1050 698
+06:41:32 step: wait 15
+06:41:47 step: shot installing-start
+06:41:47 step: expect-alive installing
+06:41:47 step: wait 240
+06:45:47 step: key shift
+06:45:47 step: wait 2
+06:45:49 step: shot installing-4min
+06:45:49 step: wait 240
+06:49:49 step: key shift
+06:49:49 step: wait 2
+06:49:51 step: shot installing-8min
+06:49:51 step: wait 240
+06:53:51 step: key shift
+06:53:52 step: wait 2
+06:53:54 step: shot installing-12min
+06:53:54 step: wait 240
+06:57:54 step: key shift
+06:57:54 step: wait 2
+06:57:56 step: shot installing-16min
+06:57:56 step: wait 240
+07:01:56 step: key shift
+07:01:56 step: wait 2
+07:01:58 step: shot installing-20min
+07:01:58 step: wait 300
+07:06:58 step: key shift
+07:06:58 step: wait 2
+07:07:00 step: shot install-finished
+07:07:00 step: click 1050 698
+07:07:01 step: wait 25
+07:07:26 step: boot-disk 
+07:07:26 start (disk): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/rc2-func-installed/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/rc2-func-installed/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick
+07:07:27 step: wait 20
+07:07:47 step: shot disk-boot-20s
+07:07:48 step: wait 70
+07:08:58 step: shot disk-login
+07:08:58 step: type 'kestreltest26'
+07:08:59 step: key ret
+07:08:59 step: wait 50
+07:09:49 step: shot disk-desktop
+07:09:49 step: key ctrl-alt-t
+07:09:49 step: wait 8
+07:09:57 step: type 'mountpoint -q /mnt || sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh func-installed || { lsblk; sudo blkid; }'
+07:10:04 step: key ret
+07:10:04 step: wait 4
+07:10:08 step: type 'kestreltest26'
+07:10:09 step: key ret
+07:10:09 step: waitqa out/rc2-func-installed/func-installed/progress.txt 300
+07:10:09 qa marker out/rc2-func-installed/func-installed/progress.txt after 0s
+07:10:09 step: wait 30
+07:10:39 step: shot probe-func-installed-started
+07:10:39 step: waitqa out/rc2-func-installed/func-installed/DONE 9000
+07:19:00 qa marker out/rc2-func-installed/func-installed/DONE after 500s
+07:19:00 step: shot probe-func-installed-finished
+07:19:00 step: key ctrl-alt-t
+07:19:00 step: wait 8
+07:19:08 step: type 'mountpoint -q /mnt || sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh func-persist1 || { lsblk; sudo blkid; }'
+07:19:15 step: key ret
+07:19:15 step: wait 4
+07:19:19 step: type 'kestreltest26'
+07:19:20 step: key ret
+07:19:20 step: waitqa out/rc2-func-installed/func-persist1/progress.txt 300
+07:19:20 qa marker out/rc2-func-installed/func-persist1/progress.txt after 0s
+07:19:20 step: wait 30
+07:19:50 step: shot probe-func-persist1-started
+07:19:50 step: waitqa out/rc2-func-installed/func-persist1/DONE 900
+07:19:50 qa marker out/rc2-func-installed/func-persist1/DONE after 0s
+07:19:50 step: shot probe-func-persist1-finished
+07:19:50 step: key ctrl-alt-t
+07:19:50 step: wait 6
+07:19:56 step: type 'sudo systemctl poweroff'
+07:19:58 step: key ret
+07:19:58 step: wait 4
+07:20:02 step: type 'kestreltest26'
+07:20:03 step: key ret
+07:20:03 step: wait 60
+07:21:03 step: start-disk 
+07:21:03 start (disk): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/rc2-func-installed/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/rc2-func-installed/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick
+07:21:04 step: wait 20
+07:21:24 step: shot disk-boot-20s
+07:21:24 step: wait 70
+07:22:34 step: shot disk-login
+07:22:34 step: type 'kestreltest26'
+07:22:35 step: key ret
+07:22:35 step: wait 50
+07:23:25 step: shot disk-desktop
+07:23:25 step: key ctrl-alt-t
+07:23:25 step: wait 8
+07:23:33 step: type 'mountpoint -q /mnt || sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh func-persist2 || { lsblk; sudo blkid; }'
+07:23:41 step: key ret
+07:23:41 step: wait 4
+07:23:45 step: type 'kestreltest26'
+07:23:46 step: key ret
+07:23:46 step: waitqa out/rc2-func-installed/func-persist2/progress.txt 300
+07:23:46 qa marker out/rc2-func-installed/func-persist2/progress.txt after 0s
+07:23:46 step: wait 30
+07:24:16 step: shot probe-func-persist2-started
+07:24:16 step: waitqa out/rc2-func-installed/func-persist2/DONE 900
+07:24:16 qa marker out/rc2-func-installed/func-persist2/DONE after 0s
+07:24:16 step: shot probe-func-persist2-finished

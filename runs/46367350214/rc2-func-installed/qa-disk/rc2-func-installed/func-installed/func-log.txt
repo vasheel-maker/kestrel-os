@@ -1,0 +1,40 @@
+07:10:25:517 Gs  Only 0 apps for curated list, hiding
+SW-01 PASS Software opens; window fits a 1366x768 screen; search finds an app | geometry 1200x741 at 166,27 (fits=True); search result 'Mines' (22s)
+
+(func_tests.py:1666): dbind-WARNING **: 11:10:40.689: AT-SPI: Error in GetItems, sender=:1.29, error=Object does not exist at path “/org/a11y/atspi/cache”
+07:10:43:768 Gs  Only 0 apps for curated list, hiding
+SW-02 ERROR Install an app from Software (Mines) with the password dialog | automation: no accessible push button /^Install$/ in /gnome-software|Software/
+SW-03 FAIL Remove the app from Software (Uninstall, confirm, password) | precondition: gnome-mines not installed (SW-02)
+
+(func_tests.py:1666): dbind-WARNING **: 11:11:46.481: AT-SPI: Error in GetItems, sender=:1.31, error=Object does not exist at path “/org/a11y/atspi/cache”
+07:11:49:524 Gs  Only 0 apps for curated list, hiding
+SW-04 FAIL Updates page opens and lists updates or says the system is up to date | Updates page shows neither updates nor an up-to-date message
+
+(func_tests.py:1666): dbind-WARNING **: 11:12:36.076: AT-SPI: Error in GetItems, sender=:1.33, error=Object does not exist at path “/org/a11y/atspi/cache”
+07:12:38:383 Gs  Only 0 apps for curated list, hiding
+07:13:28:157 PackageKit internal error: failed, but no error code: cancelled
+
+(func_tests.py:1666): dbind-WARNING **: 11:13:30.986: AT-SPI: Error in GetItems, sender=:1.35, error=Object does not exist at path “/org/a11y/atspi/cache”
+07:13:34:464 Gs  Only 0 apps for curated list, hiding
+SW-05 PASS Offline: Software explains there is no internet; recovers when the network returns | offline: cached catalogue shown, no error; search works again after reconne
+UP-01 FAIL Kestrel's own update channel is configured, signed and reachable | sources=[] keys=[] policy=(no candidate)
+UP-02 PASS Debian updates: package lists refresh and unattended-upgrades is enabled | apt update ok; APT::Periodic::Update-Package-Lists "1";; APT::Periodic::Unattended-Up
+
+(func_tests.py:1666): dbind-WARNING **: 11:13:59.174: AT-SPI: Error in GetItems, sender=:1.36, error=Object does not exist at path “/org/a11y/atspi/cache”
+
+(func_tests.py:1666): dbind-WARNING **: 11:14:03.874: AT-SPI: Error in GetItems, sender=:1.37, error=Object does not exist at path “/org/a11y/atspi/cache”
+CH-01 PASS First use: Chrome is offered, installed after the password, and opens | Google Chrome 158.0.8127.88 installed and opened; auth {'dialog_active': True, 'field_fo
+[3536:3536:1130/111436.786098:ERROR:components/os_crypt/async/browser/freedesktop_secret_key_provider.cc:315] Get(Label) failed.
+[3536:3536:1130/111436.792113:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+CH-02 ERROR First-run screens can be completed; a normal browser window results | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubuntu2404p
+CH-03 ERROR JavaScript, fetch() and localStorage work (local test page) | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-04 ERROR Real web pages load over HTTPS (example.com, wikipedia.org) | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-05 ERROR Tabs: new tab, switch, close | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-06 ERROR Download a file: it lands in Downloads, complete | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
+CH-07 ERROR Bookmark, per-site zoom, history: saved in the profile after closing Chrome | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubu
+[3788:3788:1130/111809.596460:ERROR:components/os_crypt/async/browser/freedesktop_secret_key_provider.cc:315] Get(Label) failed.
+[3909:9:1130/111809.597987:ERROR:gpu/ipc/client/command_buffer_proxy_impl.cc:277] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+[3788:3788:1130/111809.648737:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+[3788:3788:1130/111809.731232:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+CH-08 PASS Media: a WebM video plays in a page; settings page opens | 'MEDIA PLAYING 640x360 - Google Chrome' after 1.3s; chrome://settings opened (8s)
+CH-09 ERROR Responsiveness and memory: 5 tabs (local and real pages) | automation: no Chrome browser window within 30s; open: ['Terminal - testu@test-ubuntu2404pcv2: ~']
