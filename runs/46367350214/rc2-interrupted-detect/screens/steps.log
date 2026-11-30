@@ -1,0 +1,76 @@
+06:38:30 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/rc2-interrupted-detect/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/rc2-interrupted-detect/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=iso/kestrel-os-0.2.0-202611300618-de051b067e51-amd64.iso,media=cdrom,readonly=on -boot d -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick
+06:38:31 step: wait 12
+06:38:43 step: shot live-boot-menu
+06:38:43 step: key ret
+06:38:43 step: wait 140
+06:41:03 step: shot live-desktop
+06:41:03 step: expect-alive live boot
+06:41:03 step: key ctrl-alt-t
+06:41:04 step: wait 8
+06:41:12 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh watchinstall'
+06:41:16 step: key ret
+06:41:16 step: waitqa out/rc2-interrupted-detect/watchinstall/progress.txt 120
+06:41:16 qa marker out/rc2-interrupted-detect/watchinstall/progress.txt after 0s
+06:41:16 step: type 'exit'
+06:41:16 step: key ret
+06:41:16 step: wait 3
+06:41:19 step: click 467 744
+06:41:20 step: wait 40
+06:42:00 step: shot installer-welcome
+06:42:00 step: key alt-n
+06:42:00 step: wait 5
+06:42:05 step: shot installer-location
+06:42:05 step: key alt-n
+06:42:05 step: wait 5
+06:42:10 step: shot installer-keyboard
+06:42:11 step: key alt-n
+06:42:11 step: wait 10
+06:42:21 step: shot installer-partitions
+06:42:21 step: click 355 198
+06:42:21 step: wait 4
+06:42:25 step: shot partitions-erase
+06:42:25 step: key alt-n
+06:42:25 step: wait 5
+06:42:30 step: shot users-empty
+06:42:31 step: type 'Test User'
+06:42:31 step: key tab
+06:42:31 step: key tab
+06:42:31 step: key tab
+06:42:31 step: type 'kestreltest26'
+06:42:32 step: key tab
+06:42:32 step: type 'kestreltest26'
+06:42:33 step: wait 2
+06:42:35 step: shot users-filled
+06:42:35 step: key alt-n
+06:42:35 step: wait 5
+06:42:40 step: shot summary
+06:42:40 step: click 1050 698
+06:42:41 step: wait 10
+06:42:51 step: shot installing
+06:42:51 step: waitqa out/rc2-interrupted-detect/watchinstall/at-packages 2400
+07:22:51 FAIL: QA marker out/rc2-interrupted-detect/watchinstall/at-packages not written within 2400s
+07:22:51 step: shot at-package-step
+07:22:52 step: kill 
+07:22:52 step: note power cut at the installer's package step (after the bootloader)
+07:22:52 step: start-disk 
+07:22:52 start (disk): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/rc2-interrupted-detect/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/rc2-interrupted-detect/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=work/disk.qcow2,if=virtio,format=qcow2 -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick
+07:22:53 step: wait 20
+07:23:13 step: shot disk-boot-20s
+07:23:13 step: wait 70
+07:24:23 step: shot disk-login
+07:24:23 step: type 'kestreltest26'
+07:24:24 step: key ret
+07:24:24 step: wait 50
+07:25:14 step: shot disk-desktop
+07:25:14 step: wait 20
+07:25:34 step: shot finish-install-prompt
+07:25:34 step: key ctrl-alt-t
+07:25:34 step: wait 8
+07:25:42 step: type 'mountpoint -q /mnt || sudo mount -o uid=1000 -L QAEVID /mnt; bash /mnt/probe.sh func-interrupted || { lsblk; sudo blkid; }'
+07:25:50 step: key ret
+07:25:50 step: wait 4
+07:25:54 step: type 'kestreltest26'
+07:25:55 step: key ret
+07:25:55 step: waitqa out/rc2-interrupted-detect/func-interrupted/progress.txt 300
+07:30:55 FAIL: QA marker out/rc2-interrupted-detect/func-interrupted/progress.txt not written within 300s
+07:30:55 probe did not start: stopping this VM early
