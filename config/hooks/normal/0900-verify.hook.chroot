@@ -130,7 +130,7 @@ for s in deva:928,92e tamil:b95,bae telugu:c15,c2e gujarati:a95,aae urdu:627,6c1
     name=${s%%:*}; cps=$(echo "${s#*:}" | tr , ' ')
     [ -n "$(fc-list ":charset=$cps" family | head -1)" ] || err "no font covers $name ($cps) (QA-006)"
 done
-[ -d /usr/share/themes/HighContrast/gtk-3.0 ] || err "HighContrast theme missing (QA-017)"
+[ -d /usr/share/themes/HighContrast ] || err "HighContrast theme missing (QA-017)"   # GTK 3 draws HighContrast itself; the package adds the theme entry, GTK 2 part and icons
 [ -x /usr/libexec/bluetooth/obexd ] && grep -q '^ExecStart=/usr/libexec/bluetooth/obexd' /usr/lib/systemd/user/obex.service || err "obexd path changed: update /etc/systemd/user/obex.service.d/kestrel.conf (QA-023)"
 grep -q 'name="vblank_mode" type="string" value="xpresent"' /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml || err "xfwm4 vblank_mode not xpresent (QA-007)"
 [ -x /usr/local/bin/kestrel-install-check ] && [ -f /etc/xdg/autostart/kestrel-install-check.desktop ] || err "incomplete-installation check missing (QA-012)"
