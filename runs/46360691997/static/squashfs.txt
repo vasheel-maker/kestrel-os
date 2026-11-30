@@ -1,0 +1,19 @@
+$ unsquashfs -s /tmp/qa-static/iso/live/filesystem.squashfs
+Found a valid SQUASHFS 4:0 superblock on /tmp/qa-static/iso/live/filesystem.squashfs.
+Creation or last append time Mon Nov 30 04:28:27 2026
+Filesystem size 1001293600 bytes (977825.78 Kbytes / 954.91 Mbytes)
+Compression xz
+Block size 131072
+Filesystem is exportable via NFS
+Inodes are compressed
+Data is compressed
+Uids/Gids (Id table) are compressed
+Fragments are compressed
+Always-use-fragments option is not specified
+Xattrs are compressed
+Duplicates are removed
+Number of fragments 6339
+Number of inodes 99694
+Number of ids 14
+Number of xattr ids 1
+[exit 0]

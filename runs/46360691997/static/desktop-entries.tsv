@@ -1,0 +1,94 @@
+file	name	visible	exec_ok	icon_ok	categories	exec
+/usr/local/share/applications/libreoffice-calc.desktop	LibreOffice Calc	True	True	True	Office;Spreadsheet;	/usr/local/bin/kestrel-launch /usr/share/applications/libreoffice-calc.desktop %U
+/usr/local/share/applications/libreoffice-writer.desktop	LibreOffice Writer	True	True	True	Office;WordProcessor;	/usr/local/bin/kestrel-launch /usr/share/applications/libreoffice-writer.desktop %U
+/usr/local/share/applications/org.gnome.Software.desktop	Software	True	True	True	GNOME;GTK;System;PackageManager;	/usr/local/bin/kestrel-launch /usr/share/applications/org.gnome.Software.desktop %U
+/usr/local/share/applications/thunar.desktop	Thunar File Manager	True	True	True	System;Core;GTK;FileTools;FileManager;	/usr/local/bin/kestrel-launch /usr/share/applications/thunar.desktop %U
+/usr/local/share/applications/xfce-settings-manager.desktop	Settings Manager	True	True	True	X-XFCE;Settings;DesktopSettings;	/usr/local/bin/kestrel-launch /usr/share/applications/xfce-settings-manager.desktop %U
+/usr/local/share/applications/xfce4-file-manager.desktop	File Manager	False	True	True		exo-open --launch FileManager
+/usr/local/share/applications/xfce4-mail-reader.desktop	Mail Reader	False	True	True		exo-open --launch MailReader
+/usr/local/share/applications/xfce4-terminal-emulator.desktop	Terminal Emulator	False	True	True		exo-open --launch TerminalEmulator
+/usr/local/share/applications/xfce4-terminal.desktop	Xfce Terminal	True	True	True	GTK;System;TerminalEmulator;	/usr/local/bin/kestrel-launch /usr/share/applications/xfce4-terminal.desktop %U
+/usr/local/share/applications/xfce4-web-browser.desktop	Web Browser	False	True	True		exo-open --launch WebBrowser
+/usr/share/applications/atril.desktop	Atril Document Viewer	True	True	True	GTK;Office;Viewer;	atril %U
+/usr/share/applications/blueman-adapters.desktop	Bluetooth Adapters	True	True	True	X-XFCE;Settings;HardwareSettings;X-XFCE-SettingsDialog;GTK;	blueman-adapters
+/usr/share/applications/blueman-manager.desktop	Bluetooth Manager	True	True	True	GTK;GNOME;Settings;HardwareSettings;	blueman-manager
+/usr/share/applications/calamares-install-debian.desktop	Install Kestrel OS	True	True	True	Qt;System;	calamares-install-debian
+/usr/share/applications/galculator.desktop	Galculator	True	True	True	Utility;	galculator
+/usr/share/applications/gcr-prompter.desktop	Access Prompt	False	True	True		/usr/libexec/gcr-prompter
+/usr/share/applications/gcr-viewer.desktop	View file	False	True	True		/usr/bin/gcr-viewer
+/usr/share/applications/gnome-disk-image-mounter.desktop	Disk Image Mounter	False	True	True		gnome-disk-image-mounter %U
+/usr/share/applications/gnome-disk-image-writer.desktop	Disk Image Writer	False	True	True		gnome-disks --restore-disk-image %U
+/usr/share/applications/gnome-software-local-file-flatpak.desktop	Software Install	False	True	True	System;	gnome-software --local-filename %f
+/usr/share/applications/gnome-software-local-file-packagekit.desktop	Software Install	False	True	True	System;	gnome-software --local-filename %f
+/usr/share/applications/gparted.desktop	GParted	True	True	True	GNOME;System;Filesystem;	/usr/sbin/gparted %f
+/usr/share/applications/gufw.desktop	Firewall Configuration	True	True	True	GNOME;GTK;Settings;Security;X-GNOME-Settings-Panel;X-GNOME-SystemSettings;X-Unity-Settings-Panel;X-XFCE-SettingsDialog;X-XFCE-SystemSettings;	gufw
+/usr/share/applications/kestrel-chrome.desktop	Google Chrome	True	True	True	Network;WebBrowser;	/usr/local/bin/kestrel-app chrome %U
+/usr/share/applications/kestrel-keyboard-toggle.desktop	On-screen keyboard	True	True	True	Utility;Accessibility;	/usr/local/bin/kestrel-keyboard-toggle
+/usr/share/applications/kestrel-rotation-lock.desktop	Rotation lock	True	True	True	Utility;Settings;	/usr/local/bin/kestrel-rotation-lock
+/usr/share/applications/kestrel-usb-creator.desktop	USB Creator	True	True	True	System;Utility;	/usr/local/bin/kestrel-usb-creator
+/usr/share/applications/kestrel-zoom.desktop	Zoom	True	True	True	Network;VideoConference;	/usr/local/bin/kestrel-app zoom %U
+/usr/share/applications/ktelnetservice6.desktop	KTelnetService	False	True	True		ktelnetservice6 %u
+/usr/share/applications/libreoffice-calc.desktop	LibreOffice Calc	True	True	True	Office;Spreadsheet;	libreoffice --calc %U
+/usr/share/applications/libreoffice-startcenter.desktop	LibreOffice	True	True	True	Office;X-Red-Hat-Base;X-SuSE-Core-Office;	libreoffice %F
+/usr/share/applications/libreoffice-writer.desktop	LibreOffice Writer	True	True	True	Office;WordProcessor;	libreoffice --writer %U
+/usr/share/applications/libreoffice-xsltfilter.desktop	LibreOffice XSLT based filters	False	True	True		libreoffice %F
+/usr/share/applications/lightdm-gtk-greeter-settings.desktop	LightDM GTK Greeter settings	True	True	True	GNOME;GTK;Settings;System;Utility;X-XFCE-SettingsDialog;X-XFCE-SystemSettings;	lightdm-gtk-greeter-settings-pkexec
+/usr/share/applications/nm-applet.desktop	NetworkManager Applet	False	True	True		nm-applet
+/usr/share/applications/nm-connection-editor.desktop	Advanced Network Configuration	True	True	True	GNOME;GTK;Settings;X-GNOME-NetworkSettings;X-GNOME-Utilities;	nm-connection-editor
+/usr/share/applications/onboard-settings.desktop	Onboard Settings	True	True	True	Settings;Accessibility;	onboard-settings
+/usr/share/applications/onboard.desktop	Onboard	True	True	True	Utility;Accessibility;	onboard
+/usr/share/applications/org.gnome.DejaDup.desktop	Backups	True	True	True	Utility;Archiving;GNOME;GTK;X-GNOME-Utilities;	deja-dup %u
+/usr/share/applications/org.gnome.DiskUtility.desktop	Disks	True	True	True	GNOME;GTK;Utility;X-GNOME-Utilities;	gnome-disks
+/usr/share/applications/org.gnome.Software.desktop	Software	True	True	True	GNOME;GTK;System;PackageManager;	gnome-software %U
+/usr/share/applications/org.gnome.Zenity.desktop	Zenity	False	True	True		zenity
+/usr/share/applications/org.kde.kded6.desktop	KDED	False	False	False		
+/usr/share/applications/org.kde.kiod6.desktop	KIO	False	False	True		kiod6
+/usr/share/applications/org.kde.kwalletd6.desktop	KDE Wallet Service	False	True	False		kwalletd6
+/usr/share/applications/org.pulseaudio.pavucontrol.desktop	Volume Control	True	True	True	AudioVideo;Audio;Mixer;GTK;Settings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;	pavucontrol
+/usr/share/applications/org.xfce.mousepad-settings.desktop	Text Editor Settings	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;	mousepad --preferences
+/usr/share/applications/org.xfce.mousepad.desktop	Mousepad	True	True	True	Utility;TextEditor;GTK;	mousepad %U
+/usr/share/applications/org.xfce.ristretto.desktop	Ristretto Image Viewer	True	True	True	GTK;Graphics;Viewer;	ristretto %U
+/usr/share/applications/panel-desktop-handler.desktop	Create Launcher on the panel	False	True	True		xfce4-panel --add=launcher %u
+/usr/share/applications/panel-preferences.desktop	Panel	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;	xfce4-panel --preferences
+/usr/share/applications/python3.13.desktop	Python (v3.13)	False	True	True	Development;	/usr/bin/python3.13
+/usr/share/applications/system-config-printer.desktop	Print Settings	True	True	True	GNOME;GTK;Settings;HardwareSettings;X-GNOME-Settings-Panel;X-Unity-Settings-Panel;System;Printing;	system-config-printer
+/usr/share/applications/thunar-bulk-rename.desktop	Bulk Rename	True	True	True	Utility;Core;GTK;Filesystem;	thunar --bulk-rename %F
+/usr/share/applications/thunar-settings.desktop	Thunar Preferences	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;	thunar-settings
+/usr/share/applications/thunar-volman-settings.desktop	Removable Drives and Media	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;	thunar-volman-settings
+/usr/share/applications/thunar.desktop	Thunar File Manager	True	True	True	System;Core;GTK;FileTools;FileManager;	thunar %U
+/usr/share/applications/vim.desktop	Vim	True	False	True	Utility;TextEditor;	vim %F
+/usr/share/applications/vlc-openbd.desktop	VLC media player (Blu-ray)	False	True	True		/usr/bin/vlc --started-from-file bluray://%f
+/usr/share/applications/vlc-opencda.desktop	VLC media player (Audio CD)	False	True	True		/usr/bin/vlc --started-from-file cdda://%f
+/usr/share/applications/vlc-opendvd.desktop	VLC media player (DVD)	False	True	True		/usr/bin/vlc --started-from-file dvd://%f
+/usr/share/applications/vlc-openvcd.desktop	VLC media player (VCD)	False	True	True		/usr/bin/vlc --started-from-file vcd://%f
+/usr/share/applications/vlc.desktop	VLC media player	True	True	True	AudioVideo;Player;Recorder;	/usr/bin/vlc --started-from-file %U
+/usr/share/applications/xarchiver.desktop	Xarchiver	True	True	True	GTK;Utility;Archiving;Compression;	xarchiver %f
+/usr/share/applications/xdg-desktop-portal-gtk.desktop	Portal	False	True	True		/usr/libexec/xdg-desktop-portal-gtk
+/usr/share/applications/xfce-backdrop-settings.desktop	Desktop	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;	xfdesktop-settings
+/usr/share/applications/xfce-display-settings.desktop	Display	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;	xfce4-display-settings
+/usr/share/applications/xfce-keyboard-settings.desktop	Keyboard	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;	xfce4-keyboard-settings
+/usr/share/applications/xfce-mouse-settings.desktop	Mouse and Touchpad	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;	xfce4-mouse-settings
+/usr/share/applications/xfce-session-settings.desktop	Session and Startup	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-SystemSettings;	xfce4-session-settings
+/usr/share/applications/xfce-settings-manager.desktop	Settings Manager	True	True	True	X-XFCE;Settings;DesktopSettings;	xfce4-settings-manager
+/usr/share/applications/xfce-ui-settings.desktop	Appearance	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;	xfce4-appearance-settings
+/usr/share/applications/xfce-wm-settings.desktop	Window Manager	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;	xfwm4-settings
+/usr/share/applications/xfce-wmtweaks-settings.desktop	Window Manager Tweaks	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;	xfwm4-tweaks-settings
+/usr/share/applications/xfce-workspaces-settings.desktop	Workspaces	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;	xfwm4-workspace-settings
+/usr/share/applications/xfce4-accessibility-settings.desktop	Accessibility	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-SystemSettings;	xfce4-accessibility-settings
+/usr/share/applications/xfce4-appfinder.desktop	Application Finder	True	True	True	Utility;X-XFCE;	xfce4-appfinder
+/usr/share/applications/xfce4-color-settings.desktop	Color Profiles	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;	xfce4-color-settings
+/usr/share/applications/xfce4-file-manager.desktop	File Manager	True	True	True	Utility;X-XFCE;X-Xfce-Toplevel;	exo-open --launch FileManager %u
+/usr/share/applications/xfce4-mail-reader.desktop	Mail Reader	True	True	True	Network;X-XFCE;X-Xfce-Toplevel;	exo-open --launch MailReader %u
+/usr/share/applications/xfce4-mime-settings.desktop	Default Applications	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-SystemSettings;	xfce4-mime-settings
+/usr/share/applications/xfce4-notifyd-config.desktop	Notifications	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;	xfce4-notifyd-config
+/usr/share/applications/xfce4-power-manager-settings.desktop	Power Manager	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;	xfce4-power-manager-settings
+/usr/share/applications/xfce4-run.desktop	Run Program...	True	True	True	Utility;X-XFCE;X-Xfce-Toplevel;	xfce4-appfinder --collapsed
+/usr/share/applications/xfce4-screensaver-preferences.desktop	Xfce Screensaver	True	True	True	GTK;Settings;DesktopSettings;X-XFCE-PersonalSettings;X-XFCE-SettingsDialog;	xfce4-screensaver-preferences
+/usr/share/applications/xfce4-screenshooter.desktop	Screenshot	True	True	True	GTK;Utility;	xfce4-screenshooter
+/usr/share/applications/xfce4-session-logout.desktop	Log Out	True	True	True	System;X-XFCE;X-Xfce-Toplevel;	xfce4-session-logout
+/usr/share/applications/xfce4-settings-editor.desktop	Settings Editor	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;	xfce4-settings-editor
+/usr/share/applications/xfce4-taskmanager.desktop	Task Manager	True	True	True	System;Utility;	xfce4-taskmanager
+/usr/share/applications/xfce4-terminal-emulator.desktop	Terminal Emulator	True	True	True	Utility;X-XFCE;X-Xfce-Toplevel;	exo-open --launch TerminalEmulator
+/usr/share/applications/xfce4-terminal-settings.desktop	Xfce Terminal Settings	True	True	True	XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;	xfce4-terminal --preferences
+/usr/share/applications/xfce4-terminal.desktop	Xfce Terminal	True	True	True	GTK;System;TerminalEmulator;	xfce4-terminal
+/usr/share/applications/xfce4-web-browser.desktop	Web Browser	True	True	True	Network;X-XFCE;X-Xfce-Toplevel;	exo-open --launch WebBrowser %u
