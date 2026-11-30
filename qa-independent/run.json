@@ -1,5 +1,5 @@
 {
-  "iso_tag": "v0.2.0-rc-48c7984",
+  "iso_tag": "v0.1.9-pre-9d69356",
   "static": false,
   "vms": [
     {
@@ -7,23 +7,23 @@
       "firmware": "uefi",
       "res": "1366x768",
       "net": "on",
-      "name": "rc3-func-installed-2",
-      "steps": "install-functional.txt",
+      "name": "base-interrupted-detect-2",
+      "steps": "install-interrupted-detect.txt",
       "disk": "blank",
       "gb": 29,
-      "minutes": 330
+      "minutes": 150,
+      "usb_live": "true"
     },
     {
       "mem": 4096,
       "firmware": "uefi",
       "res": "1366x768",
       "net": "on",
-      "name": "rc3-interrupted-detect-2",
-      "steps": "install-interrupted-detect.txt",
+      "name": "base-func-installed-final",
+      "steps": "install-functional.txt",
       "disk": "blank",
       "gb": 29,
-      "minutes": 150,
-      "usb_live": "true"
+      "minutes": 330
     }
   ]
 }
