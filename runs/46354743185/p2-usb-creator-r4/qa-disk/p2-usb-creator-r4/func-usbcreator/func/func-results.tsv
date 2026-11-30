@@ -1,0 +1,1 @@
+UC-01	usb-creator	FAIL	GUI	USB Creator: download the latest Kestrel, choose the stick, confirm twice, write, verified copy | USB Creator stopped: Could not reach GitHub to find the latest Kestrel OS. Check your internet connection (network icon, top right). | GitHub API from this VM: 000
