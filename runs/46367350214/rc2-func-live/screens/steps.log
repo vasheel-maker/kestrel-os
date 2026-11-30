@@ -1,0 +1,19 @@
+06:38:31 start (cdrom): qemu-system-x86_64 -accel kvm -m 4096 -smp 2 -cpu Westmere -device virtio-vga,edid=on,xres=1366,yres=768 -display none -qmp unix:evidence/rc2-func-live/screens/.work/qmp.sock,server,nowait -device qemu-xhci,id=xhci -device usb-tablet -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -rtc base=localtime -no-reboot -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=evidence/rc2-func-live/screens/.work/vars.fd -netdev user,id=n0 -device virtio-net-pci,netdev=n0 -drive file=iso/kestrel-os-0.2.0-202611300618-de051b067e51-amd64.iso,media=cdrom,readonly=on -boot d -drive file=work/qa.img,if=virtio,format=raw,cache=directsync -drive if=none,id=stick,format=raw,file=work/stick.img -device usb-storage,bus=xhci.0,drive=stick
+06:38:33 step: wait 12
+06:38:45 step: shot boot-menu
+06:38:45 step: key ret
+06:38:45 step: wait 140
+06:41:05 step: shot live-desktop
+06:41:05 step: expect-alive live boot
+06:41:05 step: key ctrl-alt-t
+06:41:05 step: wait 8
+06:41:13 step: type 'sudo mount -o uid=1000 -L QAEVID /mnt && bash /mnt/probe.sh func || { lsblk; sudo blkid; }'
+06:41:19 step: key ret
+06:41:19 step: waitqa out/rc2-func-live/func/progress.txt 300
+06:41:19 qa marker out/rc2-func-live/func/progress.txt after 0s
+06:41:19 step: gshot func-started
+06:41:20 gshot func-started at 1796020880.904
+06:41:20 step: waitqa out/rc2-func-live/func/DONE 9000
+06:58:21 qa marker out/rc2-func-live/func/DONE after 1020s
+06:58:21 step: gshot func-finished
+06:58:22 gshot func-finished at 1796021902.892
