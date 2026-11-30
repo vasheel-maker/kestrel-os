@@ -1,0 +1,2 @@
+qa-setup: Mousepad session restore off; screen lock and blanking off; screenshot hotkey Ctrl+Alt+Shift+F12 bound
+installed xdotool gir1.2-atspi-2.0 x11-utils smem (test automation, not part of the product)
