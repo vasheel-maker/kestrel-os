@@ -1,0 +1,25 @@
+dialog xid 31457287, active window 31457287 (Authenticate)
+_NET_WM_USER_TIME:  not found.
+WM_HINTS(WM_HINTS):
+		Client accepts input or input focus: True
+		Initial state is Normal State.
+		bitmap id # to use for icon: 0x1e0000b
+		bitmap id # of mask for icon: 0x1e00012
+		window id # of group leader: 0x1e00001
+WM_TRANSIENT_FOR:  not found.
+_NET_WM_WINDOW_TYPE(ATOM) = _NET_WM_WINDOW_TYPE_DIALOG
+_NET_WM_STATE(ATOM) = _NET_WM_STATE_MODAL, _NET_WM_STATE_ABOVE, _NET_WM_STATE_FOCUSED
+WM_CLASS(STRING) = "polkit-mate-authentication-agent-1", "Polkit-mate-authentication-agent-1"
+_NET_WM_PID(CARDINAL) = 1354
+
+xfwm4: /general/click_to_focus                  true
+/general/cycle_raise                     false
+/general/focus_delay                     250
+/general/focus_hint                      true
+/general/focus_new                       true
+/general/prevent_focus_stealing          false
+/general/raise_delay                     250
+/general/raise_on_click                  true
+/general/raise_on_focus                  false
+/general/raise_with_any_button           true
+

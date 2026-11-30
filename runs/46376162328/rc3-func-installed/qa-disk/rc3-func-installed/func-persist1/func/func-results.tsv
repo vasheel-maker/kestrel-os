@@ -1,0 +1,15 @@
+PS-01-now	settings	PASS	CLI set + effect	Appearance: dark style | now: Arc-Dark
+PS-02-now	settings	PASS	CLI set + effect	Appearance: default font size 11 | now: Inter 11
+PS-03-now	settings	PASS	CLI set + effect	Window manager: theme Default | now: Default
+PS-04-now	settings	PASS	CLI set + effect	Workspaces: 3 | now: 3
+PS-05-now	settings	PASS	CLI set + effect	Keyboard: add French layout | now: rules:      evdev model:      pc105 layout:     us,fr variant:    ,
+PS-06-now	settings	PASS	CLI set + effect	Notifications: do not disturb | now: true
+PS-07-now	settings	PASS	CLI set + effect	Panel clock: 24-hour custom format | now: %H:%M QA
+PS-08-now	settings	PASS	CLI set + effect	Power: blank screen after 7 min on mains | now: 7
+PS-09-now	settings	PASS	CLI set + effect	Mouse/touchpad: reverse scrolling | now: true
+PS-10-now	settings	PASS	CLI set + effect	Keyboard shortcut: Super+Shift+M opens Mousepad | now: mousepad
+PS-11-now	settings	PASS	CLI set + effect	Default application: .txt opens in Mousepad (user choice) | now: org.xfce.mousepad.desktop
+PS-12-now	settings	PASS	CLI set + effect	Rotation lock on | now: locked
+PS-13-now	settings	PASS	CLI set + effect	Desktop: wallpaper changed | now: /backdrop/screen0/monitorHDMI-1/workspace0/last-image      /usr/share/backgrounds/xfce/xfce-shapes.svg /backdrop/screen0
+PS-14-now	settings	PASS	CLI set + effect	Time zone Europe/London (system) | now: Europe/London
+PS-SET	settings	PASS	xfconf/system tools + effect check	Change 14 settings (appearance, window manager, workspaces, keyboard, notifications, clock, power, pointer, shortcut, default app, rotation lock, wallpaper, time zone) and check each takes effect now | 14 settings changed and in effect (10s)
