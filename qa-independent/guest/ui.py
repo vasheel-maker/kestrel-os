@@ -365,7 +365,10 @@ def atspi_do(node, action_re="click|press|activate|toggle"):
             Atspi.Action.do_action(node, 0); pump(0.6); return True
     except Exception as e:  # noqa: BLE001
         raise UIError("action failed on %s: %s" % (node.get_name(), e))
-    raise UIError("control %s has no action" % node.get_name())
+    try:                     # no action exposed: click it like a person
+        click_node(node); return True
+    except Exception:  # noqa: BLE001
+        raise UIError("control %s has no action" % node.get_name())
 
 
 def menu(app_re, *path, timeout=10):

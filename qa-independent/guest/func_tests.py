@@ -167,8 +167,12 @@ def _():
     w = lo_start("writer")
     ui.atspi_do(ui.atspi_find(LO, "menu", r"^Table$", 8, showing=True))
     ui.atspi_do(ui.atspi_find(LO, "menu item", r"^Insert Table", 8, showing=True))
-    ui.wait_window(r"Insert Table", 15); ui.key("Return"); ui.pump(1)
-    ui.type_text("A1cell"); ui.key("Tab"); ui.type_text("B1cell"); ui.key("Tab"); ui.type_text("A2cell")
+    ui.wait_window(r"Insert Table", 15); ui.key("Return"); ui.pump(1.5)
+    ui.activate(w); ui.pump(0.5)
+    for i, txt in enumerate(("A1cell", "B1cell", "A2cell")):
+        if i:
+            ui.key("Tab")
+        ui.type_text(txt, delay_ms=60)
     ui.shot("writer-table")
     p = os.path.join(W, "wr02.odt"); save_as(p, keep_format=False)
     x = zip_xml(p, "content.xml")
@@ -279,7 +283,7 @@ def _():
     w = lo_start("calc")
     ui.type_text("Fruit\npear\napple\nfig\nkiwi\n")
     calc_goto("A2:A5")
-    ui.menu(LO, "Data"); ui.menu(LO, "Sort Ascending"); ui.pump(1)
+    ui.menu(LO, "Data"); ui.menu(LO, "Sort Ascending"); ui.pump(1); ui.key("Escape"); ui.pump(0.5)
     got = []
     for c in ("A2", "A3", "A4", "A5"):
         calc_goto(c); got.append(copy_selection().strip())
