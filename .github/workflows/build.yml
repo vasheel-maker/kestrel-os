@@ -77,10 +77,15 @@ jobs:
           ISO=$(ls out/*.iso)
           SHORT=${GITHUB_SHA::7}
           TAG="v$(cat VERSION)-pre-${SHORT}"
+          # Builds from any branch other than main are staged as DRAFT releases:
+          # invisible to the public and to the USB Creator's "latest" download
+          # (it skips drafts), until the owner reviews and publishes them.
+          STAGE=--prerelease
+          if [ "$GITHUB_REF" != refs/heads/main ]; then STAGE=--draft; TAG="v$(cat VERSION)-rc-${SHORT}"; fi
           for f in out/vm-tests/*.png; do cp "$f" "out/vm-$(basename "$f")"; done
           gh release create "$TAG" "$ISO" out/CHECKSUMS.txt out/*.sha256 out/vm-*.png \
             out/iso-check-report.md out/build-info.txt out/*.manifest \
-            --target "$GITHUB_SHA" --prerelease \
+            --target "$GITHUB_SHA" $STAGE \
             --title "Kestrel OS $(cat VERSION) test build ${SHORT} - for live-USB testing only" \
             --notes-file docs/PRERELEASE-NOTES.md
 

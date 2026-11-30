@@ -1,20 +1,24 @@
 # Installing Kestrel OS on the Chromebook — step by step
 
-**This erases everything on the Chromebook**, including Lubuntu and your files. Do sections 1 and 2
-first. If anything looks different from this guide, stop and ask before continuing.
+**This erases everything on the Chromebook**, including the system now installed and your files. Do
+sections 1 and 2 first. If anything looks different from this guide, stop and ask before continuing.
+
+Kestrel needs the Chromebook to run **MrChromebox UEFI firmware** (the owner's R11 already does). It
+installs in UEFI mode; from 0.2.0 it also installs on legacy-BIOS computers, which matters only for
+virtual machines.
 
 You need: the Kestrel USB stick, a **second** USB stick (for the recovery copy), the charger,
 and about an hour.
 
-## 1. Before you start (on Lubuntu)
+## 1. Before you start (on the system now installed)
 
-1. **Copy your files** — Documents, Pictures, Downloads and anything else you want to keep — to
+1. **Copy your files**: Documents, Pictures, Downloads and anything else you want to keep, to
    the second USB stick, an external drive, or Google Drive. Not to the Kestrel stick.
 2. **Export your browser bookmarks** (or check they are synced to your Google account).
 3. **Note your Wi-Fi password.**
-4. **Make a recovery stick** so you can always get back to a working computer: write the
-   Lubuntu ISO (or a second copy of Kestrel) to the second stick, then start the Chromebook from
-   it once to check it works. (Once Kestrel is installed, its **USB Creator** app does this.)
+4. **Make a recovery stick** so you can always get back to a working computer: on Kestrel, open
+   **USB Creator** and write a Kestrel stick to the second USB stick, then start the Chromebook
+   from it once to check it works.
 
 ## 2. Test Kestrel from the USB first
 
@@ -27,7 +31,7 @@ sleep, battery. Install only if they all pass.
 1. **Plug in the charger.**
 2. Start from the Kestrel USB stick and choose the first menu entry. Wait for the desktop.
 3. **Connect to Wi-Fi** (network icon, top right). Optional: the install works offline.
-4. Click **Install Kestrel OS** — the first icon in the dock at the bottom of the screen (the orange Kestrel logo).
+4. Click **Install Kestrel OS**, the first icon in the dock at the bottom of the screen (the orange Kestrel logo).
 5. **Welcome**: language *British English (United Kingdom)* is fine. Click **Next**.
 6. **Location**: it starts on **Indian / Mauritius**. Below the map, "numbers and dates" is set
    to *kreol morisien*; if you prefer English dates, click the second **Change…** and choose
@@ -70,4 +74,4 @@ sleep, battery. Install only if they all pass.
 - **After installing, the Chromebook doesn't start Kestrel**: start from the Kestrel USB stick
   again and send a photo of what you see. The firmware itself is never touched, so the machine
   can always start from a USB stick.
-- **You want Lubuntu back**: start from the recovery stick and install it.
+- **You want the previous system back**: start from the recovery stick and install it.

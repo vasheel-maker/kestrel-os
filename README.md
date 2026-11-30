@@ -8,7 +8,9 @@ A lightweight, macOS-inspired Linux system built on Debian 13, for one machine: 
 
 | | |
 |---|---|
-| Release classification | **Alpha test build** (v0.1.4-pre-4c8c956): builds, passes structural checks, boots to the desktop in a VM. Not yet tested on the Chromebook; installer not tested |
+| Release classification | **Pre-release test build** (0.2.0 candidate, staged as a draft for review). Installer tested in VMs (UEFI and BIOS); 0.1.9 installed on the Chromebook by the owner. Not declared stable: essential hardware functions still need the physical checklist (`docs/RELEASE-CHECKLIST.md`) |
+| Independent QA | Phase I and II reports on branch `qa-independent` (`qa-independent/report/`) |
+| Kestrel update channel | Built, **not yet active** (needs the owner's one-time key setup, `docs/UPDATES.md`) |
 | Hardware profile | **Confirmed** (hardware report, 2026-11-28) |
 | Build configuration | Built by GitHub Actions; 10 CI runs, defects found and fixed are in `docs/RISKS-AND-DEFECTS.md` |
 | Hardware diagnostic | Complete; unit-tested and run end-to-end in a sandbox |

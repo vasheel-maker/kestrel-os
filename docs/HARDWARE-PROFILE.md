@@ -36,8 +36,12 @@ and sysfs. That is the configuration Kestrel reproduces.
 
 ## Differences from session 1's assumptions that change the build
 
-1. **Audio uses SOF, not the SST driver.** The Bay Trail SST firmware (`firmware-intel-sound`) was dropped.
-   The build now requires `sof-cht.ri`, `sof-cht-max98090.tplg` and the matching kernel options.
+1. **Audio: Ubuntu uses SOF; Kestrel uses the Atom SST driver.** (Corrected in 0.2.0; this line
+   previously said the SST firmware was dropped.) Debian 13's kernels (6.12 and backports 7.3) build the
+   Atom SST driver for this DSP and not the SOF Bay Trail/Cherry Trail driver, so the image ships
+   `firmware-intel-sound` (`intel/fw_sst_22a8.bin`) and checks for it at build time
+   (`config/hardware-profile.env`, D-09). Whether speakers, microphone and jack work with SST on this
+   machine is confirmed only by the physical checklist.
 2. **Wi-Fi is the 7265, not the 7260.** The required firmware changed to `iwlwifi-7265D-*` and `ibt-hw-37.8*`.
 3. **4 GB RAM, 29 GB storage.** Memory pressure is much less severe than planned; storage is roomier.
 4. **UEFI Full ROM, current firmware.** No legacy-BIOS path is needed for this machine. It is kept only for VM tests.

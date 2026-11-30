@@ -6,9 +6,18 @@
 #    turned back on (sudo systemctl unmask --now avahi-daemon.socket
 #    avahi-daemon.service) if network printer discovery is ever wanted.
 #  - QA-025: remove links left dangling by earlier clean-up (snakeoil cert).
+#  - QA-021: ntfs-3g without the set-user-ID bit.
 # =============================================================================
 set -e
 if dpkg -s avahi-daemon >/dev/null 2>&1; then
     systemctl mask avahi-daemon.service avahi-daemon.socket
 fi
 find /etc/ssl/certs -xtype l -print -delete
+# QA-021: ntfs-3g is installed set-user-ID root. Disks are mounted through
+# udisks2 (as root), so the SUID bit is not needed by the file manager and only
+# widens the attack surface. Recorded with dpkg-statoverride so upgrades keep it.
+for f in /usr/bin/ntfs-3g /bin/ntfs-3g; do
+    if [ -f "$f" ] && [ ! -L "$f" ] && ! dpkg-statoverride --list "$f" >/dev/null 2>&1; then
+        dpkg-statoverride --update --add root root 0755 "$f"; break
+    fi
+done

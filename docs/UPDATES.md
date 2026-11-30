@@ -1,6 +1,12 @@
 # Kestrel updates
 
-Kestrel keeps itself up to date without any typing:
+> **Status (0.2.0): the Kestrel channel is not active yet.** Debian, Chrome and Flatpak updates work as
+> described below. Kestrel's own updates (row 2) start only after the owner completes the one-time
+> setup further down and a build signed with that key is installed. Until then, Kestrel fixes arrive
+> only by installing a newer ISO. **Software** shows no "kestrel-core" package in the meantime; that
+> is expected, not a fault.
+
+Once set up, Kestrel keeps itself up to date without any typing:
 
 | What | How it updates | Where you see it |
 |---|---|---|
