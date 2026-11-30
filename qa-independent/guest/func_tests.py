@@ -1468,6 +1468,25 @@ def _():
     return "locked, then unlocked with the password (%s)" % after
 
 
+# ================================================================== interrupted installation (QA-012)
+@test("IC-01", "installer", "After a power cut late in the installation, the system offers to finish it; finishing removes the installer and live packages", suites=("interrupted",))
+def _():
+    left0 = ui.sh("/usr/local/sbin/kestrel-finish-install --list").stdout.split()
+    if not os.path.exists("/usr/local/sbin/kestrel-finish-install"):
+        live = ui.sh("dpkg-query -W -f='${db:Status-Abbrev} ${Package}\\n' calamares live-boot live-config user-setup 2>/dev/null | awk '$1~/^i/{print $2}'").stdout.split()
+        raise Fail("no finish-install check in this image; installer/live packages left installed: %s" % live)
+    q = ui.wait_window(r"Finish installing Kestrel OS", 120); ui.shot("ic-prompt")
+    forget_sudo()
+    ui.activate(q); ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^_?Finish now$", 10, showing=True))
+    rec = polkit_auth(60)
+    done = ui.wait_window(r"Finish installing Kestrel OS", 600, exclude={q.get_xid()}); ui.pump(1); ui.shot("ic-result")
+    ok = bool(ui.atspi_all(r"zenity", None, r"Installation finished"))
+    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^_?OK$", 10, showing=True))
+    left1 = ui.sh("/usr/local/sbin/kestrel-finish-install --list").stdout.split()
+    check(left0 and ok and not left1, "before: %s; finished message: %s; left after: %s" % (left0, ok, left1))
+    return "prompt shown; finished after the password; removed %s; auth %s" % (left0, rec)
+
+
 # ================================================================== USB Creator (live, blank stick attached)
 click_node = ui.click_node
 
