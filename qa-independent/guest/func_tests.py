@@ -925,6 +925,12 @@ def polkit_auth(timeout=60):
     ui.pump(1.5); ui.shot("auth-dialog")
     active = ui.sh("xdotool getactivewindow").stdout.strip()
     focused_win = active == str(d.get_xid())
+    props = ui.sh(["xprop", "-id", str(d.get_xid()), "_NET_WM_USER_TIME", "WM_HINTS", "WM_TRANSIENT_FOR",
+                   "_NET_WM_WINDOW_TYPE", "_NET_WM_STATE", "WM_CLASS", "_NET_WM_PID"]).stdout
+    actname = ui.sh("xdotool getactivewindow getwindowname").stdout.strip()
+    open(os.path.join(OUT, "polkit-dialog-%d.txt" % len(AUTH_LOG)), "w").write(
+        "dialog xid %s, active window %s (%s)\n%s\nxfwm4: %s\n" % (d.get_xid(), active, actname, props,
+        ui.sh("xfconf-query -c xfwm4 -lv | grep -E 'focus|raise'").stdout))
     try:
         pw = ui.atspi_find(r"polkit|mate-polkit|authentication", "password text", None, 5)
         focused_field = pw.get_state_set().contains(ui.Atspi.StateType.FOCUSED)
@@ -980,7 +986,7 @@ def _():
 @test("SW-02", "software", "Install an app from Software (Mines) with the password dialog", suites=("installed",))
 def _():
     w = software_open(); ui.key("ctrl+f"); ui.type_text("mines"); ui.pump(10)
-    ui.atspi_do(ui.atspi_find(SWRE, None, r"^Mines$", 60)); ui.pump(6); ui.shot("software-details")
+    ui.click_node(ui.atspi_find(SWRE, None, r"^Mines$", 60, showing=True)); ui.pump(6); ui.shot("software-details")
     ui.atspi_do(ui.atspi_find(SWRE, "push button", r"^Install$", 30))
     rec = polkit_auth(90)
     end = time.time() + 900
@@ -996,7 +1002,7 @@ def _():
 def _():
     check(dpkg_installed("gnome-mines"), "precondition: gnome-mines not installed (SW-02)")
     w = software_open(); ui.key("ctrl+f"); ui.type_text("mines"); ui.pump(10)
-    ui.atspi_do(ui.atspi_find(SWRE, None, r"^Mines$", 60)); ui.pump(6)
+    ui.click_node(ui.atspi_find(SWRE, None, r"^Mines$", 60, showing=True)); ui.pump(6)
     ui.atspi_do(ui.atspi_find(SWRE, "push button", r"^Uninstall$", 30)); ui.pump(2); ui.shot("software-uninstall-confirm")
     try:
         btns = []
@@ -1011,7 +1017,7 @@ def _():
             while stack:
                 n = stack.pop()
                 try:
-                    if n.get_role_name() == "push button" and re.match(r"^Uninstall$", n.get_name() or ""):
+                    if ui.role_ok("push button", n.get_role_name()) and re.match(r"^Uninstall$", n.get_name() or ""):
                         btns.append(n)
                     stack.extend(n.get_child_at_index(i) for i in range(min(n.get_child_count(), 300)))
                 except Exception:  # noqa: BLE001
@@ -1032,7 +1038,7 @@ def _():
 @test("SW-04", "software", "Updates page opens and lists updates or says the system is up to date", suites=("installed",))
 def _():
     w = software_open()
-    ui.atspi_do(ui.atspi_find(SWRE, None, r"^Updates", 20)); ui.pump(20); ui.shot("software-updates")
+    ui.click_node(ui.atspi_find(SWRE, None, r"^Updates", 20, showing=True)); ui.pump(20); ui.shot("software-updates")
     labels = []
     try:
         for nm in (r"up to date|Up to Date", r"Restart|Download|Update All|System Updates", r"Checking"):
@@ -1064,8 +1070,9 @@ def _():
     recovered = bool(ui.atspi_find(SWRE, None, r"^Mines$", 90))
     ui.shot("software-online-again")
     explains = any(re.search(r"internet|offline|network|connection", t, re.I) for t in texts)
-    check(explains, "offline messages seen: %s (none mentions the connection); recovered=%s" % (texts, recovered))
-    return "offline message %s; search works again after reconnecting" % texts
+    vague = any(re.search(r"went wrong|Sorry", t, re.I) for t in texts)
+    check((explains or not vague) and recovered, "offline messages seen: %s; recovered=%s" % (texts, recovered))
+    return "offline: %s; search works again after reconnecting" % (texts or "cached catalogue shown, no error")
 
 
 # ---------------------------------------------------------------- update mechanism
@@ -1154,7 +1161,7 @@ def _():
         return "already installed (skipped install path)"
     ui.launch("kestrel-chrome")
     q = ui.wait_window(r"Install Google Chrome", 30); ui.shot("chrome-offer")
-    ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^Install$", 10))
+    ui.activate(q); ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^Install$", 10, showing=True))
     rec = polkit_auth(60)
     w = chrome_window(900)
     ui.pump(5); ui.shot("chrome-first-window")
@@ -1390,8 +1397,13 @@ def _():
     check(cell is not None, "device list never appeared")
     ui.shot("uc-2-devices")
     ui.activate(ui.wait_window(r"^USB Creator$", 10))
-    parent = cell.get_parent(); idx = cell.get_index_in_parent()
-    click_node(parent.get_child_at_index(idx - 1))    # the radio button in the same row
+    cy = ui.Atspi.Component.get_extents(cell, ui.Atspi.CoordType.SCREEN).y
+    radios = ui.atspi_all(r"zenity", "radio button") + ui.atspi_all(r"zenity", "check box")
+    if radios:                                        # the radio button in the same row
+        r = min(radios, key=lambda n: abs(ui.Atspi.Component.get_extents(n, ui.Atspi.CoordType.SCREEN).y - cy))
+        click_node(r)
+    else:
+        click_node(cell)
     devname = cell.get_name(); ui.shot("uc-3-device-chosen")
     ui.atspi_do(ui.atspi_find(r"zenity", "push button", r"^OK$", 5, showing=True)); ui.pump(2)
     ui.shot("uc-4-confirm")

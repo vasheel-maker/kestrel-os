@@ -259,7 +259,7 @@ def count(app_re, role, name_re=None, timeout=5):
         while stack:
             node = stack.pop()
             try:
-                if node.get_role_name() == role and (rxn is None or rxn.search(node.get_name() or "")):
+                if role_ok(role, node.get_role_name()) and (rxn is None or rxn.search(node.get_name() or "")):
                     n += 1
                 stack.extend(node.get_child_at_index(i) for i in range(min(node.get_child_count(), 500)))
             except Exception:  # noqa: BLE001
@@ -273,6 +273,39 @@ def _apps():
         raise UIError("AT-SPI introspection not available")
     d = Atspi.get_desktop(0)
     return [d.get_child_at_index(i) for i in range(d.get_child_count())]
+
+
+# GTK 4 apps (zenity 4, GNOME Software 48) use different role names from GTK 3.
+ROLE_ALIASES = {"push button": {"push button", "button"}, "table cell": {"table cell", "cell", "grid cell", "list item"},
+                "check box": {"check box", "checkbox"}, "text": {"text", "entry", "password text"},
+                "radio button": {"radio button", "radio"}}
+
+
+def role_ok(want, got):
+    return want is None or got == want or got in ROLE_ALIASES.get(want, ())
+
+
+def atspi_all(app_re, role=None, name_re=None, showing=True):
+    """All matching accessibles (for choosing by position)."""
+    rxa = re.compile(app_re, re.I); rxn = re.compile(name_re, re.I) if name_re else None
+    out = []
+    for app in _apps():
+        try:
+            if not app or not rxa.search(app.get_name() or ""):
+                continue
+        except Exception:  # noqa: BLE001
+            continue
+        stack = [app]
+        while stack:
+            node = stack.pop()
+            try:
+                if role_ok(role, node.get_role_name()) and (rxn is None or rxn.search(node.get_name() or "")):
+                    if not showing or node.get_state_set().contains(Atspi.StateType.SHOWING):
+                        out.append(node)
+                stack.extend(node.get_child_at_index(i) for i in range(min(node.get_child_count(), 500)))
+            except Exception:  # noqa: BLE001
+                pass
+    return out
 
 
 def atspi_find(app_re, role=None, name_re=None, timeout=10, showing=False):
@@ -293,7 +326,7 @@ def atspi_find(app_re, role=None, name_re=None, timeout=10, showing=False):
                 node = stack.pop(); n += 1
                 try:
                     r = node.get_role_name(); nm = node.get_name() or ""
-                    if (role is None or r == role) and (rxn is None or rxn.search(nm)):
+                    if role_ok(role, r) and (rxn is None or rxn.search(nm)):
                         if not showing or node.get_state_set().contains(Atspi.StateType.SHOWING):
                             return node
                     c = node.get_child_count()
