@@ -1,0 +1,7 @@
+[Desktop Entry]
+# Kestrel OS (QA-030): vim.desktop comes with vim-common but the vim program is not installed
+# (vim-tiny provides only vi); hidden so the menu never offers an entry that cannot start.
+Type=Application
+Name=Vim
+Exec=vim %F
+Hidden=true

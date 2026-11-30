@@ -121,7 +121,7 @@ grep -q -- '- dictcheck=0' /etc/calamares/modules/users.conf || err "installer d
 grep -qE '^ *minLength: 8' /etc/calamares/modules/users.conf || err "installer password minimum not set (QA-013)"
 [ -L /etc/systemd/system/avahi-daemon.service ] && [ "$(readlink /etc/systemd/system/avahi-daemon.service)" = /dev/null ] || ! dpkg -s avahi-daemon >/dev/null 2>&1 || err "avahi-daemon not masked (D-14, QA-002)"
 [ -z "$(find /etc/ssl/certs -xtype l 2>/dev/null)" ] || err "dangling links in /etc/ssl/certs (QA-025)"
-for id in xfce4-mail-reader xfce4-web-browser xfce4-file-manager xfce4-terminal-emulator; do
+for id in xfce4-mail-reader xfce4-web-browser xfce4-file-manager xfce4-terminal-emulator vim; do
     grep -qx 'Hidden=true' "/usr/local/share/applications/$id.desktop" || err "$id not hidden (QA-003/QA-009)"
 done
 grep -q '^text/plain=org.xfce.mousepad.desktop' /etc/xdg/mimeapps.list || err "text/plain default not Mousepad (QA-010)"
