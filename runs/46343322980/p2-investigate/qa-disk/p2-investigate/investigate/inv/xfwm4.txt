@@ -1,0 +1,133 @@
+$ xfconf-query -c xfwm4 -lv
+/general/activate_action                 bring
+/general/borderless_maximize             true
+/general/box_move                        false
+/general/box_resize                      false
+/general/button_layout                   CHM|
+/general/button_offset                   0
+/general/button_spacing                  0
+/general/click_to_focus                  true
+/general/cycle_apps_only                 false
+/general/cycle_draw_frame                true
+/general/cycle_hidden                    true
+/general/cycle_minimized                 false
+/general/cycle_minimum                   true
+/general/cycle_preview                   true
+/general/cycle_raise                     false
+/general/cycle_tabwin_mode               0
+/general/cycle_workspaces                false
+/general/double_click_action             maximize
+/general/double_click_distance           5
+/general/double_click_time               250
+/general/easy_click                      Alt
+/general/focus_delay                     250
+/general/focus_hint                      true
+/general/focus_new                       true
+/general/frame_border_top                0
+/general/frame_opacity                   100
+/general/full_width_title                true
+/general/horiz_scroll_opacity            false
+/general/inactive_opacity                100
+/general/maximized_offset                0
+/general/mousewheel_rollup               true
+/general/move_opacity                    100
+/general/placement_mode                  center
+/general/placement_ratio                 20
+/general/popup_opacity                   100
+/general/prevent_focus_stealing          false
+/general/raise_delay                     250
+/general/raise_on_click                  true
+/general/raise_on_focus                  false
+/general/raise_with_any_button           true
+/general/repeat_urgent_blink             false
+/general/resize_opacity                  100
+/general/scroll_workspaces               true
+/general/shadow_delta_height             0
+/general/shadow_delta_width              0
+/general/shadow_delta_x                  0
+/general/shadow_delta_y                  -3
+/general/shadow_opacity                  50
+/general/show_app_icon                   false
+/general/show_dock_shadow                false
+/general/show_frame_shadow               true
+/general/show_popup_shadow               true
+/general/snap_resist                     false
+/general/snap_to_border                  true
+/general/snap_to_windows                 false
+/general/snap_width                      10
+/general/theme                           Arc
+/general/tile_on_move                    true
+/general/title_alignment                 center
+/general/title_font                      Inter Semi-Bold 10
+/general/title_horizontal_offset         0
+/general/title_shadow_active             false
+/general/title_shadow_inactive           false
+/general/title_vertical_offset_active    0
+/general/title_vertical_offset_inactive  0
+/general/titleless_maximize              false
+/general/toggle_workspaces               false
+/general/unredirect_overlays             true
+/general/urgent_blink                    false
+/general/use_compositing                 true
+/general/vblank_mode                     auto
+/general/workspace_count                 2
+/general/workspace_names                 [Workspace 1,Workspace 2]
+/general/wrap_cycle                      true
+/general/wrap_layout                     true
+/general/wrap_resistance                 10
+/general/wrap_windows                    true
+/general/wrap_workspaces                 false
+/general/zoom_desktop                    true
+/general/zoom_pointer                    true
+[exit 0]
+
+$ bash -c xrandr | head -3; glxinfo -B 2>/dev/null | head -12
+Screen 0: minimum 320 x 200, current 1366 x 768, maximum 8192 x 8192
+Virtual-1 connected 1366x768+0+0 (normal left inverted right x axis y axis) 346mm x 195mm
+   1366x768      75.00*+
+name of display: :0.0
+display: :0  screen: 0
+direct rendering: Yes
+Extended renderer info (GLX_MESA_query_renderer):
+    Vendor: Mesa (0xffffffff)
+    Device: llvmpipe (LLVM 19.1.7, 128 bits) (0xffffffff)
+    Version: 25.0.7
+    Accelerated: no
+    Video memory: 3915MB
+    Unified memory: yes
+    Preferred profile: core (0x1)
+    Max core profile version: 4.5
+[exit 0]
+
+baseline (compositor on, Arc): xfwm4 RSS 105 MiB
+compositor off: xfwm4 RSS 37 MiB
+compositor on, no shadows: xfwm4 RSS 105 MiB
+vblank off: xfwm4 RSS 37 MiB
+vblank xpresent (compositing and shadows kept, no OpenGL): xfwm4 RSS 37 MiB
+$ bash -c grep -c -E "libLLVM|libgallium" /proc/$(pgrep -x xfwm4)/maps; echo "(lines mapping LLVM/gallium under xpresent)"
+0
+(lines mapping LLVM/gallium under xpresent)
+[exit 0]
+
+vblank glx: xfwm4 RSS 105 MiB
+zoom_desktop false: xfwm4 RSS 105 MiB
+theme Default: xfwm4 RSS 107 MiB
+theme Arc again: xfwm4 RSS 115 MiB
+$ bash -c pmap -x $(pgrep -x xfwm4) | sort -k3 -n | tail -15
+00007fc6f9ba0000     944     740       0 r-x-- libcairo.so.2.11804.4
+00007fc6f9155000     964     884       0 r-x-- libharfbuzz.so.0.61020.0
+00007fc6e55a6000     900     900       0 r---- libgallium-25.0.7-2+deb13u1.so
+00007fc6e7d14000    1092    1028    1028 r---- libgallium-25.0.7-2+deb13u1.so
+00007fc6f92fa000    1144    1144       0 r-x-- libgio-2.0.so.0.8400.4
+00007fc6f9540000    1420    1336       0 r-x-- libc.so.6
+00007fc6f9efb000    3656    2296       0 r-x-- libgtk-3.so.0.2417.32
+00007fc6fa28d000    3856    2392       0 r---- libgtk-3.so.0.2417.32
+00007fc6e6dc2000   15688    2404       0 r---- libgallium-25.0.7-2+deb13u1.so
+00007fc6dc0cd000    3392    2680       0 r-x-- librsvg-2.so.2.60.0
+00007fc6e5687000   23788    5236       0 r-x-- libgallium-25.0.7-2+deb13u1.so
+00007fc6e4f55000    5544    5524    5524 r---- libLLVM.so.19.1
+00005598c44cc000   31016   22364   22364 rw---   [ anon ]
+00007fc6dd95c000  120804   40612       0 r-x-- libLLVM.so.19.1
+total kB          886652  117816   33808
+[exit 0]
+

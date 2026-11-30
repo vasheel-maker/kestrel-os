@@ -1,0 +1,2 @@
+qa-setup: screen lock and blanking off; screenshot hotkey Ctrl+Alt+Shift+F12 bound
+installed xdotool x11-utils (test automation, not part of the product)

@@ -1,0 +1,192 @@
+$ bash -c apt-cache show --no-all-versions grub-pc 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'grub-pc: NOT AVAILABLE'
+Package: grub-pc
+Version: 2.12-9+deb13u4
+Installed-Size: 527
+Depends: debconf (>= 0.5) | debconf-2.0, grub-common (= 2.12-9+deb13u4), grub2-common (= 2.12-9+deb13u4), grub-pc-bin (= 2.12-9+deb13u4), ucf
+Size: 128480
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions grub-pc-bin 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'grub-pc-bin: NOT AVAILABLE'
+Package: grub-pc-bin
+Version: 2.12-9+deb13u4
+Installed-Size: 3171
+Depends: libc6 (>= 2.38), libdevmapper1.02.1 (>= 2:1.02.197), grub-common (= 2.12-9+deb13u4)
+Size: 1021132
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions fonts-noto-core 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'fonts-noto-core: NOT AVAILABLE'
+Package: fonts-noto-core
+Version: 20201225-2
+Installed-Size: 42551
+Depends: fonts-noto-mono
+Size: 12188336
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions fonts-noto-ui-core 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'fonts-noto-ui-core: NOT AVAILABLE'
+Package: fonts-noto-ui-core
+Version: 20201225-2
+Installed-Size: 5060
+Size: 1419964
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions fonts-lohit-deva 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'fonts-lohit-deva: NOT AVAILABLE'
+Package: fonts-lohit-deva
+Version: 2.95.4-5
+Installed-Size: 187
+Size: 78300
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions fonts-lohit-taml 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'fonts-lohit-taml: NOT AVAILABLE'
+Package: fonts-lohit-taml
+Version: 2.91.3-2
+Installed-Size: 86
+Size: 30960
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions fonts-lohit-gujr 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'fonts-lohit-gujr: NOT AVAILABLE'
+Package: fonts-lohit-gujr
+Version: 2.92.4-4
+Installed-Size: 100
+Size: 36472
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions fonts-lohit-telu 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'fonts-lohit-telu: NOT AVAILABLE'
+Package: fonts-lohit-telu
+Version: 2.5.5-2
+Installed-Size: 371
+Size: 115148
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions fonts-noto-cjk 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'fonts-noto-cjk: NOT AVAILABLE'
+Package: fonts-noto-cjk
+Version: 1:20240730+repack1-1
+Installed-Size: 91217
+Size: 56674044
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions fonts-wqy-microhei 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'fonts-wqy-microhei: NOT AVAILABLE'
+Package: fonts-wqy-microhei
+Version: 0.2.0-beta-4
+Installed-Size: 5139
+Size: 1603588
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions fonts-noto-nastaliq-urdu 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'fonts-noto-nastaliq-urdu: NOT AVAILABLE'
+fonts-noto-nastaliq-urdu: NOT AVAILABLE
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions fonts-noto-extra 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'fonts-noto-extra: NOT AVAILABLE'
+Package: fonts-noto-extra
+Version: 20201225-2
+Installed-Size: 334234
+Size: 72415600
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions fonts-deva 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'fonts-deva: NOT AVAILABLE'
+Package: fonts-deva
+Version: 2:1.4
+Installed-Size: 9
+Depends: fonts-deva-extra, fonts-gargi, fonts-lohit-deva, fonts-nakula, fonts-sahadeva, fonts-samyak-deva, fonts-sil-annapurna
+Size: 3200
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions fonts-samyak-deva 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'fonts-samyak-deva: NOT AVAILABLE'
+Package: fonts-samyak-deva
+Version: 1.2.2-6
+Installed-Size: 140
+Size: 54840
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions gnome-themes-extra 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'gnome-themes-extra: NOT AVAILABLE'
+Package: gnome-themes-extra
+Version: 3.28-4
+Installed-Size: 534
+Depends: gnome-themes-extra-data (>= 3.28-4), libc6 (>= 2.4), libcairo2 (>= 1.2.4), libglib2.0-0t64 (>= 2.38.0), gtk2-engines-pixbuf
+Size: 518520
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions arc-theme 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'arc-theme: NOT AVAILABLE'
+Package: arc-theme
+Version: 20221218-1
+Installed-Size: 8369
+Depends: gnome-themes-extra, gtk2-engines-murrine, gtk2-engines-pixbuf
+Size: 371944
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions orca 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'orca: NOT AVAILABLE'
+Package: orca
+Version: 48.1-1+deb13u2
+Installed-Size: 15816
+Depends: python3:any, gir1.2-glib-2.0, gir1.2-gtk-3.0, gir1.2-pango-1.0, gir1.2-wnck-3.0, gir1.2-gstreamer-1.0, gstreamer1.0-plugins-good, gir1.2-atspi-2.0 (>= 2.50.0~), python3-brlapi, python3-cairo, python3-gi, python3-louis, at-spi2-core (>= 2.50.0~), python3-speechd, python3-dbus, python3-setproctitle, python3-psutil, speech-dispatcher, gsettings-desktop-schemas, xkbset
+Size: 1982268
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions zip 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'zip: NOT AVAILABLE'
+Package: zip
+Version: 3.0-15+deb13u1
+Installed-Size: 627
+Depends: libbz2-1.0, libc6 (>= 2.34)
+Size: 234964
+[exit 0]
+
+$ bash -c apt-cache show --no-all-versions powermgmt-base 2>/dev/null | grep -E '^(Package|Version|Installed-Size|Size|Depends):' || echo 'powermgmt-base: NOT AVAILABLE'
+Package: powermgmt-base
+Version: 1.38
+Installed-Size: 24
+Size: 7284
+[exit 0]
+
+$ bash -c ls /usr/share/themes; apt-cache policy arc-theme | head -3
+Adwaita
+Adwaita-dark
+Arc
+Arc-Dark
+Arc-Darker
+Arc-Lighter
+Bright
+Daloa
+Default
+Default-hdpi
+Default-xhdpi
+Emacs
+Kokodi
+Moheli
+Raleigh
+Retro
+Smoke
+XP-Balloon
+ZOMG-PONIES!
+arc-theme:
+  Installed: 20221218-1
+  Candidate: 20221218-1
+[exit 0]
+
+$ bash -c apt-get install -s orca 2>/dev/null | grep -E "^Inst" | wc -l; apt-get install -s orca 2>/dev/null | grep -E "^Inst"
+20
+Inst gir1.2-atspi-2.0 (2.56.2-1+deb13u2 Debian:13.8/stable [amd64])
+Inst gir1.2-gstreamer-1.0 (1.26.2-2 Debian:13.8/stable [amd64])
+Inst libao-common (1.2.2+20180113-1.2 Debian:13.8/stable [all])
+Inst libao4 (1.2.2+20180113-1.2 Debian:13.8/stable [amd64])
+Inst libaudio2 (1.9.4-9 Debian:13.8/stable [amd64])
+Inst libbrlapi0.8 (6.7-3.1+deb13u5 Debian:13.8/stable [amd64])
+Inst libdotconf0 (1.4.1-1 Debian:13.8/stable [amd64])
+Inst liblouis-data (3.33.0-1 Debian:13.8/stable [all])
+Inst liblouis20 (3.33.0-1 Debian:13.8/stable [amd64])
+Inst libspeechd-module0 (0.12.0-5 Debian:13.8/stable [amd64])
+Inst libspeechd2 (0.12.0-5 Debian:13.8/stable [amd64])
+Inst python3-brlapi (6.7-3.1+deb13u5 Debian:13.8/stable [amd64])
+Inst python3-louis (3.33.0-1 Debian:13.8/stable [all])
+Inst python3-xdg (0.28-2 Debian:13.8/stable [all])
+Inst python3-speechd (0.12.0-5 Debian:13.8/stable [all])
+Inst python3-setproctitle (1.3.6-2 Debian:13.8/stable [amd64])
+Inst speech-dispatcher-audio-plugins (0.12.0-5 Debian:13.8/stable [amd64])
+Inst speech-dispatcher (0.12.0-5 Debian:13.8/stable [amd64])
+Inst xkbset (0.8-1 Debian:13.8/stable [amd64])
+Inst orca (48.1-1+deb13u2 Debian:13.8/stable [all])
+[exit 0]
+
+$ bash -c apt-get install -s fonts-noto-core 2>/dev/null | grep -E "^Inst"
+Inst fonts-noto-mono (20201225-2 Debian:13.8/stable [all])
+Inst fonts-noto-core (20201225-2 Debian:13.8/stable [all])
+[exit 0]
+

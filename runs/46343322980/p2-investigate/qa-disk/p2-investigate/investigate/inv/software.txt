@@ -1,0 +1,110 @@
+$ gsettings list-recursively org.gnome.software
+org.gnome.software allow-updates true
+org.gnome.software check-timestamp int64 0
+org.gnome.software compatible-projects ['GNOME', 'KDE', 'XFCE']
+org.gnome.software download-updates true
+org.gnome.software download-updates-notify true
+org.gnome.software enable-repos-dialog true
+org.gnome.software external-appstream-system-wide false
+org.gnome.software external-appstream-urls @as []
+org.gnome.software filter-default-branch true
+org.gnome.software first-run true
+org.gnome.software flatpak-purge-timestamp int64 0
+org.gnome.software free-repos ['debian-*-main']
+org.gnome.software free-repos-url 'https://www.debian.org/social_contract#guidelines'
+org.gnome.software install-bundles-system-wide true
+org.gnome.software install-timestamp int64 0
+org.gnome.software installed-page-show-size true
+org.gnome.software nonfree-software-uri 'https://en.wikipedia.org/wiki/Proprietary_software'
+org.gnome.software official-repos ['debian-*']
+org.gnome.software packagekit-historical-updates-timestamp uint64 0
+org.gnome.software packaging-format-preference ['']
+org.gnome.software prompt-for-nonfree true
+org.gnome.software refresh-when-metered false
+org.gnome.software required-repos @as []
+org.gnome.software review-karma-required 0
+org.gnome.software review-server 'https://odrs.gnome.org/1.0/reviews/api'
+org.gnome.software screenshot-cache-age-maximum uint32 2592000
+org.gnome.software security-timestamp int64 0
+org.gnome.software show-nonfree-ui true
+org.gnome.software show-only-free-apps false
+org.gnome.software show-only-verified-apps false
+org.gnome.software show-ratings false
+org.gnome.software show-upgrade-prerelease false
+org.gnome.software update-notification-timestamp int64 0
+org.gnome.software upgrade-notification-timestamp int64 0
+org.gnome.software.auth account-id ''
+[exit 0]
+
+$ bash -c ls -la ~/.config/gnome-software ~/.local/share/gnome-software 2>&1; dpkg -l gnome-software | tail -1
+ls: cannot access '/home/kestrel/.config/gnome-software': No such file or directory
+ls: cannot access '/home/kestrel/.local/share/gnome-software': No such file or directory
+ii  gnome-software 48.3-2       amd64        Software Center for GNOME
+[exit 0]
+
+$ xprop -id 48234500 WM_NORMAL_HINTS _NET_WM_STATE _GTK_FRAME_EXTENTS WM_CLASS
+WM_NORMAL_HINTS(WM_SIZE_HINTS):
+		program specified minimum size: 482 by 522
+_NET_WM_STATE(ATOM) = _NET_WM_STATE_FOCUSED
+_GTK_FRAME_EXTENTS(CARDINAL) = 61, 61, 55, 67
+WM_CLASS(STRING) = "gnome-software", "gnome-software"
+[exit 0]
+
+$ xwininfo -id 48234500
+
+xwininfo: Window id: 0x2e00004 "Software"
+
+  Absolute upper-left X:  105
+  Absolute upper-left Y:  -28
+  Relative upper-left X:  0
+  Relative upper-left Y:  0
+  Width: 1322
+  Height: 863
+  Depth: 32
+  Visual: 0x5e
+  Visual Class: TrueColor
+  Border width: 0
+  Class: InputOutput
+  Colormap: 0x2e00001 (not installed)
+  Bit Gravity State: NorthWestGravity
+  Window Gravity State: NorthWestGravity
+  Backing Store State: NotUseful
+  Save Under State: no
+  Map State: IsViewable
+  Override Redirect State: no
+  Corners:  +105+-28  --61+-28  --61--67  +105--67
+  -geometry 1322x863--61+-28
+
+[exit 0]
+
+$ xprop -root _NET_WORKAREA
+_NET_WORKAREA(CARDINAL) = 0, 27, 1366, 741, 0, 27, 1366, 741
+[exit 0]
+
+$ xwininfo -id 48234500
+
+xwininfo: Window id: 0x2e00004 "Software"
+
+  Absolute upper-left X:  105
+  Absolute upper-left Y:  -28
+  Relative upper-left X:  0
+  Relative upper-left Y:  0
+  Width: 1322
+  Height: 863
+  Depth: 32
+  Visual: 0x5e
+  Visual Class: TrueColor
+  Border width: 0
+  Class: InputOutput
+  Colormap: 0x2e00001 (not installed)
+  Bit Gravity State: NorthWestGravity
+  Window Gravity State: NorthWestGravity
+  Backing Store State: NotUseful
+  Save Under State: no
+  Map State: IsViewable
+  Override Redirect State: no
+  Corners:  +105+-28  --61+-28  --61--67  +105--67
+  -geometry 1322x863--61+-28
+
+[exit 0]
+
