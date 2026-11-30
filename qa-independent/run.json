@@ -1,5 +1,5 @@
 {
-  "iso_tag": "v0.1.9-pre-9d69356",
+  "iso_tag": "v0.2.0-rc-70e5e26",
   "static": false,
   "vms": [
     {
@@ -7,7 +7,7 @@
       "firmware": "uefi",
       "res": "1366x768",
       "net": "on",
-      "name": "base-func-live-final",
+      "name": "rc-func-live-final",
       "steps": "func-live.txt",
       "disk": "none",
       "gb": 0,
@@ -18,7 +18,7 @@
       "firmware": "uefi",
       "res": "1366x768",
       "net": "on",
-      "name": "base-usb-creator-final",
+      "name": "rc-usb-creator-final",
       "steps": "usb-creator-live.txt",
       "disk": "none",
       "gb": 0,
@@ -31,7 +31,7 @@
       "firmware": "uefi",
       "res": "1366x768",
       "net": "on",
-      "name": "base-interrupted-detect",
+      "name": "rc-interrupted-detect-2",
       "steps": "install-interrupted-detect.txt",
       "disk": "blank",
       "gb": 29,
