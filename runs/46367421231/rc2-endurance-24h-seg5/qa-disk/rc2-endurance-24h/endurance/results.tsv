@@ -1,0 +1,17 @@
+ENV-RES	display	INFO	active mode 1280x800
+INS-ROOTDISK	install	PASS	root filesystem is on the installed virtual disk (vda), not live media
+INS-NOMEDIA	install	PASS	no installation medium in any drive (QEMU's empty CD drive allowed)
+SEC-PWLOG	security	PASS	test password not found in plain text in /etc /var /root /home
+SEC-SHADOW	security	PASS	/etc/shadow not world-readable
+SEC-SUDOPW	security	PASS	the user's sudo asks for a password (no NOPASSWD rule before the harness)
+SEC-UFW	security	PASS	firewall active
+SEC-NOSSH	security	PASS	no SSH server installed
+SEC-LISTEN	security	INFO	non-loopback listeners: none
+PERF-IDLE-WRITES	performance	INFO	idle disk writes over 120 s: 52 KiB
+PERF-BOOT	performance	INFO	Startup finished in 1.859s (kernel) + 13.948s (userspace) = 15.808s 
+PERF-IDLE-RAM	performance	INFO	used 764 MiB of 3915, available 3150
+PERF-IDLE-CPU	performance	INFO	vmstat idle%: 100
+PERF-PROCS	performance	INFO	151 processes, 17 running services
+LOG-FAILED	services	PASS	no failed systemd units
+LOG-ERR	logs	INFO	0 priority<=3 journal lines; kernel: 0
+INV-PKGS	inventory	INFO	1107 packages
